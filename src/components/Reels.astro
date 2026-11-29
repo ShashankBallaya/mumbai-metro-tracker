@@ -1,0 +1,179 @@
+---
+/**
+ * The line's reels from our Instagram, on its page: a shelf of posters that play in the full-screen player
+ * (ReelPlayer.astro). Our own MP4s, so no Instagram script loads; nothing loads until a tap.
+ * Hidden when the line has no reel. Data: src/data/reels.json.
+ * On phones the shelf scrolls sideways with a hint label; from 48rem it is a row.
+ */
+import ReelPlayer from './ReelPlayer.astro';
+import { type Line } from '../lib/data';
+import { reelHandle, reelLength, reelLink, reelPoster, reelProfile, reelSchema, reelVideo, reelsOf } from '../lib/reels';
+
+interface Props {
+  line: Line;
+}
+const { line } = Astro.props;
+const list = reelsOf(line.id);
+const site = Astro.site!.toString();
+const label = line.info.label;
+const WORDS: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six' };
+---
+
+{
+  list.length > 0 && (
+    <section id="reels" class="section page reels" aria-labelledby="reels-title">
+      <header class="section-head">
+        <h2 id="reels-title">Reels</h2>
+        <p>
+          {label} in {list.length > 1 ? `${WORDS[list.length] ?? list.length} reels of about a minute each` : 'one minute'}, in Hinglish with English captions. Tap to play it here,
+          or follow{' '}
+          <a href={reelProfile} target="_blank" rel="noopener">
+            @{reelHandle}
+            <span class="visually-hidden"> on Instagram (opens in a new tab)</span>
+          </a>{' '}
+          for the next line.
+        </p>
+      </header>
+      <ol class="reels__list" role="list" data-reel-group>
+        {list.map((r) => (
+          <li class="reels__item">
+            <button
+              type="button"
+              class="reels__card"
+              data-reel={JSON.stringify({ src: reelVideo(r), poster: reelPoster(r), title: r.part ? `${r.part}: ${r.title}` : r.title, mark: line.info.number, markStyle: `--c:var(--${line.info.colour});--on-c:var(--on-${line.info.colour})`, link: reelLink(r) })}
+              aria-label={`Play the reel${r.part ? `, ${r.part}` : ''}: ${r.title}, ${reelLength(r)}`}>
+              <img src={reelPoster(r)} alt="" width="432" height="768" loading="lazy" decoding="async" />
+              <span class="reels__tag" aria-hidden="true">
+                <svg viewBox="0 0 12 14" width="11" height="13"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>
+                <span class="reels__len">{reelLength(r)}</span>
+              </span>
+            </button>
+            <p class="reels__title" aria-hidden="true">
+              {r.part && <span class="reels__part">{r.part}</span>}
+              {r.title}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {list.length > 2 && <p class="reels__hint" aria-hidden="true">Swipe for more</p>}
+      <ReelPlayer />
+      {list.map((r) => <script type="application/ld+json" set:html={JSON.stringify(reelSchema(r, site))} />)}
+    </section>
+  )
+}
+
+<style>
+  .reels__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(10.5rem, 13rem);
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0 0 var(--s-2);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 1rem);
+    scrollbar-width: none;
+  }
+  .reels__list::-webkit-scrollbar {
+    display: none;
+  }
+  .reels__item {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    scroll-snap-align: start;
+  }
+  .reels__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--paper-3);
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out);
+  }
+  .reels__card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    transition: opacity 0.2s var(--ease-out);
+  }
+  .reels__card:active {
+    transform: scale(0.97);
+  }
+  /* The bar module: an orange tag at the poster's foot, the play mark and the length. */
+  .reels__tag {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 2.25rem;
+    padding: 0 var(--s-3);
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+  .reels__tag svg {
+    transition: transform 0.2s var(--ease-out);
+  }
+  .reels__len {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-0);
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    padding-top: 0.1em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reels__card:hover img {
+      opacity: 0.88;
+    }
+    .reels__card:hover .reels__tag svg {
+      transform: translateX(2px);
+    }
+  }
+  .reels__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-1);
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .reels__part {
+    display: block;
+    margin-bottom: var(--s-1);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-stretch: 100%;
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .reels__hint {
+    margin: var(--s-2) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  @media (min-width: 48rem) {
+    .reels__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 14rem));
+      gap: var(--s-6) var(--s-5);
+      overflow: visible;
+    }
+    .reels__hint {
+      display: none;
+    }
+  }
+</style>

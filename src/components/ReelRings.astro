@@ -1,0 +1,146 @@
+---
+/**
+ * Every reel from our Instagram, on the hub, as a row of rings over the latest updates. Each ring is a reel's
+ * poster punched out like a station dot, ringed in its line's colour, with the line mark under it. A tap plays it
+ * in the full-screen player (ReelPlayer.astro); the row is one series, so the player offers the next reel.
+ * Our own MP4s, so no Instagram script loads. Data: src/data/reels.json. Scrolls sideways on phones.
+ */
+import ReelPlayer from './ReelPlayer.astro';
+import { reelHandle, reelLength, reelLineOf, reelLink, reelPoster, reelProfile, reelRing, reelSchema, reelVideo, reels } from '../lib/reels';
+
+const site = Astro.site!.toString();
+const items = reels.map((r) => {
+  const l = reelLineOf(r);
+  const style = `--c:var(--${l.colour});--on-c:var(--on-${l.colour})`;
+  return { r, l, style };
+});
+---
+
+{
+  items.length > 0 && (
+    <div class="reelrow">
+      <p class="reelrow__label" id="reelrow-label">Reels</p>
+      <ol class="reelrow__list" role="list" aria-labelledby="reelrow-label" data-reel-group>
+        {items.map(({ r, l, style }) => (
+          <li class="reelrow__item" style={style}>
+            <button
+              type="button"
+              class="reelrow__ring"
+              data-reel={JSON.stringify({ src: reelVideo(r), poster: reelPoster(r), title: r.part ? `${r.part}: ${r.title}` : r.title, mark: l.number, markStyle: style, link: reelLink(r) })}
+              aria-label={`Play the ${l.label} reel${r.part ? `, ${r.part}` : ''}: ${r.title}, ${reelLength(r)}`}>
+              <img src={reelRing(r)} alt="" width="160" height="160" loading="lazy" decoding="async" />
+            </button>
+            <span class="reelrow__cap" aria-hidden="true">
+              <span class="lmark">{l.number}</span>
+              {r.part && <span class="reelrow__part">{r.part.replace('Part ', 'Pt ')}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <a class="reelrow__ig" href={reelProfile} target="_blank" rel="noopener">
+        All on Instagram<span class="visually-hidden"> (@{reelHandle}, opens in a new tab)</span>
+      </a>
+      <ReelPlayer />
+      {reels.map((r) => <script type="application/ld+json" set:html={JSON.stringify(reelSchema(r, site))} />)}
+    </div>
+  )
+}
+
+<style>
+  .reelrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-6);
+    max-width: 62rem;
+  }
+  .reelrow__label {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .reelrow__list {
+    display: flex;
+    gap: var(--s-4);
+    margin: 0;
+    padding: var(--s-1) 2px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .reelrow__list::-webkit-scrollbar {
+    display: none;
+  }
+  .reelrow__item {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-2);
+    flex: none;
+  }
+  /* A station dot: the poster punched out, a paper gap, then the line's colour. */
+  .reelrow__ring {
+    width: 4.25rem;
+    height: 4.25rem;
+    padding: 3px;
+    border: 3px solid var(--c, var(--ink-3));
+    border-radius: 50%;
+    background: var(--paper);
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out);
+  }
+  .reelrow__ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .reelrow__ring:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reelrow__ring:hover img {
+      transform: scale(1.08);
+    }
+  }
+  .reelrow__cap {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    font-size: var(--step--1);
+  }
+  .reelrow__part {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--ink-2);
+  }
+  .reelrow__ig {
+    font-weight: 600;
+    font-size: var(--step--1);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (max-width: 47.99rem) {
+    .reelrow {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--s-2) var(--s-4);
+    }
+    .reelrow__list {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

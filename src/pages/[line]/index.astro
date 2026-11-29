@@ -21,6 +21,7 @@ import SourcesFooter from '../../components/SourcesFooter.astro';
 import SendBanner from '../../components/SendBanner.astro';
 import WatchPoints from '../../components/WatchPoints.astro';
 import ReaderPhotos from '../../components/ReaderPhotos.astro';
+import Reels from '../../components/Reels.astro';
 import { getLine, lines, hasService, lineBase, fitTitle, SITE_NAME, type LineId } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -54,6 +55,7 @@ const schema = [
     {line.stages.some(hasService) && <Service line={line} />}
     <RouteRide line={line} />
     {line.alignmentRaw && <MapSection line={line} />}
+    <Reels line={line} />
     {line.beforeAfter && <BeforeAfter line={line} />}
     {line.aerial && <Aerial line={line} />}
     {line.stationModel && <StationModel line={line} />}

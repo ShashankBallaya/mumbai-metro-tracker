@@ -19,6 +19,7 @@ import { hasStatusPage } from '../lib/answers';
 import { stationCards } from '../lib/station-cards';
 import { network, STAGES, networkReviewed, networkDrawing, bundleColours, type NetworkLine, type Stage } from '../lib/network';
 import geometryRaw from '../data/network-geometry.geojson?raw';
+import ReelRings from '../components/ReelRings.astro';
 import '../styles/hub.css';
 import '../styles/hub-stage.css';
 
@@ -373,6 +374,7 @@ const schema = [
         <h2 id="updates-title">Latest updates</h2>
         <p>The newest milestones on the lines this site tracks in full, each linked to its report.</p>
       </header>
+      <ReelRings />
       <ol class="updates" role="list">
         {updates.map(({ e, l }) => (
           <li class="update" style={colourStyle(l)}>

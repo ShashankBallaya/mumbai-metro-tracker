@@ -1,0 +1,281 @@
+---
+/**
+ * The full-screen reel player, shared by the line page's reel shelf (Reels.astro) and the hub's reel rings
+ * (ReelRings.astro). One per page. Any button with `data-reel` (JSON of src, poster, title, mark, link) opens it;
+ * the buttons in one `data-reel-group` are a series, so the player offers the next one.
+ * Nothing loads until a tap: the <video> gets its src only on open, and loses it on close.
+ * Motion: opens with a 12px rise and fade (0.24s, --ease-out), closes with a fade (0.15s).
+ * Opened from the keyboard, it opens at once. Escape, the close button or a tap outside the video closes it,
+ * and focus goes back to the reel that opened it.
+ */
+import { reelHandle, reelProfile } from '../lib/reels';
+---
+
+<dialog class="rp-player" aria-labelledby="rp-player-title" data-reel-player>
+  <div class="rp-player__frame">
+    <video class="rp-player__video" playsinline controls preload="none" data-reel-video></video>
+    <div class="rp-player__bar">
+      <p class="rp-player__title" id="rp-player-title">
+        <span class="rp-player__mark" data-reel-mark></span>
+        <span data-reel-title></span>
+      </p>
+      <div class="rp-player__actions">
+        <button type="button" class="rp-player__next" data-reel-next hidden>
+          <span data-reel-next-label>Next</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        </button>
+        <a class="rp-player__ig" href={reelProfile} target="_blank" rel="noopener" data-reel-link>
+          Watch on Instagram<span class="visually-hidden"> (@{reelHandle}, opens in a new tab)</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        </a>
+        <button type="button" class="rp-player__close" data-reel-close aria-label="Close the reel">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type ReelData = { src: string; poster: string; title: string; mark: string; markStyle?: string; link: string };
+
+  const player = document.querySelector<HTMLDialogElement>('[data-reel-player]');
+  if (player) {
+    const video = player.querySelector<HTMLVideoElement>('[data-reel-video]')!;
+    const title = player.querySelector<HTMLElement>('[data-reel-title]')!;
+    const mark = player.querySelector<HTMLElement>('[data-reel-mark]')!;
+    const link = player.querySelector<HTMLAnchorElement>('[data-reel-link]')!;
+    const next = player.querySelector<HTMLButtonElement>('[data-reel-next]')!;
+    const nextLabel = player.querySelector<HTMLElement>('[data-reel-next-label]')!;
+    let current: HTMLElement | null = null;
+
+    const triggers = () => [...document.querySelectorAll<HTMLElement>('[data-reel]')];
+    const following = (el: HTMLElement) => {
+      const group = el.closest('[data-reel-group]');
+      if (!group) return null;
+      const list = [...group.querySelectorAll<HTMLElement>('[data-reel]')];
+      return list[list.indexOf(el) + 1] ?? null;
+    };
+
+    const load = (el: HTMLElement) => {
+      const d = JSON.parse(el.dataset.reel!) as ReelData;
+      current = el;
+      video.poster = d.poster;
+      video.src = d.src;
+      title.textContent = d.title;
+      mark.textContent = d.mark;
+      mark.setAttribute('style', d.markStyle ?? '');
+      link.href = d.link;
+      const n = following(el);
+      next.hidden = !n;
+      if (n) {
+        const t = (JSON.parse(n.dataset.reel!) as ReelData).title;
+        // "Part 2: ..." reads as "Next: Part 2"; a reel with no part gives its title.
+        nextLabel.textContent = `Next: ${t.startsWith('Part ') ? t.split(':')[0] : t}`;
+      }
+      video.play().catch(() => {});
+    };
+
+    triggers().forEach((el) =>
+      el.addEventListener('click', (e) => {
+        // From the keyboard (detail 0), open at once; animation would only slow a key press.
+        player.toggleAttribute('data-instant', (e as MouseEvent).detail === 0);
+        load(el);
+        player.showModal();
+      }),
+    );
+
+    next.addEventListener('click', () => {
+      const n = current && following(current);
+      if (n) load(n);
+    });
+    video.addEventListener('ended', () => {
+      if (!next.hidden) next.focus({ preventScroll: true });
+    });
+    player.querySelector('[data-reel-close]')!.addEventListener('click', () => player.close());
+    // A tap on the dark area around the video closes it.
+    player.addEventListener('click', (e) => {
+      if (e.target === player || e.target === player.firstElementChild) player.close();
+    });
+    player.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.blur();
+      // After the dialog's own focus restore, so focus lands on the reel that is now showing.
+      const back = current;
+      requestAnimationFrame(() => back?.focus({ preventScroll: true }));
+    });
+  }
+</script>
+
+<style is:global>
+  .rp-player {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    /* The player is a dark room in both editions: night paper (on-signal) and night ink. */
+    --rp-ink: #ece5d8;
+    color: var(--rp-ink);
+    overscroll-behavior: contain;
+  }
+  .rp-player::backdrop {
+    background: rgb(12 20 34 / 0.96); /* on-signal at 96%; older browsers give ::backdrop no custom properties */
+  }
+  .rp-player__frame {
+    --rp-h: min(100svh - 12rem, 48rem);
+    display: grid;
+    place-content: center;
+    gap: var(--s-3);
+    height: 100%;
+    padding: var(--s-4);
+  }
+  .rp-player__video {
+    display: block;
+    height: var(--rp-h);
+    max-width: calc(100vw - 2 * var(--s-4));
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: var(--on-signal);
+  }
+  .rp-player__bar {
+    display: grid;
+    gap: var(--s-2);
+    width: min(calc(var(--rp-h) * 9 / 16), calc(100vw - 2 * var(--s-4)));
+  }
+  .rp-player__title {
+    display: flex;
+    gap: var(--s-2);
+    align-items: baseline;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-1);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .rp-player__mark {
+    flex: none;
+    min-width: 2.2em;
+    padding: 0.12em 0.35em 0;
+    border-radius: 3px;
+    background: var(--c, var(--signal));
+    color: var(--on-c, var(--on-signal));
+    text-align: center;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .rp-player__mark:empty {
+    display: none;
+  }
+  .rp-player__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-4);
+  }
+  .rp-player__ig,
+  .rp-player__next {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 44px;
+    color: inherit;
+    font: 600 var(--step--1) / 1.2 var(--font-body);
+  }
+  .rp-player__ig {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+  .rp-player__next {
+    padding: 0 var(--s-3);
+    border: 0;
+    border-radius: 4px;
+    background: var(--signal);
+    color: var(--on-signal);
+    cursor: pointer;
+    max-width: 100%;
+    text-align: left;
+    transition: transform 0.16s var(--ease-out);
+  }
+  .rp-player__next span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rp-player__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: 1px solid color-mix(in srgb, var(--rp-ink) 45%, transparent);
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  }
+  .rp-player__next:active,
+  .rp-player__close:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rp-player__close:hover {
+      border-color: var(--rp-ink);
+    }
+    .rp-player__ig:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+  .rp-player :focus-visible {
+    outline-color: var(--rp-ink);
+  }
+
+  /* Open: the backdrop fades and the frame rises 12px; close: a quick fade. */
+  .rp-player,
+  .rp-player::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.15s var(--ease-out),
+      overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
+  }
+  .rp-player[open],
+  .rp-player[open]::backdrop {
+    opacity: 1;
+    transition-duration: 0.24s;
+  }
+  .rp-player__frame {
+    transition: transform 0.24s var(--ease-out);
+  }
+  .rp-player:not([open]) .rp-player__frame {
+    transform: translateY(12px);
+  }
+  @starting-style {
+    .rp-player[open],
+    .rp-player[open]::backdrop {
+      opacity: 0;
+    }
+    .rp-player[open] .rp-player__frame {
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  .rp-player[data-instant],
+  .rp-player[data-instant]::backdrop,
+  .rp-player[data-instant] .rp-player__frame {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rp-player__frame,
+    .rp-player:not([open]) .rp-player__frame {
+      transform: none;
+    }
+  }
+</style>
