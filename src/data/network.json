@@ -58,7 +58,7 @@
       "parts": [
         { "name": "Phase I, Mandale to Diamond Garden", "stage": "operational", "opened": "2026-04-07", "length_km": 5.5, "stations": 5, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" },
         { "name": "Phase IA, Diamond Garden to Chembur", "stage": "operational", "opened": "2026-08-13", "length_km": 0.29, "stations": 1, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" },
-        { "name": "Chembur to D N Nagar", "stage": "under_construction", "note": "Girder works 90% complete (MMRDA, 31 Aug 2026).", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" }
+        { "name": "Chembur to D N Nagar", "stage": "under_construction", "note": "Girder works 93% complete (MMRDA's page, 30 Nov 2026).", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-11-30" }
       ]
     },
     {

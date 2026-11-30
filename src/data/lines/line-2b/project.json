@@ -208,10 +208,10 @@
     "last_verified": "2026-10-30"
   },
   "current_phase": {
-    "value": "Mandale to Chembur open (six stations). Chembur to D N Nagar under construction: piers 99%, U and I girders 90% (MMRDA, 31 Aug 2026).",
+    "value": "Mandale to Chembur open (six stations). Chembur to D N Nagar under construction: piers 99%, U and I girders 93% (MMRDA's page, 30 Nov 2026).",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-11-30"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",
@@ -356,7 +356,7 @@
           {
             "name": "Civil construction",
             "state": "now",
-            "note": "Piers 99%, U and I girders 90%, {progress_as_of}"
+            "note": "Piers 99%, U and I girders 93%, table dated {progress_as_of}"
           },
           {
             "name": "Systems and trains",
@@ -384,7 +384,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for Line 2B, updated monthly. It covers the whole line, open stretch included, and does not split it by station or phase.",
+    "summary": "MMRDA publishes one progress table for Line 2B, updated monthly. It covers the whole line, open stretch included, and does not split it by station or phase. MMRDA raised the girder figure from 90% to 93% on its page on 23 Nov 2026, but the table still carries the date 31 August 2026.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -401,16 +401,23 @@
       },
       {
         "activity": "U and I girder works",
-        "percent_complete": 90
+        "percent_complete": 93
       },
       {
         "activity": "Mandale depot works",
         "percent_complete": 100
       }
     ],
+    "history": [
+      {
+        "value": 90,
+        "context": "U and I girder works, MMRDA's page until 23 Nov 2026 (table dated 31 Aug 2026)",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview"
+      }
+    ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-11-30"
   },
   "target_completion": {
     "value": "2027-03-31",

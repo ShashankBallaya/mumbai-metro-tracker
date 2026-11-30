@@ -47,7 +47,7 @@
           " of March 2025"
         ],
         "headline_html": "Follow Mumbai Metro Line&nbsp;2B<br> from Mandale to D&nbsp;N&nbsp;Nagar.",
-        "front_standfirst": "Six stations are open, from Mandale through Mankhurd to Chembur. The other thirteen, from Chembur through Kurla, BKC and Bandra to D N Nagar, are being built: on {as_of}, MMRDA put pier work at about {pct:Pier works} per cent and girder work at about {pct:U and I girder works} per cent. {stations} stations in all.",
+        "front_standfirst": "Six stations are open, from Mandale through Mankhurd to Chembur. The other thirteen, from Chembur through Kurla, BKC and Bandra to D N Nagar, are being built: MMRDA's table dated {as_of} puts pier work at about {pct:Pier works} per cent and girder work at about {pct:U and I girder works} per cent. {stations} stations in all.",
         "countdown_title": "Days to the reported target",
         "target_html": "Target: <strong>{target}</strong> for the next stretch, Diamond Garden to Saraswat Nagar, as reported. No month; the site counts to the end of the year. MMRDA has announced no date.",
         "lead_scene": "shunya",

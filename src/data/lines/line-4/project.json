@@ -317,7 +317,7 @@
     "status": "reported",
     "source_url": "https://www.freepressjournal.in/mumbai/thane-metro-4-4a-trial-runs-resume-as-gaimukh-cadbury-stretch-moves-closer-to-launch",
     "last_verified": "2026-10-19",
-    "notes": "Free Press Journal (10 Sep 2026): trial runs resumed; RDSO certification after about 209 days of testing; no opening date announced. MMRDA's progress table (31 Aug 2026) shows the civil works of the whole line 92% to 98% complete."
+    "notes": "Free Press Journal (10 Sep 2026): trial runs resumed; RDSO certification after about 209 days of testing; no opening date announced. MMRDA's progress table (dated 31 Aug 2026, read 30 Nov 2026) shows the civil works of the whole line 92% to 99% complete."
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",
@@ -385,7 +385,7 @@
           {
             "name": "Civil construction",
             "state": "now",
-            "note": "Line-wide progress 92% to 98%, {progress_as_of}"
+            "note": "Line-wide progress 92% to 99%, table dated {progress_as_of}"
           },
           {
             "name": "Systems and trains",
@@ -429,7 +429,7 @@
           {
             "name": "Civil construction",
             "state": "now",
-            "note": "Line-wide progress 92% to 98%, {progress_as_of}"
+            "note": "Line-wide progress 92% to 99%, table dated {progress_as_of}"
           },
           {
             "name": "Systems and trains",
@@ -457,7 +457,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for Line 4, updated monthly. It covers the whole line (and probably Line 4A, which it does not name). It does not publish progress by station or by phase.",
+    "summary": "MMRDA publishes one progress table for Line 4, updated monthly. It covers the whole line (and probably Line 4A, which it does not name). It does not publish progress by station or by phase. MMRDA raised the L-girder figure from 96% to 97% and the T-girder figure from 98% to 99% on its page on 23 Nov 2026, but the table still carries the date 31 August 2026.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -482,11 +482,11 @@
       },
       {
         "activity": "L-girder erection",
-        "percent_complete": 96
+        "percent_complete": 97
       },
       {
         "activity": "T-girder erection",
-        "percent_complete": 98
+        "percent_complete": 99
       },
       {
         "activity": "RCC beam erection",
@@ -497,9 +497,21 @@
         "percent_complete": 93
       }
     ],
+    "history": [
+      {
+        "value": 96,
+        "context": "L-girder erection, MMRDA's page until 23 Nov 2026 (table dated 31 Aug 2026)",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview"
+      },
+      {
+        "value": 98,
+        "context": "T-girder erection, MMRDA's page until 23 Nov 2026 (table dated 31 Aug 2026)",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview"
+      }
+    ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
-    "last_verified": "2026-10-19",
+    "last_verified": "2026-11-30",
     "notes": "MMRDA's review of 2023 gave 65% for the civil works of Lines 4 and 4A together at the end of 2023."
   },
   "target_completion": {
