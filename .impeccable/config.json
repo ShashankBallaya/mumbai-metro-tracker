@@ -20,6 +20,12 @@
         "value": "anek devanagari",
         "createdAt": "2026-11-03T17:03:41.511Z",
         "reason": "DESIGN.md Typography names Anek Devanagari 700 as the masthead Marathi face (prose, not frontmatter); used for the same mark on the X card"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "latin variable",
+        "createdAt": "2026-11-30T08:25:30.084Z",
+        "reason": "Claude decided: the checker misreads 'Anek Latin Variable', which DESIGN.md typography declares"
       }
     ]
   }

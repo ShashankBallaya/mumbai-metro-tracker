@@ -1,0 +1,37 @@
+{{HEAD}}
+<style>
+.mast h1{font-size:52px}
+.spread{display:grid;grid-template-columns:1fr 1fr;height:calc(900px - 138px)}
+.plate{position:relative;margin:22px 0 30px 40px;border:4px solid #111a28;background:#e5ddcf}
+.plate svg{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px)}
+.cols,.rows{position:absolute;display:flex;font-family:'Anek Latin';font-stretch:75%;font-weight:800;font-size:13px;color:#5f584f}
+.cols{left:26px;right:26px;top:4px;justify-content:space-around}.rows{top:26px;bottom:26px;left:7px;flex-direction:column;justify-content:space-around}
+.grid{position:absolute;inset:26px;background-image:linear-gradient(#bdb3a2 1px,transparent 1px),linear-gradient(90deg,#bdb3a2 1px,transparent 1px);background-size:12.5% 16.66%;opacity:.55}
+.cap{position:absolute;left:0;bottom:-24px;font-size:12px;color:#5f584f}
+.gaz{padding:22px 40px 0 44px;overflow:hidden}
+.gaz h2{font-size:44px}
+.gaz .intro{color:#4a453e;max-width:54ch;margin:6px 0 14px}
+.grp{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid #111a28;padding:8px 0 4px}
+.grp h3{font-size:24px}.grp i{display:inline-block;width:38px;border-top:4px dashed #111a28;margin-right:10px;vertical-align:middle}
+.grp .k{font-size:12px;letter-spacing:.08em;color:#5f584f}
+.e{display:grid;grid-template-columns:62px 1fr 74px;gap:4px 14px;padding:10px 0;border-bottom:1px solid #bdb3a2}
+.e .mk{font-size:17px;height:1.6em;align-self:start}
+.e h4{font-family:Mukta;font-weight:700;font-size:17px;line-height:1.25}
+.e p{font-size:14px;color:#4a453e}.e .ref{font-family:'Anek Latin';font-stretch:75%;font-weight:800;font-size:18px;text-align:right}
+.e .ref small{display:block;font-family:Mukta;font-weight:400;font-size:11px;letter-spacing:.06em;color:#5f584f}
+.e.on{background:#e5ddcf;margin:0 -12px;padding:10px 12px;border-left:4px solid #1d7a3a}
+</style></head><body>{{MAST}}
+<main class="spread">
+<section class="plate"><div class="grid"></div>{{SVG}}
+<div class="cols"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+<div class="rows"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<p class="cap">Plate 1. Every metro line in the MMR, by stage. Lines from MMRDA's alignment files and OpenStreetMap.</p></section>
+<section class="gaz"><h2 class="d">Gazetteer of lines</h2>
+<p class="intro">Twenty lines in the region, grouped by stage. Each entry gives its square on the plate, who builds it and when it opens, with the source.</p>
+<div class="grp"><h3 class="d"><i></i>Being built</h3><span class="k">PLATE SQUARE</span></div>
+<div class="e on"><span class="mk" style="background:#1d7a3a">4</span><div><h4>Line 4, Wadala to Thane and Gaimukh</h4><p>MMRDA · 32.32 km · 30 stations · opens Dec 2026, first stretch (reported) · 27 tenders</p></div><span class="ref">E3–F1<small>PLATE</small></span></div>
+<div class="e"><span class="mk" style="background:#f26b1d">5</span><div><h4>Line 5, Thane to Kalyan</h4><p>MMRDA · 34.21 km · 19 stations · Phase 1 Dec 2026 (reported) · 19 tenders</p></div><span class="ref">F2–H2<small>PLATE</small></span></div>
+<div class="e"><span class="mk" style="background:#f2c11d;color:#111a28">2B</span><div><h4>Line 2B, D N Nagar to Mandale</h4><p>MMRDA · 23.64 km · 20 stations · Mandale to Chembur open; the rest 2027 · 8 tenders</p></div><span class="ref">C4–E4<small>PLATE</small></span></div>
+<div class="e"><span class="mk" style="background:#c2306e">6</span><div><h4>Line 6, Swami Samarth Nagar to Vikhroli</h4><p>MMRDA · 15.31 km · 13 stations · by 2027 (reported) · 11 tenders</p></div><span class="ref">C3–E3<small>PLATE</small></span></div>
+<div class="e"><span class="mk" style="background:#f26b1d">12</span><div><h4>Line 12, Kalyan to Taloja</h4><p>MMRDA · 23.57 km · 19 stations · May 2028 (reported) · 7 tenders</p></div><span class="ref">G3–H4<small>PLATE</small></span></div>
+</section></main></body></html>

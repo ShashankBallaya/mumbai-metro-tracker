@@ -1,0 +1,45 @@
+{
+  "title": "Hub redesign: choose the structure",
+  "question": "The hub joins the newspaper world of the line pages and opens on the network map. Which structure should it take?",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "The map and its fact box",
+      "kicker": "THE ROLL",
+      "lineage": "a newspaper's front-page map with a ruled fact box",
+      "thesis": "The network map is the front page. Choose any line on it, and a ruled fact box beside the map prints that line's record: authority, stage, opening target, funding, tenders and the latest update, each graded.",
+      "palette": ["#efe9de", "#111a28", "#f26b1d", "#1d7a3a", "#f2c11d", "#c2306e"],
+      "materials": ["newsprint", "4px ink rules", "line-colour bars", "real map"],
+      "viewport": "Navy masthead with the Mumbai Metro Tracker wordmark, the Marathi mark and a stripe of every tracked line's colour. Under it, the real MMR map takes two thirds of the screen, stage drawn as stroke pattern. The right third is the fact box: by default the index of lines being built or planned; with a line chosen, its full record and a link to its tracker.",
+      "risk": "The fact box must stay readable on a phone, where it becomes a sheet under the map; the map alone cannot carry the page.",
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "dealt-atlas",
+      "kind": "dealt",
+      "label": "Atlas plate and gazetteer",
+      "lineage": "a road atlas: the map plate and its gazetteer index",
+      "thesis": "A printed atlas spread. The map is a framed plate with a lettered grid on the left; the right page is a gazetteer of every line, grouped by stage, each entry giving its grid reference, authority, length, opening and record. Scrolling the gazetteer moves the plate to the line you read.",
+      "palette": ["#efe9de", "#111a28", "#5f584f", "#f26b1d", "#1d7a3a", "#c0272b"],
+      "materials": ["newsprint", "grid lettering A to H, 1 to 6", "hairline index rules", "real map"],
+      "viewport": "A slim masthead, then a two-page spread: the map plate pinned left with its grid letters on the frame, and the gazetteer column on the right, its first group 'Being built' open, Line 4 entry first.",
+      "risk": "The pinned plate and scroll-linked map add motion work; on phones the plate shrinks to a band above the index.",
+      "html": ".impeccable/mocks/decision/dealt-atlas.html"
+    },
+    {
+      "id": "dealt-register",
+      "kind": "dealt",
+      "label": "Map band and projects register",
+      "lineage": "a newspaper's tables page: stock tables, a public register",
+      "thesis": "The map runs as a full-width band across the top; under it, a ruled register of all 21 lines with one row each: line, route, authority, stage, length, stations, opening target and tenders traced. A reader scans and compares every line in one table.",
+      "palette": ["#efe9de", "#111a28", "#bdb3a2", "#f26b1d", "#1d7a3a", "#2f6fd6"],
+      "materials": ["newsprint", "stock-table rules", "tabular numerals", "real map"],
+      "viewport": "Masthead, then the map band at about 45% of the screen with line numbers on it, then the register header and its first rows, sorted by stage: under construction first.",
+      "risk": "A table of 21 rows reads dense on a phone, where each row becomes a labelled block; the map band is shorter than a full-screen map.",
+      "html": ".impeccable/mocks/decision/dealt-register.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "steer": true
+}

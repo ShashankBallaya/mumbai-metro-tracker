@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Domain card</title>
+<style>
+  @font-face { font-family: 'Anek Latin Variable'; src: url('../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
+  @font-face { font-family: 'Anek Devanagari'; src: url('../../node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-wdth-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
+  @font-face { font-family: 'Mukta'; src: url('../../node_modules/@fontsource/mukta/files/mukta-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Mukta'; src: url('../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  /* Night edition tokens (src/styles/tokens.css) */
+  :root {
+    --paper: #0c1422; --paper-2: #121d31; --ink: #ece5d8; --ink-2: #bfb7a9; --ink-3: #978f82;
+    --rule: #2d3a55; --signal: #f26b1d; --on-signal: #0c1422;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; background: var(--paper); color: var(--ink); overflow: hidden; }
+  body { font-family: 'Mukta', sans-serif; display: grid; grid-template-rows: auto 1fr auto; }
+  .display { font-family: 'Anek Latin Variable', sans-serif; font-weight: 800; font-stretch: 75%; text-transform: uppercase; }
+
+  .band { background: var(--signal); color: var(--on-signal); padding: 30px 80px 26px; display: flex; align-items: baseline; gap: 26px; }
+  .band__name { font-size: 76px; line-height: 0.8; letter-spacing: -0.02em; }
+  .band__mr { font-family: 'Anek Devanagari', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; }
+  .band__tag { margin-left: auto; font-family: 'Anek Latin Variable', sans-serif; font-weight: 600; font-stretch: 87.5%; font-size: 28px; }
+
+  main { padding: 40px 80px 0; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+  .headline { border-top: 4px solid var(--ink); padding-top: 26px; line-height: 0.9; letter-spacing: -0.02em; }
+  .headline span { display: block; }
+  .headline .lede { font-size: 58px; }
+  .headline .url { color: var(--signal); font-size: 132px; margin-top: 6px; }
+  .front { display: grid; grid-template-columns: 1fr 660px; gap: 56px; margin-top: 30px; min-height: 0; }
+  .lead { display: flex; flex-direction: column; min-width: 0; }
+  .standfirst { font-size: 31px; line-height: 1.4; color: var(--ink-2); max-width: 30ch; }
+  .marks { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+  .mark { font-family: 'Anek Latin Variable', sans-serif; font-weight: 800; font-stretch: 75%; font-size: 36px; line-height: 1; min-width: 74px; padding: 9px 12px 5px; text-align: center; border-radius: 3px; font-variant-numeric: tabular-nums lining-nums; }
+  .map { border-top: 4px solid var(--ink); background: var(--paper-2); min-height: 0; overflow: hidden; }
+  .map { position: relative; }
+  .map figcaption { position: absolute; right: 0; bottom: 0; padding: 4px 10px; background: var(--paper-2); color: var(--ink-3); font-size: 15px; }
+  .map img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 18%; display: block; }
+
+  .edition { margin: 26px 80px 30px; border-top: 1px solid var(--rule); padding-top: 18px; display: flex; gap: 22px; align-items: center;
+    font-size: 21px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+  .edition i { width: 10px; height: 10px; background: var(--signal); display: inline-block; }
+</style>
+</head>
+<body>
+  <header class="band">
+    <span class="band__name display">Mumbai Metro Tracker</span>
+    <span class="band__mr" lang="mr">मुंबई मेट्रो</span>
+    <span class="band__tag">The unofficial tracker</span>
+  </header>
+
+  <main>
+    <h1 class="headline display"><span class="lede">Now at its own address</span><span class="url">mumbaimetrotracker.com</span></h1>
+    <div class="front">
+      <section class="lead">
+        <p class="standfirst">Every metro line in the Mumbai region on one map. Eight lines tracked in full, every figure sourced and graded.</p>
+        <div class="marks" aria-label="Lines tracked in full">
+          <span class="mark" style="background:#f2c11d;color:#0c1422">2B</span>
+          <span class="mark" style="background:#1d7a3a;color:#fff">4</span>
+          <span class="mark" style="background:#f26b1d;color:#0c1422">5</span>
+          <span class="mark" style="background:#c2306e;color:#fff">6</span>
+          <span class="mark" style="background:#c0272b;color:#fff">7A</span>
+          <span class="mark" style="background:#f26b1d;color:#0c1422">12</span>
+          <span class="mark" style="background:#f26b1d;color:#0c1422">12A</span>
+          <span class="mark" style="background:#6a3fb0;color:#fff">TR</span>
+        </div>
+      </section>
+      <figure class="map"><img src="map-drawing.png" alt="" /><figcaption>Map data © OpenStreetMap contributors · OpenFreeMap · OpenMapTiles</figcaption></figure>
+    </div>
+  </main>
+
+  <footer class="edition">
+    <span>Edition of 3 Nov 2026</span><i></i><span>Every fact with its source</span><i></i><span>Not affiliated with MMRDA or MahaMetro</span>
+  </footer>
+</body>
+</html>
