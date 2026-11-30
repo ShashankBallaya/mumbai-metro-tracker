@@ -69,7 +69,10 @@ function linesOf(block) {
   return out;
 }
 
-/** Links to documents and to item pages (news, circulars, galleries), with their link text. */
+/**
+ * Links to documents and to item pages (news, circulars, galleries), with their link text.
+ * Image files do not count: MMRDA's old gallery pictures come and go between reads, and hid the real changes.
+ */
 function linksOf(block) {
   const out = new Map();
   for (const m of block.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
@@ -82,7 +85,7 @@ function linksOf(block) {
     }
     if (url.hostname !== new URL(SITE).hostname) continue;
     const p = url.pathname;
-    const doc = p.startsWith('/sites/default/files/') && !p.includes('/inline-images/') && !/favicon|\.(png|svg|ico)$/i.test(p);
+    const doc = p.startsWith('/sites/default/files/') && !p.includes('/inline-images/') && !/favicon|\.(png|jpe?g|jfif|gif|webp|avif|bmp|svg|ico)$/i.test(p);
     const item = /\/(news-and-announcements|circulars-notifications|photo-gallery|videogallery|tender-notices)\/(?!archive)[^/]+$/.test(p);
     if (!doc && !item) continue;
     let label = flat(inner);
