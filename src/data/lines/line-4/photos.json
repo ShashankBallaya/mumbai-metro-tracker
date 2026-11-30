@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Dated ground photos, by the owner or by people who gave permission to use them. Entries with kind \"drone\" are stills from InfraUnfiltered's drone flights, shared with permission (owner, 2026-10-16; these videos shared by the owner on 2026-11-11): Phase 1 from the flight of 20 Oct 2026 (8cCOx0tovUM, also in aerial.json), Phase 2 from the flight of 24 Oct 2026 (jqqYy_kCPQE). Each still is matched to its station by the creator's on-screen station label; 'date' is the day the video was published, video_t is the second in the video, and source_url opens the video there. 'pairs' are before/after pairs shown under the satellite comparison. 'stations' holds photos for each station page, keyed by the station id in stations.json. Put the image files in public/photos/ (location data removed) and add entries below. See UPDATING.md. Ground photos by Pratham Kushwaha (@prathmkushwaha) are used with his permission (X reply to the owner, 5 Nov 2026: https://x.com/prathmkushwaha/status/2118058612522356948); their 'date' is the day of his post.",
-    "last_reviewed": "2026-11-26"
+    "last_reviewed": "2026-11-30"
   },
   "pairs": [],
   "stations": {
@@ -551,5 +551,34 @@
         "height": 1600
       }
     ]
-  }
+  },
+  "watch_points": [
+    {
+      "id": "ghatkopar-rail-crossing",
+      "title": "Crossing over the Central Railway, Ghatkopar",
+      "kind": "crossing",
+      "status": "open",
+      "added": "2026-11-30",
+      "lat": 19.09368,
+      "lng": 72.9175,
+      "between": [
+        "laxmi-nagar",
+        "shreyas-cinema"
+      ],
+      "note": "Line 4 crosses the Central Railway main line between Laxmi Nagar and Shreyas Cinema. On 30 Nov 2026 a photo from a train showed two bare pier columns beside the tracks, with no pier caps and no span.",
+      "sources": [],
+      "photos": [
+        {
+          "src": "/photos/ghatkopar-rail-crossing-2026-11-30-a.jpg",
+          "alt": "Two bare concrete pier columns with bars sticking out of one top, behind blue barricades beside railway tracks, with an office building on the right",
+          "caption": "Two pier columns beside the tracks, seen from a train",
+          "date": "2026-11-30",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    }
+  ]
 }

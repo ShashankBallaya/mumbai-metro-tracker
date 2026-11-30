@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Dated ground photos, by the owner or by people who gave permission to use them. Entries with kind \"video\" are stills from a creator's ground video, shared with permission (InfraUnfiltered, owner confirmed 2026-11-10); 'date' is then the day the video was published, video_t is the second in the video, and source_url opens the video there. Each still is matched to its station by the creator's spoken station name at that point. 'stations' holds photos for each station page, keyed by the station id in stations.json. Put the image files in public/photos/ (location data removed) and add entries below. See UPDATING.md.",
-    "last_reviewed": "2026-11-27"
+    "last_reviewed": "2026-11-30"
   },
   "pairs": [],
   "stations": {
@@ -230,6 +230,16 @@
       }
     ],
     "bandra-metro": [
+      {
+        "src": "/photos/bandra-metro-2026-11-30-a.jpg",
+        "alt": "Concrete piers with long cross arms over Lucky Junction in Bandra, one with a steel bar cage and green net on top, above auto-rickshaws and cars",
+        "caption": "Lucky Junction: piers with their cross arms, and bars being fixed for a pier top",
+        "date": "2026-11-30",
+        "credit": "Tyrone Dsouza",
+        "handle": "TyroneDsouza1",
+        "width": 960,
+        "height": 640
+      },
       {
         "src": "/photos/bandra-metro-video-2026-07-21-a.jpg",
         "alt": "Bandra Metro station under construction at a busy junction: wide station piers with cross arms and part of the deck in place, with cars and a taxi below",
@@ -540,6 +550,45 @@
     ]
   },
   "watch_points": [
+    {
+      "id": "kurla-rail-crossing",
+      "title": "Steel spans over the Central Railway, Kurla",
+      "kind": "crossing",
+      "status": "open",
+      "added": "2026-11-30",
+      "lat": 19.0705,
+      "lng": 72.8858,
+      "between": [
+        "sg-barve-marg",
+        "kurla-east"
+      ],
+      "note": "Steel spans take the line over the Central Railway tracks beside the Santacruz-Chembur Link Road flyover. MMRDA launched three steel girders over the tracks between Kurla and Vidyavihar in July 2026. On 30 Nov 2026 the steel was in place, with no deck on it in these photos, and the viaduct stopped short of it on one side.",
+      "sources": [
+        "https://x.com/MMRDAOfficial/status/2077643162039030203"
+      ],
+      "photos": [
+        {
+          "src": "/photos/kurla-rail-crossing-2026-11-30-a.jpg",
+          "alt": "A finished Line 2B viaduct stops at a pier on the left; after a gap, a grey steel span starts on the next pier and crosses the railway tracks beside a road flyover",
+          "caption": "The viaduct on the left, and the gap before the steel span",
+          "date": "2026-11-30",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "src": "/photos/kurla-rail-crossing-2026-11-30-b.jpg",
+          "alt": "View from below of the steel girders of Line 2B over railway tracks, resting on a concrete pier, with steel brackets along the edge and a painted road flyover on the right",
+          "caption": "The steel girders from below, beside the road flyover",
+          "date": "2026-11-30",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 1100
+        }
+      ]
+    },
     {
       "id": "shunya-bridge-bkc",
       "title": "Shunya bridge, BKC",
