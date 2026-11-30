@@ -91,14 +91,21 @@ const LINES = {
     rule: 'Latest imagery captured before 1 Aug 2018 (first civil package awarded).',
     began: 'August 2018',
     searchFrom: '2019-02-28',
-    // Along JVLR, from Jogeshwari to Kanjurmarg.
+    // Every station, Swami Samarth Nagar to Vikhroli (EEH) (owner's request, 2026-11-30).
     spots: [
+      { id: 'swami-samarth-nagar', station: 'swami-samarth-nagar', title: 'Swami Samarth Nagar' },
+      { id: 'adarsh-nagar', station: 'adarsh-nagar', title: 'Adarsh Nagar' },
       { id: 'jogeshwari-west', station: 'jogeshwari-west', title: 'Jogeshwari (W)' },
       { id: 'jvlr', station: 'jvlr', title: 'JVLR' },
+      { id: 'shyam-nagar', station: 'shyam-nagar', title: 'Shyam Nagar' },
+      { id: 'mahakali-caves', station: 'mahakali-caves', title: 'Mahakali Caves' },
       { id: 'seepz-village', station: 'seepz-village', title: 'SEEPZ Village' },
+      { id: 'saki-vihar-road', station: 'saki-vihar-road', title: 'Saki Vihar Road' },
+      { id: 'rambaug', station: 'rambaug', title: 'Rambaug' },
       { id: 'powai-lake', station: 'powai-lake', title: 'Powai Lake' },
       { id: 'iit-powai', station: 'iit-powai', title: 'IIT Powai' },
       { id: 'kanjur-marg-west', station: 'kanjur-marg-west', title: 'Kanjur Marg (W)' },
+      { id: 'vikhroli-eeh', station: 'vikhroli-eeh', title: 'Vikhroli (EEH)' },
     ],
   },
   'line-9': {
@@ -138,8 +145,13 @@ const SPOTS = cfg.spots;
 const stations = JSON.parse(readFileSync(new URL(`../src/data/lines/${LINE}/stations.json`, import.meta.url), 'utf8')).stations;
 const LABEL = JSON.parse(readFileSync(new URL('../src/data/lines.json', import.meta.url), 'utf8')).lines.find((l) => l.id === LINE)?.label ?? LINE;
 
-const get = async (url) => {
+const get = async (url, tries = 4) => {
   const r = await fetch(url, { headers: { 'User-Agent': 'mumbai-metro-tracker build script' } });
+  // Esri's metadata server gives a 502 now and then: wait and ask again.
+  if (r.status >= 500 && tries > 1) {
+    await new Promise((done) => setTimeout(done, 3000));
+    return get(url, tries - 1);
+  }
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 };

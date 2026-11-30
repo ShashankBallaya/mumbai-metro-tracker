@@ -4,9 +4,63 @@
     "zoom": 18,
     "before_rule": "Latest imagery captured before 1 Aug 2018 (first civil package awarded).",
     "began": "August 2018",
-    "last_reviewed": "2026-11-04"
+    "last_reviewed": "2026-11-30"
   },
   "spots": [
+    {
+      "id": "swami-samarth-nagar",
+      "title": "Swami Samarth Nagar",
+      "station_id": "swami-samarth-nagar",
+      "lat": 19.14076,
+      "lng": 72.826946,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "adarsh-nagar",
+      "title": "Adarsh Nagar",
+      "station_id": "adarsh-nagar",
+      "lat": 19.141675,
+      "lng": 72.83333,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
     {
       "id": "jogeshwari-west",
       "title": "Jogeshwari (W)",
@@ -23,16 +77,16 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-11-11",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "jvlr",
@@ -50,16 +104,70 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-11-11",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "shyam-nagar",
+      "title": "Shyam Nagar",
+      "station_id": "shyam-nagar",
+      "lat": 19.139118,
+      "lng": 72.86179,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "mahakali-caves",
+      "title": "Mahakali Caves",
+      "station_id": "mahakali-caves",
+      "lat": 19.135789,
+      "lng": 72.873836,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "seepz-village",
@@ -77,16 +185,70 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-11-11",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "saki-vihar-road",
+      "title": "Saki Vihar Road",
+      "station_id": "saki-vihar-road",
+      "lat": 19.126091,
+      "lng": 72.890552,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "rambaug",
+      "title": "Rambaug",
+      "station_id": "rambaug",
+      "lat": 19.122193,
+      "lng": 72.898813,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "powai-lake",
@@ -104,16 +266,16 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "iit-powai",
@@ -131,16 +293,16 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "kanjur-marg-west",
@@ -158,16 +320,43 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vikhroli-eeh",
+      "title": "Vikhroli (EEH)",
+      "station_id": "vikhroli-eeh",
+      "lat": 19.12459,
+      "lng": 72.934999,
+      "location_status": "verified",
+      "before": {
+        "release_id": "17677",
+        "release_date": "2019-02-21",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/17677/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     }
   ]
 }
