@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Dated ground photos, by the owner or by people who gave permission to use them. All entries now are stills from InfraUnfiltered's Line 6 ground report of 8 Aug 2026 (GKJLENdWdYA), shared with permission (owner, 2026-10-16 for drone videos and 2026-11-10 for ground videos; this video shared by the owner on 2026-11-11). The video mixes drone shots (kind \"drone\") and walks through the stations (kind \"video\"). Each still is matched to its station by the creator's on-screen station label or, for SEEPZ Village, by the station the creator names at that moment; 'date' is the day the video was published, video_t is the second in the video, and source_url opens the video there. 'pairs' are before/after pairs shown under the satellite comparison. 'stations' holds photos for each station page, keyed by the station id in stations.json. Put the image files in public/photos/ (location data removed) and add entries below. See UPDATING.md. Ground photos and video stills by Pratham Kushwaha (@prathmkushwaha) are used with his permission (he tagged the owner in his X posts).",
-    "last_reviewed": "2026-11-26"
+    "last_reviewed": "2026-11-30"
   },
   "pairs": [],
   "stations": {
@@ -156,6 +156,28 @@
       }
     ],
     "iit-powai": [
+      {
+        "src": "/photos/iit-powai-2026-11-28-a.jpg",
+        "alt": "IIT Powai station across the road, seen from a car: grey station walls on both sides, a bare steel roof frame on top and the viaduct running in from the right",
+        "caption": "The steel roof frame is up, with no roof sheets on this end",
+        "date": "2026-11-28",
+        "credit": "Me Mumbaikar",
+        "handle": "MeMumbaikar15",
+        "source_url": "https://x.com/MeMumbaikar15/status/2127347447466950682",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/iit-powai-2026-11-28-b.jpg",
+        "alt": "Closer view of one side of IIT Powai station: a grey wall under the bare steel roof frame, a concrete block wall and a heap of gravel beside the road",
+        "caption": "The station wall and roof frame, with building material beside the road",
+        "date": "2026-11-28",
+        "credit": "Me Mumbaikar",
+        "handle": "MeMumbaikar15",
+        "source_url": "https://x.com/MeMumbaikar15/status/2127347447466950682",
+        "width": 1600,
+        "height": 1143
+      },
       {
         "src": "/photos/iit-powai-2026-09-30-a.jpg",
         "alt": "Staircase being constructed by the wall of IIT - This is on the eastbound carriageway of JVLR. Work on this side commenced quite late compared to the staircase work on the other side.",
