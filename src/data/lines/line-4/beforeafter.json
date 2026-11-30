@@ -4,9 +4,117 @@
     "zoom": 18,
     "before_rule": "Latest imagery captured before 3 Mar 2018 (civil contracts awarded).",
     "began": "March 2018",
-    "last_reviewed": "2026-11-04"
+    "last_reviewed": "2026-11-30"
   },
   "spots": [
+    {
+      "id": "bhakti-park",
+      "title": "Bhakti Park Metro",
+      "station_id": "bhakti-park",
+      "lat": 19.03013,
+      "lng": 72.878166,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "wadala-tt",
+      "title": "Wadala TT",
+      "station_id": "wadala-tt",
+      "lat": 19.038452,
+      "lng": 72.880027,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "anik-nagar-bus-depot",
+      "title": "Anik Nagar Bus Depot",
+      "station_id": "anik-nagar-bus-depot",
+      "lat": 19.046734,
+      "lng": 72.878392,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-11-11",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "siddharth-colony",
+      "title": "Siddharth Colony",
+      "station_id": "siddharth-colony",
+      "lat": 19.060024,
+      "lng": 72.891969,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
     {
       "id": "garodia-nagar",
       "title": "Garodia Nagar",
@@ -23,20 +131,128 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "pant-nagar",
+      "title": "Pant Nagar",
+      "station_id": "pant-nagar",
+      "lat": 19.082475,
+      "lng": 72.913005,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "laxmi-nagar",
+      "title": "Laxmi Nagar",
+      "station_id": "laxmi-nagar",
+      "lat": 19.090212,
+      "lng": 72.918267,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "shreyas-cinema",
+      "title": "Shreyas Cinema",
+      "station_id": "shreyas-cinema",
+      "lat": 19.09498,
+      "lng": 72.916497,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "godrej-company",
+      "title": "Godrej Company",
+      "station_id": "godrej-company",
+      "lat": 19.103118,
+      "lng": 72.9205,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "vikhroli",
-      "title": "Vikhroli",
+      "title": "Vikhroli Metro",
       "station_id": "vikhroli",
       "lat": 19.108791,
       "lng": 72.924486,
@@ -50,20 +266,128 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "surya-nagar",
+      "title": "Surya Nagar",
+      "station_id": "surya-nagar",
+      "lat": 19.117787,
+      "lng": 72.926066,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "gandhi-nagar",
+      "title": "Gandhi Nagar",
+      "station_id": "gandhi-nagar",
+      "lat": 19.126585,
+      "lng": 72.925196,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "naval-housing",
+      "title": "Naval Housing",
+      "station_id": "naval-housing",
+      "lat": 19.132962,
+      "lng": 72.927663,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "bhandup-mahapalika",
+      "title": "Bhandup Mahapalika",
+      "station_id": "bhandup-mahapalika",
+      "lat": 19.138523,
+      "lng": 72.930568,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "bhandup",
-      "title": "Bhandup",
+      "title": "Bhandup Metro",
       "station_id": "bhandup",
       "lat": 19.146483,
       "lng": 72.936305,
@@ -77,16 +401,70 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-12-08",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "shangrila",
+      "title": "Shangrila",
+      "station_id": "shangrila",
+      "lat": 19.153931,
+      "lng": 72.937543,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-12-08",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sonapur",
+      "title": "Sonapur",
+      "station_id": "sonapur",
+      "lat": 19.166433,
+      "lng": 72.938443,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "mulund-fire-station",
@@ -104,20 +482,47 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-10-12",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "mulund-naka",
+      "title": "Mulund Naka",
+      "station_id": "mulund-naka",
+      "lat": 19.183333,
+      "lng": 72.950506,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "teen-haath-naka",
-      "title": "Teen Haath Naka",
+      "title": "Thane Teen Haath Naka",
       "station_id": "teen-haath-naka",
       "lat": 19.186788,
       "lng": 72.961444,
@@ -131,16 +536,70 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-10-12",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "rto-thane",
+      "title": "RTO Thane",
+      "station_id": "rto-thane",
+      "lat": 19.192639,
+      "lng": 72.962788,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "mahapalika-marg",
+      "title": "Mahapalika Marg",
+      "station_id": "mahapalika-marg",
+      "lat": 19.201174,
+      "lng": 72.965108,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "cadbury-junction",
@@ -158,16 +617,178 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-10-12",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "majiwada",
+      "title": "Majiwada",
+      "station_id": "majiwada",
+      "lat": 19.211598,
+      "lng": 72.975724,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kapurbawdi",
+      "title": "Kapurbawdi",
+      "station_id": "kapurbawdi",
+      "lat": 19.223477,
+      "lng": 72.977414,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "manpada",
+      "title": "Manpada",
+      "station_id": "manpada",
+      "lat": 19.231524,
+      "lng": 72.976526,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "tikujiniwadi",
+      "title": "Tikuji-Ni-Wadi",
+      "station_id": "tikujiniwadi",
+      "lat": 19.238207,
+      "lng": 72.97555,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dongripada",
+      "title": "Dongari Pada",
+      "station_id": "dongripada",
+      "lat": 19.25051,
+      "lng": 72.973069,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vijay-garden",
+      "title": "Vijay Garden",
+      "station_id": "vijay-garden",
+      "lat": 19.258354,
+      "lng": 72.970157,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     },
     {
       "id": "kasarvadavali",
@@ -185,16 +806,70 @@
         "resolution_m": 0.5
       },
       "after": {
-        "release_id": "43291",
-        "release_date": "2026-10-29",
-        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{level}/{row}/{col}",
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
         "captured": "2025-10-12",
         "provider": "Vantor",
         "resolution_m": 0.5
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-04"
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "gowniwada",
+      "title": "Gowniwada",
+      "station_id": "gowniwada",
+      "lat": 19.276691,
+      "lng": 72.958032,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "gaimukh",
+      "title": "Gaimukh",
+      "station_id": "gaimukh",
+      "lat": 19.284363,
+      "lng": 72.946949,
+      "location_status": "verified",
+      "before": {
+        "release_id": "14426",
+        "release_date": "2018-09-26",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/14426/{level}/{row}/{col}",
+        "captured": "2016-12-23",
+        "provider": "DigitalGlobe",
+        "resolution_m": 0.5
+      },
+      "after": {
+        "release_id": "3692",
+        "release_date": "2026-11-18",
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{level}/{row}/{col}",
+        "captured": "2025-10-12",
+        "provider": "Vantor",
+        "resolution_m": 0.5
+      },
+      "status": "verified",
+      "source_url": "https://livingatlas.arcgis.com/wayback/",
+      "last_verified": "2026-11-30"
     }
   ]
 }
