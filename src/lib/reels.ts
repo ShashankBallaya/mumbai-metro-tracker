@@ -25,7 +25,8 @@ export const reelSchema = (r: Reel, site: string) => ({
   description: r.description,
   thumbnailUrl: `${site}${reelPoster(r).slice(1)}`,
   contentUrl: `${site}${reelVideo(r).slice(1)}`,
-  uploadDate: r.added,
+  // Google wants a full date-time with a timezone; we keep the day only, so the start of that day in IST.
+  uploadDate: `${r.added}T00:00:00+05:30`,
   duration: `PT${r.seconds}S`,
   inLanguage: 'hi',
 });
