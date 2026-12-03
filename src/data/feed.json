@@ -1,19 +1,55 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-11-24T10:08:53.383Z",
+    "updated_at": "2026-12-03T07:53:50.775Z",
     "updated_at_by_line": {
       "line-12": "2026-10-15T17:11:33.436Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
-      "line-5": "2026-11-18T20:44:51.450Z",
+      "line-5": "2026-12-03T07:53:50.775Z",
       "line-2b": "2026-11-24T10:08:53.383Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-11-10T15:12:35.309Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
-      "thane-ring": "2026-11-24T00:06:34.234Z"
+      "thane-ring": "2026-12-03T07:53:50.775Z"
     }
   },
   "news": [
+    {
+      "title": "Thane Ring Metro completes 100 foundation piles on Package 1",
+      "outlet": "Urban Acres",
+      "date": "2026-12-03",
+      "url": "https://urbanacres.in/thane-ring-metro-completes-1-uab2bee319d9451037/",
+      "lines": [
+        "thane-ring"
+      ]
+    },
+    {
+      "title": "Thane Ring Metro Completes First 100 Foundation Piles",
+      "outlet": "Urban Acres",
+      "date": "2026-12-03",
+      "url": "https://urbanacres.in/thane-ring-metro-completes-f-ua1b538633d2523541/",
+      "lines": [
+        "thane-ring"
+      ]
+    },
+    {
+      "title": "Thane Ring Metro completes first 100 foundation piles on 20.5-km stretch",
+      "outlet": "Mid-day",
+      "date": "2026-12-03",
+      "url": "https://www.mid-day.com/mumbai/mumbai-news/article/thane-ring-metro-completes-first-100-foundation-piles-on-20-5-km-package-1-stretch-23662470",
+      "lines": [
+        "thane-ring"
+      ]
+    },
+    {
+      "title": "Mumbai Metro Line 5 trials begin on Thane-Bhiwandi stretch",
+      "outlet": "Urban Acres",
+      "date": "2026-12-02",
+      "url": "https://urbanacres.in/mumbai-metro-line-5-trials-b-uafa1d1593a56c143a/",
+      "lines": [
+        "line-5"
+      ]
+    },
     {
       "title": "Juhu Relocation Clears 185-Metre Block on Mumbai Metro 2B",
       "outlet": "Urban Acres",
