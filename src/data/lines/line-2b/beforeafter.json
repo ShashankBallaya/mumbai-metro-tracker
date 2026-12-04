@@ -4,7 +4,7 @@
     "zoom": 18,
     "before_rule": "Latest imagery captured before 20 Dec 2017 (first civil contract awarded).",
     "began": "December 2017",
-    "last_reviewed": "2026-11-25"
+    "last_reviewed": "2026-12-04"
   },
   "spots": [
     {
@@ -32,7 +32,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "mankhurd",
@@ -59,7 +59,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "bsnl-metro",
@@ -86,7 +86,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "shivaji-chowk",
@@ -113,7 +113,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "diamond-garden",
@@ -140,7 +140,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "chembur",
@@ -167,7 +167,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "eeh",
@@ -194,7 +194,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "kurla-east",
@@ -221,7 +221,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "sg-barve-marg",
@@ -248,7 +248,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "mtnl-metro",
@@ -275,7 +275,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "ilfs",
@@ -302,7 +302,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "income-tax-office",
@@ -329,7 +329,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "bandra-metro",
@@ -356,7 +356,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "saraswat-nagar",
@@ -383,7 +383,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "khira-nagar",
@@ -410,7 +410,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "nanavati-hospital",
@@ -437,7 +437,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "indira-nagar",
@@ -464,7 +464,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "prem-nagar",
@@ -491,7 +491,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "esic-nagar",
@@ -518,7 +518,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-25"
+      "last_verified": "2026-12-04"
     }
   ]
 }

@@ -4,7 +4,7 @@
     "zoom": 18,
     "before_rule": "Latest imagery captured before 1 Aug 2018 (first civil package awarded).",
     "began": "August 2018",
-    "last_reviewed": "2026-11-30"
+    "last_reviewed": "2026-12-04"
   },
   "spots": [
     {
@@ -32,7 +32,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "adarsh-nagar",
@@ -59,7 +59,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "jogeshwari-west",
@@ -86,7 +86,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "jvlr",
@@ -113,7 +113,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "shyam-nagar",
@@ -140,7 +140,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "mahakali-caves",
@@ -167,7 +167,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "seepz-village",
@@ -194,7 +194,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "saki-vihar-road",
@@ -221,7 +221,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "rambaug",
@@ -248,7 +248,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "powai-lake",
@@ -275,7 +275,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "iit-powai",
@@ -302,7 +302,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "kanjur-marg-west",
@@ -329,7 +329,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "vikhroli-eeh",
@@ -356,7 +356,7 @@
       },
       "status": "verified",
       "source_url": "https://livingatlas.arcgis.com/wayback/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-04"
     }
   ]
 }
