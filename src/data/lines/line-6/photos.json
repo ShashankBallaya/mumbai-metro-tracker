@@ -157,16 +157,6 @@
     ],
     "iit-powai": [
       {
-        "src": "/photos/iit-powai-2026-12-05-a.jpg",
-        "alt": "View from a bus window near IIT Bombay: a piling rig drilling for a pier beside the road, with finished viaduct piers and pier caps on the left, a glass tower, a large billboard and a blue residential tower behind",
-        "caption": "Drilling for a pier is under way near IIT Bombay",
-        "date": "2026-12-05",
-        "credit": "Arindam Mahapatra",
-        "handle": "Maha7Arindam",
-        "width": 940,
-        "height": 705
-      },
-      {
         "src": "/photos/iit-powai-2026-11-30-a.jpg",
         "alt": "Entrance/exit stairs and elevator shaft on the Vikhroli end of the station, on the westbound side. Pic taken on Nov 30, 2026. This entrance has been sealed off from the adjacent 90 feet road.",
         "caption": "Entrance/exit stairs and elevator shaft on the Vikhroli end of the station, on the westbound side.",
@@ -269,6 +259,26 @@
         "handle": "Maha7Arindam",
         "width": 1280,
         "height": 824
+      },
+      {
+        "src": "/photos/vikhroli-eeh-2026-12-05-b.jpg",
+        "alt": "View from a bus window near Vikhroli (EEH), looking towards IIT Bombay: a piling rig drilling for a pier beside the road, with finished piers and pier caps on the left, a glass tower, a large billboard and a blue residential tower behind",
+        "caption": "Drilling for a pier on the IIT Bombay side",
+        "date": "2026-12-05",
+        "credit": "Arindam Mahapatra",
+        "handle": "Maha7Arindam",
+        "width": 940,
+        "height": 705
+      },
+      {
+        "src": "/photos/vikhroli-eeh-2026-12-05-c.jpg",
+        "alt": "Traffic at the junction near Vikhroli (EEH), looking towards Tagore Nagar: a new pier being cast behind a billboard, with steel bars sticking out of its top, and a finished pink-dotted pier and pier cap on the right",
+        "caption": "A pier being cast on the Tagore Nagar side",
+        "date": "2026-12-05",
+        "credit": "Arindam Mahapatra",
+        "handle": "Maha7Arindam",
+        "width": 960,
+        "height": 1130
       },
       {
         "src": "/photos/vikhroli-eeh-2026-12-03-a.jpg",
