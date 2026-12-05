@@ -261,26 +261,6 @@
         "height": 824
       },
       {
-        "src": "/photos/vikhroli-eeh-2026-12-05-b.jpg",
-        "alt": "View from a bus window near Vikhroli (EEH), looking towards IIT Bombay: a piling rig drilling for a pier beside the road, with finished piers and pier caps on the left, a glass tower, a large billboard and a blue residential tower behind",
-        "caption": "Drilling for a pier on the IIT Bombay side",
-        "date": "2026-12-05",
-        "credit": "Arindam Mahapatra",
-        "handle": "Maha7Arindam",
-        "width": 940,
-        "height": 705
-      },
-      {
-        "src": "/photos/vikhroli-eeh-2026-12-05-c.jpg",
-        "alt": "Traffic at the junction near Vikhroli (EEH), looking towards Tagore Nagar: a new pier being cast behind a billboard, with steel bars sticking out of its top, and a finished pink-dotted pier and pier cap on the right",
-        "caption": "A pier being cast on the Tagore Nagar side",
-        "date": "2026-12-05",
-        "credit": "Arindam Mahapatra",
-        "handle": "Maha7Arindam",
-        "width": 960,
-        "height": 1130
-      },
-      {
         "src": "/photos/vikhroli-eeh-2026-12-03-a.jpg",
         "alt": "Escalator installed at entrance/exit of Vikhroli, on the eastbound carriageway of JVLR.",
         "caption": "Escalator installed at entrance/exit of Vikhroli, on the east bound carriage way of JVLR.",
@@ -331,6 +311,26 @@
       "note": "",
       "sources": [],
       "photos": [
+        {
+          "src": "/photos/kanjurmarg-rob-2026-12-05-a.jpg",
+          "alt": "View from a bus window, looking towards IIT Bombay: a piling rig drilling for a pier beside the road, with finished piers and pier caps on the left, a glass tower, a large billboard and a blue residential tower behind",
+          "caption": "Drilling for a pier on the IIT Bombay side",
+          "date": "2026-12-05",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 940,
+          "height": 705
+        },
+        {
+          "src": "/photos/kanjurmarg-rob-2026-12-05-b.jpg",
+          "alt": "Traffic at the junction, looking towards Tagore Nagar: a new pier being cast behind a billboard, with steel bars sticking out of its top, and a finished pink-dotted pier and pier cap on the right",
+          "caption": "A pier being cast on the Tagore Nagar side",
+          "date": "2026-12-05",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 1130
+        },
         {
           "src": "/photos/kanjurmarg-rob-2026-11-18-a.jpg",
           "alt": "Piling work stalled at the west side of Kanjurmarg over west east crossing over CR! In the image piling machine can be seen with a constructed pier at the back",
