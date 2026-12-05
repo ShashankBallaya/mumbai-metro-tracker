@@ -1,9 +1,19 @@
 {
  "_meta": {
   "description": "Hand-curated X (Twitter) posts, newest first. Each post is printed as a ruled row (date, author, text); X's script loads only when a reader asks for one full post with its photos. 'status' grades the post's claims, not the account: posts by enthusiasts are 'reported' at best. Dates come from the post ID.",
-  "last_reviewed": "2026-10-29"
+  "last_reviewed": "2026-12-05"
  },
  "posts": [
+  {
+   "url": "https://x.com/MMRDAOfficial/status/2129104116307915245",
+   "author": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "date": "2026-12-05",
+   "text": "The final U-girder is in place at Shangrila station, Bhandup, completing a crucial viaduct connection on MMRDA’s Metro Line 4. Achieving this milestone on busy LBS Marg meant working within tight spaces, close to buildings and beneath high-voltage power lines. A specially mobilised 900-tonne crane, coordinated power shutdowns and carefully planned night-time traffic diversions enabled teams to safely complete the remaining erection works. The connection now clears the way for uninterrupted track laying and overhead electrical works along this section, advancing the Green Line towards better connectivity between Mumbai and Thane.",
+   "status": "verified",
+   "source_url": "https://x.com/MMRDAOfficial/status/2129104116307915245",
+   "last_verified": "2026-12-05"
+  },
   {
    "url": "https://x.com/saurabh5620/status/2115699483623497754",
    "author": "Saurabh Raut",
