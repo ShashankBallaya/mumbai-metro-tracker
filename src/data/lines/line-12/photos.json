@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Dated ground photos, by the owner or by people who gave permission to use them. Entries with kind \"drone\" are stills from a drone video by a creator who gave permission (the video is in aerial.json); video_t is the second in the video, and source_url opens the video there. 'pairs' are before/after pairs shown under the satellite comparison. 'stations' holds photos for each station page, keyed by the station id in stations.json. Put the image files in public/photos/ (location data removed) and add entries below. See UPDATING.md.",
-    "last_reviewed": "2026-10-16"
+    "last_reviewed": "2026-12-07"
   },
   "pairs": [],
   "stations": {
@@ -158,6 +158,16 @@
     ],
     "pisavali-gaon": [
       {
+        "src": "/photos/pisavali-gaon-2026-12-07-a.jpg",
+        "alt": "A row of tall square piers with steel bars sticking out of the top, on round pier bases, beside Kalyan-Shilphata Road with auto rickshaws and a truck",
+        "caption": "Tall piers with steel bars on top, waiting for their pier caps",
+        "date": "2026-12-07",
+        "credit": "Shashank Ballaya",
+        "source_url": "https://x.com/SBallaya/status/2130538878948065386",
+        "width": 1600,
+        "height": 1200
+      },
+      {
         "src": "/photos/pisavali-gaon-aerial-2026-10-10-a.jpg",
         "alt": "Drone view of the Line 12 piers along a busy road through dense housing at Pisavali Gaon",
         "caption": "The station site among the houses, from above",
@@ -172,6 +182,16 @@
       }
     ],
     "golavli": [
+      {
+        "src": "/photos/golavli-2026-12-07-a.jpg",
+        "alt": "Station pier with a cross-shaped pier cap and an orange sign reading Golavali Station, seen behind a yellow crane on the road",
+        "caption": "Station pier with its pier cap; the orange sign on the pier reads Golavali Station",
+        "date": "2026-12-07",
+        "credit": "Shashank Ballaya",
+        "source_url": "https://x.com/SBallaya/status/2130538878948065386",
+        "width": 1600,
+        "height": 1200
+      },
       {
         "src": "/photos/golavli-aerial-2026-10-10-a.jpg",
         "alt": "Drone view down the finished Line 12 viaduct deck along the road at Golavli, with factory sheds on both sides",
@@ -188,6 +208,16 @@
     ],
     "dombivli-midc": [
       {
+        "src": "/photos/dombivli-midc-2026-12-07-a.jpg",
+        "alt": "A row of station piers with cross-shaped pier caps behind an MMRDA site fence on Kalyan-Shilphata Road, with tall residential towers behind",
+        "caption": "Station piers with their pier caps, behind the MMRDA site fence",
+        "date": "2026-12-07",
+        "credit": "Shashank Ballaya",
+        "source_url": "https://x.com/SBallaya/status/2130538878948065386",
+        "width": 1600,
+        "height": 1200
+      },
+      {
         "src": "/photos/dombivli-midc-aerial-2026-10-10-a.jpg",
         "alt": "Drone view of the Line 12 piers and viaduct along the road through Dombivli MIDC, with trees and low buildings on both sides",
         "caption": "The station site in the industrial area, from above",
@@ -203,6 +233,16 @@
     ],
     "sagaon": [
       {
+        "src": "/photos/sagaon-2026-12-07-a.jpg",
+        "alt": "Station piers at Sagaon with wide cross arms, the nearest one on blue temporary supports with work platforms at its ends, a crane parked beside the pier and traffic on Kalyan-Shilphata Road",
+        "caption": "Station piers with their cross arms in place; the orange sign on the pier reads Sagaon Station",
+        "date": "2026-12-07",
+        "credit": "Shashank Ballaya",
+        "source_url": "https://x.com/SBallaya/status/2130538878948065386",
+        "width": 1600,
+        "height": 1200
+      },
+      {
         "src": "/photos/sagaon-aerial-2026-10-10-a.jpg",
         "alt": "Drone view of the Line 12 viaduct along the road at Sagaon, with the station's piers in the middle of the picture",
         "caption": "The station site on the road, from above",
@@ -217,6 +257,16 @@
       }
     ],
     "sonarpada": [
+      {
+        "src": "/photos/sonarpada-2026-12-07-a.jpg",
+        "alt": "A row of tall station piers with cross-shaped pier caps along a road at Sonarpada, the nearest pier top wrapped in brown sheeting, with blue steel frames and pipes at its foot and palm trees on the right",
+        "caption": "Station piers with their pier caps, and steel cages ready at the foot of the nearest pier",
+        "date": "2026-12-07",
+        "credit": "Shashank Ballaya",
+        "source_url": "https://x.com/SBallaya/status/2130538878948065386",
+        "width": 1600,
+        "height": 1200
+      },
       {
         "src": "/photos/sonarpada-aerial-2026-10-10-a.jpg",
         "alt": "Drone view down the Line 12 viaduct deck along the road at Sonarpada, with a tall building under construction on the left",
