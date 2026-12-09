@@ -356,6 +356,58 @@
 }
 
 /*
+ * Mumbai Water Metro (proposed), sea blue: /water-metro/ and its mark in the hub's key. Not a metro line, so it has
+ * no line token. On morning paper the bands are #0d4d78 with white text (8.9:1) and accent text is the same blue
+ * (7.4:1 on paper). On night paper the bands are #5fb3e6 with navy text (8.0:1), and accent text and focus are #9bd3f5 (11.4:1).
+ * The map draws the same blues (water-layers.ts), with a soft glow on the water like the night edition's lines.
+ */
+:root {
+  --water: #0d4d78;
+  --on-water: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --water: #9bd3f5;
+    --on-water: #0c1422;
+  }
+}
+:root[data-theme='dark'] {
+  --water: #9bd3f5;
+  --on-water: #0c1422;
+}
+[data-accent='water'] {
+  --signal: #0d4d78;
+  --signal-line: #0d4d78;
+  --signal-graphic: #0d4d78;
+  --on-signal: #ffffff;
+  --focus: #0d4d78;
+  --selection-bg: #0d4d78;
+  --selection-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-accent='water'],
+  :root[data-accent='water']:not([data-theme='light']) {
+    --signal: #5fb3e6;
+    --signal-line: #9bd3f5;
+    --signal-graphic: #5fb3e6;
+    --on-signal: #0c1422;
+    --focus: #9bd3f5;
+    --selection-bg: #5fb3e6;
+    --selection-ink: #0c1422;
+  }
+}
+:root[data-theme='dark'] [data-accent='water'],
+:root[data-accent='water'][data-theme='dark'] {
+  --signal: #5fb3e6;
+  --signal-line: #9bd3f5;
+  --signal-graphic: #5fb3e6;
+  --on-signal: #0c1422;
+  --focus: #9bd3f5;
+  --selection-bg: #5fb3e6;
+  --selection-ink: #0c1422;
+}
+
+/*
  * Route lines (the strip, the ride, the locator, the street map) take --route-line, with an optional
  * edge (--route-edge, and --route-filter for SVG). Every line but 2B draws its route in --signal-graphic, no edge.
  */

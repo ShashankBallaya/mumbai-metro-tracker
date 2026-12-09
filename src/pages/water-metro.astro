@@ -44,7 +44,7 @@ const schema = [
 ];
 ---
 
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={schema} accent="water">
   <Masthead home={false} />
   <main id="main" class="page inner wm">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -55,11 +55,10 @@ const schema = [
     </nav>
 
     <header class="inner__head">
-      <p class="wm__kicker"><span class="wm__flag">Proposed</span> {facts.agency.name}</p>
       <h1 class="inner__title">Mumbai Water Metro</h1>
       <p class="inner__mr mr" lang="mr">मुंबई वॉटर मेट्रो</p>
       <p class="inner__standfirst">
-        Boats instead of trains: {routes.length} routes across the creeks and the harbour, from Vasai to Kalyan and from Nariman Point to the new airport at Navi Mumbai. The Maharashtra Maritime Board plans it; Kochi Metro Rail (KMRL) did the study. The first routes are due by {facts.phase_1.target}. No Water Metro boat runs yet.
+        Proposed. Boats instead of trains: {routes.length} routes across the creeks and the harbour, from Vasai to Kalyan and from Nariman Point to the new airport at Navi Mumbai. The Maharashtra Maritime Board plans it; Kochi Metro Rail (KMRL) did the study. The first routes are due by {facts.phase_1.target}. No Water Metro boat runs yet.
       </p>
       <p class="wm__latest">
         <b>Latest, {formatDate(latest.date)}:</b> {latest.title}. <Grade status={latest.status} source={latest.source_url} />
@@ -76,25 +75,23 @@ const schema = [
 
     <section class="inner__block" aria-labelledby="wm-routes">
       <h2 id="wm-routes">The {routes.length} routes</h2>
-      <p class="wm__lede">From KMRL's route figure. Tap a route to see it on the map. "Phase 1" marks a route that MMB's consultant tender lists for 2029.</p>
+      <p class="wm__lede">From KMRL's route figure. Tap a route to see it on the map. Phase 1 routes are the ones MMB's consultant tender lists for 2029; "Later" routes are not in that list. Lengths are measured on the map.</p>
       <ol class="wm__routes" role="list">
         {routes.map((r) => (
-          <li class="wm__route">
-            <button type="button" class="wm__routebtn" data-route={r.route} aria-pressed="false">
+          <li>
+            <button type="button" class="wm__route" data-route={r.route} aria-pressed="false">
               <span class="wm__num" aria-hidden="true">{r.route}</span>
               <span class="wm__rname">
                 <span class="visually-hidden">Route {r.route}: </span>
                 {r.stops.map((s, i) => (
                   <>
-                    {i > 0 && <span class="wm__sep" aria-hidden="true">·</span>}
-                    <span>{nameOf.get(s)}</span>
+                    {i > 0 && <span class="wm__sep" aria-hidden="true"> – </span>}
+                    <span class="wm__stop">{nameOf.get(s)}</span>
                   </>
                 ))}
               </span>
-              <span class="wm__meta">
-                <span>about {Math.round(r.length_km)} km on the map</span>
-                {r.phase_1 && <span class="wm__p1">Phase 1</span>}
-              </span>
+              <span class="wm__km">{Math.round(r.length_km)} km</span>
+              {r.phase_1 ? <span class="wm__p1">Phase 1</span> : <span class="wm__p1 wm__p1--later">Later</span>}
             </button>
           </li>
         ))}
@@ -147,8 +144,10 @@ const schema = [
         {facts.events.map((e) => (
           <li>
             <time datetime={e.date}>{formatDate(e.date)}</time>
-            <h3>{e.title}</h3>
-            <p>{e.text} <Grade status={e.status} source={e.source_url} /></p>
+            <div>
+              <h3>{e.title}</h3>
+              <p>{e.text} <Grade status={e.status} source={e.source_url} /></p>
+            </div>
           </li>
         ))}
       </ol>
@@ -173,21 +172,6 @@ const schema = [
 </script>
 
 <style>
-  .wm__kicker {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
-    margin: 0 0 var(--s-2);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-2);
-  }
-  .wm__flag {
-    padding: 0.1rem 0.5rem;
-    border: 1.5px dashed currentColor;
-    font-weight: 600;
-  }
   .wm__latest {
     max-width: 62ch;
     margin-top: var(--s-3);
@@ -207,84 +191,120 @@ const schema = [
   .wm__src {
     max-width: 66ch;
     color: var(--ink-2);
-    font-size: 0.9rem;
+    font-size: var(--step--1);
   }
+  /* The routes: a ruled timetable, one row per route, like a line's record. */
   .wm__routes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--s-3);
     margin: var(--s-4) 0 0;
     padding: 0;
     list-style: none;
+    border-bottom: 1px solid var(--rule);
   }
-  .wm__routebtn {
+  .wm__route {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--s-1) var(--s-3);
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: var(--s-1) var(--s-4);
     width: 100%;
     min-height: 44px;
-    padding: var(--s-3);
-    border: 1.5px solid var(--ink);
-    background: var(--paper);
+    padding: var(--s-3) var(--s-2);
+    border: 0;
+    border-top: 1px solid var(--rule);
+    background: none;
     color: var(--ink);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: transform 0.12s var(--ease-out), background-color 0.2s var(--ease-out);
+    transition: background-color 0.2s var(--ease-out);
   }
-  .wm__routebtn:active {
-    transform: scale(0.98);
+  /* Press feedback on the number block only: a full-width row that shrinks reads as a glitch. */
+  .wm__route:active .wm__num {
+    transform: scale(0.95);
   }
-  .wm__routebtn[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
+  /* The chosen route: tinted, with the heavy rule on top in the accent (drawn as a background, so nothing shifts). */
+  .wm__route[aria-pressed='true'] {
+    background: linear-gradient(var(--signal), var(--signal)) top / 100% var(--rule-heavy) no-repeat, color-mix(in srgb, var(--signal) 14%, transparent);
   }
-  .wm__routebtn:focus-visible {
-    outline: 3px solid var(--signal-graphic);
-    outline-offset: 2px;
+  .wm__route:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
   }
-  @media (hover: hover) {
-    .wm__routebtn:hover {
-      background: var(--paper-2);
-    }
-    .wm__routebtn[aria-pressed='true']:hover {
-      background: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .wm__route:hover {
+      background: color-mix(in srgb, var(--signal) 8%, transparent);
     }
   }
+  /* The number: the bar module, as a line's mark. */
   .wm__num {
-    grid-row: span 2;
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    background: #0d4d78;
-    color: #fff;
+    min-width: 1.9em;
+    padding: 0.08em 0.3em 0;
     font-family: var(--font-display);
-    font-weight: 700;
-    box-shadow: 0 0 0 3px rgb(61 155 212 / 0.35);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    text-align: center;
+    font-variant-numeric: tabular-nums lining-nums;
+    background: var(--signal);
+    color: var(--on-signal);
+    transition: transform 0.12s var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wm__route,
+    .wm__num {
+      transition: none;
+    }
+    .wm__route:active .wm__num {
+      transform: none;
+    }
   }
   .wm__rname {
-    font-family: var(--font-display);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.35;
+  }
+  .wm__stop {
+    white-space: nowrap;
   }
   .wm__sep {
-    margin: 0 0.3em;
-    opacity: 0.5;
+    color: var(--ink-3);
   }
-  .wm__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-    font-size: 0.8rem;
-    opacity: 0.8;
+  .wm__km {
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    text-align: right;
+    min-width: 3.5em;
   }
   .wm__p1 {
+    min-width: 5.5em;
     padding: 0 0.4rem;
-    border: 1px solid currentColor;
+    border: 1.5px solid var(--signal-line);
+    color: var(--signal-line);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+  .wm__p1--later {
+    border-style: dashed;
+    border-color: var(--ink-3);
+    color: var(--ink-2);
+  }
+  @media (max-width: 40rem) {
+    .wm__route {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .wm__rname {
+      grid-column: 2 / -1;
+    }
+    .wm__km {
+      grid-column: 2;
+      text-align: left;
+    }
+    .wm__p1 {
+      grid-column: 3;
+    }
   }
   .wm__meet {
     display: flex;
@@ -295,36 +315,39 @@ const schema = [
   }
   .wm__meet span {
     color: var(--ink-2);
-    font-size: 0.9rem;
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums lining-nums;
   }
   .wm__figs {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-    gap: var(--s-4);
+    gap: var(--s-5) var(--s-4);
     margin: var(--s-4) 0;
   }
   .wm__fig {
     padding-top: var(--s-2);
-    border-top: 2px solid var(--ink);
+    border-top: var(--rule-heavy) solid var(--ink);
   }
   .wm__fig dt {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-weight: 600;
     color: var(--ink-2);
   }
   .wm__fig dd {
     margin: 0;
   }
+  /* Figures as in a line's fact box: Anek 75%, 800, tabular. */
   .wm__val {
+    margin-block: var(--s-1) !important;
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.15;
+    font-stretch: 75%;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   .wm__detail {
     color: var(--ink-2);
-    font-size: 0.85rem;
+    font-size: var(--step--1);
   }
   .wm__cols {
     display: grid;
@@ -333,29 +356,38 @@ const schema = [
   }
   .wm__cols h3,
   .wm__news h3 {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
     margin: 0 0 var(--s-2);
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: var(--step-1);
+    line-height: 0.95;
+    text-transform: uppercase;
   }
+  /* News: the date in its own column, a rule between items. */
   .wm__news {
-    display: grid;
-    gap: var(--s-4);
     padding: 0;
     list-style: none;
   }
   .wm__news li {
-    padding-left: var(--s-4);
-    border-left: 3px solid #3d9bd4;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--s-2) var(--s-4);
+    padding: var(--s-4) 0;
+    border-top: 1px solid var(--rule);
   }
   .wm__news time {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--ink-2);
+    font-variant-numeric: tabular-nums lining-nums;
   }
   .wm__news p {
     margin: 0;
     max-width: 66ch;
+  }
+  @media (max-width: 40rem) {
+    .wm__news li {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   :global(.wm-pop .maplibregl-popup-content) {
     background: var(--paper);
@@ -363,7 +395,7 @@ const schema = [
     border: 1.5px solid var(--ink);
     border-radius: 0;
     padding: 6px 10px;
-    font-size: 0.85rem;
+    font-size: var(--step--1);
   }
   :global(.wm-pop .maplibregl-popup-tip) {
     display: none;

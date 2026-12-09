@@ -129,23 +129,11 @@
   width: 0.9rem;
   border-top: 2px solid var(--ink);
 }
-/* The Water Metro: a pale line in a blue glow, as on the map. The key entry is a link to its page. */
+/* The Water Metro: its sea blue, as on the map. The key entry is a link to its page. */
 .ctxk--water {
   width: 1rem;
   height: 3px;
-  border-radius: 2px;
-  background: #0d4d78;
-  box-shadow: 0 0 5px 1px rgb(61 155 212 / 0.6);
-}
-:root[data-theme='dark'] .ctxk--water {
-  background: #d9f4ff;
-  box-shadow: 0 0 6px 1px rgb(47 143 214 / 0.8);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ctxk--water {
-    background: #d9f4ff;
-    box-shadow: 0 0 6px 1px rgb(47 143 214 / 0.8);
-  }
+  background: var(--water);
 }
 .stage__ctx .stage__water {
   /* A 32 px touch target, without growing the row. */

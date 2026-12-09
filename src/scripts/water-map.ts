@@ -114,7 +114,8 @@ function boot(el: HTMLElement) {
       const r = WATER_ROUTES.find((x) => x.n === lit);
       const rb = new maplibregl.LngLatBounds();
       for (const c of r ? r.coords : WATER_ROUTES.flatMap((x) => x.coords)) rb.extend(c as [number, number]);
-      map.fitBounds(rb, { padding: 48, maxZoom: 12.5, duration: reduced ? 0 : 900 });
+      // A strong ease-out: the camera answers at once and settles on the route.
+      map.fitBounds(rb, { padding: 48, maxZoom: 12.5, duration: reduced ? 0 : 700, easing: (t) => 1 - Math.pow(1 - t, 4) });
       el.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     });
   }

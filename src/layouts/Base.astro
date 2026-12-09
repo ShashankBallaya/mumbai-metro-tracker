@@ -16,9 +16,11 @@ interface Props {
   front?: boolean;
   /** A private page (the moderators' /admin/): kept out of search engines. */
   noindex?: boolean;
+  /** A page off the lines with its own accent (tokens.css [data-accent]), such as 'water' for /water-metro/. */
+  accent?: string;
 }
 
-const { title, description, schema = [], line, front = false, noindex = false } = Astro.props;
+const { title, description, schema = [], line, front = false, noindex = false, accent } = Astro.props;
 const lastReviewed = line?.lastReviewed ?? siteReviewed;
 const pre = line ? schematic(line, { width: 1000, top: 30, drop: 70, pad: 10, bottom: 30 }) : undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -74,7 +76,7 @@ const graph = {
 ---
 
 <!doctype html>
-<html lang="en" data-accent={line && line.info.colour !== 'line-orange' ? line.info.colour : undefined}>
+<html lang="en" data-accent={accent ?? (line && line.info.colour !== 'line-orange' ? line.info.colour : undefined)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
