@@ -376,16 +376,6 @@
     ],
     "mtnl-metro": [
       {
-        "src": "/photos/mtnl-metro-2026-11-25-a.jpg",
-        "alt": "MTNL Metro station block down a busy BKC road, with bare steel roof ribs on top and an elevated concrete deck on ribbed piers in the foreground, autorickshaws and cars below",
-        "caption": "The roof ribs are up but still bare, seen down the road from under an elevated deck",
-        "date": "2026-11-25",
-        "credit": "Arindam Mahapatra",
-        "handle": "Maha7Arindam",
-        "width": 1200,
-        "height": 1424
-      },
-      {
         "src": "/photos/mtnl-metro-2026-12-08-a.jpg",
         "alt": "MTNL Metro station at dusk: bare curved steel roof ribs over the station block, the beige viaduct on white piers painted with yellow squares, and evening traffic on the road below",
         "caption": "The station roof ribs at sunset, seen along the viaduct",
@@ -394,6 +384,16 @@
         "handle": "TyroneDsouza1",
         "width": 1200,
         "height": 1600
+      },
+      {
+        "src": "/photos/mtnl-metro-2026-11-25-a.jpg",
+        "alt": "MTNL Metro station block down a busy BKC road, with bare steel roof ribs on top and an elevated concrete deck on ribbed piers in the foreground, autorickshaws and cars below",
+        "caption": "The roof ribs are up but still bare, seen down the road from under an elevated deck",
+        "date": "2026-11-25",
+        "credit": "Arindam Mahapatra",
+        "handle": "Maha7Arindam",
+        "width": 1200,
+        "height": 1424
       },
       {
         "src": "/photos/mtnl-metro-2026-11-27-a.jpg",
