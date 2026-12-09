@@ -567,6 +567,17 @@
         "handle": "crio96",
         "width": 1600,
         "height": 728
+      },
+      {
+        "src": "/photos/eeh-siddharth-colony-2026-12-09-a.jpg",
+        "alt": "An elevated concrete viaduct crossing in front of a station with curved steel roof ribs, scaffolding and stairs under the deck, at sunset",
+        "caption": "EEH (Line 2B) and Siddharth Colony (Line 4) meet here: a staircase from Line 2B leads towards the Line 4 station",
+        "credit": "Sahil P",
+        "handle": "Sahilinfra2",
+        "source_url": "https://x.com/Sahilinfra2/status/2130497169874677886",
+        "date": "2026-12-09",
+        "width": 1600,
+        "height": 608
       }
     ],
     "shreyas-cinema": [
@@ -607,6 +618,89 @@
           "handle": "Maha7Arindam",
           "width": 960,
           "height": 720
+        }
+      ]
+    },
+    {
+      "id": "amar-mahal-junction",
+      "title": "Amar Mahal Junction",
+      "kind": "crossing",
+      "status": "open",
+      "added": "2026-12-09",
+      "lat": 19.065036,
+      "lng": 72.899133,
+      "between": [
+        "siddharth-colony",
+        "garodia-nagar"
+      ],
+      "note": "Line 4 turns off the Eastern Expressway at Amar Mahal Junction onto the 90 feet road towards Pant Nagar. On 7 Dec 2026 a long precast girder arrived here on a multi-axle trailer at night. On 9 Dec 2026 a portal pier girder was in place over the road.",
+      "sources": [
+        "https://x.com/Crio96/status/2129987983680114780",
+        "https://x.com/Sahilinfra2/status/2130497169874677886"
+      ],
+      "photos": [
+        {
+          "src": "/photos/amar-mahal-junction-2026-12-09-a.jpg",
+          "alt": "A concrete portal beam resting on two piers over a busy road at Amar Mahal Junction, with steel bars sticking up at the left end, a yellow lifting frame at the right, and buses, trucks and auto-rickshaws below",
+          "caption": "The portal pier girder in place over the road",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2130497169874677886",
+          "date": "2026-12-09",
+          "width": 1200,
+          "height": 1478
+        },
+        {
+          "src": "/photos/amar-mahal-junction-2026-12-07-a.jpg",
+          "alt": "A long grey precast girder on a yellow multi-axle trailer at a junction at night, with lifting frames on top, an ambulance on the left and people watching from a road divider",
+          "caption": "A long girder arrives at the junction at night",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2129987983680114780",
+          "date": "2026-12-07",
+          "width": 1600,
+          "height": 728
+        },
+        {
+          "src": "/photos/amar-mahal-junction-2026-12-07-b.jpg",
+          "alt": "The end of the precast girder on its trailer, seen end-on: the hollow concrete section with bars and bamboo packing, under a yellow lifting frame",
+          "caption": "The girder seen from its end",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2129987983680114780",
+          "date": "2026-12-07",
+          "width": 728,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "godrej-land-laxmi-nagar",
+      "title": "Piers on Godrej land, Laxmi Nagar",
+      "kind": "land",
+      "status": "open",
+      "added": "2026-12-09",
+      "lat": 19.087863,
+      "lng": 72.918262,
+      "between": [
+        "pant-nagar",
+        "laxmi-nagar"
+      ],
+      "note": "Line 4 piers stand on Godrej land south of Laxmi Nagar station. On 9 Dec 2026 a row of pier columns stood with bare bars at the top, with no pier caps and no spans.",
+      "sources": [
+        "https://x.com/Sahilinfra2/status/2130497169874677886"
+      ],
+      "photos": [
+        {
+          "src": "/photos/godrej-land-laxmi-nagar-2026-12-09-a.jpg",
+          "alt": "A row of tall concrete pier columns with steel bars at their tops rising behind a wall and trees at dawn, with Laxmi Nagar station's structure in the distance",
+          "caption": "Bare pier columns on Godrej land, with Laxmi Nagar station behind",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2130497169874677886",
+          "date": "2026-12-09",
+          "width": 1600,
+          "height": 855
         }
       ]
     }
