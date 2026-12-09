@@ -375,6 +375,17 @@
   --water: #9bd3f5;
   --on-water: #0c1422;
 }
+/*
+ * The Water Metro's sailings board (/water-metro/): a night jetty board in both editions, so it keeps the night
+ * edition's values on morning paper too. Water blue on the board 7.3:1; board type 13.5:1; second type 7.4:1.
+ */
+:root {
+  --board-bg: #121d31;
+  --board-ink: #ece5d8;
+  --board-ink-2: #b3ab9e;
+  --board-rule: #2d3a55;
+  --board-water: #5fb3e6;
+}
 [data-accent='water'] {
   --signal: #0d4d78;
   --signal-line: #0d4d78;

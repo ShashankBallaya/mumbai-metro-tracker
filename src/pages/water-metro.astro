@@ -2,8 +2,10 @@
 /**
  * /water-metro/: the Mumbai Water Metro, proposed by the Maharashtra Maritime Board (MMB), studied by KMRL.
  * Not a metro line: no stages, piers or stations, so it has its own page, not a line folder.
- *   - A map of KMRL's 10 routes, traced over water (src/scripts/water-map.ts, water-layers.ts), as on the hub.
- *   - The routes, each with its terminals and a button that shows it on the map.
+ * Owner's pick A from /lab/water-page/ (2026-12-09): the routes as a jetty's sailings board beside the map.
+ *   - The title with a plate: the traced routes as one hairline drawing.
+ *   - Sailings: a night jetty board in both editions (tokens --board-*), one row per route; a row lights its route
+ *     on the map (src/scripts/water-map.ts, water-layers.ts), which stays on screen beside the board on a wide screen.
  *   - The plan in figures, Phase 1 from MMB's consultant tender, the latest news, and how the map was drawn.
  * Facts: src/data/water-metro.json. Routes and terminals: src/data/water-metro.geojson.
  */
@@ -24,6 +26,22 @@ const terminals = water.features.map((f) => f.properties as TerminalProps).filte
 const nameOf = new Map(terminals.map((t) => [t.id, t.name]));
 const meeting = terminals.filter((t) => t.interchange).sort((a, b) => b.routes.length - a.routes.length);
 const latest = facts.events[0];
+const target = facts.phase_1.target;
+
+// The plate: every traced route as one hairline drawing, projected to a 600-wide box.
+const KX = 0.945 * 111.2;
+const KY = 111.2;
+const lines = water.features.filter((f) => f.properties!.kind === 'route').map((f) => (f.geometry as GeoJSON.LineString).coordinates);
+const all = lines.flat();
+const [x0, x1] = [Math.min(...all.map((q) => q[0])), Math.max(...all.map((q) => q[0]))];
+const [y0, y1] = [Math.min(...all.map((q) => q[1])), Math.max(...all.map((q) => q[1]))];
+const PW = 600;
+const PH = Math.round((PW * (y1 - y0) * KY) / ((x1 - x0) * KX));
+const px = (q: number[]) => [((q[0] - x0) / (x1 - x0)) * PW, ((y1 - q[1]) / (y1 - y0)) * PH].map((v) => +v.toFixed(1));
+const plate = lines.map((c) => 'M' + c.map((q) => px(q).join(' ')).join('L'));
+const plateDots = water.features
+  .filter((f) => f.properties!.kind === 'terminal')
+  .map((f) => ({ xy: px((f.geometry as GeoJSON.Point).coordinates), big: f.properties!.interchange as boolean }));
 
 const title = 'Mumbai Water Metro: routes, terminals and status';
 const description = `The proposed Mumbai Water Metro: ${routes.length} routes and ${terminals.length} terminals from KMRL's study for the Maharashtra Maritime Board, on a map, with the plan's figures and the latest news, each with its source.`;
@@ -54,48 +72,57 @@ const schema = [
       </ol>
     </nav>
 
-    <header class="inner__head">
-      <h1 class="inner__title">Mumbai Water Metro</h1>
-      <p class="inner__mr mr" lang="mr">मुंबई वॉटर मेट्रो</p>
-      <p class="inner__standfirst">
-        Proposed. Boats instead of trains: {routes.length} routes across the creeks and the harbour, from Vasai to Kalyan and from Nariman Point to the new airport at Navi Mumbai. The Maharashtra Maritime Board plans it; Kochi Metro Rail (KMRL) did the study. The first routes are due by {facts.phase_1.target}. No Water Metro boat runs yet.
-      </p>
-      <p class="wm__latest">
-        <b>Latest, {formatDate(latest.date)}:</b> {latest.title}. <Grade status={latest.status} source={latest.source_url} />
-      </p>
+    <header class="wm__head">
+      <div>
+        <h1 class="inner__title">Mumbai Water Metro</h1>
+        <p class="inner__mr mr" lang="mr">मुंबई वॉटर मेट्रो</p>
+        <p class="inner__standfirst">
+          Proposed. Boats instead of trains: {routes.length} routes across the creeks and the harbour, from Vasai to Kalyan and from Nariman Point to the new airport at Navi Mumbai. The Maharashtra Maritime Board plans it; Kochi Metro Rail (KMRL) did the study. The first routes are due by {target}. No Water Metro boat runs yet.
+        </p>
+        <p class="wm__latest">
+          <b>Latest, {formatDate(latest.date)}:</b> {latest.title}. <Grade status={latest.status} source={latest.source_url} />
+        </p>
+      </div>
+      <svg class="wm__plate" viewBox={`-8 -8 ${PW + 16} ${PH + 16}`} aria-hidden="true">
+        {plate.map((d) => <path d={d} />)}
+        {plateDots.map((t) => <circle cx={t.xy[0]} cy={t.xy[1]} r={t.big ? 6 : 3.5} class={t.big ? 'big' : undefined} />)}
+      </svg>
     </header>
 
-    <section class="wm__mapblock" aria-labelledby="wm-map">
-      <h2 id="wm-map" class="visually-hidden">Map of the routes</h2>
-      <div class="wm__map" data-water-map role="region" aria-label="Map of the proposed Water Metro routes"></div>
-      <p class="wm__mapnote">
-        Each route is drawn over water between its terminals, mid-channel, and each terminal on its shore. It shows which places a route joins, not a published sailing line. The boats show the routes; they are not a service. <Grade status={facts.figure.status} source={facts.figure.source_url} />
-      </p>
-    </section>
-
-    <section class="inner__block" aria-labelledby="wm-routes">
-      <h2 id="wm-routes">The {routes.length} routes</h2>
-      <p class="wm__lede">From KMRL's route figure. Tap a route to see it on the map. Phase 1 routes are the ones MMB's consultant tender lists for 2029; "Later" routes are not in that list. Lengths are measured on the map.</p>
-      <ol class="wm__routes" role="list">
-        {routes.map((r) => (
-          <li>
-            <button type="button" class="wm__route" data-route={r.route} aria-pressed="false">
-              <span class="wm__num" aria-hidden="true">{r.route}</span>
-              <span class="wm__rname">
-                <span class="visually-hidden">Route {r.route}: </span>
-                {r.stops.map((s, i) => (
-                  <>
-                    {i > 0 && <span class="wm__sep" aria-hidden="true"> – </span>}
-                    <span class="wm__stop">{nameOf.get(s)}</span>
-                  </>
-                ))}
-              </span>
-              <span class="wm__km">{Math.round(r.length_km)} km</span>
-              {r.phase_1 ? <span class="wm__p1">Phase 1</span> : <span class="wm__p1 wm__p1--later">Later</span>}
-            </button>
-          </li>
-        ))}
-      </ol>
+    <section class="wm__sail" aria-labelledby="wm-board">
+      <div class="board">
+        <div class="board__head">
+          <h2 id="wm-board">Sailings</h2>
+          <p>No boat runs yet. Phase 1 by {target}</p>
+        </div>
+        <ol class="board__rows" role="list">
+          {routes.map((r) => {
+            const via = r.stops.slice(1, -1).map((s) => nameOf.get(s));
+            return (
+              <li>
+                <button type="button" class="row" data-route={r.route} aria-pressed="false">
+                  <span class="row__n" aria-hidden="true">{r.route}</span>
+                  <span class="row__to">
+                    <span class="visually-hidden">Route {r.route}: </span>
+                    <span class="row__ends">{nameOf.get(r.stops[0])} <span class="row__arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span> {nameOf.get(r.stops[r.stops.length - 1])}</span>
+                    {via.length > 0 && <span class="row__via">via {via.join(', ')}</span>}
+                  </span>
+                  <span class="row__km">{Math.round(r.length_km)} km</span>
+                  <span class:list={['row__st', !r.phase_1 && 'row__st--later']}>{r.phase_1 ? `Phase 1, ${target}` : 'Later'}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="board__foot">From KMRL's route figure. Tap a sailing to see it on the map. Phase 1 routes are the ones MMB's consultant tender lists for {target}; "Later" routes are not in that list. Lengths are measured on the map.</p>
+      </div>
+      <div class="wm__mapwrap">
+        <h2 id="wm-map" class="visually-hidden">Map of the routes</h2>
+        <div class="wm__map" data-water-map role="region" aria-label="Map of the proposed Water Metro routes"></div>
+        <p class="wm__mapnote">
+          Each route is drawn over water between its terminals, mid-channel, and each terminal on its shore. It shows which places a route joins, not a published sailing line. The boats show the routes; they are not a service. <Grade status={facts.figure.status} source={facts.figure.source_url} />
+        </p>
+      </div>
     </section>
 
     <section class="inner__block" aria-labelledby="wm-meet">
@@ -172,138 +199,242 @@ const schema = [
 </script>
 
 <style>
+  .wm__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5) var(--s-7);
+    align-items: end;
+    margin-bottom: var(--s-6);
+  }
+  @media (min-width: 64rem) {
+    .wm__head {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
   .wm__latest {
     max-width: 62ch;
     margin-top: var(--s-3);
     color: var(--ink-2);
   }
-  .wm__mapblock {
-    margin: var(--s-5) 0 var(--s-6);
+  /* The plate: the traced routes as one engraved hairline drawing, the network's own outline. */
+  .wm__plate {
+    width: 100%;
+    max-height: 22rem;
+    overflow: visible;
+  }
+  .wm__plate path {
+    fill: none;
+    stroke: var(--signal-line);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .wm__plate circle {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .wm__plate circle.big {
+    stroke-width: 2.2;
+  }
+  @media (max-width: 40rem) {
+    .wm__plate {
+      max-height: 14rem;
+    }
+  }
+
+  /* Sailings: the board beside the map, which stays on screen on a wide screen. */
+  .wm__sail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+  @media (min-width: 64rem) {
+    .wm__sail {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .wm__mapwrap {
+      position: sticky;
+      top: var(--s-4);
+    }
   }
   .wm__map {
-    height: min(78vh, 640px);
+    height: min(78vh, 680px);
     min-height: 380px;
     border: 1.5px solid var(--ink);
     background: var(--paper-2);
   }
   .wm__mapnote,
-  .wm__lede,
   .wm__src {
     max-width: 66ch;
     color: var(--ink-2);
     font-size: var(--step--1);
   }
-  /* The routes: a ruled timetable, one row per route, like a line's record. */
-  .wm__routes {
-    margin: var(--s-4) 0 0;
+
+  /* The board: a night jetty board in both editions (tokens.css --board-*), the light water blue on it. */
+  .board {
+    --paper: var(--board-ink);
+    --ink: var(--board-bg);
+    --signal: var(--board-water);
+    --on-signal: var(--board-bg);
+    --focus: var(--board-water);
+    background: var(--board-bg);
+    color: var(--board-ink);
+    border: 1.5px solid var(--board-rule);
+  }
+  .board__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-4);
+    padding: var(--s-4) var(--s-4) var(--s-3);
+    border-bottom: var(--rule-heavy) solid var(--signal);
+  }
+  .board__head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .board__head p {
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--step--1);
+  }
+  .board__rows {
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--rule);
   }
-  .wm__route {
+  .row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
-    align-items: baseline;
+    align-items: center;
     gap: var(--s-1) var(--s-4);
     width: 100%;
     min-height: 44px;
-    padding: var(--s-3) var(--s-2);
+    padding: var(--s-3) var(--s-4);
     border: 0;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--board-rule);
     background: none;
-    color: var(--ink);
+    color: inherit;
     font: inherit;
     text-align: left;
     cursor: pointer;
     transition: background-color 0.2s var(--ease-out);
   }
-  /* Press feedback on the number block only: a full-width row that shrinks reads as a glitch. */
-  .wm__route:active .wm__num {
-    transform: scale(0.95);
+  .board__rows li:first-child .row {
+    border-top: 0;
   }
-  /* The chosen route: tinted, with the heavy rule on top in the accent (drawn as a background, so nothing shifts). */
-  .wm__route[aria-pressed='true'] {
-    background: linear-gradient(var(--signal), var(--signal)) top / 100% var(--rule-heavy) no-repeat, color-mix(in srgb, var(--signal) 14%, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover {
+      background: color-mix(in srgb, var(--board-ink) 7%, transparent);
+    }
   }
-  .wm__route:focus-visible {
+  .row[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--signal) 24%, transparent);
+  }
+  .row:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: -3px;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .wm__route:hover {
-      background: color-mix(in srgb, var(--signal) 8%, transparent);
-    }
-  }
   /* The number: the bar module, as a line's mark. */
-  .wm__num {
-    min-width: 1.9em;
-    padding: 0.08em 0.3em 0;
+  .row__n {
+    min-width: 2.1em;
+    padding: 0.1em 0.3em 0;
+    background: var(--signal);
+    color: var(--on-signal);
     font-family: var(--font-display);
     font-weight: 800;
     font-stretch: 75%;
-    font-size: 1.3rem;
-    line-height: 1.15;
+    font-size: 1.6rem;
+    line-height: 1.1;
     text-align: center;
     font-variant-numeric: tabular-nums lining-nums;
-    background: var(--signal);
-    color: var(--on-signal);
     transition: transform 0.12s var(--ease-out);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .wm__route,
-    .wm__num {
-      transition: none;
-    }
-    .wm__route:active .wm__num {
-      transform: none;
-    }
+  /* Press feedback on the number block only: a full-width row that shrinks reads as a glitch. */
+  .row:active .row__n {
+    transform: scale(0.95);
   }
-  .wm__rname {
-    font-weight: 600;
-    line-height: 1.35;
+  .row__to {
+    display: grid;
+    gap: 2px;
   }
-  .wm__stop {
-    white-space: nowrap;
+  .row__ends {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);
+    line-height: 1;
+    text-transform: uppercase;
   }
-  .wm__sep {
-    color: var(--ink-3);
+  .row__arrow {
+    color: var(--signal);
   }
-  .wm__km {
+  .row__via,
+  .board__foot {
+    color: var(--board-ink-2);
+    font-size: var(--step--1);
+  }
+  .row__km {
     font-variant-numeric: tabular-nums lining-nums;
-    color: var(--ink-2);
     font-size: var(--step--1);
     text-align: right;
     min-width: 3.5em;
   }
-  .wm__p1 {
-    min-width: 5.5em;
-    padding: 0 0.4rem;
-    border: 1.5px solid var(--signal-line);
-    color: var(--signal-line);
+  .row__st {
+    min-width: 7.5em;
+    padding: 2px 6px;
+    background: var(--board-ink);
+    color: var(--board-bg);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums lining-nums;
   }
-  .wm__p1--later {
-    border-style: dashed;
-    border-color: var(--ink-3);
-    color: var(--ink-2);
+  .row__st--later {
+    background: none;
+    color: var(--board-ink);
+    border: 1.5px dashed var(--board-ink-2);
+  }
+  .board__foot {
+    margin: 0;
+    padding: var(--s-3) var(--s-4) var(--s-4);
+    border-top: 1px solid var(--board-rule);
   }
   @media (max-width: 40rem) {
-    .wm__route {
-      grid-template-columns: auto minmax(0, 1fr) auto;
+    .row {
+      grid-template-columns: auto minmax(0, 1fr);
     }
-    .wm__rname {
-      grid-column: 2 / -1;
-    }
-    .wm__km {
+    .row__km {
       grid-column: 2;
+      grid-row: 2;
       text-align: left;
     }
-    .wm__p1 {
-      grid-column: 3;
+    .row__st {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .row__n {
+      transition: none;
+    }
+    .row:active .row__n {
+      transform: none;
     }
   }
   .wm__meet {
