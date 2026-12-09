@@ -367,6 +367,26 @@
         "video_t": 434,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/shangrila-2026-12-05-a.jpg",
+        "alt": "Two large cranes at night lifting a concrete U-girder onto its pier at Shangrila, with power lines overhead and a man lift beside the pier",
+        "caption": "The final U-girder being lifted into place under the power lines",
+        "date": "2026-12-05",
+        "credit": "MMRDA",
+        "source_url": "https://x.com/MMRDAOfficial/status/2129104116307915245",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/photos/shangrila-2026-12-05-b.jpg",
+        "alt": "A concrete U-girder hanging from crane cables at night above trees, beside the finished viaduct at Shangrila, lit by floodlights",
+        "caption": "The girder swung in over the trees",
+        "date": "2026-12-05",
+        "credit": "MMRDA",
+        "source_url": "https://x.com/MMRDAOfficial/status/2129104116307915245",
+        "width": 1600,
+        "height": 1280
       }
     ],
     "bhandup": [
@@ -606,8 +626,10 @@
         "laxmi-nagar",
         "shreyas-cinema"
       ],
-      "note": "Line 4 crosses the Central Railway main line between Laxmi Nagar and Shreyas Cinema. On 30 Nov 2026 a photo from a train showed two bare pier columns beside the tracks, with no pier caps and no span.",
-      "sources": [],
+      "note": "Line 4 crosses the Central Railway main line between Laxmi Nagar and Shreyas Cinema. On 30 Nov 2026 a photo from a train showed two bare pier columns beside the tracks, with no pier caps and no span. On 1 Dec 2026 photos from a local train showed the same: pier columns standing beside the tracks, with the crossing work still to start.",
+      "sources": [
+        "https://x.com/imbevda/status/2127592034408292712"
+      ],
       "photos": [
         {
           "src": "/photos/ghatkopar-rail-crossing-2026-11-30-a.jpg",
@@ -618,6 +640,28 @@
           "handle": "Maha7Arindam",
           "width": 960,
           "height": 720
+        },
+        {
+          "src": "/photos/ghatkopar-rail-crossing-2026-12-01-a.jpg",
+          "alt": "A tall bare pier column with steel bars at the top behind rusty sheds and a site wall, seen across rough ground from a train",
+          "caption": "A bare pier column behind the sheds beside the tracks",
+          "date": "2026-12-01",
+          "credit": "Nikhil C",
+          "handle": "imbevda",
+          "source_url": "https://x.com/imbevda/status/2127592034408292712",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/ghatkopar-rail-crossing-2026-12-01-b.jpg",
+          "alt": "A single bare pier column with steel bars at the top inside a fenced site with dug-up earth, seen from a train, with an office tower on the right",
+          "caption": "The pier column inside its site, seen from the train",
+          "date": "2026-12-01",
+          "credit": "Nikhil C",
+          "handle": "imbevda",
+          "source_url": "https://x.com/imbevda/status/2127592034408292712",
+          "width": 1200,
+          "height": 1600
         }
       ]
     },
