@@ -24,11 +24,14 @@
         "Date Of Issue",
         "Type",
         "- Any - Circular Drawing EOI Invitations IT Hardware List Notice Pre-Bid Meetings Pre-Qualification RFP Tender Corrigendum",
-        "Currently There is no Tenders & Notices.",
+        "Sr. No. | Division | Type | Title | Date of Issue | Valid Upto",
+        "1 | Town and Country Planning | Notice | Corrigendum-11 Extension of closing date of Tender for Lease of Commercial Plots from 'G' Block of BKC (203.3 KB) | 9-Dec-2026 | 17-Dec-2026",
         "Archive Tender and Notices",
         "<a href=\"https://"
       ],
-      "links": {}
+      "links": {
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/corrigendum_11_09_12_2026.pdf": "Corrigendum-11 Extension of closing date of Tender for Lease of Commercial Plots from 'G' Block of BKC (203.3 KB)"
+      }
     },
     "/en/tenders/tender-notices/archive?field_division_target_id=423": {
       "lines": [],
