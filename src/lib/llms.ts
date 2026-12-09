@@ -80,6 +80,7 @@ ${linePages(line, url)}`;
 
 - [${SITE_NAME}](${url('/')}): every line on one map, with its state and next step.
 - [Full text for AI assistants](${url('/llms-full.txt')}): every status answer with its grade and source, and every station.
+- [Mumbai Water Metro](${url('/water-metro/')}): the proposed boat network (Maharashtra Maritime Board, KMRL's study): 10 routes and 21 terminals on a map, Phase 1 from MMB's tender, and news, each with its source.
 
 ${howToCite(url)}
 

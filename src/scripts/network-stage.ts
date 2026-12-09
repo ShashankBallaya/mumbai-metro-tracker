@@ -16,6 +16,10 @@
  *     between the stations a walkway joins (a ring where one end only is known), in the stage strokes (solid open,
  *     long dashes being built, short dashes tendered or approved, dots planned), labelled from street level. A click
  *     opens a small card with its facts and source. Data: src/data/connectors.json (INTERCHANGE-CONNECTORS.md).
+ *   - The Water Metro (owner's choice B, /lab/water-metro/, 2026-12-09): KMRL's proposed routes, traced over water
+ *     (scripts/trace-water-metro.mjs), as pale glowing lines under the metro, terminals on the shore, and one boat
+ *     sailing each route end to end and back. The creeks' channel lines are drawn as water, so routes through the
+ *     mangroves read as water. A tap on a terminal or route opens a small card that links to /water-metro/.
  * The choice lives in the address (?line=). With reduced motion, nothing draws in, flies or moves.
  */
 import { gsap } from 'gsap';
@@ -29,6 +33,7 @@ import hsrRaw from '../data/context-hsr.geojson?raw';
 import connRaw from '../data/connectors.json?raw';
 import { MAP_TILES, MAP_GLYPHS } from '../config';
 import { signHtml, sheetHtml } from './station-card';
+import { WATER, WATER_ROUTES, WATER_NAMES, boatsAt, waterLayers, waterwayLayer } from './water-layers';
 import type { StationCard } from '../lib/station-cards';
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -114,6 +119,19 @@ const connCard = (c: Conn) =>
   `<p>${esc(c.details)}</p>${c.note ? `<p class="cc__note">${esc(c.note)}</p>` : ''}` +
   `<p class="cc__src"><span class="cc__grade">${esc(c.status)}</span> <a href="${c.source_url}" target="_blank" rel="noopener">${esc(new URL(c.source_url).hostname.replace(/^www\./, ''))}, ${esc(c.source_date)} ↗</a></p>` +
   `<p class="cc__note">The line shows which stations it joins, not its route.</p></div>`;
+
+// ----- The Water Metro (proposed): a small card for a tapped terminal or route -----
+const waterCard = (f: GeoJSON.Feature) => {
+  const p = f.properties as { kind: string; name: string; route?: number; routes?: number[]; length_km?: number; stops?: string[] };
+  const routes = p.kind === 'terminal' ? p.routes! : [p.route!];
+  const lines = routes.map((n) => WATER_ROUTES.find((r) => r.n === n)!).map((r) => `<li><b>Route ${r.n}</b> ${esc(r.name)}</li>`).join('');
+  const head = p.kind === 'terminal' ? `${esc(p.name)} terminal` : `Route ${p.route}`;
+  const sub = p.kind === 'terminal' ? (routes.length > 1 ? `${routes.length} routes meet here` : 'One route') : `${(p.stops ?? []).map((s) => esc(WATER_NAMES.get(s) ?? s)).join(' · ')}`;
+  return `<div class="cc"><div class="cc__kind">Water Metro · proposed</div><h3>${head}</h3><p class="cc__status">${sub}</p>` +
+    (p.kind === 'terminal' ? `<ul class="cc__routes">${lines}</ul>` : '') +
+    `<p class="cc__note">Maharashtra Maritime Board's plan, from KMRL's route figure. Drawn over water between terminals; not a published sailing line.</p>` +
+    `<p class="cc__src"><a href="/water-metro/">The Water Metro page →</a></p></div>`;
+};
 
 const km = (a: number[], b: number[]) => Math.hypot((b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180), b[1] - a[1]) * 111.2;
 /** Out curves only: a stroke or the camera starts at once and settles (the paper's one easing, DESIGN.md). */
@@ -254,6 +272,7 @@ function boot(el: HTMLElement) {
     const connWidth: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 11, 1.5, 15, 3.5];
     const connThread = (st: string, dash: number[] | null) => ({ id: `conn-${st}`, type: 'line' as const, source: 'conn-lines', minzoom: 12, filter: stageIs(st), layout: { 'line-cap': (dash ? 'butt' : 'round') as 'butt' | 'round' }, paint: { 'line-color': ink, 'line-width': connWidth, ...(dash ? { 'line-dasharray': dash } : {}) } });
     const isKind = (k: string): ExpressionSpecification => ['==', ['get', 'kind'], k];
+    const wm = waterLayers(dark, bg);
     return {
       version: 8,
       glyphs: MAP_GLYPHS,
@@ -267,16 +286,22 @@ function boot(el: HTMLElement) {
         hsr: { type: 'geojson', data: hsr },
         'conn-lines': { type: 'geojson', data: CONN_LINES },
         'conn-points': { type: 'geojson', data: CONN_POINTS },
+        wm: { type: 'geojson', data: WATER },
+        boats: { type: 'geojson', data: collection([]) },
       },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': bg } },
         { id: 'landuse', type: 'fill', source: 'omt', 'source-layer': 'landuse', paint: { 'fill-color': land } },
         { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': water } },
+        // Creeks through the mangroves are channel lines in the tiles, not water areas: drawn as water.
+        waterwayLayer(water),
         { id: 'road', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary']]], paint: { 'line-color': road, 'line-width': width(0.6, 3) } },
         { id: 'ctx-air', type: 'fill', source: 'omt', 'source-layer': 'aeroway', filter: ['in', ['get', 'class'], ['literal', ['aerodrome', 'apron']]], paint: { 'fill-color': air, 'fill-outline-color': ctxSoft } },
         { id: 'ctx-runway', type: 'line', source: 'omt', 'source-layer': 'aeroway', filter: ['==', ['get', 'class'], 'runway'], paint: { 'line-color': ctxSoft, 'line-width': width(1.2, 6) } },
         { id: 'ctx-rail', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: railLine, layout: { 'line-join': 'round' }, paint: { 'line-color': ctxSoft, 'line-width': width(0.7, 1.6) } },
         { id: 'ctx-hsr', type: 'line', source: 'hsr', filter: isKind('hsr'), layout: { 'line-join': 'round' }, paint: { 'line-color': ctx, 'line-width': width(1.2, 2.4), 'line-dasharray': [3, 2] } },
+        // The Water Metro sits under the metro: a metro line always reads first.
+        ...wm.under,
         { id: 'building', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 13, paint: { 'fill-extrusion-color': building, 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 0.9 } },
         { id: 'casing', type: 'line', source: 'net', filter: notPoint, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': bg, 'line-width': width(5, 11) } },
         // Night edition only: each line throws its own light on the ground.
@@ -297,10 +322,12 @@ function boot(el: HTMLElement) {
         connThread('approved', [0.9, 1.3]),
         connThread('planned', [0.1, 2]),
         { id: 'conn-one', type: 'circle', source: 'conn-points', minzoom: 12, filter: ['==', ['get', 'one'], true], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 15, 8], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ink, 'circle-stroke-width': ['case', stageIs('open'), 2.2, 1.4] } },
+        ...wm.over,
         ...(dark ? [{ id: 'light-glow', type: 'circle' as const, source: 'lights', paint: { 'circle-radius': width(7, 14), 'circle-color': colourOf, 'circle-blur': 1, 'circle-opacity': 0.75 } }] : []),
         { id: 'light', type: 'circle', source: 'lights', paint: { 'circle-radius': width(2.6, 5), 'circle-color': light, 'circle-stroke-color': dark ? colourOf : bg, 'circle-stroke-width': 1.5 } },
         { id: 'ctx-rail-name', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 13, filter: railStation, layout: { 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Noto Sans Italic'], 'text-size': 10.5, 'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': ctx, 'text-halo-color': bg, 'text-halo-width': 1.6 } },
         { id: 'conn-label', type: 'symbol', source: 'conn-points', minzoom: 14, layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': ink, 'text-halo-color': bg, 'text-halo-width': 2 } },
+        wm.names,
         { id: 'ctx-hsr-name', type: 'symbol', source: 'hsr', minzoom: 10, filter: isKind('hsr-station'), layout: { 'text-field': ['concat', ['get', 'name'], ' · bullet train'], 'text-font': ['Noto Sans Italic'], 'text-size': 10.5, 'text-offset': [0.9, 0], 'text-anchor': 'left', 'text-allow-overlap': true }, paint: { 'text-color': ctx, 'text-halo-color': bg, 'text-halo-width': 1.8 } },
         { id: 'ctx-air-name', type: 'symbol', source: 'omt', 'source-layer': 'aerodrome_label', filter: ['has', 'iata'], layout: { 'text-field': ['concat', '✈ ', ['coalesce', ['get', 'iata'], ['get', 'name:latin']]], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-letter-spacing': 0.06 }, paint: { 'text-color': ctx, 'text-halo-color': bg, 'text-halo-width': 2 } },
         { id: 'place', type: 'symbol', source: 'omt', 'source-layer': 'place', filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'suburb']]], layout: { 'text-field': ['get', 'name:latin'], 'text-font': ['Noto Sans Regular'], 'text-size': ['match', ['get', 'class'], 'city', 14, 'town', 13, 11], 'text-transform': 'uppercase', 'text-letter-spacing': 0.08 }, paint: { 'text-color': label, 'text-halo-color': bg, 'text-halo-width': 2 } },
@@ -358,6 +385,12 @@ function boot(el: HTMLElement) {
     if (map.getLayer('light')) map.setPaintProperty('light', 'circle-opacity', pickOr(lit, 0.15 * lit));
     if (map.getLayer('light')) map.setPaintProperty('light', 'circle-stroke-opacity', pickOr(lit, 0.15 * lit));
     if (map.getLayer('light-glow')) map.setPaintProperty('light-glow', 'circle-opacity', pickOr(0.75 * lit, 0.05 * lit));
+    // A chosen metro line puts the Water Metro back, like the other lines.
+    const wmDim = selected ? 0.15 : 1;
+    if (map.getLayer('wm-route')) map.setPaintProperty('wm-route', 'line-opacity', 0.95 * wmDim);
+    if (map.getLayer('wm-glow')) map.setPaintProperty('wm-glow', 'line-opacity', (isDark() ? 0.45 : 0.3) * wmDim);
+    for (const l of ['wm-terminal', 'wm-boat']) if (map.getLayer(l)) { map.setPaintProperty(l, 'circle-opacity', wmDim); map.setPaintProperty(l, 'circle-stroke-opacity', wmDim); }
+    if (map.getLayer('wm-name')) map.setPaintProperty('wm-name', 'text-opacity', wmDim);
     for (const [id, m] of markers) {
       m.classList.toggle('is-dim', Boolean(selected) && id !== selected);
       m.classList.toggle('is-on', id === selected);
@@ -540,6 +573,13 @@ function boot(el: HTMLElement) {
   }
   const connPop = new maplibregl.Popup({ closeButton: true, maxWidth: '300px', className: 'conn-pop' });
   /** The dot nearest the pointer within r px: the dots are small. */
+  /** The Water Metro terminal under the pointer, else its route. */
+  function waterAt(point: maplibregl.Point, r: number): GeoJSON.Feature | null {
+    const box: [maplibregl.PointLike, maplibregl.PointLike] = [[point.x - r, point.y - r], [point.x + r, point.y + r]];
+    const live = ['wm-terminal', 'wm-route'].filter((l) => map.getLayer(l));
+    const hits = map.queryRenderedFeatures(box, { layers: live });
+    return hits.find((h) => h.layer.id === 'wm-terminal') ?? hits[0] ?? null;
+  }
   function dotAt(point: maplibregl.Point, r: number) {
     if (!map.getLayer('stations')) return null;
     const found = map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers: ['stations'] });
@@ -635,7 +675,7 @@ function boot(el: HTMLElement) {
     if (!canHover) return;
     const f = dotAt(e.point, 10);
     const fid = f ? (f.id as number) : null;
-    map.getCanvas().style.cursor = f || connAt(e.point, 6) ? 'pointer' : '';
+    map.getCanvas().style.cursor = f || connAt(e.point, 6) || waterAt(e.point, 6) ? 'pointer' : '';
     if (fid === hoverId) return;
     dotState(hoverId, 'hover', false);
     hoverId = fid;
@@ -659,7 +699,9 @@ function boot(el: HTMLElement) {
     }
     closeSheet();
     const c = connAt(e.point, touchFirst ? 12 : 7);
-    if (c) connPop.setLngLat(connMid(c.geometry)).setHTML(connCard(c)).addTo(map);
+    if (c) return void connPop.setLngLat(connMid(c.geometry)).setHTML(connCard(c)).addTo(map);
+    const w = waterAt(e.point, touchFirst ? 14 : 8);
+    if (w) connPop.setLngLat(w.geometry.type === 'Point' ? (w.geometry.coordinates as [number, number]) : e.lngLat).setHTML(waterCard(w)).addTo(map);
   });
   // From the keyboard the sheet goes at once: no motion on keyboard actions.
   el.addEventListener('keydown', (event) => {
@@ -678,6 +720,7 @@ function boot(el: HTMLElement) {
     if (now - last < 40) return;
     last = now;
     (map.getSource('lights') as GeoJSONSource | undefined)?.setData(lightsAt(now / 1000));
+    (map.getSource('boats') as GeoJSONSource | undefined)?.setData(boatsAt(now));
   };
   const run = () => {
     cancelAnimationFrame(frame);

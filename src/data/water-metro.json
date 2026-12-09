@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "description": "Facts for /water-metro/ (src/pages/water-metro.astro). The routes and terminals on the map are in water-metro.geojson (scripts/build-water-metro.py). Every fact carries its source, its grade (verified, reported, unverified) and the day it was checked.",
+    "last_verified": "2026-12-09"
+  },
+  "agency": {
+    "name": "Maharashtra Maritime Board",
+    "short": "MMB",
+    "study": "Kochi Metro Rail Ltd (KMRL)",
+    "note": "MMB is the implementing agency. KMRL did the pre-feasibility study and is preparing the detailed project report.",
+    "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/",
+    "source_name": "ThePrint",
+    "source_date": "2026-06-17",
+    "status": "reported",
+    "last_verified": "2026-12-09"
+  },
+  "figure": {
+    "title": "Proposed routes and Locations (Figure 1)",
+    "note": "KMRL's route figure, with the KMRL and MMB marks: 10 routes and 21 terminals. The map on this page is drawn from it. The figure is a schematic, so each route here is traced over water between its terminals; it is not a published sailing line.",
+    "source_url": "https://x.com/AmeyKulkarni_21/status/2130496852135158159",
+    "source_name": "@AmeyKulkarni_21 on X",
+    "source_date": "2026-12",
+    "status": "unverified",
+    "last_verified": "2026-12-09"
+  },
+  "network": [
+    { "label": "Network", "value": "340.68 km", "detail": "125.40 km of routes in use today, 215.28 km new", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" },
+    { "label": "Terminals", "value": "44", "detail": "20 in use today to be upgraded, 24 new", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" },
+    { "label": "Boats", "value": "203", "detail": "electric and hybrid: 197 for passengers, 6 for emergencies", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" },
+    { "label": "Cost", "value": "Rs 6,066 Cr", "detail": "about Rs 3,078 Cr for terminals and systems, Rs 2,988 Cr for boats and operations", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" },
+    { "label": "Riders", "value": "7.39 crore a year", "detail": "over 2 lakh a day by 2031 (target)", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" },
+    { "label": "Phases", "value": "2029, 2030, 2031", "detail": "three tentative phases", "source_url": "https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/", "source_name": "ThePrint", "source_date": "2026-06-17", "status": "reported", "last_verified": "2026-12-09" }
+  ],
+  "phase_1": {
+    "routes": 16,
+    "terminals": 26,
+    "cost": "Rs 1,621 Cr (civil works)",
+    "target": "2029",
+    "model": "PPP: the government builds terminals and jetties; private operators run the boats.",
+    "new": ["Vasai – Mira-Bhayander", "Jessel Park – Fountain – Gaimukh – Nagla Bunder – Nagale – Kalher", "Vashi – NMIA", "Belapur – NMIA", "Gateway of India – NMIA", "Gateway of India – Vashi", "Kalyan – Dombivli – Mumbra – Kalher – Kolshet", "Bandra – Worli – Nariman Point"],
+    "existing": ["Versova – Madh", "Borivali/Marve – Esselworld", "Marve – Manori", "Gateway of India – Elephanta", "Gateway of India – Mandwa", "New Ferry Wharf – Mandwa", "Belapur – Nerul", "Belapur – Elephanta"],
+    "note": "MMB's tender for a Phase 1 project management consultant (17 Apr 2026). Routes 3, 8 and 9 of KMRL's figure are not in this list.",
+    "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-maritime-board-invites-bids-for-mumbai-water-metro-phase-1-project-management-consultant",
+    "source_name": "Free Press Journal",
+    "source_date": "2026-04-23",
+    "status": "reported",
+    "last_verified": "2026-12-09"
+  },
+  "events": [
+    { "date": "2026-12-05", "title": "Devyaan, an electric hydrofoil water taxi, starts at Gateway", "text": "The CM and the Ports Minister launched a 16-seat Candela P-12 from Jetty No. 5: Gateway to Mandwa in about 25 minutes. MMB runs it. It is not the Water Metro, but the CM said some routes of the 340 km network should run by 2028.", "source_url": "https://swarajyamag.com/news-brief/maharashtra-launches-devyaan-hydrofoil-water-taxi-in-mumbai-with-expansion-routes-to-elephanta-and-navi-mumbai-airport-planned", "source_name": "Swarajya", "status": "reported", "last_verified": "2026-12-09" },
+    { "date": "2026-11-18", "title": "Maritime Board asks for faster work", "text": "MMB's 89th board meeting, chaired by Ports Minister Nitesh Rane, asked officials to speed up the procedures. The consultant bids closed in May; no consultant is named yet.", "source_url": "https://swarajyamag.com/news-brief/mumbai-water-metro-timeline-under-review-as-maharashtra-board-warns-of-project-cancellations", "source_name": "Swarajya", "status": "reported", "last_verified": "2026-12-09" },
+    { "date": "2026-05", "title": "MoU for electric boats", "text": "MMB signed an MoU with Hyke AS of Norway for electric vessels.", "source_url": "https://swarajyamag.com/news-brief/mumbai-water-metro-timeline-under-review-as-maharashtra-board-warns-of-project-cancellations", "source_name": "Swarajya", "status": "reported", "last_verified": "2026-12-09" },
+    { "date": "2026-04-17", "title": "Tender for a Phase 1 consultant", "text": "MMB invited bids for a project management consultant for Phase 1: 16 routes, 26 terminals, about Rs 1,621 Cr of civil works, done by 2029.", "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-maritime-board-invites-bids-for-mumbai-water-metro-phase-1-project-management-consultant", "source_name": "Free Press Journal", "status": "reported", "last_verified": "2026-12-09" }
+  ]
+}

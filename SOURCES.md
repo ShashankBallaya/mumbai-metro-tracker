@@ -764,3 +764,36 @@ Lines 8, 11 and 13 are drawn on the hub map from their own files, built by `scri
 - **Line 13.** MMRDA's post on X of 31 Aug 2026 (https://x.com/MMRDAOfficial/status/2094370679206629747) has a route map that names all 16 stations: Naigaon, Chhatrapati Shivaji Maharaj Chowk, Juchandra, Rajvali, Golani Naka, Vasai, VVMC Fire Brigade Station (UG), Achole Gaon (UG), Nallasopara East (UG), Nallasopara West, Morya Nagar, Yashwant Nagar, Virar, VIVA College, Yazoo Park, Dongarpada. The line starts beside Line 9's Subhash Chandra Bose Stadium. Names and order: verified. The line was read from the image's pixels and fitted to the ground on six points (Line 9's station; the Naigaon, Nalasopara and Virar railway stations, which MMRDA names as interchanges; VIVA College and Yazoo Park in OpenStreetMap). Worst fit about 730 m; 24.4 km against MMRDA's 25.03 km. Positions: unverified (indicative).
 - **Line 8.** No route map or station list from CIDCO or MMRDA (checked 2026-11-17). The 20 names and their order come from HomeBazaar's Line 8 page (https://www.homebazaar.com/knowledge/?p=25764, 21 Oct 2026), a real estate blog, used at the owner's choice and graded unverified. Free Press Journal (9 Dec 2025) confirms the 11 Navi Mumbai stations and the roads. Each station sits at the place its name points to (OpenStreetMap; Line 2B's MMRDA points for SG Barve Marg and Mankhurd). ISBT, Sagar Sangam and NMIA Terminal 2 have no map source and sit where the news describes. Straight lines between stations: 34.9 km, against a reported 34.89 km. Replace it when CIDCO or MMRDA publishes a map.
 - **Context under the lines (owner's choice D at /lab/context/, 2026-11-17).** Suburban and main-line rail (a hairline, no sidings), railway stations (small rings, named from street zoom; metro stations left out) and airports (outline, runways, IATA code) come from the map tiles (OpenMapTiles, OpenStreetMap). The bullet train is left out of the tiles while it is built, so `scripts/build-context-hsr.py` takes it from OpenStreetMap (Overpass): the highspeed=yes ways in the MMR, one track of each pair, clipped at 19.75 N, with BKC (the station box at the Mumbai end), Thane and Virar (station nodes "under construction"). Graded reported, like other OpenStreetMap data. Context never takes a hover or a click.
+
+# Mumbai Water Metro (proposed; added 2026-12-09)
+
+The Maharashtra Maritime Board (MMB) plans it; Kochi Metro Rail Ltd (KMRL) did the study. Page: `/water-metro/`; hub map layer (owner's choice B at /lab/water-metro/, 2026-12-09). Facts: `src/data/water-metro.json`. Routes and terminals: `src/data/water-metro.geojson`.
+
+## Primary sources
+
+- **KMRL, "Proposed routes and Locations" (Figure 1)**, with the KMRL and MMB marks, as posted on X by @AmeyKulkarni_21 (https://x.com/AmeyKulkarni_21/status/2130496852135158159, Dec 2026; the post itself could not be read by our tools, the owner supplied the image). 10 routes, 21 terminals. Names and order: from the figure. The document it comes from is not named in the post. Graded unverified until the document is found.
+
+## Secondary sources
+
+- ThePrint, 17 Jun 2026 (https://theprint.in/india/mumbai-water-metro-gamble-past-ferry-failures-pose-challenge-to-ambitious-rs-6066-cr-transport-plan/2962012/): 340.68 km (125.40 km in use, 215.28 km new), 20 terminals upgraded and 24 new, 203 boats (197 passenger, 6 emergency), Rs 6,066 Cr (about 3,078 infrastructure, 2,988 boats), phases 2029/2030/2031, 7.39 crore riders a year by 2031, MMB implements, KMRL pre-feasibility, DPR being prepared. Read 2026-12-09.
+- Free Press Journal, 23 Apr 2026 (https://www.freepressjournal.in/mumbai/maharashtra-maritime-board-invites-bids-for-mumbai-water-metro-phase-1-project-management-consultant): Phase 1 PMC tender of 17 Apr 2026: 16 routes (8 new, 8 existing), 26 terminals, about Rs 1,621 Cr civil works, by 2029, PPP. Route list copied to water-metro.json. Read 2026-12-09.
+- Swarajya, 19 Nov 2026 (https://swarajyamag.com/news-brief/mumbai-water-metro-timeline-under-review-as-maharashtra-board-warns-of-project-cancellations): MMB's 89th board meeting (18 Nov) asked to speed up; PMC bids closed in May; Hyke AS MoU (May). The headline's "cancellations" is not in the body text.
+- Swarajya, 6 Dec 2026 (https://swarajyamag.com/news-brief/maharashtra-launches-devyaan-hydrofoil-water-taxi-in-mumbai-with-expansion-routes-to-elephanta-and-navi-mumbai-airport-planned): Devyaan, a 16-seat Candela P-12 electric hydrofoil, Gateway (Jetty 5) to Mandwa in about 25 minutes, launched 5 Dec by the CM; MMB operates; CM: select routes of the 340 km network by 2028. A water taxi, not the Water Metro.
+
+## Derived data
+
+- Terminal points: OpenStreetMap ferry terminals and jetties where they exist (ids in `scripts/build-water-metro.py`); otherwise placed on the shore nearest the place the figure names. Every terminal is then moved to the water's edge of the main water body by `scripts/trace-water-metro.mjs`.
+- Routes: traced over water between terminals by `scripts/trace-water-metro.mjs` (OpenFreeMap tiles, OpenMapTiles water areas and river/canal lines, zoom 14 and 12, 0.001 deg grid, cost rising near the shore, then the fewest straight runs on water, then rounded corners where they stay on water). Output `scripts/data/water-metro-trace.json`; run it, then `python scripts/build-water-metro.py`. Indicative: graded unverified.
+- North of Airoli, Thane creek is mapped as mangrove with a channel line; the route follows that line (about 1 km of short gaps cross mapped mangrove). The hub and the page draw the channel lines as water.
+
+## Items that need your review
+
+- Find the document Figure 1 comes from (likely the KMRL DPR or MMB's PMC tender) and cite it directly.
+- Figure routes 3 (Kalher – NMIA), 8 (Vasai – Marve) and 9 (Borivali – Bandra) are not in FPJ's Phase 1 list. The figure has 10 new routes; ThePrint says 12.
+- NMIA water terminal site: not published; placed at the creek mouth nearest the airport.
+- Nagale: the figure puts it north of the creek; FPJ lists both Nagla Bunder and Nagale. Only Nagale is drawn.
+- Conflicting counts across sources: annual riders today (1.6 crore FPJ vs 1.8 crore ThePrint), "18 million a year" (Swarajya, Nov) vs 7.39 crore by 2031.
+
+## Not found
+
+- No MMB or KMRL web page for the project (checked 2026-12-09).

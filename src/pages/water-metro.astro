@@ -1,0 +1,371 @@
+---
+/**
+ * /water-metro/: the Mumbai Water Metro, proposed by the Maharashtra Maritime Board (MMB), studied by KMRL.
+ * Not a metro line: no stages, piers or stations, so it has its own page, not a line folder.
+ *   - A map of KMRL's 10 routes, traced over water (src/scripts/water-map.ts, water-layers.ts), as on the hub.
+ *   - The routes, each with its terminals and a button that shows it on the map.
+ *   - The plan in figures, Phase 1 from MMB's consultant tender, the latest news, and how the map was drawn.
+ * Facts: src/data/water-metro.json. Routes and terminals: src/data/water-metro.geojson.
+ */
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Colophon from '../components/Colophon.astro';
+import Grade from '../components/Grade.astro';
+import { formatDate, outletName } from '../lib/data';
+import facts from '../data/water-metro.json';
+import waterRaw from '../data/water-metro.geojson?raw';
+import '../styles/inner.css';
+
+type RouteProps = { kind: 'route'; route: number; name: string; stops: string[]; length_km: number; phase_1: boolean };
+type TerminalProps = { kind: 'terminal'; id: string; name: string; routes: number[]; interchange: boolean };
+const water = JSON.parse(waterRaw) as GeoJSON.FeatureCollection;
+const routes = water.features.map((f) => f.properties as RouteProps).filter((p) => p.kind === 'route');
+const terminals = water.features.map((f) => f.properties as TerminalProps).filter((p) => p.kind === 'terminal');
+const nameOf = new Map(terminals.map((t) => [t.id, t.name]));
+const meeting = terminals.filter((t) => t.interchange).sort((a, b) => b.routes.length - a.routes.length);
+const latest = facts.events[0];
+
+const title = 'Mumbai Water Metro: routes, terminals and status';
+const description = `The proposed Mumbai Water Metro: ${routes.length} routes and ${terminals.length} terminals from KMRL's study for the Maharashtra Maritime Board, on a map, with the plan's figures and the latest news, each with its source.`;
+const site = Astro.site!.toString();
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Water Metro', item: new URL(Astro.url.pathname, site).toString() },
+    ],
+  },
+  {
+    '@type': 'Thing',
+    name: 'Mumbai Water Metro',
+    description: 'A proposed network of electric and hybrid passenger boats across the Mumbai region, planned by the Maharashtra Maritime Board.',
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <Masthead home={false} />
+  <main id="main" class="page inner wm">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li aria-current="page">Water Metro</li>
+      </ol>
+    </nav>
+
+    <header class="inner__head">
+      <p class="wm__kicker"><span class="wm__flag">Proposed</span> {facts.agency.name}</p>
+      <h1 class="inner__title">Mumbai Water Metro</h1>
+      <p class="inner__mr mr" lang="mr">मुंबई वॉटर मेट्रो</p>
+      <p class="inner__standfirst">
+        Boats instead of trains: {routes.length} routes across the creeks and the harbour, from Vasai to Kalyan and from Nariman Point to the new airport at Navi Mumbai. The Maharashtra Maritime Board plans it; Kochi Metro Rail (KMRL) did the study. The first routes are due by {facts.phase_1.target}. No Water Metro boat runs yet.
+      </p>
+      <p class="wm__latest">
+        <b>Latest, {formatDate(latest.date)}:</b> {latest.title}. <Grade status={latest.status} source={latest.source_url} />
+      </p>
+    </header>
+
+    <section class="wm__mapblock" aria-labelledby="wm-map">
+      <h2 id="wm-map" class="visually-hidden">Map of the routes</h2>
+      <div class="wm__map" data-water-map role="region" aria-label="Map of the proposed Water Metro routes"></div>
+      <p class="wm__mapnote">
+        Each route is drawn over water between its terminals, mid-channel, and each terminal on its shore. It shows which places a route joins, not a published sailing line. The boats show the routes; they are not a service. <Grade status={facts.figure.status} source={facts.figure.source_url} />
+      </p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-routes">
+      <h2 id="wm-routes">The {routes.length} routes</h2>
+      <p class="wm__lede">From KMRL's route figure. Tap a route to see it on the map. "Phase 1" marks a route that MMB's consultant tender lists for 2029.</p>
+      <ol class="wm__routes" role="list">
+        {routes.map((r) => (
+          <li class="wm__route">
+            <button type="button" class="wm__routebtn" data-route={r.route} aria-pressed="false">
+              <span class="wm__num" aria-hidden="true">{r.route}</span>
+              <span class="wm__rname">
+                <span class="visually-hidden">Route {r.route}: </span>
+                {r.stops.map((s, i) => (
+                  <>
+                    {i > 0 && <span class="wm__sep" aria-hidden="true">·</span>}
+                    <span>{nameOf.get(s)}</span>
+                  </>
+                ))}
+              </span>
+              <span class="wm__meta">
+                <span>about {Math.round(r.length_km)} km on the map</span>
+                {r.phase_1 && <span class="wm__p1">Phase 1</span>}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-meet">
+      <h2 id="wm-meet">Where routes meet</h2>
+      <ul class="wm__meet" role="list">
+        {meeting.map((t) => (
+          <li><b>{t.name}</b> <span>Routes {t.routes.join(', ')}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-plan">
+      <h2 id="wm-plan">The plan in figures</h2>
+      <dl class="wm__figs">
+        {facts.network.map((n) => (
+          <div class="wm__fig">
+            <dt>{n.label}</dt>
+            <dd class="wm__val">{n.value}</dd>
+            <dd class="wm__detail">{n.detail}</dd>
+            <dd><Grade status={n.status} source={n.source_url} compact /></dd>
+          </div>
+        ))}
+      </dl>
+      <p class="wm__src">{outletName(facts.network[0].source_url)}, {formatDate(facts.network[0].source_date)}. {facts.agency.note}</p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-p1">
+      <h2 id="wm-p1">Phase 1: {facts.phase_1.routes} routes, {facts.phase_1.terminals} terminals, by {facts.phase_1.target}</h2>
+      <p>{facts.phase_1.cost}. {facts.phase_1.model} <Grade status={facts.phase_1.status} source={facts.phase_1.source_url} /></p>
+      <div class="wm__cols">
+        <div>
+          <h3>New routes</h3>
+          <ul>{facts.phase_1.new.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Ferry routes to upgrade</h3>
+          <ul>{facts.phase_1.existing.map((r) => <li>{r}</li>)}</ul>
+        </div>
+      </div>
+      <p class="wm__src">{facts.phase_1.note}</p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-news">
+      <h2 id="wm-news">News</h2>
+      <ol class="wm__news" role="list">
+        {facts.events.map((e) => (
+          <li>
+            <time datetime={e.date}>{formatDate(e.date)}</time>
+            <h3>{e.title}</h3>
+            <p>{e.text} <Grade status={e.status} source={e.source_url} /></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="inner__block" aria-labelledby="wm-how">
+      <h2 id="wm-how">How this map was drawn</h2>
+      <p>
+        KMRL's figure is a diagram, with no scale. Each terminal here sits at an OpenStreetMap ferry jetty where there is one (Gateway, Versova, Marve, Borivali, Vasai, Bhayandar, Vashi, Belapur), or else on the shore nearest the place the figure names. NMIA's water terminal site is not published, so it sits on the creek mouth nearest the airport.
+      </p>
+      <p>
+        Each route then follows the water from terminal to terminal, kept to the middle of the channel, using the water and creek lines in OpenStreetMap. North of Airoli, Thane creek runs through mangroves, so the route follows the creek's channel line. Positions are indicative: <Grade status="unverified" noSource />. When MMB publishes its detailed project report, this map will follow it.
+      </p>
+      <p>Seen a fact that is wrong, or a newer map? <a href="/correct/">Tell us</a>.</p>
+    </section>
+  </main>
+  <Colophon />
+</Base>
+
+<script>
+  import '../scripts/water-map';
+</script>
+
+<style>
+  .wm__kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin: 0 0 var(--s-2);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .wm__flag {
+    padding: 0.1rem 0.5rem;
+    border: 1.5px dashed currentColor;
+    font-weight: 600;
+  }
+  .wm__latest {
+    max-width: 62ch;
+    margin-top: var(--s-3);
+    color: var(--ink-2);
+  }
+  .wm__mapblock {
+    margin: var(--s-5) 0 var(--s-6);
+  }
+  .wm__map {
+    height: min(78vh, 640px);
+    min-height: 380px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-2);
+  }
+  .wm__mapnote,
+  .wm__lede,
+  .wm__src {
+    max-width: 66ch;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+  .wm__routes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--s-3);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wm__routebtn {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-1) var(--s-3);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--s-3);
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s var(--ease-out), background-color 0.2s var(--ease-out);
+  }
+  .wm__routebtn:active {
+    transform: scale(0.98);
+  }
+  .wm__routebtn[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .wm__routebtn:focus-visible {
+    outline: 3px solid var(--signal-graphic);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .wm__routebtn:hover {
+      background: var(--paper-2);
+    }
+    .wm__routebtn[aria-pressed='true']:hover {
+      background: var(--ink);
+    }
+  }
+  .wm__num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: #0d4d78;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgb(61 155 212 / 0.35);
+  }
+  .wm__rname {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .wm__sep {
+    margin: 0 0.3em;
+    opacity: 0.5;
+  }
+  .wm__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  .wm__p1 {
+    padding: 0 0.4rem;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .wm__meet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    padding: 0;
+    list-style: none;
+  }
+  .wm__meet span {
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+  .wm__figs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--s-4);
+    margin: var(--s-4) 0;
+  }
+  .wm__fig {
+    padding-top: var(--s-2);
+    border-top: 2px solid var(--ink);
+  }
+  .wm__fig dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .wm__fig dd {
+    margin: 0;
+  }
+  .wm__val {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .wm__detail {
+    color: var(--ink-2);
+    font-size: 0.85rem;
+  }
+  .wm__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s-5);
+  }
+  .wm__cols h3,
+  .wm__news h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 var(--s-2);
+  }
+  .wm__news {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    list-style: none;
+  }
+  .wm__news li {
+    padding-left: var(--s-4);
+    border-left: 3px solid #3d9bd4;
+  }
+  .wm__news time {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .wm__news p {
+    margin: 0;
+    max-width: 66ch;
+  }
+  :global(.wm-pop .maplibregl-popup-content) {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 0;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  :global(.wm-pop .maplibregl-popup-tip) {
+    display: none;
+  }
+</style>

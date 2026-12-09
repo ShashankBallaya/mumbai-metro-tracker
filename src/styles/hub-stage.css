@@ -94,8 +94,10 @@
   height: 6.5rem;
 }
 @media (max-width: 29.99rem) {
+  /* The Context row wraps to three lines on a phone (with the Water Metro link). */
   .stage.is-live .stage__frame::before {
-    height: 7.5rem;
+    height: 8.75rem;
+    background: linear-gradient(color-mix(in srgb, var(--paper-2) 92%, transparent) 72%, transparent);
   }
   /* On a phone the key is a grid of two stage columns; a third, flexible column lets the Context row span the key's whole width. */
   .stage.is-live .stage__key {
@@ -126,6 +128,48 @@
 .ctxk--walk {
   width: 0.9rem;
   border-top: 2px solid var(--ink);
+}
+/* The Water Metro: a pale line in a blue glow, as on the map. The key entry is a link to its page. */
+.ctxk--water {
+  width: 1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: #0d4d78;
+  box-shadow: 0 0 5px 1px rgb(61 155 212 / 0.6);
+}
+:root[data-theme='dark'] .ctxk--water {
+  background: #d9f4ff;
+  box-shadow: 0 0 6px 1px rgb(47 143 214 / 0.8);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ctxk--water {
+    background: #d9f4ff;
+    box-shadow: 0 0 6px 1px rgb(47 143 214 / 0.8);
+  }
+}
+.stage__ctx .stage__water {
+  /* A 32 px touch target, without growing the row. */
+  padding-block: 7px;
+  margin-block: -7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.stage__ctx .stage__water:hover {
+  color: var(--ink);
+}
+.cc__routes {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.cc__routes li + li {
+  margin-top: 0.15rem;
 }
 /* A walkway's card: printed on the paper, square, one rule. It grows out of the point it belongs to. */
 .conn-pop .maplibregl-popup-content {
