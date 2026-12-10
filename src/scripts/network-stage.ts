@@ -20,6 +20,8 @@
  *     (scripts/trace-water-metro.mjs), as pale glowing lines under the metro, terminals on the shore, and one boat
  *     sailing each route end to end and back. The creeks' channel lines are drawn as water, so routes through the
  *     mangroves read as water. A tap on a terminal or route opens a small card that links to /water-metro/.
+ *     The rail's last slip is the Water Metro (owner's choice A, /lab/hub-water/, 2026-12-10): it dims the metro and
+ *     frames the boat routes, flat and north up.
  * The choice lives in the address (?line=). With reduced motion, nothing draws in, flies or moves.
  */
 import { gsap } from 'gsap';
@@ -213,6 +215,10 @@ function boot(el: HTMLElement) {
     );
 
   const piecesOf = (id: string) => pieces.filter((p) => p.line === id);
+  // The rail's last slip is the Water Metro: it frames the boat routes, flat and north up, and dims the metro.
+  const WATER_CARD = 'water';
+  const waterBounds = new maplibregl.LngLatBounds();
+  for (const r of WATER_ROUTES) for (const c of r.coords) waterBounds.extend(c as [number, number]);
   const boundsOf = (id: string) => {
     const b = new maplibregl.LngLatBounds();
     for (const p of piecesOf(id)) for (const c of p.coords) b.extend(c as [number, number]);
@@ -385,10 +391,11 @@ function boot(el: HTMLElement) {
     if (map.getLayer('light')) map.setPaintProperty('light', 'circle-opacity', pickOr(lit, 0.15 * lit));
     if (map.getLayer('light')) map.setPaintProperty('light', 'circle-stroke-opacity', pickOr(lit, 0.15 * lit));
     if (map.getLayer('light-glow')) map.setPaintProperty('light-glow', 'circle-opacity', pickOr(0.75 * lit, 0.05 * lit));
-    // A chosen metro line puts the Water Metro back, like the other lines.
-    const wmDim = selected ? 0.15 : 1;
+    // A chosen metro line puts the Water Metro back, like the other lines; the Water Metro slip brings it forward.
+    const onWater = selected === WATER_CARD;
+    const wmDim = selected && !onWater ? 0.15 : 1;
     if (map.getLayer('wm-route')) map.setPaintProperty('wm-route', 'line-opacity', 0.95 * wmDim);
-    if (map.getLayer('wm-glow')) map.setPaintProperty('wm-glow', 'line-opacity', (isDark() ? 0.45 : 0.3) * wmDim);
+    if (map.getLayer('wm-glow')) map.setPaintProperty('wm-glow', 'line-opacity', onWater ? (isDark() ? 0.7 : 0.5) : (isDark() ? 0.45 : 0.3) * wmDim);
     for (const l of ['wm-terminal', 'wm-boat']) if (map.getLayer(l)) { map.setPaintProperty(l, 'circle-opacity', wmDim); map.setPaintProperty(l, 'circle-stroke-opacity', wmDim); }
     if (map.getLayer('wm-name')) map.setPaintProperty('wm-name', 'text-opacity', wmDim);
     for (const [id, m] of markers) {
@@ -399,15 +406,18 @@ function boot(el: HTMLElement) {
 
   const select = (id: string | null, instant = false) => {
     // A line with no published route has nothing to frame: the whole network stays in view.
-    selected = id && piecesOf(id).length ? id : null;
+    const onWater = id === WATER_CARD;
+    selected = onWater || (id && piecesOf(id).length) ? id : null;
     paintSelection();
-    const b = id ? boundsOf(id) : null;
-    const bearing = id && b ? bearingOf(id) : 0;
-    const cam = map.cameraForBounds(b ?? all, { padding: padding(Boolean(b)), bearing, maxZoom: 14.5 });
+    const b = onWater ? waterBounds : id ? boundsOf(id) : null;
+    // A line is framed tilted along its run; the water routes spread every way, so they stay flat, north up.
+    const tilt = Boolean(b) && !onWater;
+    const bearing = tilt ? bearingOf(id!) : 0;
+    const cam = map.cameraForBounds(b ?? all, { padding: padding(tilt), bearing, maxZoom: 14.5 });
     if (!cam) return;
     // The frame is measured flat; a tilted view has room to come closer.
-    const zoom = Math.min(14.5, (cam.zoom ?? 10) + (b ? 0.45 : 0));
-    map.easeTo({ ...cam, zoom, bearing, pitch: b ? 55 : 0, duration: reduced || instant ? 0 : 1200, easing: glide });
+    const zoom = Math.min(14.5, (cam.zoom ?? 10) + (tilt ? 0.45 : 0));
+    map.easeTo({ ...cam, zoom, bearing, pitch: tilt ? 55 : 0, duration: reduced || instant ? 0 : 1200, easing: glide });
   };
 
   // ----- The rail drives the map -----

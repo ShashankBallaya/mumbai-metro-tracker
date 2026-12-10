@@ -20,6 +20,8 @@ import { stationCards } from '../lib/station-cards';
 import { network, STAGES, networkReviewed, networkDrawing, bundleColours, type NetworkLine, type Stage } from '../lib/network';
 import geometryRaw from '../data/network-geometry.geojson?raw';
 import ReelRings from '../components/ReelRings.astro';
+import waterFacts from '../data/water-metro.json';
+import waterRaw from '../data/water-metro.geojson?raw';
 import '../styles/hub.css';
 import '../styles/hub-stage.css';
 
@@ -140,6 +142,9 @@ const stageKeys = STAGES.filter((s) => s.id !== 'future' && network.some((l) => 
 // The rail runs like the register: work going on first, running lines last. A line only studied has no slip.
 const slipGroups = groups.filter((g) => g.id !== 'future').map((g) => ({ id: g.id, lines: g.lines.map(({ l }) => l) }));
 const slips = slipGroups.flatMap((g) => g.lines);
+// The last slip: the proposed Water Metro (owner's choice A + D, /lab/hub-water/, 2026-12-10). Choosing it frames the boat routes.
+const waterKinds = (JSON.parse(waterRaw) as GeoJSON.FeatureCollection).features.map((f) => f.properties!.kind as string);
+const water = { routes: waterKinds.filter((k) => k === 'route').length, terminals: waterKinds.filter((k) => k === 'terminal').length, target: waterFacts.phase_1.target };
 // A tracked line prints its short label and route (lines.json), so a slip's head stays on one line where it can.
 // A line of another system is named "System Line n, from to": the name is the head, the rest is the route.
 const slipInfo = (l: NetworkLine) => lines.find((x) => x.id === l.trackedId);
@@ -193,7 +198,7 @@ const schema = [
 ---
 
 <Base title={title} description={description} schema={schema}>
-  <Masthead board sections={[['map', 'Map'], ['lines', 'Every line'], ['updates', 'Updates'], ['meet', 'Where lines meet']]} />
+  <Masthead board sections={[['map', 'Map'], ['lines', 'Every line'], ['updates', 'Updates'], ['meet', 'Where lines meet'], ['/water-metro/', 'Water Metro']]} />
   <PressBanner />
   <main id="main" class="hubmain" style={bundleStyle}>
     <div class="bundle" aria-hidden="true">
@@ -246,7 +251,7 @@ const schema = [
             <span class="dock__hint-keys">Arrow keys for the next line</span>
             <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
           </p>
-          <p class="dock__count" aria-live="polite"><b data-slip-at>1</b> of {slips.length + 1}</p>
+          <p class="dock__count" aria-live="polite"><b data-slip-at>1</b> of {slips.length + 2}</p>
         </div>
         <ol class="rail" role="list" aria-label="The lines, one slip each" tabindex="0" data-rail>
           <li class="slip slip--all is-on" data-card="">
@@ -282,6 +287,23 @@ const schema = [
               </li>
             );
           })}
+          <li class="slip" data-card="water" style="--c:var(--water);--on-c:var(--on-water)">
+            <div class="slip__head">
+              <span class="lmark" aria-hidden="true">WM</span>
+              <h3 class="slip__name">Water Metro</h3>
+              <span class="slip__stage"><span class="stroke stroke--proposed" aria-hidden="true"></span>{stageShort('proposed')}</span>
+            </div>
+            <p class="slip__route">{water.routes} boat routes across the creeks and the harbour</p>
+            <dl class="slip__facts">
+              <div><dt>Phase 1</dt><dd>{water.target}</dd></div>
+              <div><dt>Routes</dt><dd>{water.routes}</dd></div>
+              <div><dt>Terminals</dt><dd>{water.terminals}</dd></div>
+            </dl>
+            <a class="slip__open" href="/water-metro/">
+              Open the Water Metro page
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
+            </a>
+          </li>
         </ol>
         </div>
       </div>

@@ -16,7 +16,8 @@ const { line, home = true, sections, board = false } = Astro.props;
 const SITE_TAG = 'Every metro line in the Mumbai region. The unofficial tracker.';
 const lastReviewed = line?.lastReviewed ?? siteReviewed;
 const base = line ? lineBase(line.id) : '/';
-const to = (id: string) => (home ? `#${id}` : `${base}#${id}`);
+// A section id that starts with "/" is a page of its own (the hub's Water Metro), not a section of this page.
+const to = (id: string) => (id.startsWith('/') ? id : home ? `#${id}` : `${base}#${id}`);
 
 // Edition = the day this page was built (India time). Facts checked = the latest data review.
 const edition = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
