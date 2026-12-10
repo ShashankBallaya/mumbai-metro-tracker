@@ -47,6 +47,17 @@
       "last_verified": "2026-10-28"
     },
     {
+      "id": "mmrda-budget-2027-28",
+      "title": "MMRDA budget for 2027-28 includes Line 12A",
+      "summary": "MMRDA's 2027-28 budget provides funds for Line 12A and its proposed extensions. The report gives no figure for the line. Metro work as a whole gets Rs 13,771.61 crore.",
+      "date": "2026-12-09",
+      "date_precision": "day",
+      "kind": "approval",
+      "status": "reported",
+      "source_url": "https://www.freepressjournal.in/mumbai/mmrda-approves-42336-cr-budget-for-2027-28-metro-roads-tunnels-and-growth-centres-get-major-push",
+      "last_verified": "2026-12-10"
+    },
+    {
       "id": "deadline",
       "date": "2030-04",
       "date_precision": "month",
