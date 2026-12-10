@@ -30,6 +30,7 @@ const title = `Mumbai Metro ${l.label} route map: ${n} stations, ${first} to ${l
 const description = `${l.label} route map as of ${AS_OF}: ${l.route}, ${n} stations in order, with the lines you can change to. ${status}. Download it free as a phone wallpaper, an Instagram post or an A4 PDF.`;
 const alt = `Mumbai Metro ${l.label} route map as of ${AS_OF}: ${n} stations from ${first} to ${last}, every station named, with the rest of the network in grey.`;
 const changeIds = [...new Set(l.stations.flatMap((s) => s.changes))];
+const unplaced = l.stations.filter((s) => !s.placed);
 const hasMap = new Set(lineMaps.map((x) => x.id));
 const source =
   l.stationSource === 'tracker'
@@ -121,6 +122,7 @@ const schema = [
         }
       </ol>
       {changeIds.length > 0 && <p class="inner__note">Change points are stations of other lines within 400 m. Some need a walk or a footbridge.</p>}
+      {unplaced.length > 0 && <p class="inner__note">Not on the map yet, because no source gives their position: {unplaced.map((s) => s.name).join(', ')}.</p>}
       <p class="inner__note">{source} Something wrong? <a href="/correct/">Tell us</a>.</p>
     </section>
 

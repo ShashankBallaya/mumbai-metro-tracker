@@ -65,6 +65,8 @@ export interface MapStation {
   lng: number;
   /** Other lines with a station within 400 m: where you can change. */
   changes: string[];
+  /** False where no source gives the station's position yet: listed and counted, not drawn. */
+  placed: boolean;
 }
 export interface MapLine {
   id: string;
@@ -76,7 +78,10 @@ export interface MapLine {
   stage: Stage;
   open: 'all' | 'part' | 'none';
   pieces: { stage: Stage; coords: number[][] }[];
+  /** Every station, in order. */
   stations: MapStation[];
+  /** The stations with a position, in order: the ones the map draws. */
+  onMap: MapStation[];
   /** The line's tracker on this site, if it has one. */
   href: string | null;
   /** Where the station list comes from, for the page's source line. */
@@ -91,14 +96,12 @@ const routeOf = (l: NetworkLine) => info(l)?.route_short ?? (l.system ? l.name.s
 const labelOf = (l: NetworkLine) => info(l)?.label ?? (l.system ? l.name.split(', ')[0] : `Line ${l.number}`);
 const clean = (n: string) => n.replace(/\s*\(.*\)$/, '').replace(/ Metro$/, '').trim();
 
-type Raw = { name: string; lat: number; lng: number };
+type Raw = { name: string; lat: number | null; lng: number | null };
 function stationsOf(l: NetworkLine): { list: Raw[]; source: MapLine['stationSource'] } {
   if (l.trackedId) {
     const line = getLine(l.trackedId as LineId);
-    const list = [...line.stations]
-      .filter((s) => s.location.lat !== null && s.location.lng !== null)
-      .sort((a, b) => a.order - b.order)
-      .map((s) => ({ name: s.name, lat: s.location.lat as number, lng: s.location.lng as number }));
+    // Every station, with or without a position: the list and the count must match the line's own page.
+    const list = [...line.stations].sort((a, b) => a.order - b.order).map((s) => ({ name: s.name, lat: s.location.lat, lng: s.location.lng }));
     return { list, source: 'tracker' };
   }
   const open = (openStations.lines as Record<string, { stations: Raw[] }>)[l.id];
@@ -108,7 +111,8 @@ function stationsOf(l: NetworkLine): { list: Raw[]; source: MapLine['stationSour
   return { list: [], source: null };
 }
 
-const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 105);
+const hasPos = (s: Raw): s is { name: string; lat: number; lng: number } => s.lat !== null && s.lng !== null;
+const km = (a: Raw, b: Raw) => (hasPos(a) && hasPos(b) ? Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 105) : Infinity);
 
 const built = network.map((l) => {
   const pieces: MapLine['pieces'] = [];
@@ -137,19 +141,20 @@ const built = network.map((l) => {
     stationSource: st.source,
   };
 });
-export const mapLines: MapLine[] = built.map((l) => ({
-  ...l,
-  stations: l.raw.map((s) => ({
+export const mapLines: MapLine[] = built.map((l) => {
+  const stations = l.raw.map((s) => ({
     name: clean(s.name),
-    lat: s.lat,
-    lng: s.lng,
+    lat: s.lat ?? 0,
+    lng: s.lng ?? 0,
+    placed: hasPos(s),
     changes: built.filter((o) => o.id !== l.id && o.raw.some((t) => km(s, t) < 0.4)).map((o) => o.id),
-  })),
-}));
+  }));
+  return { ...l, stations, onMap: stations.filter((s) => s.placed) };
+});
 const byId = new Map(mapLines.map((l) => [l.id, l]));
 const drawn = mapLines.filter((l) => l.pieces.length);
 /** Lines with a drawn route and at least two named stations get a map of their own. */
-export const lineMaps = drawn.filter((l) => l.stations.length >= 2);
+export const lineMaps = drawn.filter((l) => l.onMap.length >= 2);
 export const undrawn = mapLines.filter((l) => !l.pieces.length);
 export const lineById = (id: string) => byId.get(id);
 
@@ -243,7 +248,7 @@ function placeLabel(out: string[], taken: Rect[], box: Box, x: number, y: number
 function rings(ls: MapLine[], xy: XY, minGap: number) {
   const out: { x: number; y: number }[] = [];
   for (const l of ls)
-    for (const s of l.stations) {
+    for (const s of l.onMap) {
       if (!s.changes.length) continue;
       const [x, y] = xy([s.lng, s.lat]);
       if (out.some((r) => Math.hypot(r.x - x, r.y - y) < minGap)) continue;
@@ -285,7 +290,7 @@ function networkMap(box: Box, sw: number) {
   const size = Math.round(sw * 1.9);
   const done: { t: string; x: number; y: number }[] = [];
   for (const l of drawn) {
-    for (const s of [l.stations[0], l.stations.at(-1)].filter(Boolean) as MapStation[]) {
+    for (const s of [l.onMap[0], l.onMap.at(-1)].filter(Boolean) as MapStation[]) {
       const [x, y] = xy([s.lng, s.lat]);
       if (done.some((d) => d.t === s.name && Math.hypot(d.x - x, d.y - y) < 90)) continue;
       if (placeLabel(out, taken, { x: box.x - 30, y: box.y - 10, w: box.w + 60, h: box.h + 20 }, x, y, s.name, size, sw * 1.6)) done.push({ t: s.name, x, y });
@@ -296,7 +301,7 @@ function networkMap(box: Box, sw: number) {
 
 /** One line, zoomed to its extent; the rest of the network faint behind; every station named. */
 function lineMap(l: MapLine, box: Box, sw: number, id: string) {
-  const pts = [...l.pieces.flatMap((p) => p.coords), ...l.stations.map((s) => [s.lng, s.lat])];
+  const pts = [...l.pieces.flatMap((p) => p.coords), ...l.onMap.map((s) => [s.lng, s.lat])];
   const xy = projector(box, pts, mercRaw, 0.06);
   const out: string[] = [`<defs><clipPath id="${id}"><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}"/></clipPath></defs><g clip-path="url(#${id})">`];
   // The rest of the network, faint, for context.
@@ -311,20 +316,20 @@ function lineMap(l: MapLine, box: Box, sw: number, id: string) {
   out.push('</g>');
   const taken: Rect[] = [];
   const dot = sw * 0.62;
-  const pos = l.stations.map((s) => xy([s.lng, s.lat]));
+  const pos = l.onMap.map((s) => xy([s.lng, s.lat]));
   pos.forEach(([x, y], i) => {
-    const s = l.stations[i];
+    const s = l.onMap[i];
     const rr = s.changes.length ? dot * 1.45 : dot;
     out.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}" fill="${C.paper}" stroke="${C.ink}" stroke-width="${f1(s.changes.length ? sw * 0.42 : sw * 0.34)}"/>`);
     taken.push({ x: x - rr - 1, y: y - rr - 1, w: rr * 2 + 2, h: rr * 2 + 2 });
   });
   // Names: the two ends first (bold), then the rest in order; a smaller size if a name does not fit.
   const size = Math.round(sw * 2.25);
-  const order = [0, l.stations.length - 1, ...l.stations.map((_, i) => i).slice(1, -1)];
+  const order = [0, l.onMap.length - 1, ...l.onMap.map((_, i) => i).slice(1, -1)];
   for (const i of order) {
     const [x, y] = pos[i];
-    const end = i === 0 || i === l.stations.length - 1;
-    const t = l.stations[i].name;
+    const end = i === 0 || i === l.onMap.length - 1;
+    const t = l.onMap[i].name;
     if (!placeLabel(out, taken, box, x, y, t, size, sw * 1.5, end ? 700 : 500)) placeLabel(out, taken, box, x, y, t, Math.round(size * 0.8), sw * 1.3, end ? 700 : 500);
   }
   return out.join('');
@@ -471,7 +476,8 @@ export function lineArt(l: MapLine, frame: Frame) {
       cx -= fs * 1.38;
     }
   });
-  foot(out, w, h, L, NOTE);
+  const unplaced = l.stations.filter((st) => !st.placed).length;
+  foot(out, w, h, L, unplaced ? `${unplaced} stations not on the map yet: no published position. Map data © OpenStreetMap contributors` : NOTE);
   out.push('</svg>');
   return out.join('');
 }
