@@ -1,0 +1,55 @@
+---
+/**
+ * A route map on its page: the picture (the Instagram-size PNG, which image search indexes), then the
+ * three downloads. On a wide screen the downloads sit beside the picture; anything in the slot (the
+ * terms of use) follows them. Files come from scripts/route-maps.mjs (src/lib/route-map.ts).
+ */
+import { AS_OF, files, FRAMES } from '../lib/route-map';
+
+interface Props {
+  view: string;
+  alt: string;
+  caption: string;
+}
+const { view, alt, caption } = Astro.props;
+const f = files(view);
+const name = (p: string) => p.split('/').pop();
+const items = [
+  { href: f.post, what: 'Instagram size', spec: 'PNG, 1080 × 1350' },
+  { href: f.wall, what: 'Phone wallpaper', spec: 'PNG, 1080 × 1920, with space at the top for the clock' },
+  { href: f.pdf, what: 'A4 to print', spec: 'PDF, one page' },
+];
+---
+
+<div class="mapdl-wrap">
+  <figure class="mapdl">
+    <a class="mapdl__pic" href={f.post} aria-label={`Open the full-size map: ${alt}`}>
+      <img src={f.post} width={FRAMES.post.w} height={FRAMES.post.h} alt={alt} fetchpriority="high" decoding="async" />
+    </a>
+    <figcaption>{caption} As of {AS_OF}.</figcaption>
+  </figure>
+
+  <div class="mapdl__side">
+    <section class="mapdl__get" aria-labelledby={`get-${view}`}>
+      <h2 id={`get-${view}`}>Download</h2>
+      <ul>
+        {
+          items.map((i) => (
+            <li>
+              <a href={i.href} download={name(i.href)}>
+                <span class="mapdl__what">
+                  {i.what}
+                  <svg class="mapdl__arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+                  </svg>
+                </span>
+                <span class="mapdl__spec">{i.spec}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <slot />
+  </div>
+</div>

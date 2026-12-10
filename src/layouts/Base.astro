@@ -18,15 +18,17 @@ interface Props {
   noindex?: boolean;
   /** A page off the lines with its own accent (tokens.css [data-accent]), such as 'water' for /water-metro/. */
   accent?: string;
+  /** A page's own share card, in place of the line's or the hub's (the route maps share their map). */
+  card?: { src: string; width: number; height: number; alt: string };
 }
 
-const { title, description, schema = [], line, front = false, noindex = false, accent } = Astro.props;
+const { title, description, schema = [], line, front = false, noindex = false, accent, card: ownCard } = Astro.props;
 const lastReviewed = line?.lastReviewed ?? siteReviewed;
 const pre = line ? schematic(line, { width: 1000, top: 30, drop: 70, pad: 10, bottom: 30 }) : undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // The share card: the line's own (scripts/og.mjs), or the hub's off a line page.
-const card = line ? `/og-${line.id}.png` : '/og.png';
-const cardAlt = line
+const card = ownCard?.src ?? (line ? `/og-${line.id}.png` : '/og.png');
+const cardAlt = ownCard ? ownCard.alt : line
   ? `${SITE_NAME}: ${line.info.about.name}, ${line.info.route_short}. ${line.project.length_km.value} km, ${line.project.stations_count.value} stations.`
   : `${SITE_NAME}: every Mumbai Metro line it follows, each fact with its source.`;
 const siteUrl = Astro.site!.toString();
@@ -100,8 +102,8 @@ const graph = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(card, Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ownCard?.width ?? 1200)} />
+    <meta property="og:image:height" content={String(ownCard?.height ?? 630)} />
     <meta property="og:image:alt" content={cardAlt} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content={SITE_NAME} />

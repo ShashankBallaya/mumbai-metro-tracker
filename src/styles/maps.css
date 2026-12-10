@@ -1,0 +1,272 @@
+/* The route map pages (/maps/ and /maps/<line>/): the map, its downloads, the line index and the station list. */
+.maps {
+  --mapw: min(34rem, 100%);
+}
+/* The picture and its downloads: stacked on a phone, side by side on a wide screen. */
+.mapdl-wrap {
+  margin: var(--s-6) 0 var(--s-3);
+}
+@media (min-width: 60rem) {
+  .mapdl-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(16rem, 26rem);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .mapdl-wrap .mapdl__get {
+    margin-top: 0;
+  }
+}
+.mapdl {
+  margin: 0;
+  max-width: var(--mapw);
+}
+.mapdl__terms {
+  margin-top: var(--s-4);
+  font-size: var(--step-0);
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+.maps__lede {
+  margin-bottom: var(--s-5);
+}
+.mapdl__pic {
+  display: block;
+  border: var(--rule-w) solid var(--rule);
+  transition: border-color 160ms ease-out;
+}
+.mapdl__pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mapdl__pic:hover {
+    border-color: var(--ink);
+  }
+}
+.mapdl figcaption {
+  margin-top: var(--s-2);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.mapdl__get {
+  max-width: var(--mapw);
+  margin-top: var(--s-5);
+}
+.mapdl__get h2,
+.maps h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: var(--step-2);
+  margin: 0 0 var(--s-3);
+}
+.mapdl__get ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+.mapdl__get li {
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+.mapdl__get a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  min-height: 3rem;
+  padding: var(--s-3) 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+/* Press feedback: the label gives a little under the finger. */
+.mapdl__get a:active .mapdl__what {
+  transform: scale(0.97);
+}
+.mapdl__what {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: var(--step-1);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--signal-graphic);
+  display: inline-block;
+  transform-origin: left center;
+  transition:
+    text-decoration-color 160ms ease-out,
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mapdl__arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.4em;
+  vertical-align: -0.02em;
+  color: var(--signal-graphic);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mapdl__get a:hover .mapdl__what {
+    text-decoration-color: var(--ink);
+  }
+}
+.mapdl__spec {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.maps__use {
+  max-width: 65ch;
+  font-size: var(--step-0);
+  color: var(--ink-2);
+}
+
+/* The index of line maps, by stage. */
+.maps__group + .maps__group {
+  margin-top: var(--s-5);
+}
+.maps__group h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  font-size: var(--step-1);
+  margin: 0 0 var(--s-2);
+}
+.maps__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  border-top: var(--rule-w) solid var(--ink);
+}
+.maps__lines li {
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+.maps__lines a,
+.maps__lines .maps__nomap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 3.25rem;
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.maps__lines .maps__nomap {
+  color: var(--ink-3);
+}
+.maps__name {
+  font-weight: 700;
+}
+.maps__route {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .maps__lines a:hover .maps__name {
+    text-decoration: underline;
+    text-decoration-color: var(--signal-graphic);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* A line's stations, in order, with the lines you can change to. */
+.maps__stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+  columns: 16rem auto;
+  column-gap: var(--s-6);
+  border-top: var(--rule-w) solid var(--ink);
+  padding-top: var(--s-2);
+}
+.maps__stations li {
+  counter-increment: st;
+  break-inside: avoid;
+  /* A fixed number column: a long name wraps under itself, never under its number. */
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  column-gap: var(--s-2);
+  align-items: baseline;
+  padding: 0.3rem 0;
+}
+.maps__stations li::before {
+  content: counter(st);
+  text-align: right;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.maps__stations .is-end {
+  font-weight: 700;
+}
+.maps__change {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-left: var(--s-2);
+  vertical-align: 0.1em;
+}
+.maps__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  border-top: var(--rule-heavy) solid var(--ink);
+  padding-top: var(--s-3);
+}
+.maps__pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* A line's mark: a disc in the line's colour, or an outline where no source gives a colour. */
+.mmark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--mk);
+  color: var(--on-mk);
+  box-shadow: inset 0 0 0 2px var(--mk-ring, transparent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.mmark--s {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--step--1);
+}
+a.mmark {
+  text-decoration: none;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+a.mmark:active,
+.maps__lines a:active .mmark {
+  transform: scale(0.94);
+}
+.maps__lines .mmark {
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}

@@ -1,0 +1,25 @@
+---
+/* Route map art: one frame alone at its real size, /maps/art/network--post/ or /maps/art/line-4--wall/.
+   scripts/route-maps.mjs captures each into public/maps/ (PNG, and a PDF for the A4 frames).
+   Not linked from the site, marked noindex and left out of the sitemap, like the Open Graph cards. */
+import '../../../styles/tokens.css';
+import { networkArt, lineArt, lineMaps, lineById, FRAMES, type Frame } from '../../../lib/route-map';
+
+export function getStaticPaths() {
+  const views = ['network', ...lineMaps.map((l) => l.id)];
+  return views.flatMap((v) => (Object.keys(FRAMES) as Frame[]).map((f) => ({ params: { id: `${v}--${f}` } })));
+}
+const [view, frame] = Astro.params.id!.split('--') as [string, Frame];
+const svg = view === 'network' ? networkArt(frame) : lineArt(lineById(view)!, frame);
+const { w, h } = FRAMES[frame];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Route map art</title>
+    <style is:inline set:html={`html,body{margin:0;background:#efe9de}body{width:${w}px;height:${h}px;overflow:hidden}svg{display:block}@page{size:A4;margin:0}`} />
+  </head>
+  <body set:html={svg} />
+</html>

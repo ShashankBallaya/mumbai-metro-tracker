@@ -1,0 +1,134 @@
+---
+/**
+ * /maps/<line>/: one line's route map to download (Instagram size, phone wallpaper, A4 PDF), with its
+ * stations in order and the lines you can change to. One page per line in lineMaps (src/lib/route-map.ts).
+ */
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Colophon from '../../components/Colophon.astro';
+import MapDownload from '../../components/MapDownload.astro';
+import { SITE_NAME } from '../../lib/data';
+import { AS_OF, AS_OF_ISO, files, FRAMES, lineMaps, lineById, lineTitle, markVars, statusOf, type MapLine } from '../../lib/route-map';
+import '../../styles/inner.css';
+import '../../styles/maps.css';
+
+export function getStaticPaths() {
+  return lineMaps.map((l) => ({ params: { line: l.id } }));
+}
+const l = lineById(Astro.params.line!) as MapLine;
+const i = lineMaps.findIndex((x) => x.id === l.id);
+const prev = lineMaps[i - 1];
+const next = lineMaps[i + 1];
+const site = Astro.site!.toString();
+const url = new URL(Astro.url.pathname, site).toString();
+const f = files(l.id);
+const n = l.stations.length;
+const status = statusOf(l);
+const first = l.stations[0].name;
+const last = l.stations[n - 1].name;
+const title = `Mumbai Metro ${l.label} route map: ${n} stations, ${first} to ${last}`;
+const description = `${l.label} route map as of ${AS_OF}: ${l.route}, ${n} stations in order, with the lines you can change to. ${status}. Download it free as a phone wallpaper, an Instagram post or an A4 PDF.`;
+const alt = `Mumbai Metro ${l.label} route map as of ${AS_OF}: ${n} stations from ${first} to ${last}, every station named, with the rest of the network in grey.`;
+const changeIds = [...new Set(l.stations.flatMap((s) => s.changes))];
+const hasMap = new Set(lineMaps.map((x) => x.id));
+const source =
+  l.stationSource === 'tracker'
+    ? `Stations and positions come from this site's ${l.label} tracker, where every fact names its source.`
+    : l.stationSource === 'osm'
+      ? 'Stations and positions come from OpenStreetMap (© OpenStreetMap contributors).'
+      : 'Stations and positions come from the agency documents and news reports listed on the hub map; positions are indicative.';
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Route maps', item: new URL('/maps/', site).toString() },
+      { '@type': 'ListItem', position: 3, name: `${l.label} route map`, item: url },
+    ],
+  },
+  {
+    '@type': 'ImageObject',
+    name: lineTitle(l),
+    contentUrl: new URL(f.post, site).toString(),
+    thumbnailUrl: new URL(f.post, site).toString(),
+    caption: alt,
+    width: FRAMES.post.w,
+    height: FRAMES.post.h,
+    encodingFormat: 'image/png',
+    dateModified: AS_OF_ISO,
+    creator: { '@id': `${site}#maintainer` },
+    creditText: SITE_NAME,
+    copyrightNotice: `${SITE_NAME}. Map data © OpenStreetMap contributors.`,
+    license: new URL('/maps/#use', site).toString(),
+    acquireLicensePage: new URL('/maps/#use', site).toString(),
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema} card={{ src: f.post, width: FRAMES.post.w, height: FRAMES.post.h, alt }}>
+  <Masthead home={false} />
+  <main id="main" class="page inner maps">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li><a href="/maps/">Route maps</a></li>
+        <li aria-current="page">{l.label}</li>
+      </ol>
+    </nav>
+
+    <header class="inner__head">
+      <h1 class="inner__title">{l.label} route map</h1>
+      <p class="inner__standfirst">
+        {l.label} has {n} stations, from {first} to {last}. {status} as of {AS_OF}.
+        {l.href && <> For the work on the ground, dates and sources, see the <a href={l.href}>{l.label} tracker</a>.</>}
+      </p>
+    </header>
+
+    <MapDownload view={l.id} alt={alt} caption={`${l.label} in its colour, the rest of the network in grey. Larger rings mark where you can change lines.`}>
+      <p class="mapdl__terms">Free to use and share. When you post it, name {SITE_NAME}. <a href="/maps/#use">Terms</a></p>
+    </MapDownload>
+
+    <section class="inner__block" aria-labelledby="stations">
+      <h2 id="stations">{n} stations, in order</h2>
+      <ol class="maps__stations">
+        {
+          l.stations.map((s, k) => (
+            <li>
+              <span>
+              <span class:list={[{ 'is-end': k === 0 || k === n - 1 }]}>{s.name}</span>
+              {s.changes.length > 0 && (
+                <span class="maps__change">
+                  {s.changes.map((id) => {
+                    const o = lineById(id)!;
+                    return hasMap.has(id) ? (
+                      <a class="mmark mmark--s" style={markVars(o)} href={`/maps/${id}/`} title={`Change for ${o.label}`}>
+                        {o.mark}
+                        <span class="visually-hidden">: change for {o.label}</span>
+                      </a>
+                    ) : (
+                      <span class="mmark mmark--s" style={markVars(o)} title={`Change for ${o.label}`}>
+                        {o.mark}
+                        <span class="visually-hidden">: change for {o.label}</span>
+                      </span>
+                    );
+                  })}
+                </span>
+              )}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      {changeIds.length > 0 && <p class="inner__note">Change points are stations of other lines within 400 m. Some need a walk or a footbridge.</p>}
+      <p class="inner__note">{source} Something wrong? <a href="/correct/">Tell us</a>.</p>
+    </section>
+
+    <nav class="inner__block maps__pager" aria-label="Other line maps">
+      {prev ? <a href={`/maps/${prev.id}/`}><span aria-hidden="true">←</span> {prev.label} map</a> : <span />}
+      <a href="/maps/">All route maps</a>
+      {next ? <a href={`/maps/${next.id}/`}>{next.label} map <span aria-hidden="true">→</span></a> : <span />}
+    </nav>
+  </main>
+  <Colophon />
+</Base>

@@ -1,0 +1,122 @@
+---
+/**
+ * /maps/: the Mumbai Metro network route map to download (Instagram size, phone wallpaper, A4 PDF),
+ * and an index of the map for each line. Drawing: src/lib/route-map.ts; files: scripts/route-maps.mjs.
+ */
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Colophon from '../../components/Colophon.astro';
+import MapDownload from '../../components/MapDownload.astro';
+import { SITE_NAME } from '../../lib/data';
+import { AS_OF, AS_OF_ISO, files, FRAMES, lineMaps, networkTitle, stageGroups, markVars, undrawn } from '../../lib/route-map';
+import '../../styles/inner.css';
+import '../../styles/maps.css';
+
+const site = Astro.site!.toString();
+const url = new URL(Astro.url.pathname, site).toString();
+const f = files('network');
+const hasMap = new Set(lineMaps.map((l) => l.id));
+const total = stageGroups.reduce((t, g) => t + g.lines.length, 0);
+const title = `Mumbai Metro route map ${AS_OF.split(' ')[1]}: every line, free to download`;
+const description = `The Mumbai Metro route map as of ${AS_OF}: all ${total} lines, open, being built and planned, on one map. Download it free as a phone wallpaper, an Instagram post or an A4 PDF, with a map for each line.`;
+const alt = `Mumbai Metro route map as of ${AS_OF}, showing every line in its colour: open lines solid, lines being built dashed, planned lines dotted, with the places to change lines.`;
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Route maps', item: url },
+    ],
+  },
+  {
+    '@type': 'ImageObject',
+    name: networkTitle,
+    contentUrl: new URL(f.post, site).toString(),
+    thumbnailUrl: new URL(f.post, site).toString(),
+    caption: alt,
+    width: FRAMES.post.w,
+    height: FRAMES.post.h,
+    encodingFormat: 'image/png',
+    dateModified: AS_OF_ISO,
+    creator: { '@id': `${site}#maintainer` },
+    creditText: SITE_NAME,
+    copyrightNotice: `${SITE_NAME}. Map data © OpenStreetMap contributors.`,
+    license: `${url}#use`,
+    acquireLicensePage: `${url}#use`,
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema} card={{ src: f.post, width: FRAMES.post.w, height: FRAMES.post.h, alt }}>
+  <Masthead home={false} />
+  <main id="main" class="page inner maps">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li aria-current="page">Route maps</li>
+      </ol>
+    </nav>
+
+    <header class="inner__head">
+      <h1 class="inner__title">Mumbai Metro route map</h1>
+      <p class="inner__standfirst">
+        Every metro line in the Mumbai region on one page, as of {AS_OF}: the lines you can ride today, the lines being built and the lines still on paper. Save it to your phone, print it, or share it.
+      </p>
+    </header>
+
+    <MapDownload view="network" alt={alt} caption="Solid lines are open, dashes are being built, dots are approved or proposed. Rings mark where you can change lines.">
+      <p class="mapdl__terms">Free to use and share. When you post it, name {SITE_NAME}. <a href="#use">Terms</a></p>
+    </MapDownload>
+
+    <section class="inner__block" aria-labelledby="by-line">
+      <h2 id="by-line">A map for each line</h2>
+      <p class="maps__lede">Each line on its own, with every station named and the lines you can change to.</p>
+      {
+        stageGroups.map((g) => (
+          <div class="maps__group">
+            <h3>{g.title}</h3>
+            <ul class="maps__lines">
+              {g.lines.map((l) =>
+                hasMap.has(l.id) ? (
+                  <li>
+                    <a href={`/maps/${l.id}/`}>
+                      <span class="mmark" style={markVars(l)} aria-hidden="true">{l.mark}</span>
+                      <span>
+                        <span class="maps__name">{l.label} route map</span>
+                        <span class="maps__route">{l.route}</span>
+                      </span>
+                    </a>
+                  </li>
+                ) : (
+                  <li>
+                    <span class="maps__nomap">
+                      <span class="mmark" style={markVars(l)} aria-hidden="true">{l.mark}</span>
+                      <span>
+                        <span class="maps__name">{l.label}</span>
+                        <span class="maps__route">No route published yet</span>
+                      </span>
+                    </span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="inner__block" id="use" aria-labelledby="use-h">
+      <h2 id="use-h">Free to use</h2>
+      <p class="maps__use">
+        Use these maps for free: on your phone, in a WhatsApp group, in a school project or in a news story. When you post one, name {SITE_NAME} or link to this page. Please do not sell them.
+      </p>
+      <p class="maps__use">
+        Routes come from MMRDA, MMRCL, MahaMetro and CIDCO where they publish them, and from news reports where they do not. Station positions on the open lines come from OpenStreetMap (© OpenStreetMap contributors). Routes of planned lines are indicative.
+        {undrawn.length > 0 && <> Not drawn yet, because no route is published: {undrawn.map((l) => l.label).join(', ')}.</>}{' '}
+        Something wrong? <a href="/correct/">Tell us</a>.
+      </p>
+    </section>
+  </main>
+  <Colophon />
+</Base>
