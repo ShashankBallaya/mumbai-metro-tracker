@@ -1,0 +1,117 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "note": "Line 14, indicative: straight lines between station places, from @haldilal's post. No agency has published a route. Built by scripts/build-line14.py.",
+  "last_verified": "2026-12-10"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "part": "main",
+    "name": "Kanjurmarg to Badlapur",
+    "status": "unverified",
+    "indicative": true,
+    "source_url": "https://x.com/haldilal/status/2057321486449250647",
+    "length_m": 45687
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      72.924384,
+      19.125356
+     ],
+     [
+      72.934999,
+      19.12459
+     ],
+     [
+      72.946,
+      19.137
+     ],
+     [
+      72.988,
+      19.119
+     ],
+     [
+      73.01131,
+      19.10325
+     ],
+     [
+      73.00702,
+      19.11631
+     ],
+     [
+      73.02357,
+      19.1093
+     ],
+     [
+      73.046798,
+      19.14292
+     ],
+     [
+      73.0516,
+      19.14755
+     ],
+     [
+      73.060244,
+      19.153678
+     ],
+     [
+      73.06397,
+      19.1567
+     ],
+     [
+      73.07489,
+      19.16345
+     ],
+     [
+      73.079303,
+      19.168639
+     ],
+     [
+      73.09258,
+      19.171427
+     ],
+     [
+      73.105856,
+      19.174214
+     ],
+     [
+      73.119133,
+      19.177002
+     ],
+     [
+      73.13241,
+      19.17979
+     ],
+     [
+      73.17848,
+      19.18945
+     ],
+     [
+      73.18469,
+      19.21006
+     ],
+     [
+      73.21551,
+      19.18545
+     ],
+     [
+      73.22728,
+      19.16853
+     ],
+     [
+      73.23654,
+      19.15841
+     ],
+     [
+      73.2458,
+      19.14829
+     ]
+    ]
+   }
+  }
+ ]
+}

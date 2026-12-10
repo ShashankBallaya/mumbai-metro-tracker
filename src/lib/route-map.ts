@@ -19,6 +19,7 @@ import { network, type NetworkLine, type Stage } from './network';
 import geometryRaw from '../data/network-geometry.geojson?raw';
 import openStations from '../data/open-stations.json';
 import plannedStations from '../data/planned-stations.json';
+import waterRaw from '../data/water-metro.geojson?raw';
 
 export type Frame = 'post' | 'wall' | 'a4';
 export const FRAMES: Record<Frame, { w: number; h: number; label: string }> = {
@@ -48,7 +49,8 @@ const HEX: Record<string, string> = {
 /** Line colours that take navy text (tokens.css on- values). */
 const NAVY_ON = new Set(['line-2b', 'line-orange', 'net-aqua', 'net-gold']);
 /** Morning paper. */
-const C = { paper: '#efe9de', paper3: '#d9d0c0', ink: '#111a28', ink2: '#4a453e', ink3: '#5f584f', rule: '#bdb3a2', navy: '#0c1422', faint: '#cfc5b3' };
+// water: the Water Metro's sea blue (tokens.css --water, morning paper); waterGlow: its night blue, as a soft band.
+const C = { water: '#0d4d78', waterGlow: '#9bd3f5', paper: '#efe9de', paper3: '#d9d0c0', ink: '#111a28', ink2: '#4a453e', ink3: '#5f584f', rule: '#bdb3a2', navy: '#0c1422', faint: '#cfc5b3' };
 
 const DISPLAY = `font-family:'Anek Latin Variable',system-ui,sans-serif;font-weight:800;font-stretch:75%;text-transform:uppercase`;
 const DISPLAY_MID = `font-family:'Anek Latin Variable',system-ui,sans-serif;font-weight:640;font-stretch:80%`;
@@ -67,6 +69,8 @@ export interface MapStation {
   changes: string[];
   /** False where no source gives the station's position yet: listed and counted, not drawn. */
   placed: boolean;
+  /** True where the map spaces the station evenly along the route between its placed neighbours. */
+  spaced: boolean;
 }
 export interface MapLine {
   id: string;
@@ -141,13 +145,68 @@ const built = network.map((l) => {
     stationSource: st.source,
   };
 });
+/** The route as one polyline in metres, with the distance along it at each vertex. */
+function routeLine(pieces: MapLine['pieces']) {
+  const kx = 111_319.49 * Math.cos((19.1 * Math.PI) / 180);
+  const ky = 111_132.954;
+  const pts = pieces.flatMap((p) => p.coords).map(([x, y]) => [x * kx, y * ky]);
+  const at = [0];
+  for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const along = (lng: number, lat: number) => {
+    const q = [lng * kx, lat * ky];
+    let best = Infinity;
+    let d = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1];
+      const vx = pts[i][0] - ax;
+      const vy = pts[i][1] - ay;
+      const L2 = vx * vx + vy * vy || 1;
+      const t = Math.max(0, Math.min(1, ((q[0] - ax) * vx + (q[1] - ay) * vy) / L2));
+      const e = Math.hypot(ax + vx * t - q[0], ay + vy * t - q[1]);
+      if (e < best) [best, d] = [e, at[i - 1] + t * Math.sqrt(L2)];
+    }
+    return d;
+  };
+  const point = (d: number) => {
+    let i = 1;
+    while (i < pts.length - 1 && at[i] < d) i++;
+    const t = (d - at[i - 1]) / (at[i] - at[i - 1] || 1);
+    return { lng: (pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t) / kx, lat: (pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t) / ky };
+  };
+  return { along, point };
+}
+
+/** Stations with no position, between two that have one, are spaced evenly along the route between them. */
+function spaceOut(raw: Raw[], pieces: MapLine['pieces']): (Raw & { spaced: boolean })[] {
+  const out = raw.map((s) => ({ ...s, spaced: false }));
+  if (!pieces.length) return out;
+  const r = routeLine(pieces);
+  for (let i = 0; i < out.length; i++) {
+    if (hasPos(out[i])) continue;
+    const a = i - 1;
+    let b = i;
+    while (b < out.length && !hasPos(out[b])) b++;
+    if (a < 0 || b >= out.length) { i = b; continue; }
+    const da = r.along(out[a].lng as number, out[a].lat as number);
+    const db = r.along(out[b].lng as number, out[b].lat as number);
+    for (let k = a + 1; k < b; k++) {
+      const p = r.point(da + ((db - da) * (k - a)) / (b - a));
+      out[k] = { ...out[k], lat: p.lat, lng: p.lng, spaced: true };
+    }
+    i = b;
+  }
+  return out;
+}
+
 export const mapLines: MapLine[] = built.map((l) => {
-  const stations = l.raw.map((s) => ({
+  const stations = spaceOut(l.raw, l.pieces).map((s) => ({
     name: clean(s.name),
     lat: s.lat ?? 0,
     lng: s.lng ?? 0,
     placed: hasPos(s),
-    changes: built.filter((o) => o.id !== l.id && o.raw.some((t) => km(s, t) < 0.4)).map((o) => o.id),
+    spaced: s.spaced,
+    // Interchanges only from real positions: a spaced station is a guess.
+    changes: s.spaced ? [] : built.filter((o) => o.id !== l.id && o.raw.some((t) => km(s, t) < 0.4)).map((o) => o.id),
   }));
   return { ...l, stations, onMap: stations.filter((s) => s.placed) };
 });
@@ -258,9 +317,26 @@ function rings(ls: MapLine[], xy: XY, minGap: number) {
 }
 
 /** The whole network, every line in its own colour, one mark per line, end-of-line names. */
+/** The Water Metro's proposed routes and terminals (KMRL's figure, traced; src/data/water-metro.geojson). */
+const water = (JSON.parse(waterRaw) as GeoJSON.FeatureCollection).features;
+
 function networkMap(box: Box, sw: number) {
   const xy = projector(box, drawn.flatMap((l) => l.pieces.flatMap((p) => p.coords)), fisheye);
-  const out: string[] = [];
+  const out: string[] = [`<defs><clipPath id="net-clip"><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}"/></clipPath></defs>`];
+  // The Water Metro first, under the metro: a pale band on the water with a fine sea-blue dotted line on it.
+  out.push('<g clip-path="url(#net-clip)">');
+  for (const f of water) {
+    if (f.geometry.type !== 'LineString') continue;
+    const d = pathD(f.geometry.coordinates as number[][], xy);
+    out.push(`<path d="${d}" fill="none" stroke="${C.waterGlow}" stroke-opacity="0.55" stroke-width="${f1(sw * 1.5)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    out.push(`<path d="${d}" fill="none" stroke="${C.water}" stroke-width="${f1(sw * 0.42)}" stroke-dasharray="${f1(sw * 0.9)} ${f1(sw * 0.7)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+  }
+  for (const f of water) {
+    if (f.geometry.type !== 'Point') continue;
+    const [x, y] = xy(f.geometry.coordinates as number[]);
+    out.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(sw * 0.5)}" fill="${C.water}"/>`);
+  }
+  out.push('</g>');
   const pieces = drawn.flatMap((l) => l.pieces.map((p) => ({ l, p }))).sort((a, b) => ORDER.indexOf(a.p.stage) - ORDER.indexOf(b.p.stage));
   // A paper casing under built and open lines, so crossings read as one line over another.
   for (const { p } of pieces) if (p.stage === 'operational' || p.stage === 'under_construction') out.push(`<path d="${pathD(p.coords, xy)}" fill="none" stroke="${C.paper}" stroke-width="${f1(sw + 4)}" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -335,7 +411,7 @@ function lineMap(l: MapLine, box: Box, sw: number, id: string) {
   return out.join('');
 }
 
-function legend(x: number, y: number, sw: number, size: number) {
+function legend(x: number, y: number, sw: number, size: number, withWater = false) {
   const items: [Stage, string][] = [
     ['operational', 'Open'],
     ['under_construction', 'Being built'],
@@ -347,7 +423,13 @@ function legend(x: number, y: number, sw: number, size: number) {
     cx += sw * 5 + 12 + textW(t, size, 0.47) + 28;
     return g;
   });
-  return parts.join('') + `<circle cx="${f1(cx + sw)}" cy="${f1(y)}" r="${f1(sw * 0.95)}" fill="none" stroke="${C.ink}" stroke-width="${f1(Math.max(2, sw * 0.38))}"/><text x="${f1(cx + sw * 2 + 12)}" y="${f1(y + size * 0.34)}" style="${BODY};font-size:${size}px;fill:${C.ink2}">Change here</text>`;
+  let tail = `<circle cx="${f1(cx + sw)}" cy="${f1(y)}" r="${f1(sw * 0.95)}" fill="none" stroke="${C.ink}" stroke-width="${f1(Math.max(2, sw * 0.38))}"/><text x="${f1(cx + sw * 2 + 12)}" y="${f1(y + size * 0.34)}" style="${BODY};font-size:${size}px;fill:${C.ink2}">Change here</text>`;
+  if (withWater) {
+    cx += sw * 2 + 12 + textW('Change here', size, 0.47) + 28;
+    const d = `M${f1(cx)} ${f1(y)} h${f1(sw * 5)}`;
+    tail += `<path d="${d}" fill="none" stroke="${C.waterGlow}" stroke-opacity="0.55" stroke-width="${f1(sw * 1.5)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.water}" stroke-width="${f1(sw * 0.42)}" stroke-dasharray="${f1(sw * 0.9)} ${f1(sw * 0.7)}" stroke-linecap="round"/><text x="${f1(cx + sw * 5 + 12)}" y="${f1(y + size * 0.34)}" style="${BODY};font-size:${size}px;fill:${C.ink2}">Water Metro</text>`;
+  }
+  return parts.join('') + tail;
 }
 
 const svgOpen = (w: number, h: number, title: string) =>
@@ -404,7 +486,7 @@ export function networkArt(frame: Frame) {
   const mapBottom = h - 76 * s - 30 * s - regH - 66 * s;
   out.push(networkMap({ x: pad, y: mapTop, w: w - pad * 2, h: mapBottom - mapTop }, 7 * s));
   let y = mapBottom + 34 * s;
-  out.push(legend(pad, y, 6 * s, Math.round(20 * s)));
+  out.push(legend(pad, y, 6 * s, Math.round(20 * s), true));
   y += 30 * s;
   out.push(`<rect x="${pad}" y="${f1(y)}" width="${w - pad * 2}" height="1" fill="${C.rule}"/>`);
   y += 20 * s;
@@ -477,7 +559,19 @@ export function lineArt(l: MapLine, frame: Frame) {
     }
   });
   const unplaced = l.stations.filter((st) => !st.placed).length;
-  foot(out, w, h, L, unplaced ? `${unplaced} stations not on the map yet: no published position. Map data © OpenStreetMap contributors` : NOTE);
+  const spaced = l.stations.filter((st) => st.spaced).length;
+  // A station list from a person's post carries their name on the image, which travels without the page.
+  const by = (plannedStations.lines as Record<string, { sources?: { list_by?: string } }>)[l.id]?.sources?.list_by;
+  foot(
+    out, w, h, L,
+    by
+      ? `Stations: ${by.replace(/ on X$/, '')} on X. Route indicative. Map data © OpenStreetMap contributors`
+      : unplaced
+      ? `${unplaced} stations not on the map yet: no published position. Map data © OpenStreetMap contributors`
+      : spaced
+        ? `${spaced} station positions estimated. Map data © OpenStreetMap contributors`
+        : NOTE,
+  );
   out.push('</svg>');
   return out.join('');
 }

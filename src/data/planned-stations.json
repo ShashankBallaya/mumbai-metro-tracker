@@ -512,6 +512,253 @@
           "position": "indicative: No map source for Terminal 2; put at the centre of the airport (OpenStreetMap way 455547086)"
         }
       ]
+    },
+    "line-10": {
+      "sources": {
+        "list": "Index Plan map of the proposed Line 10 corridor (sent by the owner, 10 Dec 2026)",
+        "list_status": "unverified",
+        "facts": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening",
+        "facts_status": "reported",
+        "positions_status": "unverified"
+      },
+      "last_verified": "2026-12-10",
+      "stations": [
+        {
+          "name": "Gaimukh",
+          "lat": 19.284363,
+          "lng": 72.946949,
+          "part": "main",
+          "stage": "planned",
+          "position": "indicative: Line 4's Gaimukh station point (MMRDA)"
+        },
+        {
+          "name": "Gaimukh Reti Bunder",
+          "lat": 19.28511,
+          "lng": 72.93629,
+          "part": "main",
+          "stage": "planned",
+          "position": "indicative: OpenStreetMap node 10247438207 (Gaimukh bus stop, by the creek)"
+        },
+        {
+          "name": "Varsova Char Phata",
+          "lat": 19.28488,
+          "lng": 72.90444,
+          "part": "main",
+          "stage": "planned",
+          "position": "indicative: OpenStreetMap node 10247438198 (Varsova / Fountain Hotel bus stop)"
+        },
+        {
+          "name": "Kashimira",
+          "lat": 19.27794,
+          "lng": 72.88984,
+          "part": "main",
+          "stage": "planned",
+          "position": "indicative: No map source for the station; put on the highway between Shivaji Chowk and Varsova Char Phata, as the index plan draws it"
+        },
+        {
+          "name": "Shivaji Chowk",
+          "lat": 19.27276,
+          "lng": 72.88259,
+          "part": "main",
+          "stage": "planned",
+          "position": "indicative: OpenStreetMap node 9775192485 (Chhatrapati Shivaji Maharaj statue, Kashimira junction)"
+        }
+      ]
+    },
+    "line-14": {
+      "sources": {
+        "list": "https://x.com/haldilal/status/2057321486449250647",
+        "list_by": "@haldilal on X",
+        "list_status": "unverified",
+        "positions_status": "unverified"
+      },
+      "last_verified": "2026-12-10",
+      "stations": [
+        {
+          "name": "JVLR Interchange",
+          "lat": 19.125356,
+          "lng": 72.924384,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 6's Kanjur Marg (W) station point (MMRDA), where the post's first image leaves Line 6"
+        },
+        {
+          "name": "EEH",
+          "lat": 19.12459,
+          "lng": 72.934999,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 6's Vikhroli (EEH) station point (MMRDA)"
+        },
+        {
+          "name": "Sairaj",
+          "lat": 19.137,
+          "lng": 72.946,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; put on the Eastern Express Highway north of Vikhroli (EEH), as the post's first image shows"
+        },
+        {
+          "name": "Savoli",
+          "lat": 19.119,
+          "lng": 72.988,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; put in Ghansoli west by the creek, as the post's second image shows"
+        },
+        {
+          "name": "Koparkhairane",
+          "lat": 19.10325,
+          "lng": 73.01131,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap way 655530301 (Koparkhairne railway station)"
+        },
+        {
+          "name": "Ghansoli",
+          "lat": 19.11631,
+          "lng": 73.00702,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap way 655530297 (Ghansoli railway station)"
+        },
+        {
+          "name": "Mahape Interchange",
+          "lat": 19.1093,
+          "lng": 73.02357,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 5547929546 (Mahape)"
+        },
+        {
+          "name": "Shilphata",
+          "lat": 19.14292,
+          "lng": 73.046798,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 12A's Kalyan Phata (Shilphata junction) point"
+        },
+        {
+          "name": "Chintamani",
+          "lat": 19.14755,
+          "lng": 73.0516,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 10247438119 (Chintamani Hotel / Jain Temple bus stop)"
+        },
+        {
+          "name": "Padle",
+          "lat": 19.153678,
+          "lng": 73.060244,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 12A's Padle Gaon point"
+        },
+        {
+          "name": "Khidkali",
+          "lat": 19.1567,
+          "lng": 73.06397,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 10247438114 (Khidkali Temple bus stop)"
+        },
+        {
+          "name": "Palava",
+          "lat": 19.16345,
+          "lng": 73.07489,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 8729122917 (Palava Phase 1)"
+        },
+        {
+          "name": "Katai",
+          "lat": 19.168639,
+          "lng": 73.079303,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 12A's Katai Naka point"
+        },
+        {
+          "name": "Hedutane Interchange",
+          "lat": 19.171427,
+          "lng": 73.09258,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; an estimate, spaced evenly between Katai and Nevali"
+        },
+        {
+          "name": "Khoni",
+          "lat": 19.174214,
+          "lng": 73.105856,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; an estimate, spaced evenly between Katai and Nevali"
+        },
+        {
+          "name": "Dhamtan",
+          "lat": 19.177002,
+          "lng": 73.119133,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; an estimate, spaced evenly between Katai and Nevali"
+        },
+        {
+          "name": "Nevali",
+          "lat": 19.17979,
+          "lng": 73.13241,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap way 247721309 (Nevali Naka)"
+        },
+        {
+          "name": "Pale",
+          "lat": 19.18945,
+          "lng": 73.17848,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap way 1338778555 (Pale Road, Ambernath)"
+        },
+        {
+          "name": "Ambernath",
+          "lat": 19.21006,
+          "lng": 73.18469,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 276562803 (Ambarnath railway station)"
+        },
+        {
+          "name": "Chikoli",
+          "lat": 19.18545,
+          "lng": 73.21551,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap way 1501792275 (Chikhloli railway station, being built)"
+        },
+        {
+          "name": "Katrap",
+          "lat": 19.16853,
+          "lng": 73.22728,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 341081253 (Katrap village)"
+        },
+        {
+          "name": "Shirgaon",
+          "lat": 19.15841,
+          "lng": 73.23654,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: No map source; an estimate, spaced evenly between Katrap and Kharvai"
+        },
+        {
+          "name": "Kharvai",
+          "lat": 19.14829,
+          "lng": 73.2458,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 341081525 (Kharvai village)"
+        }
+      ]
     }
   }
 }

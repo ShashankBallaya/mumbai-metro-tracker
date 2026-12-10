@@ -12,7 +12,9 @@
 #   - Line 8: src/data/line-8-alignment.geojson (scripts/build-line8.py), straight lines between reported stations; indicative.
 #   - The Thane Integral Ring Metro project's route map (Google My Maps, linked from thanemetrorail.com).
 #   - OpenStreetMap (ODbL) for Line 3 and Navi Mumbai Metro Line 1, which have no agency file.
-# Lines with no published route (10, 14, Navi Mumbai Line 2, Virar to Alibaug) get no geometry.
+#   - Line 10: src/data/line-10-alignment.geojson (scripts/build-line10.py), along Ghodbunder Road; indicative.
+#   - Line 14: src/data/line-14-alignment.geojson (scripts/build-line14.py), from @haldilal's post; indicative.
+# Lines with no published route (Navi Mumbai Line 2, Virar to Alibaug) get no geometry.
 # Run from the repo root: python scripts/build-network-geometry.py [cache-dir]
 # With a cache dir, files already there are read instead of downloaded. Standard library only.
 import io
@@ -196,17 +198,19 @@ def osm_geometry(rel_id, cache):
     return [[nodes[n] for n in e['nodes']] for e in d['elements'] if e['type'] == 'way' and e['id'] in way_ids]
 
 
-# Planned lines without a tracker, drawn from their own files (scripts/build-line8.py, build-line11.py, build-line13.py).
+# Planned lines without a tracker, drawn from their own files (scripts/build-line8.py, build-line10.py, build-line11.py, build-line14.py, build-line13.py).
 PLANNED_FILES = {
     'line-11': ('src/data/line-11-alignment.geojson', {'main': 'MMRCL alignment file (KMZ, Jul 2025)',
                                                        'extension': "Traced from MMRC's map of the proposed extension"}),
     'line-13': ('src/data/line-13-alignment.geojson', {'main': "Traced from MMRDA's route map (X, Aug 2026)"}),
     'line-8': ('src/data/line-8-alignment.geojson', {'main': 'Straight lines between reported station places'}),
+    'line-10': ('src/data/line-10-alignment.geojson', {'main': 'Ghodbunder Road between the station places of an index plan map'}),
+    'line-14': ('src/data/line-14-alignment.geojson', {'main': "Straight lines between the stations of @haldilal's post (X, May 2026)"}),
 }
 
 
 def planned_features(net):
-    """Lines 8, 11 and 13: their routes, by part (stage from network.json), and their stations."""
+    """Lines 8, 10, 11, 13 and 14: their routes, by part (stage from network.json), and their stations."""
     out = []
     stations = json.load(open('src/data/planned-stations.json', encoding='utf-8'))['lines']
     for line_id, (path, names) in PLANNED_FILES.items():

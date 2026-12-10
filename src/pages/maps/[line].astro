@@ -31,7 +31,10 @@ const description = `${l.label} route map as of ${AS_OF}: ${l.route}, ${n} stati
 const alt = `Mumbai Metro ${l.label} route map as of ${AS_OF}: ${n} stations from ${first} to ${last}, every station named, with the rest of the network in grey.`;
 const changeIds = [...new Set(l.stations.flatMap((s) => s.changes))];
 const unplaced = l.stations.filter((s) => !s.placed);
+const spaced = l.stations.filter((s) => s.spaced);
 const hasMap = new Set(lineMaps.map((x) => x.id));
+// A planned line whose station list comes from a person's post: name and link them (planned-stations.json).
+const credit = (plannedStations.lines as Record<string, { sources?: { list?: string; list_by?: string } }>)[l.id]?.sources;
 const source =
   l.stationSource === 'tracker'
     ? `Stations and positions come from this site's ${l.label} tracker, where every fact names its source.`
@@ -65,6 +68,7 @@ const schema = [
     acquireLicensePage: new URL('/maps/#use', site).toString(),
   },
 ];
+import plannedStations from '../../data/planned-stations.json';
 ---
 
 <Base title={title} description={description} schema={schema} card={{ src: f.post, width: FRAMES.post.w, height: FRAMES.post.h, alt }}>
@@ -123,6 +127,12 @@ const schema = [
       </ol>
       {changeIds.length > 0 && <p class="inner__note">Change points are stations of other lines within 400 m. Some need a walk or a footbridge.</p>}
       {unplaced.length > 0 && <p class="inner__note">Not on the map yet, because no source gives their position: {unplaced.map((s) => s.name).join(', ')}.</p>}
+      {spaced.length > 0 && <p class="inner__note">No source gives the position of {spaced.map((s) => s.name).join(', ')}, so the map spaces them evenly along the route between their neighbours.</p>}
+      {credit?.list_by && credit.list?.startsWith('http') && (
+        <p class="inner__note">
+          Station names and order: <a href={credit.list}>{credit.list_by}</a>, not yet confirmed by MMRDA.
+        </p>
+      )}
       <p class="inner__note">{source} Something wrong? <a href="/correct/">Tell us</a>.</p>
     </section>
 
