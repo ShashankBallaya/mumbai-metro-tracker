@@ -799,6 +799,48 @@
       ]
     },
     {
+      "id": "lbs-marg-kurla",
+      "title": "Steel spans over LBS Marg, Kurla",
+      "kind": "crossing",
+      "status": "cleared",
+      "added": "2026-12-10",
+      "cleared": "2026-12-10",
+      "lat": 19.075224,
+      "lng": 72.878261,
+      "between": [
+        "mtnl-metro",
+        "sg-barve-marg"
+      ],
+      "note": "Line 2B crosses LBS Marg in Kurla on steel girder spans, about 280 m before SG Barve Marg station. On 10 Dec 2026 all the steel girders over the road were in place.",
+      "sources": [
+        "https://x.com/Sahilinfra2/status/2130859622252917043"
+      ],
+      "photos": [
+        {
+          "src": "/photos/lbs-marg-kurla-2026-12-10-a.jpg",
+          "alt": "Two big cranes beside a steel girder span over LBS Marg in Kurla, between finished concrete viaduct sections, with cars and an auto-rickshaw on the road below at dusk",
+          "caption": "The steel girders over LBS Marg, with the cranes still beside them",
+          "date": "2026-12-10",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2130859622252917043",
+          "width": 1600,
+          "height": 685
+        },
+        {
+          "src": "/photos/lbs-marg-kurla-2026-12-10-b.jpg",
+          "alt": "The Line 2B viaduct curving along LBS Marg at dusk, with Sion and Dharavi road signs under it, a yellow school bus in front, and the cranes at the steel span in the distance",
+          "caption": "The viaduct along LBS Marg, with the steel span and its cranes in the distance",
+          "date": "2026-12-10",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2130859622252917043",
+          "width": 1600,
+          "height": 700
+        }
+      ]
+    },
+    {
       "id": "bandra-rail-bridge",
       "title": "Cable-stayed bridge over the railway, Bandra",
       "kind": "crossing",
