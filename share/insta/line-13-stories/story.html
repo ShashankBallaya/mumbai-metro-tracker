@@ -8,7 +8,7 @@
 @font-face{font-family:Mukta;font-weight:400;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-400-normal.woff2')}
 @font-face{font-family:Mukta;font-weight:600;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-600-normal.woff2')}
 @font-face{font-family:Mukta;font-weight:700;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2')}
-:root{--paper:#0c1422;--paper2:#121d31;--ink:#ece5d8;--ink2:#bfb7a9;--ink3:#978f82;--rule:#2d3a55;--sig:#f26b1d;--sigl:#f5813c}
+:root{--paper:#0c1422;--paper2:#121d31;--ink:#ece5d8;--ink2:#bfb7a9;--ink3:#978f82;--rule:#2d3a55;--paper3:#1a2740;--sig:#f26b1d;--sigl:#f5813c}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#333}
 .s{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 44px/1.35 Mukta;margin-bottom:40px;text-wrap:pretty}
@@ -53,7 +53,51 @@ svg text{font:600 40px Mukta;fill:var(--ink);paint-order:stroke;stroke:var(--pap
 .s2 li.l9 .nm{color:var(--ink2)}
 .s2 .note{position:absolute;left:84px;right:84px;bottom:236px;font-size:34px;color:var(--ink2);line-height:1.3}
 
-/* story 3: backdrop for sharing a reel to the story. The reel card sits in the clear middle. */
+/* story 3: where to change */
+.ch h1{position:absolute;left:84px;top:410px;font-size:132px}
+.ch ol{position:absolute;left:84px;right:84px;top:690px;list-style:none}
+.ch li{display:flex;gap:34px;align-items:flex-start;border-top:2px solid var(--rule);padding:24px 0 26px}
+.ch li strong{display:block;font:800 76px/.9 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.ch li span{font-size:34px;color:var(--ink2);line-height:1.25}
+/* the interchange mark: two stacked bars, ink above, orange below */
+.ix{flex:none;width:64px;height:40px;margin-top:20px;background:linear-gradient(var(--ink) 0 50%,var(--sig) 50%)}
+.ch li.prop .ix{background:none;border:5px solid var(--ink3)}
+.ch li.prop strong{color:var(--ink2)}
+.ch .depot{position:absolute;left:84px;right:84px;top:1450px;font-size:34px;color:var(--ink2)}
+
+/* story 4: the creek bridge */
+.cr h1{position:absolute;left:84px;top:410px;font-size:132px}
+.cr .lede{position:absolute;left:84px;right:150px;top:690px;font-size:42px;color:var(--ink2)}
+.cr .lede b{color:var(--ink)}
+.wave{stroke:#2d3a55;stroke-width:4}
+.bank{fill:var(--paper3)}
+.pier{fill:#6f7d99}
+.road{fill:var(--ink)}
+.metro{stroke:var(--sig);stroke-width:18;stroke-dasharray:16 14}
+.dim{stroke:var(--ink2);stroke-width:3}
+svg text.dimt{font:800 120px 'Anek Latin Variable';font-stretch:75%;fill:var(--ink);stroke-width:14px}
+svg text.side{font:600 32px Mukta;fill:var(--ink2)}
+svg text.creek{font:600 34px Mukta;fill:var(--ink3);letter-spacing:.04em;stroke-width:16px}
+.cr .key{position:absolute;left:84px;right:84px;top:1500px;display:flex;gap:44px;font-size:32px;color:var(--ink2)}
+.cr .key span{display:flex;align-items:center;gap:16px}
+.cr .key i{display:block;width:60px;height:14px}
+
+/* story 5: dates and money, on the timeline rail */
+.tl h1{position:absolute;left:84px;top:410px;font-size:132px}
+.tl ol{position:absolute;left:84px;right:84px;top:730px;list-style:none}
+.tl li:not(:last-child)::before{content:'';position:absolute;left:14px;top:28px;bottom:-28px;width:12px;background:var(--sig)}
+.tl li.rep::before{background:repeating-linear-gradient(var(--sig) 0 16px,transparent 16px 30px)}
+.tl li{position:relative;padding:0 0 56px 84px}
+.tl li::after{z-index:1;content:'';position:absolute;left:0;top:8px;width:40px;height:40px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 8px var(--paper)}
+.tl li.next::after{background:var(--paper);border:6px solid var(--ink)}
+.tl time{display:block;font:700 34px/1 Mukta;color:var(--ink2);margin-bottom:12px}
+.tl ol strong{display:block;font:800 78px/.92 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;margin-bottom:12px}
+.tl ol strong.o{color:var(--sigl)}
+.tl p{font-size:36px;color:var(--ink2);line-height:1.28}
+.grade{display:inline-block;font:600 26px/1 Mukta;color:var(--ink2);border:2px solid #3b4a69;padding:6px 12px 4px;margin-left:10px;vertical-align:3px}
+.grade.rep{border-style:dashed}
+
+/* story 6: backdrop for sharing a reel to the story. The reel card sits in the clear middle. */
 .s3 h1{position:absolute;left:84px;top:410px;font-size:132px}
 .s3 .frame{position:absolute;left:190px;right:190px;top:740px;height:880px;border:4px dashed var(--rule)}
 .s3 .frame span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:600 34px/1.3 Mukta;color:var(--ink3)}
@@ -123,6 +167,70 @@ svg text{font:600 40px Mukta;fill:var(--ink);paint-order:stroke;stroke:var(--pap
 <li class="l9"><i class="dot"></i><span class="nm">Line 9 link, Subhash Chandra Bose Stadium</span><span class="tag">Proposed</span></li>
 </ol>
 <div class="foot"><strong>mumbaimetrotracker.com</strong><span>Source: MMRDA, 31 Aug 2026</span></div>
+</div>
+
+<div class="s ch">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Where to change trains</div></div>
+<h1>Kahan<br><span class="o">badloge?</span></h1>
+<ol>
+<li class=""><i class="ix"></i><div><strong>Virar</strong><span>Western line local</span></div></li>
+<li class=""><i class="ix"></i><div><strong>Nallasopara</strong><span>Western line local</span></div></li>
+<li class=""><i class="ix"></i><div><strong>Naigaon</strong><span>Western line local</span></div></li>
+<li class="prop"><i class="ix"></i><div><strong>SCB Stadium</strong><span>Line 9 to Dahisar, proposed connection</span></div></li>
+</ol>
+<p class="depot">Trains will be kept at a depot proposed at <b>Chikhal Dongri</b>.</p>
+
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Source: MMRDA, 31 Aug 2026</span></div>
+</div>
+
+<div class="s cr">
+<svg viewBox="0 0 1080 1920" width="1080" height="1920"><line x1="234" x2="846" y1="1170" y2="1170" class="wave" style="opacity:0.90"/>
+<line x1="234" x2="846" y1="1188" y2="1188" class="wave" style="opacity:0.85"/>
+<line x1="234" x2="846" y1="1206" y2="1206" class="wave" style="opacity:0.80"/>
+<line x1="234" x2="846" y1="1224" y2="1224" class="wave" style="opacity:0.75"/>
+<line x1="234" x2="846" y1="1242" y2="1242" class="wave" style="opacity:0.70"/>
+<line x1="234" x2="846" y1="1260" y2="1260" class="wave" style="opacity:0.65"/>
+<line x1="234" x2="846" y1="1278" y2="1278" class="wave" style="opacity:0.60"/>
+<line x1="234" x2="846" y1="1296" y2="1296" class="wave" style="opacity:0.55"/>
+<line x1="234" x2="846" y1="1314" y2="1314" class="wave" style="opacity:0.50"/>
+<line x1="234" x2="846" y1="1332" y2="1332" class="wave" style="opacity:0.45"/>
+<line x1="234" x2="846" y1="1350" y2="1350" class="wave" style="opacity:0.40"/>
+<line x1="234" x2="846" y1="1368" y2="1368" class="wave" style="opacity:0.35"/>
+<path d="M84 1150 L234 1150 L274 1380 L84 1380 Z" class="bank"/>
+<path d="M996 1150 L846 1150 L806 1380 L996 1380 Z" class="bank"/>
+<rect x="204" y="1058" width="22" height="322" class="pier"/>
+<rect x="300" y="1058" width="22" height="322" class="pier"/>
+<rect x="396" y="1058" width="22" height="322" class="pier"/>
+<rect x="492" y="1058" width="22" height="322" class="pier"/>
+<rect x="588" y="1058" width="22" height="322" class="pier"/>
+<rect x="684" y="1058" width="22" height="322" class="pier"/>
+<rect x="780" y="1058" width="22" height="322" class="pier"/>
+<rect x="876" y="1058" width="22" height="322" class="pier"/>
+<rect x="84" y="1040" width="912" height="22" class="road"/>
+<line x1="84" x2="996" y1="1016" y2="1016" class="metro"/>
+<line x1="234" x2="846" y1="910" y2="910" class="dim"/>
+<line x1="234" x2="234" y1="884" y2="936" class="dim"/>
+<line x1="846" x2="846" y1="884" y2="936" class="dim"/>
+<text x="540" y="880" text-anchor="middle" class="dimt">4.92 km</text>
+<text x="84" y="1430" class="side">Mira-Bhayandar side</text>
+<text x="996" y="1430" text-anchor="end" class="side">Naigaon side</text>
+<text x="540" y="1280" text-anchor="middle" class="creek">Vasai Creek</text></svg>
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Mira-Bhayandar to Naigaon</div></div>
+<h1>Creek ke<br><span class="o">upar se.</span></h1>
+<p class="lede">A <b>road and metro bridge</b> across Vasai Creek, so Line 13 starts on the Mira-Bhayandar side.</p>
+<div class="key"><span><i style="background:repeating-linear-gradient(90deg,var(--sig) 0 16px,transparent 16px 30px)"></i>Metro</span><span><i style="background:var(--ink)"></i>Road</span></div>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Diagram, not to scale</span></div>
+</div>
+
+<div class="s tl">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Approved, not yet being built</div></div>
+<h1>Kab tak<br><span class="o">banegi?</span></h1>
+<ol>
+<li><time>31 Aug 2026</time><strong>Approved</strong><p>By the state's Cabinet Infrastructure Committee, for <b>Rs&nbsp;17,725&nbsp;crore</b>.<span class="grade">MMRDA</span></p></li>
+<li class="rep"><time>9 Dec 2026</time><strong>Rs&nbsp;200 crore</strong><p>set aside in MMRDA's 2027-28 budget.<span class="grade rep">Reported, FPJ</span></p></li>
+<li class="next"><time>Target</time><strong class="o">Five years</strong><p>from approval.<span class="grade rep">Reported</span></p></li>
+</ol>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Dashed: reported, not confirmed</span></div>
 </div>
 
 <div class="s s3">

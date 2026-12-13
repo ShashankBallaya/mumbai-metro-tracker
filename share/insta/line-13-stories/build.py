@@ -68,6 +68,41 @@ for i, s in enumerate(reversed(STATIONS)):
 rows.append('<li class="l9"><i class="dot"></i><span class="nm">Line 9 link, Subhash Chandra Bose Stadium</span><span class="tag">Proposed</span></li>')
 s2_rows = '\n'.join(rows)
 
+# Story 3: where to change. MMRDA names three suburban rail interchanges and a proposed Line 9 connection.
+CHANGES = [('Virar', 'Western line local'), ('Nallasopara', 'Western line local'),
+           ('Naigaon', 'Western line local'), ('SCB Stadium', 'Line 9 to Dahisar, proposed connection')]
+s3_rows = '\n'.join(
+    f'<li class="{"prop" if "proposed" in what else ""}"><i class="ix"></i><div><strong>{name}</strong><span>{what}</span></div></li>'
+    for name, what in CHANGES)
+
+# Story 4: the Vasai Creek bridge, as an elevation. A diagram, not to scale: deck, piers, water.
+def bridge_svg():
+    x0, x1, deck = 84, 996, 1030
+    out = []
+    # water: ruled lines, the halftone's cousin for a drawn diagram
+    for i, y in enumerate(range(deck + 140, deck + 340, 18)):
+        out.append(f'<line x1="{x0 + 150}" x2="{x1 - 150}" y1="{y}" y2="{y}" class="wave" style="opacity:{0.9 - i * 0.05:.2f}"/>')
+    # banks
+    out.append(f'<path d="M{x0} {deck + 120} L{x0 + 150} {deck + 120} L{x0 + 190} {deck + 350} L{x0} {deck + 350} Z" class="bank"/>')
+    out.append(f'<path d="M{x1} {deck + 120} L{x1 - 150} {deck + 120} L{x1 - 190} {deck + 350} L{x1} {deck + 350} Z" class="bank"/>')
+    # piers
+    for x in range(x0 + 120, x1 - 100, 96):
+        out.append(f'<rect x="{x}" y="{deck + 28}" width="22" height="322" class="pier"/>')
+    # road deck, then the metro on top of it
+    out.append(f'<rect x="{x0}" y="{deck + 10}" width="{x1 - x0}" height="22" class="road"/>')
+    out.append(f'<line x1="{x0}" x2="{x1}" y1="{deck - 14}" y2="{deck - 14}" class="metro"/>')
+    # dimension line
+    dy = deck - 120
+    out.append(f'<line x1="{x0 + 150}" x2="{x1 - 150}" y1="{dy}" y2="{dy}" class="dim"/>')
+    for x in (x0 + 150, x1 - 150):
+        out.append(f'<line x1="{x}" x2="{x}" y1="{dy - 26}" y2="{dy + 26}" class="dim"/>')
+    out.append(f'<text x="540" y="{dy - 30}" text-anchor="middle" class="dimt">4.92 km</text>')
+    out.append(f'<text x="{x0}" y="{deck + 400}" class="side">Mira-Bhayandar side</text>')
+    out.append(f'<text x="{x1}" y="{deck + 400}" text-anchor="end" class="side">Naigaon side</text>')
+    out.append(f'<text x="540" y="{deck + 250}" text-anchor="middle" class="creek">Vasai Creek</text>')
+    return '\n'.join(out)
+s4_bridge = bridge_svg()
+
 HTML = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -78,7 +113,7 @@ HTML = f'''<!doctype html>
 @font-face{{font-family:Mukta;font-weight:400;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-400-normal.woff2')}}
 @font-face{{font-family:Mukta;font-weight:600;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-600-normal.woff2')}}
 @font-face{{font-family:Mukta;font-weight:700;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2')}}
-:root{{--paper:#0c1422;--paper2:#121d31;--ink:#ece5d8;--ink2:#bfb7a9;--ink3:#978f82;--rule:#2d3a55;--sig:#f26b1d;--sigl:#f5813c}}
+:root{{--paper:#0c1422;--paper2:#121d31;--ink:#ece5d8;--ink2:#bfb7a9;--ink3:#978f82;--rule:#2d3a55;--paper3:#1a2740;--sig:#f26b1d;--sigl:#f5813c}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:#333}}
 .s{{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 44px/1.35 Mukta;margin-bottom:40px;text-wrap:pretty}}
@@ -123,7 +158,51 @@ svg text{{font:600 40px Mukta;fill:var(--ink);paint-order:stroke;stroke:var(--pa
 .s2 li.l9 .nm{{color:var(--ink2)}}
 .s2 .note{{position:absolute;left:84px;right:84px;bottom:236px;font-size:34px;color:var(--ink2);line-height:1.3}}
 
-/* story 3: backdrop for sharing a reel to the story. The reel card sits in the clear middle. */
+/* story 3: where to change */
+.ch h1{{position:absolute;left:84px;top:410px;font-size:132px}}
+.ch ol{{position:absolute;left:84px;right:84px;top:690px;list-style:none}}
+.ch li{{display:flex;gap:34px;align-items:flex-start;border-top:2px solid var(--rule);padding:24px 0 26px}}
+.ch li strong{{display:block;font:800 76px/.9 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}}
+.ch li span{{font-size:34px;color:var(--ink2);line-height:1.25}}
+/* the interchange mark: two stacked bars, ink above, orange below */
+.ix{{flex:none;width:64px;height:40px;margin-top:20px;background:linear-gradient(var(--ink) 0 50%,var(--sig) 50%)}}
+.ch li.prop .ix{{background:none;border:5px solid var(--ink3)}}
+.ch li.prop strong{{color:var(--ink2)}}
+.ch .depot{{position:absolute;left:84px;right:84px;top:1450px;font-size:34px;color:var(--ink2)}}
+
+/* story 4: the creek bridge */
+.cr h1{{position:absolute;left:84px;top:410px;font-size:132px}}
+.cr .lede{{position:absolute;left:84px;right:150px;top:690px;font-size:42px;color:var(--ink2)}}
+.cr .lede b{{color:var(--ink)}}
+.wave{{stroke:#2d3a55;stroke-width:4}}
+.bank{{fill:var(--paper3)}}
+.pier{{fill:#6f7d99}}
+.road{{fill:var(--ink)}}
+.metro{{stroke:var(--sig);stroke-width:18;stroke-dasharray:16 14}}
+.dim{{stroke:var(--ink2);stroke-width:3}}
+svg text.dimt{{font:800 120px 'Anek Latin Variable';font-stretch:75%;fill:var(--ink);stroke-width:14px}}
+svg text.side{{font:600 32px Mukta;fill:var(--ink2)}}
+svg text.creek{{font:600 34px Mukta;fill:var(--ink3);letter-spacing:.04em;stroke-width:16px}}
+.cr .key{{position:absolute;left:84px;right:84px;top:1500px;display:flex;gap:44px;font-size:32px;color:var(--ink2)}}
+.cr .key span{{display:flex;align-items:center;gap:16px}}
+.cr .key i{{display:block;width:60px;height:14px}}
+
+/* story 5: dates and money, on the timeline rail */
+.tl h1{{position:absolute;left:84px;top:410px;font-size:132px}}
+.tl ol{{position:absolute;left:84px;right:84px;top:730px;list-style:none}}
+.tl li:not(:last-child)::before{{content:'';position:absolute;left:14px;top:28px;bottom:-28px;width:12px;background:var(--sig)}}
+.tl li.rep::before{{background:repeating-linear-gradient(var(--sig) 0 16px,transparent 16px 30px)}}
+.tl li{{position:relative;padding:0 0 56px 84px}}
+.tl li::after{{z-index:1;content:'';position:absolute;left:0;top:8px;width:40px;height:40px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 8px var(--paper)}}
+.tl li.next::after{{background:var(--paper);border:6px solid var(--ink)}}
+.tl time{{display:block;font:700 34px/1 Mukta;color:var(--ink2);margin-bottom:12px}}
+.tl ol strong{{display:block;font:800 78px/.92 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;margin-bottom:12px}}
+.tl ol strong.o{{color:var(--sigl)}}
+.tl p{{font-size:36px;color:var(--ink2);line-height:1.28}}
+.grade{{display:inline-block;font:600 26px/1 Mukta;color:var(--ink2);border:2px solid #3b4a69;padding:6px 12px 4px;margin-left:10px;vertical-align:3px}}
+.grade.rep{{border-style:dashed}}
+
+/* story 6: backdrop for sharing a reel to the story. The reel card sits in the clear middle. */
 .s3 h1{{position:absolute;left:84px;top:410px;font-size:132px}}
 .s3 .frame{{position:absolute;left:190px;right:190px;top:740px;height:880px;border:4px dashed var(--rule)}}
 .s3 .frame span{{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:600 34px/1.3 Mukta;color:var(--ink3)}}
@@ -155,6 +234,37 @@ svg text{{font:600 40px Mukta;fill:var(--ink);paint-order:stroke;stroke:var(--pa
 {s2_rows}
 </ol>
 <div class="foot"><strong>mumbaimetrotracker.com</strong><span>Source: MMRDA, 31 Aug 2026</span></div>
+</div>
+
+<div class="s ch">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Where to change trains</div></div>
+<h1>Kahan<br><span class="o">badloge?</span></h1>
+<ol>
+{s3_rows}
+</ol>
+<p class="depot">Trains will be kept at a depot proposed at <b>Chikhal Dongri</b>.</p>
+
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Source: MMRDA, 31 Aug 2026</span></div>
+</div>
+
+<div class="s cr">
+<svg viewBox="0 0 1080 1920" width="1080" height="1920">{s4_bridge}</svg>
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Mira-Bhayandar to Naigaon</div></div>
+<h1>Creek ke<br><span class="o">upar se.</span></h1>
+<p class="lede">A <b>road and metro bridge</b> across Vasai Creek, so Line 13 starts on the Mira-Bhayandar side.</p>
+<div class="key"><span><i style="background:repeating-linear-gradient(90deg,var(--sig) 0 16px,transparent 16px 30px)"></i>Metro</span><span><i style="background:var(--ink)"></i>Road</span></div>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Diagram, not to scale</span></div>
+</div>
+
+<div class="s tl">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Approved, not yet being built</div></div>
+<h1>Kab tak<br><span class="o">banegi?</span></h1>
+<ol>
+<li><time>31 Aug 2026</time><strong>Approved</strong><p>By the state's Cabinet Infrastructure Committee, for <b>Rs&nbsp;17,725&nbsp;crore</b>.<span class="grade">MMRDA</span></p></li>
+<li class="rep"><time>9 Dec 2026</time><strong>Rs&nbsp;200 crore</strong><p>set aside in MMRDA's 2027-28 budget.<span class="grade rep">Reported, FPJ</span></p></li>
+<li class="next"><time>Target</time><strong class="o">Five years</strong><p>from approval.<span class="grade rep">Reported</span></p></li>
+</ol>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Dashed: reported, not confirmed</span></div>
 </div>
 
 <div class="s s3">

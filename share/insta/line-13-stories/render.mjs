@@ -14,7 +14,7 @@ await p.goto(pathToFileURL(resolve(DIR + 'story.html')).href, { waitUntil: 'netw
 await p.evaluate(() => document.fonts.ready);
 let i = 0;
 for (const s of await p.$$('.s')) await s.screenshot({ path: `${DIR}out/story-${++i}.png` });
-await p.setViewportSize({ width: 1700, height: 1000 });
+await p.setViewportSize({ width: 3350, height: 1000 });
 await p.addStyleTag({ content: 'body{display:flex;gap:20px;zoom:.49}.s{flex:none}' });
 await p.screenshot({ path: DIR + 'sheet.png' });
 await b.close();
