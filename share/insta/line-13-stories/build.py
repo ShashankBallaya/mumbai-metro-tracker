@@ -223,7 +223,7 @@ svg text.creek{{font:600 34px Mukta;fill:var(--ink3);letter-spacing:.04em;stroke
 <li><strong>16</strong>stations, Naigaon to Dongarpada</li>
 <li><strong>3</strong>local train stations to change at</li>
 </ul>
-<div class="reel">Naye reels out now</div>
+<div class="reel">New reels out now</div>
 <div class="foot"><strong>mumbaimetrotracker.com</strong><span>Route indicative</span></div>
 </div>
 
