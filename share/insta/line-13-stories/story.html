@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stories: Line 13 reels</title>
+<style>
+@font-face{font-family:'Anek Latin Variable';src:url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2');font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:Mukta;font-weight:400;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-400-normal.woff2')}
+@font-face{font-family:Mukta;font-weight:600;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-600-normal.woff2')}
+@font-face{font-family:Mukta;font-weight:700;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2')}
+:root{--paper:#0c1422;--paper2:#121d31;--ink:#ece5d8;--ink2:#bfb7a9;--ink3:#978f82;--rule:#2d3a55;--sig:#f26b1d;--sigl:#f5813c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 44px/1.35 Mukta;margin-bottom:40px;text-wrap:pretty}
+/* the bar module, scaled: the line's mark at the head of every story */
+.mast{position:absolute;left:84px;right:84px;top:250px;display:flex;align-items:center;gap:26px;padding-bottom:26px;border-bottom:4px solid var(--ink);font:600 36px/1 Mukta;color:var(--ink2)}
+.mark{width:92px;height:92px;border-radius:50%;border:7px dashed var(--sig);display:grid;place-items:center;font:800 54px/1 'Anek Latin Variable';font-stretch:75%;color:var(--ink);padding-top:4px}
+.mast strong{display:block;color:var(--ink);font:800 50px/1 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;margin-bottom:6px}
+h1{margin-left:-5px;font:800 150px/.86 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.o{color:var(--sigl)}
+b{font-weight:700}
+.foot{position:absolute;left:84px;right:84px;bottom:250px;display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--ink);padding-top:26px;font:400 32px/1.2 Mukta;color:var(--ink3)}
+.foot strong{font:800 44px/1 'Anek Latin Variable';font-stretch:75%;color:var(--ink);letter-spacing:.01em}
+svg{position:absolute;inset:0;overflow:visible}
+.cas{fill:none;stroke:var(--paper);stroke-linejoin:round;stroke-linecap:round}
+.rt{fill:none;stroke:var(--sig);stroke-linejoin:round}
+.st{fill:var(--ink);stroke:var(--paper);stroke-width:5}
+.st.l9{fill:var(--paper);stroke:var(--ink);stroke-width:6}
+svg text{font:600 40px Mukta;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:10px;stroke-linejoin:round}
+
+/* story 1 */
+.s1 h1{position:absolute;left:84px;top:420px;width:900px;font-size:138px}
+.s1 .facts{position:absolute;left:84px;top:880px;width:440px;list-style:none}
+.s1 .facts li{border-top:2px solid var(--rule);padding:18px 0 20px;font-size:32px;color:var(--ink2);line-height:1.25}
+.s1 .facts strong{font-variant-numeric:lining-nums tabular-nums;display:block;font:800 84px/.9 'Anek Latin Variable';font-stretch:75%;color:var(--ink);margin-bottom:6px}
+.s1 .facts strong small{font-size:52px;margin-left:8px}
+.s1 .reel{position:absolute;left:84px;top:1452px;background:var(--sig);color:var(--paper);font:800 54px/1 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;padding:22px 28px 16px}
+
+/* story 2 */
+.s2 h1{position:absolute;left:84px;top:410px;font-size:116px}
+.s2 ol{position:absolute;left:84px;right:84px;top:650px;list-style:none}
+/* one dash between each pair of stations: the period is the row height */
+.s2 ol::before{content:'';position:absolute;left:45px;top:26px;bottom:26px;width:16px;background:repeating-linear-gradient(transparent 0 16px,var(--sig) 16px 36px,transparent 36px 52px)}
+.s2 li{position:relative;display:flex;align-items:center;gap:20px;height:52px;font:600 37px/1 Mukta}
+.s2 li{padding-left:120px}
+.s2 .dot{position:absolute;left:41px;width:24px;height:24px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px var(--paper)}
+.s2 li .nm{flex:none}
+.s2 li.end .nm{font:800 48px/1 'Anek Latin Variable';font-stretch:75%;text-transform:uppercase;letter-spacing:.01em;padding-top:4px}
+.tag{display:inline-flex;align-items:center;gap:12px;font:600 25px/1 Mukta;color:var(--ink2);border:2px solid #3b4a69;padding:6px 12px 4px}
+.tag.rail i{display:block;width:22px;height:14px;background:linear-gradient(var(--ink) 0 50%,var(--sig) 50%)}
+/* hollow: the proposed Line 9 link */
+.s2 li.l9 .dot{background:var(--paper);border:6px solid var(--ink)}
+.s2 li.l9 .nm{color:var(--ink2)}
+.s2 .note{position:absolute;left:84px;right:84px;bottom:236px;font-size:34px;color:var(--ink2);line-height:1.3}
+
+/* story 3: backdrop for sharing a reel to the story. The reel card sits in the clear middle. */
+.s3 h1{position:absolute;left:84px;top:410px;font-size:132px}
+.s3 .frame{position:absolute;left:190px;right:190px;top:740px;height:880px;border:4px dashed var(--rule)}
+.s3 .frame span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:600 34px/1.3 Mukta;color:var(--ink3)}
+.s3 .tap{position:absolute;left:84px;right:84px;top:1488px;font:700 40px/1.2 Mukta;text-align:center}
+.s3 .side::before,.s3 .side::after{content:'';position:absolute;left:-7px;width:30px;height:30px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 7px var(--paper)}
+.s3 .side::before{top:-15px}.s3 .side::after{bottom:-15px}
+.s3 .side{position:absolute;top:670px;height:780px;width:16px;background:repeating-linear-gradient(var(--sig) 0 18px,transparent 18px 38px)}
+</style>
+</head>
+<body>
+
+<div class="s s1">
+<svg viewBox="0 0 1080 1920" width="1080" height="1920"><path d="M787.8 1490.0 L788.1 1485.0 L788.9 1471.5 L789.7 1458.0 L790.4 1444.6 L792.9 1431.2 L793.7 1417.8 L794.5 1404.3 L796.9 1391.0 L797.7 1377.5 L798.5 1364.1 L799.3 1350.6 L800.1 1337.2 L800.9 1323.7 L801.7 1310.2 L802.4 1296.8 L803.2 1283.3 L813.9 1273.8 L824.6 1264.3 L832.1 1251.3 L842.7 1241.8 L856.5 1235.8 L862.4 1222.7 L864.8 1209.3 L872.3 1196.3 L876.5 1183.0 L873.9 1169.3 L871.3 1155.7 L865.3 1143.5 L852.2 1137.7 L842.7 1127.0 L843.5 1113.6 L834.0 1102.9 L822.8 1092.1 L821.9 1078.5 L816.0 1064.7 L803.1 1055.5 L789.9 1049.7 L773.5 1042.0 L764.0 1031.3 L758.1 1017.4 L758.9 1004.0 L752.9 991.8 L741.8 979.3 L730.6 968.6 L717.2 967.8 L703.8 967.0 L690.1 969.6 L680.7 958.9 L681.4 945.4 L682.2 932.0 L683.0 918.5 L683.8 905.1 L684.6 891.6 L685.4 878.2 L679.4 864.3 L673.5 850.5 L674.3 837.0 L675.1 823.6 L679.2 810.3 L686.7 797.2 L695.9 784.3 L694.5 760.0" class="cas" stroke-width="26"/>
+<path d="M787.8 1490.0 L788.1 1485.0 L788.9 1471.5 L789.7 1458.0 L790.4 1444.6 L792.9 1431.2 L793.7 1417.8 L794.5 1404.3 L796.9 1391.0 L797.7 1377.5 L798.5 1364.1 L799.3 1350.6 L800.1 1337.2 L800.9 1323.7 L801.7 1310.2 L802.4 1296.8 L803.2 1283.3 L813.9 1273.8 L824.6 1264.3 L832.1 1251.3 L842.7 1241.8 L856.5 1235.8 L862.4 1222.7 L864.8 1209.3 L872.3 1196.3 L876.5 1183.0 L873.9 1169.3 L871.3 1155.7 L865.3 1143.5 L852.2 1137.7 L842.7 1127.0 L843.5 1113.6 L834.0 1102.9 L822.8 1092.1 L821.9 1078.5 L816.0 1064.7 L803.1 1055.5 L789.9 1049.7 L773.5 1042.0 L764.0 1031.3 L758.1 1017.4 L758.9 1004.0 L752.9 991.8 L741.8 979.3 L730.6 968.6 L717.2 967.8 L703.8 967.0 L690.1 969.6 L680.7 958.9 L681.4 945.4 L682.2 932.0 L683.0 918.5 L683.8 905.1 L684.6 891.6 L685.4 878.2 L679.4 864.3 L673.5 850.5 L674.3 837.0 L675.1 823.6 L679.2 810.3 L686.7 797.2 L695.9 784.3 L694.5 760.0" class="rt" stroke-width="16" stroke-dasharray="16 14"/>
+<circle cx="803.2" cy="1283.3" r="10" class="st"/>
+<circle cx="856.5" cy="1235.8" r="10" class="st"/>
+<circle cx="864.7" cy="1210.1" r="10" class="st"/>
+<circle cx="876.0" cy="1184.4" r="10" class="st"/>
+<circle cx="868.9" cy="1150.7" r="10" class="st"/>
+<circle cx="843.4" cy="1114.7" r="10" class="st"/>
+<circle cx="822.6" cy="1089.0" r="10" class="st"/>
+<circle cx="766.4" cy="1033.9" r="10" class="st"/>
+<circle cx="746.5" cy="984.7" r="10" class="st"/>
+<circle cx="680.7" cy="958.9" r="10" class="st"/>
+<circle cx="683.9" cy="902.8" r="10" class="st"/>
+<circle cx="685.1" cy="882.1" r="10" class="st"/>
+<circle cx="673.8" cy="851.2" r="10" class="st"/>
+<circle cx="674.8" cy="828.0" r="10" class="st"/>
+<circle cx="681.0" cy="807.2" r="10" class="st"/>
+<circle cx="694.5" cy="760.0" r="10" class="st"/>
+<circle cx="787.8" cy="1490.0" r="10" class="st l9"/>
+<text x="705.8" y="866.2" text-anchor="start">Virar</text>
+<text x="875.4" y="1129.7" text-anchor="start">Vasai</text>
+<text x="771.2" y="1298.3" text-anchor="end">Naigaon</text>
+<text x="819.8" y="1505.0" text-anchor="start">Line 9 link</text></svg>
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Mira-Bhayandar to Virar · Approved</div></div>
+<h1>Virar se<br>Mira Road,<br><span class="o">metro se?</span></h1>
+<ul class="facts">
+<li><strong>25<small>km</small></strong>long, 3.25 km of it underground</li>
+<li><strong>16</strong>stations, Naigaon to Dongarpada</li>
+<li><strong>3</strong>local train stations to change at</li>
+</ul>
+<div class="reel">Naye reels out now</div>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Route indicative</span></div>
+</div>
+
+<div class="s s2">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>All 16 stations, north to south</div></div>
+<h1>Aapka station<br><span class="o">hai kya?</span></h1>
+<ol>
+<li class="end"><i class="dot"></i><span class="nm">Dongarpada</span></li>
+<li class=""><i class="dot"></i><span class="nm">Yazoo Park</span></li>
+<li class=""><i class="dot"></i><span class="nm">VIVA College</span></li>
+<li class=""><i class="dot"></i><span class="nm">Virar</span><span class="tag rail"><i></i>Local train</span></li>
+<li class=""><i class="dot"></i><span class="nm">Yashwant Nagar</span></li>
+<li class=""><i class="dot"></i><span class="nm">Morya Nagar</span></li>
+<li class=""><i class="dot"></i><span class="nm">Nallasopara West</span><span class="tag rail"><i></i>Local train</span></li>
+<li class=""><i class="dot"></i><span class="nm">Nallasopara East</span><span class="tag">Underground</span><span class="tag rail"><i></i>Local train</span></li>
+<li class=""><i class="dot"></i><span class="nm">Achole Gaon</span><span class="tag">Underground</span></li>
+<li class=""><i class="dot"></i><span class="nm">VVMC Fire Brigade Station</span><span class="tag">Underground</span></li>
+<li class=""><i class="dot"></i><span class="nm">Vasai</span></li>
+<li class=""><i class="dot"></i><span class="nm">Golani Naka</span></li>
+<li class=""><i class="dot"></i><span class="nm">Rajvali</span></li>
+<li class=""><i class="dot"></i><span class="nm">Juchandra</span></li>
+<li class=""><i class="dot"></i><span class="nm">Chhatrapati Shivaji Maharaj Chowk</span></li>
+<li class="end"><i class="dot"></i><span class="nm">Naigaon</span><span class="tag rail"><i></i>Local train</span></li>
+<li class="l9"><i class="dot"></i><span class="nm">Line 9 link, Subhash Chandra Bose Stadium</span><span class="tag">Proposed</span></li>
+</ol>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>Source: MMRDA, 31 Aug 2026</span></div>
+</div>
+
+<div class="s s3">
+<div class="mast"><div class="mark">13</div><div><strong>Metro Line 13</strong>Mira-Bhayandar to Virar</div></div>
+<h1>Poora route,<br><span class="o">reel mein.</span></h1>
+<i class="side" style="left:132px"></i><i class="side" style="right:132px"></i>
+<p class="tap">Tap the reel to watch</p>
+<div class="foot"><strong>mumbaimetrotracker.com</strong><span>@mumbaimetrotracker</span></div>
+</div>
+
+</body>
+</html>
