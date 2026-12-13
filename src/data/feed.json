@@ -1,12 +1,12 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-10T03:24:09.827Z",
+    "updated_at": "2026-12-13T04:43:54.592Z",
     "updated_at_by_line": {
       "line-12": "2026-10-15T17:11:33.436Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
       "line-5": "2026-12-10T03:24:09.827Z",
-      "line-2b": "2026-11-24T10:08:53.383Z",
+      "line-2b": "2026-12-13T04:43:54.592Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-11-10T15:12:35.309Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
@@ -861,15 +861,6 @@
       "outlet": "Metro Rail News",
       "date": "2025-12-15",
       "url": "https://metrorailnews.in/station-finishing-contract-of-mumbai-metro/",
-      "lines": [
-        "line-2b"
-      ]
-    },
-    {
-      "title": "Dev- N.ROSE (JV) Bags Architectural Finishing Works Contract of Mumbai Metro Line 2B",
-      "outlet": "Metro Rail News",
-      "date": "2025-12-13",
-      "url": "https://metrorailnews.in/dev-engineers-bags-contract-of-mumbai-metro/",
       "lines": [
         "line-2b"
       ]
