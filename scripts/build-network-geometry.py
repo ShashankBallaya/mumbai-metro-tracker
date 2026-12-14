@@ -12,7 +12,7 @@
 #   - Line 8: src/data/line-8-alignment.geojson (scripts/build-line8.py), straight lines between reported stations; indicative.
 #   - The Thane Integral Ring Metro project's route map (Google My Maps, linked from thanemetrorail.com).
 #   - OpenStreetMap (ODbL) for Line 3 and Navi Mumbai Metro Line 1, which have no agency file.
-#   - Line 10: src/data/line-10-alignment.geojson (scripts/build-line10.py), along Ghodbunder Road; indicative.
+#   - Line 10: src/data/line-10-alignment.geojson (scripts/build-line10.py), from MMRDA's DPR (March 2019); indicative.
 #   - Line 14: src/data/line-14-alignment.geojson (scripts/build-line14.py), from @haldilal's post; indicative.
 # Lines with no published route (Navi Mumbai Line 2, Virar to Alibaug) get no geometry.
 # Run from the repo root: python scripts/build-network-geometry.py [cache-dir]
@@ -204,7 +204,7 @@ PLANNED_FILES = {
                                                        'extension': "Traced from MMRC's map of the proposed extension"}),
     'line-13': ('src/data/line-13-alignment.geojson', {'main': "Traced from MMRDA's route map (X, Aug 2026)"}),
     'line-8': ('src/data/line-8-alignment.geojson', {'main': 'Straight lines between reported station places'}),
-    'line-10': ('src/data/line-10-alignment.geojson', {'main': 'Ghodbunder Road between the station places of an index plan map'}),
+    'line-10': ('src/data/line-10-alignment.geojson', {'main': "The borehole line of MMRDA's Line 10 DPR (March 2019)"}),
     'line-14': ('src/data/line-14-alignment.geojson', {'main': "Straight lines between the stations of @haldilal's post (X, May 2026)"}),
 }
 

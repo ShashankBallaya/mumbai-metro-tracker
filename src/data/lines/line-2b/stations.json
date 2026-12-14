@@ -14,12 +14,12 @@
     {
       "id": "esic-nagar",
       "order": 1,
-      "name": "ESIC Nagar",
+      "name": "Hare Ram Hare Krishna Mandir (Juhu)",
       "name_mr": "एसिक नगर",
       "phase": 3,
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
+      "name_status": "reported",
+      "name_source_url": "https://www.freepressjournal.in/mumbai/mumbai-news-dy-cm-eknath-shinde-approves-renaming-of-juhu-metro-station-near-iskcon-to-hare-rama-hare-krishna-mandir",
       "dpr_name": null,
       "kml_name": "ESIC NAGAR (M) STATION",
       "location": {
@@ -50,7 +50,14 @@
       },
       "notes": null,
       "last_verified": "2026-10-30",
-      "dpr_chainage_m": null
+      "dpr_chainage_m": null,
+      "official_name": {
+        "value": "ESIC Nagar",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
+        "last_verified": "2026-10-30"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "prem-nagar",

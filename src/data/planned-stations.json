@@ -515,13 +515,15 @@
     },
     "line-10": {
       "sources": {
-        "list": "Index Plan map of the proposed Line 10 corridor (sent by the owner, 10 Dec 2026)",
-        "list_status": "unverified",
+        "list": "https://mmrda.maharashtra.gov.in/sites/default/files/2021-10/Metro%20Line%2010.pdf",
+        "list_status": "verified",
+        "list_note": "MMRDA's final DPR for Line 10 (March 2019), sections 0.4.2 and 4.2.6",
+        "list_label": "MMRDA's Line 10 DPR (March 2019)",
         "facts": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening",
         "facts_status": "reported",
         "positions_status": "unverified"
       },
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "stations": [
         {
           "name": "Gaimukh",
@@ -529,15 +531,15 @@
           "lng": 72.946949,
           "part": "main",
           "stage": "planned",
-          "position": "indicative: Line 4's Gaimukh station point (MMRDA)"
+          "position": "indicative: Line 4's Gaimukh station point (MMRDA), where Line 10 starts"
         },
         {
-          "name": "Gaimukh Reti Bunder",
+          "name": "Gaimukh Reti Bundar",
           "lat": 19.28511,
           "lng": 72.93629,
           "part": "main",
           "stage": "planned",
-          "position": "indicative: OpenStreetMap node 10247438207 (Gaimukh bus stop, by the creek)"
+          "position": "indicative: DPR: off the road near Vasai Creek; OpenStreetMap node 10247438207 (Gaimukh bus stop, by the creek)"
         },
         {
           "name": "Varsova Char Phata",
@@ -545,23 +547,23 @@
           "lng": 72.90444,
           "part": "main",
           "stage": "planned",
-          "position": "indicative: OpenStreetMap node 10247438198 (Varsova / Fountain Hotel bus stop)"
+          "position": "indicative: DPR: right side of the road before the Ghodbunder Road and Varsova Road/WEH junction; OpenStreetMap node 10247438198 (Varsova / Fountain Hotel bus stop)"
         },
         {
           "name": "Kashimira",
-          "lat": 19.27794,
-          "lng": 72.88984,
+          "lat": 19.277448,
+          "lng": 72.8892,
           "part": "main",
           "stage": "planned",
-          "position": "indicative: No map source for the station; put on the highway between Shivaji Chowk and Varsova Char Phata, as the index plan draws it"
+          "position": "indicative: DPR: left side of the Kashimira Flyover, 872.941 m before Shivaji Chowk; measured back along the DPR's borehole line"
         },
         {
-          "name": "Shivaji Chowk",
+          "name": "Shivaji Chowk (Mira Road)",
           "lat": 19.27276,
           "lng": 72.88259,
           "part": "main",
           "stage": "planned",
-          "position": "indicative: OpenStreetMap node 9775192485 (Chhatrapati Shivaji Maharaj statue, Kashimira junction)"
+          "position": "indicative: DPR: left side of the Kashimira Flyover, interchange with Line 9 (Amar Palace, now Miragaon); OpenStreetMap node 9775192485 (Chhatrapati Shivaji Maharaj statue)"
         }
       ]
     },

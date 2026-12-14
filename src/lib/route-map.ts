@@ -74,6 +74,8 @@ export interface MapStation {
 }
 export interface MapLine {
   id: string;
+  /** X handles of readers whose station lists give some of the names shown. */
+  namesBy: string[];
   mark: string;
   label: string;
   route: string;
@@ -100,16 +102,16 @@ const routeOf = (l: NetworkLine) => info(l)?.route_short ?? (l.system ? l.name.s
 const labelOf = (l: NetworkLine) => info(l)?.label ?? (l.system ? l.name.split(', ')[0] : `Line ${l.number}`);
 const clean = (n: string) => n.replace(/\s*\(.*\)$/, '').replace(/ Metro$/, '').trim();
 
-type Raw = { name: string; lat: number | null; lng: number | null };
+type Raw = { name: string; lat: number | null; lng: number | null; name_by?: string };
 function stationsOf(l: NetworkLine): { list: Raw[]; source: MapLine['stationSource'] } {
   if (l.trackedId) {
     const line = getLine(l.trackedId as LineId);
     // Every station, with or without a position: the list and the count must match the line's own page.
-    const list = [...line.stations].sort((a, b) => a.order - b.order).map((s) => ({ name: s.name, lat: s.location.lat, lng: s.location.lng }));
+    const list = [...line.stations].sort((a, b) => a.order - b.order).map((s) => ({ name: s.name, lat: s.location.lat, lng: s.location.lng, name_by: (s as { name_by?: string }).name_by }));
     return { list, source: 'tracker' };
   }
   const open = (openStations.lines as Record<string, { stations: Raw[] }>)[l.id];
-  if (open) return { list: open.stations.map((s) => ({ name: s.name, lat: s.lat, lng: s.lng })), source: 'osm' };
+  if (open) return { list: open.stations.map((s) => ({ name: s.name, lat: s.lat, lng: s.lng, name_by: s.name_by })), source: 'osm' };
   const planned = (plannedStations.lines as Record<string, { stations: Raw[] }>)[l.id];
   if (planned) return { list: planned.stations.map((s) => ({ name: s.name, lat: s.lat, lng: s.lng })), source: 'planned' };
   return { list: [], source: null };
@@ -208,7 +210,9 @@ export const mapLines: MapLine[] = built.map((l) => {
     // Interchanges only from real positions: a spaced station is a guess.
     changes: s.spaced ? [] : built.filter((o) => o.id !== l.id && o.raw.some((t) => km(s, t) < 0.4)).map((o) => o.id),
   }));
-  return { ...l, stations, onMap: stations.filter((s) => s.placed) };
+  // Readers whose station lists give some of the names (stations name_by), credited on the image and the page.
+  const namesBy = [...new Set(l.raw.map((s) => s.name_by).filter((h): h is string => !!h))];
+  return { ...l, stations, onMap: stations.filter((s) => s.placed), namesBy };
 });
 const byId = new Map(mapLines.map((l) => [l.id, l]));
 const drawn = mapLines.filter((l) => l.pieces.length);
@@ -545,10 +549,13 @@ export function lineArt(l: MapLine, frame: Frame) {
     const y = listTop + 28 * s + row * rowH;
     const num = String(i + 1);
     out.push(`<text x="${f1(x + 22 * s)}" y="${f1(y)}" text-anchor="end" style="${BODY};font-size:${f1(fs * 0.8)}px;fill:${C.ink3};${NUM}">${num}</text>`);
-    const maxChars = Math.floor((colW - 56 * s - st.changes.length * fs * 1.38) / (fs * 0.5));
+    // A long name first gets a smaller size (to 80 %), and is cut only if it still does not fit.
+    const room = colW - 56 * s - st.changes.length * fs * 1.38;
+    const nfs = Math.max(fs * 0.8, Math.min(fs, room / (st.name.length * 0.5)));
+    const maxChars = Math.floor(room / (nfs * 0.5));
     const name = st.name.length > maxChars ? st.name.slice(0, Math.max(4, maxChars - 1)) + '…' : st.name;
     const end = i === 0 || i === n - 1;
-    out.push(`<text x="${f1(x + 32 * s)}" y="${f1(y)}" style="${BODY};font-weight:${end ? 700 : 500};font-size:${f1(fs)}px;fill:${C.ink}">${esc(name)}</text>`);
+    out.push(`<text x="${f1(x + 32 * s)}" y="${f1(y)}" style="${BODY};font-weight:${end ? 700 : 500};font-size:${f1(nfs)}px;fill:${C.ink}">${esc(name)}</text>`);
     // Change marks sit in a column of their own at the right of the list column, so they never touch a name.
     let cx = x + colW - 24 * s - fs * 0.62;
     for (const id of [...st.changes].reverse()) {
@@ -561,16 +568,21 @@ export function lineArt(l: MapLine, frame: Frame) {
   const unplaced = l.stations.filter((st) => !st.placed).length;
   const spaced = l.stations.filter((st) => st.spaced).length;
   // A station list from a person's post carries their name on the image, which travels without the page.
-  const by = (plannedStations.lines as Record<string, { sources?: { list_by?: string } }>)[l.id]?.sources?.list_by;
+  const src = (plannedStations.lines as Record<string, { sources?: { list_by?: string; list_label?: string } }>)[l.id]?.sources;
+  const by = src?.list_by;
   foot(
     out, w, h, L,
     by
       ? `Stations: ${by.replace(/ on X$/, '')} on X. Route indicative. Map data © OpenStreetMap contributors`
-      : unplaced
+      : src?.list_label
+        ? `Stations: ${src.list_label.replace(/^MMRDA's .* DPR/, 'MMRDA DPR')}. Route indicative. © OpenStreetMap contributors`
+        : unplaced
       ? `${unplaced} stations not on the map yet: no published position. Map data © OpenStreetMap contributors`
       : spaced
         ? `${spaced} station positions estimated. Map data © OpenStreetMap contributors`
-        : NOTE,
+        : l.namesBy.length
+          ? `Names: ${l.namesBy.join(", ")} on X. Planned routes indicative. © OpenStreetMap contributors`
+          : NOTE,
   );
   out.push('</svg>');
   return out.join('');

@@ -9,6 +9,8 @@ interface Props {
 const { line } = Astro.props;
 const { stations, spurStations, droppedStations, stationsMeta } = line;
 const page = (s: Station) => stationHref(line.id, s.id);
+/** Readers whose station lists give some of the names shown (stations.json name_by). */
+const credits = [...new Set([...stations, ...spurStations].map((s) => (s as { name_by?: string }).name_by).filter((h): h is string => !!h))];
 type SameSite = { line: LineId; station: string };
 /** Why a station left the plan (Line 4: Suman Nagar and Amar Mahal Junction, stations.json `dropped`). */
 const droppedWhy = (s: Station) => (s as { dropped?: { value: string; status: string; source_url: string } }).dropped;
@@ -98,6 +100,11 @@ const sameSite = (s: Station) => {
         ))}
       </ul>
     </>
+  )}
+  {credits.length > 0 && (
+    <p class="directory__source">
+      Some station names follow {credits.map((h, k) => <>{k > 0 && ', '}<a href={`https://x.com/${h.slice(1)}`}>{h}</a></>)}'s station list. Each station page also gives MMRDA's name.
+    </p>
   )}
   <p class="directory__source">
     Station list and order <Grade status={(stationsMeta as { order_status?: string }).order_status ?? 'reported'} source={stationsMeta.order_source_url} />

@@ -168,12 +168,12 @@
     {
       "id": "pisavali-gaon",
       "order": 4,
-      "name": "Pisavali Gaon",
+      "name": "Pisavli Gaon",
       "name_mr": "पिसवली गाव",
       "dpr_name": null,
       "type": "Elevated",
-      "name_status": "reported",
-      "name_source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "location": {
         "lng": 73.118949,
         "lat": 19.217986,
@@ -210,17 +210,24 @@
         "notes": "MMRDA publishes corridor-wide progress only, not per-station progress."
       },
       "notes": "DPR text gives ch. 2,320 m; the DPR station table gives 2,295.898 m. The table value is used.",
-      "last_verified": "2026-09-29"
+      "last_verified": "2026-09-29",
+      "official_name": {
+        "value": "Pisavali Gaon",
+        "status": "reported",
+        "source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+        "last_verified": "2026-09-29"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "golavli",
       "order": 5,
-      "name": "Golavli",
+      "name": "Golavali",
       "name_mr": "गोळवली",
       "dpr_name": null,
       "type": "Elevated",
-      "name_status": "reported",
-      "name_source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "location": {
         "lng": 73.112485,
         "lat": 19.210449,
@@ -262,7 +269,14 @@
         "notes": "MMRDA publishes corridor-wide progress only, not per-station progress."
       },
       "notes": "Also spelled Golavali and Golvali.",
-      "last_verified": "2026-09-29"
+      "last_verified": "2026-09-29",
+      "official_name": {
+        "value": "Golavli",
+        "status": "reported",
+        "source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+        "last_verified": "2026-09-29"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "dombivli-midc",
@@ -613,12 +627,12 @@
     {
       "id": "vadavli",
       "order": 13,
-      "name": "Vadavli (Khu.)",
+      "name": "Vadavali (Kh.)",
       "name_mr": "वडवली (खु.)",
       "dpr_name": null,
       "type": "Elevated",
-      "name_status": "reported",
-      "name_source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "location": {
         "lng": 73.093895,
         "lat": 19.145419,
@@ -655,7 +669,14 @@
         "notes": "MMRDA publishes corridor-wide progress only, not per-station progress."
       },
       "notes": "MMRDA spells it Wadavli. The depot reportedly connects via this station (Free Press Journal, Dec 2024).",
-      "last_verified": "2026-09-29"
+      "last_verified": "2026-09-29",
+      "official_name": {
+        "value": "Vadavli (Khu.)",
+        "status": "reported",
+        "source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+        "last_verified": "2026-09-29"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "bale",
@@ -707,12 +728,12 @@
     {
       "id": "waklan",
       "order": 15,
-      "name": "Waklan",
+      "name": "Wakalan",
       "name_mr": "वाकळण",
       "dpr_name": null,
       "type": "Elevated",
-      "name_status": "reported",
-      "name_source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "location": {
         "lng": 73.090852,
         "lat": 19.119879,
@@ -749,7 +770,14 @@
         "notes": "MMRDA publishes corridor-wide progress only, not per-station progress."
       },
       "notes": "Also spelled Vaklan.",
-      "last_verified": "2026-09-29"
+      "last_verified": "2026-09-29",
+      "official_name": {
+        "value": "Waklan",
+        "status": "reported",
+        "source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+        "last_verified": "2026-09-29"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "turbhe",
@@ -895,12 +923,12 @@
     {
       "id": "amandoot",
       "order": 19,
-      "name": "Amandoot",
+      "name": "Amandoot (Taloja)",
       "name_mr": "अमंडूत (तळोजा)",
       "dpr_name": "Taloja",
       "type": "Elevated",
-      "name_status": "reported",
-      "name_source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "location": {
         "lng": 73.081734,
         "lat": 19.074078,
@@ -955,7 +983,14 @@
         "notes": "MMRDA publishes corridor-wide progress only, not per-station progress."
       },
       "notes": "Called 'Taloja' in the DPR. DPR text gives ch. 20,525.676 m; the station table gives 20,492.296 m. The table value is used.",
-      "last_verified": "2026-09-29"
+      "last_verified": "2026-09-29",
+      "official_name": {
+        "value": "Amandoot",
+        "status": "reported",
+        "source_url": "https://themetrorailguy.com/2024/02/09/gawar-wins-mumbai-metro-line-12s-construction-contract-ca-240/",
+        "last_verified": "2026-09-29"
+      },
+      "name_by": "@Hrishix_"
     }
   ]
 }

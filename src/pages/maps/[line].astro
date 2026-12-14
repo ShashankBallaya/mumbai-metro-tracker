@@ -34,7 +34,7 @@ const unplaced = l.stations.filter((s) => !s.placed);
 const spaced = l.stations.filter((s) => s.spaced);
 const hasMap = new Set(lineMaps.map((x) => x.id));
 // A planned line whose station list comes from a person's post: name and link them (planned-stations.json).
-const credit = (plannedStations.lines as Record<string, { sources?: { list?: string; list_by?: string } }>)[l.id]?.sources;
+const credit = (plannedStations.lines as Record<string, { sources?: { list?: string; list_by?: string; list_label?: string } }>)[l.id]?.sources;
 const source =
   l.stationSource === 'tracker'
     ? `Stations and positions come from this site's ${l.label} tracker, where every fact names its source.`
@@ -131,6 +131,16 @@ import plannedStations from '../../data/planned-stations.json';
       {credit?.list_by && credit.list?.startsWith('http') && (
         <p class="inner__note">
           Station names and order: <a href={credit.list}>{credit.list_by}</a>, not yet confirmed by MMRDA.
+        </p>
+      )}
+      {!credit?.list_by && credit?.list_label && credit.list?.startsWith('http') && (
+        <p class="inner__note">
+          Station names and order: <a href={credit.list}>{credit.list_label}</a>. Positions are indicative.
+        </p>
+      )}
+      {l.namesBy.length > 0 && (
+        <p class="inner__note">
+          Some station names follow {l.namesBy.map((h, k) => <>{k > 0 && ', '}<a href={`https://x.com/${h.slice(1)}`}>{h}</a></>)}'s station list, where MMRDA spells them otherwise.
         </p>
       )}
       <p class="inner__note">{source} Something wrong? <a href="/correct/">Tell us</a>.</p>

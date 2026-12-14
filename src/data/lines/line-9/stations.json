@@ -233,12 +233,12 @@
     {
       "id": "meditiya-nagar",
       "order": 6,
-      "name": "Meditiya Nagar",
+      "name": "Medetiya Nagar",
       "name_mr": "मेदितिया नगर",
       "phase": 2,
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "Deepak Hospital (M) Station",
       "location": {
@@ -269,7 +269,14 @@
       },
       "notes": null,
       "last_verified": "2026-11-10",
-      "dpr_chainage_m": null
+      "dpr_chainage_m": null,
+      "official_name": {
+        "value": "Meditiya Nagar",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
+        "last_verified": "2026-11-10"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "shahid-bhagat-singh-garden",
@@ -315,12 +322,12 @@
     {
       "id": "subhash-chandra-bose-stadium",
       "order": 8,
-      "name": "Subhash Chandra Bose Stadium",
+      "name": "Netaji Subhash Chandra Bose Stadium",
       "name_mr": "सुभाषचंद्र बोस स्टेडियम",
       "phase": 2,
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "Subhash Chandra Bose Stadium (M) station",
       "location": {
@@ -356,7 +363,14 @@
       },
       "notes": null,
       "last_verified": "2026-11-10",
-      "dpr_chainage_m": null
+      "dpr_chainage_m": null,
+      "official_name": {
+        "value": "Subhash Chandra Bose Stadium",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
+        "last_verified": "2026-11-10"
+      },
+      "name_by": "@Hrishix_"
     }
   ],
   "dropped_stations": []

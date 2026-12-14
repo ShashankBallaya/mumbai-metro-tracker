@@ -416,11 +416,11 @@
     {
       "id": "kanjur-marg-west",
       "order": 12,
-      "name": "Kanjur Marg (W)",
+      "name": "Kanjurmarg (W)",
       "name_mr": "कांजुरमार्ग (प)",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "KANJURMARG (M) STATION",
       "location": {
@@ -469,7 +469,14 @@
         "source_url": "https://x.com/rohanshanbhag",
         "last_verified": "2026-11-04",
         "notes": "From Rohan Shanbhag's interchange table of the Mumbai region's rail lines (Nov 2026), shared with the site."
-      }
+      },
+      "official_name": {
+        "value": "Kanjur Marg (W)",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+        "last_verified": "2026-10-30"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "vikhroli-eeh",

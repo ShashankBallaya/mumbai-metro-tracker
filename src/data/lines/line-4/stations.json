@@ -14,13 +14,13 @@
     {
       "id": "bhakti-park",
       "order": 1,
-      "name": "Bhakti Park Metro",
+      "name": "Bhakti Park",
       "name_mr": "भक्तीपार्क मेट्रो",
       "phase": 3,
       "section": "4",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "BHAKTI PARK (M) STATION",
       "location": {
@@ -48,7 +48,14 @@
       },
       "notes": null,
       "last_verified": "2026-10-19",
-      "dpr_chainage_m": 0
+      "dpr_chainage_m": 0,
+      "official_name": {
+        "value": "Bhakti Park Metro",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+        "last_verified": "2026-10-19"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "wadala-tt",
@@ -332,13 +339,13 @@
     {
       "id": "godrej-company",
       "order": 9,
-      "name": "Godrej Company",
+      "name": "Godrej Colony",
       "name_mr": "गोदरेज कंपनी",
       "phase": 3,
       "section": "4",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "GODREJ COLONY (M) STATION",
       "location": {
@@ -363,7 +370,14 @@
       },
       "notes": null,
       "last_verified": "2026-10-19",
-      "dpr_chainage_m": 10430.356
+      "dpr_chainage_m": 10430.356,
+      "official_name": {
+        "value": "Godrej Company",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+        "last_verified": "2026-10-19"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "vikhroli",
@@ -745,13 +759,13 @@
     {
       "id": "teen-haath-naka",
       "order": 20,
-      "name": "Thane Teen Haath Naka",
+      "name": "Teen Hath Naka",
       "name_mr": "ठाणे तीनहात नाका",
       "phase": 2,
       "section": "4",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": "TEEN HAATH NAKA(THANE)",
       "kml_name": "TEEN HAATH NAKA (M) STATION",
       "location": {
@@ -776,7 +790,14 @@
       },
       "notes": null,
       "last_verified": "2026-10-19",
-      "dpr_chainage_m": 21612.245
+      "dpr_chainage_m": 21612.245,
+      "official_name": {
+        "value": "Thane Teen Haath Naka",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+        "last_verified": "2026-10-19"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "rto-thane",
@@ -1005,13 +1026,13 @@
     {
       "id": "tikujiniwadi",
       "order": 27,
-      "name": "Tikuji-Ni-Wadi",
+      "name": "Tikuji Ni Wadi",
       "name_mr": "टिकूजी-नि-वाडी",
       "phase": 1,
       "section": "4",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "TIKUJI WADI (M) STATION",
       "location": {
@@ -1036,18 +1057,25 @@
       },
       "notes": "Tikuji-Ni-Wadi on MMRDA's English page; 'Tikuji Wadi' in its alignment file.",
       "last_verified": "2026-10-19",
-      "dpr_chainage_m": 27974.044
+      "dpr_chainage_m": 27974.044,
+      "official_name": {
+        "value": "Tikuji-Ni-Wadi",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+        "last_verified": "2026-10-19"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "dongripada",
       "order": 28,
-      "name": "Dongari Pada",
+      "name": "Dongri Pada",
       "name_mr": "डोंगरीपाडा",
       "phase": 1,
       "section": "4",
       "type": "Elevated",
-      "name_status": "verified",
-      "name_source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+      "name_status": "unverified",
+      "name_source_url": "https://x.com/Hrishix_",
       "dpr_name": null,
       "kml_name": "DONGARIPADA (M) STATION",
       "location": {
@@ -1081,7 +1109,14 @@
         "source_url": "https://thanemetrorail.com/route-map",
         "notes": "The ring metro's official route map has a Dongripada station 186 m from Line 4's Dongari Pada (its map file, read 19 Oct 2026). Neither project calls the two an interchange. The ring line's Manpada is about 560 m from Line 4's Tikuji-Ni-Wadi, not at Line 4's Manpada.",
         "last_verified": "2026-10-19"
-      }
+      },
+      "official_name": {
+        "value": "Dongari Pada",
+        "status": "verified",
+        "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+        "last_verified": "2026-10-19"
+      },
+      "name_by": "@Hrishix_"
     },
     {
       "id": "vijay-garden",

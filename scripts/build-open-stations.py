@@ -43,6 +43,27 @@ def fetch(rel, cache):
     return data
 
 
+# Display names from @Hrishix_'s station list (Dec 2026), in place of OpenStreetMap's tag where they differ.
+NAMES = {
+    "line-2a": {
+        "Andheri (West)": "Andheri (W)",
+        "Goregaon (West)": "Goregaon (W)",
+        "Malad West": "Malad (W)",
+        "Valnai-Meeth Chowky": "Valnai – Meeth Chowky",
+        "Kandivali (West)": "Kandivali (W)",
+        "Borivali (West)": "Borivali (W)",
+        "Mandapeshwar - I.C. Colony": "Mandapeshwar – I.C. Colony",
+        "Dahisar (East)": "Dahisar (E)"
+    },
+    "line-7": {
+        "Jogeshwari (East)": "Jogeshwari (E)",
+        "Goregaon (East)": "Goregaon (E)",
+        "Mahindra & Mahindra": "Poisar",
+        "Dahisar (East)": "Dahisar (E)"
+    }
+}
+
+
 def clean(name):
     """'Dahisar (East) [Line 2]' and 'Marol Naka (Line 1)' name the station without the line; a stop's
     direction ('(eastbound)') is not part of the station's name."""
@@ -68,7 +89,9 @@ def main():
             name = clean(tags.get('name'))
             if not name:
                 sys.exit(f'{line_id}: stop {n["id"]} has no name')
-            stations.append({'name': name, 'name_mr': clean(tags.get('name:mr')), 'lat': round(n['lat'], 6), 'lng': round(n['lon'], 6), 'osm_node': n['id']})
+            by = '@Hrishix_' if name in NAMES.get(line_id, {}) else None
+            name = NAMES.get(line_id, {}).get(name, name)
+            stations.append({'name': name, **({'name_by': by} if by else {}), 'name_mr': clean(tags.get('name:mr')), 'lat': round(n['lat'], 6), 'lng': round(n['lon'], 6), 'osm_node': n['id']})
         lines[line_id] = {'osm_relation': rel, 'route': route['tags'].get('name'), 'stations': stations}
         print(f'{line_id}: {len(stations)} stations')
     out = {

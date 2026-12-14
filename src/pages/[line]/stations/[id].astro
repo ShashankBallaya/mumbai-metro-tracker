@@ -37,6 +37,9 @@ const { label, route_short, about, copy } = line.info;
 const base = lineBase(line.id);
 const list = spur ? spurStations : stations;
 const s: Station = list[i];
+/** The name MMRDA uses, when the station shows another (a reader's list: @Hrishix_, Dec 2026). */
+const official = (s as { official_name?: { value: string; status: string; source_url: string } }).official_name;
+const nameBy = (s as { name_by?: string }).name_by;
 // The reader form (src/pages/send.astro), with this line and station picked.
 const sendHref = `/send/?line=${line.id}&station=${s.id}`;
 // The spur's first station steps back to the station the spur leaves from.
@@ -384,6 +387,12 @@ const schema: Record<string, unknown>[] = [
           <p>{s.name}{s.dpr_name && s.dpr_name !== s.name ? ` (${dprLabel(line)} calls it ${s.dpr_name})` : ''}</p>
           {s.notes && <p class="fact__note">{s.notes}</p>}
           <p class="grades"><Grade status={s.name_status} source={s.name_source_url} /></p>
+          {official && (
+            <>
+              <p>MMRDA calls it {official.value}.{nameBy ? <> The name {s.name} is from <a href={`https://x.com/${nameBy.slice(1)}`}>{nameBy}</a>'s station list.</> : null}</p>
+              <p class="grades"><Grade status={official.status} source={official.source_url} /></p>
+            </>
+          )}
           {s.name_mr ? <p>In Marathi: <span class="mr" lang="mr">{s.name_mr}</span></p> : <p>Marathi name not yet found in a source.</p>}
           <p class="grades"><Grade status={stationsMeta.names_mr_status} source={stationsMeta.names_mr_source_url} /></p>
         </dd>

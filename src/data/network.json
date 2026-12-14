@@ -52,7 +52,7 @@
       "name": "D N Nagar to Mandale",
       "colour_name": { "value": "Yellow", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" },
       "agency": { "value": "MMRDA", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" },
-      "ends": ["ESIC Nagar", "Mandale"],
+      "ends": ["Hare Ram Hare Krishna Mandir (Juhu)", "Mandale"],
       "length_km": { "value": 23.643, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-10-29" },
       "stations": { "value": 19, "status": "conflicting", "alternatives": [{ "value": 20, "note": "MMRDA's introduction says 20 stations and its list still names 20, with National College, which MMRDA's Authority dropped in 2023, as reported." }], "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview", "last_verified": "2026-11-11" },
       "parts": [
@@ -142,7 +142,7 @@
       "tracked": "line-9",
       "parts": [
         { "name": "Phase I, Dahisar (East) to Kashigaon", "stage": "operational", "opened": "2026-04-07", "length_km": 4.7, "stations": 4, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview", "last_verified": "2026-11-10" },
-        { "name": "Kashigaon to Subhash Chandra Bose Stadium", "stage": "under_construction", "note": "Reported for December 2026; power on since 29 Jul 2026.", "from_tracked": "current_phase" }
+        { "name": "Kashigaon to Netaji Subhash Chandra Bose Stadium", "stage": "under_construction", "note": "Reported for December 2026; power on since 29 Jul 2026.", "from_tracked": "current_phase" }
       ]
     },
     {

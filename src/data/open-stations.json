@@ -102,11 +102,12 @@
       "route": "Line 2 (Andheri West → Dahisar (East))",
       "stations": [
         {
-          "name": "Andheri (West)",
+          "name": "Andheri (W)",
           "name_mr": "अंधेरी (पश्चिम)",
           "lat": 19.12918,
           "lng": 72.831425,
-          "osm_node": 5219622852
+          "osm_node": 5219622852,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Lower Oshiwara",
@@ -123,11 +124,12 @@
           "osm_node": 5219622868
         },
         {
-          "name": "Goregaon (West)",
+          "name": "Goregaon (W)",
           "name_mr": "गोरेगाँव (पश्चिम)",
           "lat": 19.153023,
           "lng": 72.835694,
-          "osm_node": 5219622877
+          "osm_node": 5219622877,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Bangur Nagar",
@@ -144,18 +146,20 @@
           "osm_node": 5219622339
         },
         {
-          "name": "Malad West",
+          "name": "Malad (W)",
           "name_mr": "मालाड पश्चिम",
           "lat": 19.185286,
           "lng": 72.835833,
-          "osm_node": 5219622340
+          "osm_node": 5219622340,
+          "name_by": "@Hrishix_"
         },
         {
-          "name": "Valnai-Meeth Chowky",
+          "name": "Valnai – Meeth Chowky",
           "name_mr": "वळनई-मीठ चौकी",
           "lat": 19.196825,
           "lng": 72.83379,
-          "osm_node": 5219622913
+          "osm_node": 5219622913,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Dahanukarwadi",
@@ -165,11 +169,12 @@
           "osm_node": 9630642169
         },
         {
-          "name": "Kandivali (West)",
+          "name": "Kandivali (W)",
           "name_mr": "कांदिवली (पश्चिम)",
           "lat": 19.214014,
           "lng": 72.837292,
-          "osm_node": 9630642170
+          "osm_node": 9630642170,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Shimpoli",
@@ -179,11 +184,12 @@
           "osm_node": 9630642171
         },
         {
-          "name": "Borivali (West)",
+          "name": "Borivali (W)",
           "name_mr": "बोरिवली (पश्चिम)",
           "lat": 19.23139,
           "lng": 72.84084,
-          "osm_node": 9630642172
+          "osm_node": 9630642172,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Eksar",
@@ -193,11 +199,12 @@
           "osm_node": 9630642173
         },
         {
-          "name": "Mandapeshwar - I.C. Colony",
+          "name": "Mandapeshwar – I.C. Colony",
           "name_mr": "मंडपेश्वर - आय.सी. कॉलनी",
           "lat": 19.249583,
           "lng": 72.845714,
-          "osm_node": 9630642175
+          "osm_node": 9630642175,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Rushi Sankul",
@@ -214,11 +221,12 @@
           "osm_node": 9630642181
         },
         {
-          "name": "Dahisar (East)",
+          "name": "Dahisar (E)",
           "name_mr": "दहिसर (पूर्व)",
           "lat": 19.251561,
           "lng": 72.867364,
-          "osm_node": 5220954732
+          "osm_node": 5220954732,
+          "name_by": "@Hrishix_"
         }
       ]
     },
@@ -436,18 +444,20 @@
           "osm_node": 5220954744
         },
         {
-          "name": "Jogeshwari (East)",
+          "name": "Jogeshwari (E)",
           "name_mr": "जोगेश्वरी (पूर्व)",
           "lat": 19.142934,
           "lng": 72.855207,
-          "osm_node": 5220954743
+          "osm_node": 5220954743,
+          "name_by": "@Hrishix_"
         },
         {
-          "name": "Goregaon (East)",
+          "name": "Goregaon (E)",
           "name_mr": "गोरेगाव (पूर्व)",
           "lat": 19.152412,
           "lng": 72.856622,
-          "osm_node": 5220954742
+          "osm_node": 5220954742,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Aarey",
@@ -478,11 +488,12 @@
           "osm_node": 9130397818
         },
         {
-          "name": "Mahindra & Mahindra",
+          "name": "Poisar",
           "name_mr": "महिंद्रा आणि महिंद्रा (पोईसर)",
           "lat": 19.203758,
           "lng": 72.863339,
-          "osm_node": 9130397817
+          "osm_node": 9130397817,
+          "name_by": "@Hrishix_"
         },
         {
           "name": "Magathane",
@@ -513,11 +524,12 @@
           "osm_node": 5220954733
         },
         {
-          "name": "Dahisar (East)",
+          "name": "Dahisar (E)",
           "name_mr": "दहिसर (पूर्व)",
           "lat": 19.250616,
           "lng": 72.866659,
-          "osm_node": 9627118207
+          "osm_node": 9627118207,
+          "name_by": "@Hrishix_"
         }
       ]
     },
