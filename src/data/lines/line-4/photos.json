@@ -666,6 +666,35 @@
       ]
     },
     {
+      "id": "suman-nagar-junction",
+      "title": "Pier gap at Suman Nagar junction",
+      "kind": "crossing",
+      "status": "open",
+      "added": "2026-12-14",
+      "lat": 19.053404,
+      "lng": 72.882956,
+      "between": [
+        "anik-nagar-bus-depot",
+        "siddharth-colony"
+      ],
+      "note": "At Suman Nagar junction the piers stand with their caps done, but the spans on top are not in place yet. A Suman Nagar station was planned here; it was dropped (reported in December 2023). The map point is approximate.",
+      "sources": [
+        "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/suman-nagar-amar-mahal-metro-stations-dropped-for-space-cost-reasons/48209"
+      ],
+      "photos": [
+        {
+          "src": "/photos/suman-nagar-junction-2026-12-14-a.jpg",
+          "alt": "Two tall metro piers with T-shaped caps and no spans on top at a wide road junction, a flyover with large billboards on the right, a white car and a scooter crossing the junction",
+          "caption": "Piers ready, spans still to come",
+          "date": "2026-12-14",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 1120
+        }
+      ]
+    },
+    {
       "id": "amar-mahal-junction",
       "title": "Amar Mahal Junction",
       "kind": "crossing",
