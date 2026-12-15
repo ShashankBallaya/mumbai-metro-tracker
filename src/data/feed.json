@@ -1,12 +1,12 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-13T04:43:54.592Z",
+    "updated_at": "2026-12-15T14:12:51.560Z",
     "updated_at_by_line": {
-      "line-12": "2026-10-15T17:11:33.436Z",
+      "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
       "line-5": "2026-12-10T03:24:09.827Z",
-      "line-2b": "2026-12-13T04:43:54.592Z",
+      "line-2b": "2026-12-15T14:12:51.560Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-11-10T15:12:35.309Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
@@ -843,24 +843,6 @@
       "outlet": "Rail Analysis India",
       "date": "2025-12-16",
       "url": "https://railanalysis.in/awarded-tenders/mmrda-awards-rs-201-49-crore-contract-for-architectural-finishing-works-of-mumbai-metro-line-2b-stations/",
-      "lines": [
-        "line-2b"
-      ]
-    },
-    {
-      "title": "MMRDA’s Mumbai Metro Line-12 marks major milestone with 100th U-Girder launch near Dombivli",
-      "outlet": "Rail Analysis India",
-      "date": "2025-12-15",
-      "url": "https://railanalysis.in/metro/mmrdas-mumbai-metro-line-12-marks-major-milestone-with-100th-u-girder-launch-near-dombivli/",
-      "lines": [
-        "line-12"
-      ]
-    },
-    {
-      "title": "Mumbai Metro: Landmark Corporation Becomes L1 for Architectural Finishing Works Contract of Line 2B",
-      "outlet": "Metro Rail News",
-      "date": "2025-12-15",
-      "url": "https://metrorailnews.in/station-finishing-contract-of-mumbai-metro/",
       "lines": [
         "line-2b"
       ]
