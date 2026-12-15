@@ -178,7 +178,7 @@ const bundleStops = BUNDLE.map((c, i) => {
 const bundleStyle = `--tw:${k(TW)};--bend:${k(BEND)};--stops:${bundleStops}`;
 
 const DISCLAIMER =
-  'Mumbai Metro Tracker is an independent public-interest site. It is not affiliated with, endorsed by or connected to MMRDA, MMRCL, CIDCO, MahaMetro or the Government of Maharashtra. The map uses OpenStreetMap data. Check official sources before making decisions.';
+  'We are a site that operates in the public interest. We are not connected to, or supported by, MMRDA, MMRCL, CIDCO, MahaMetro or the Government of Maharashtra. The map is built using OpenStreetMap data. Always verify information with official sources before making any decisions.';
 const title = `${SITE_NAME}: every metro line, built, building and planned`;
 // The lines covered in full, from lines.json: "Lines 2B, 4, ... 12A and the Thane Ring Metro".
 const numbered = lines.filter((l) => l.label.startsWith('Line ')).map((l) => l.number);
@@ -274,7 +274,7 @@ const schema = [
                   <span class="slip__stage"><span class={`stroke stroke--${stage}`} aria-hidden="true"></span>{stageShort(stage)}{partlyOpen(l) && ', partly open'}</span>
                 </div>
                 <p class="slip__route">{slipRoute(l) ?? l.ends.join(' to ')}</p>
-                {!drawnIds.has(l.id) && <p class="slip__undrawn">No published route. Listed, not drawn.</p>}
+                {!drawnIds.has(l.id) && <p class="slip__undrawn">No route has been made public yet, so it is not on the map.</p>}
                 <dl class="slip__facts">
                   {target && <div><dt>Target</dt><dd>{target}</dd></div>}
                   {km(l.length.value) && <div><dt>Length</dt><dd>{km(l.length.value)}</dd></div>}
@@ -307,7 +307,7 @@ const schema = [
         </ol>
         </div>
       </div>
-      <p class="stage__note">Lights move on running stretches. They are not live train positions. Boats on the proposed <a href="/water-metro/">Water Metro</a> only show its routes; no service runs yet.</p>
+      <p class="stage__note">The moving lights are for show. The moving lights do not act as trains. The boats on the proposed <a href="/water-metro/">Water Metro</a> only trace the routes, because no service runs yet.</p>
     </section>
 
     <!-- 2. The register: every line's record -->
@@ -316,8 +316,8 @@ const schema = [
         <span class="stop" aria-hidden="true"></span>
         <h2 id="lines-title">Every line</h2>
         <p>
-          All {network.length} metro lines in the Mumbai region, from those being built to those only studied. The {tracked.length} lines this site tracks in
-          full carry their tenders, funding and latest update, with a link to their own tracker.
+          There are {network.length} metro lines listed for the Mumbai region. Some of them are already carrying passengers, some are half built and a few are still just part of a study.
+          We keep an eye on {tracked.length} of these lines: the tenders, the money and the latest news. Each one has its tracker page.
         </p>
       </header>
       {groups.map((g) => (
@@ -338,7 +338,7 @@ const schema = [
                   {r ? (
                     <>
                       <div><dt>Stage</dt><dd>{String(r.phase.value)} <Grade status={r.phase.status} source={r.phase.source_url} markLink /></dd></div>
-                      <div><dt>Target</dt><dd><b>{formatDate(r.target.value)}</b>{scopeOf(r.target.scope) && <> for {scopeOf(r.target.scope)}</>}; a target, not an announced date <Grade status={r.target.status} source={r.target.source_url} markLink /></dd></div>
+                      <div><dt>Target</dt><dd><b>{formatDate(r.target.value)}</b>{scopeOf(r.target.scope) && <> for {scopeOf(r.target.scope)}</>}; a target, not a promise <Grade status={r.target.status} source={r.target.source_url} markLink /></dd></div>
                     </>
                   ) : (
                     <div><dt>Stage</dt><dd>
@@ -382,8 +382,8 @@ const schema = [
         </section>
       ))}
       <p class="lines__foot">
-        Network last checked {formatDate(networkReviewed)}. Routes from MMRDA's alignment files, the Thane ring project's map and OpenStreetMap (Line 3, Navi
-        Mumbai Line 1). A line with no published route is listed but not drawn. Stages are this site's reading of the sources; see the grade on each.
+        We last walked through the network on {formatDate(networkReviewed)}. The routes come from MMRDA's alignment files, the Thane ring project's map and OpenStreetMap (Line 3,
+        Navi Mumbai Line 1). If a line has no published route, we still list that line. We do not draw the route. Every stage shows our reading of the sources, so check the grade next to that line.
       </p>
     </section>
 
@@ -395,7 +395,7 @@ const schema = [
       <header class="section-head">
         <span class="stop" aria-hidden="true"></span>
         <h2 id="updates-title">Latest updates</h2>
-        <p>The newest milestones on the lines this site tracks in full, each linked to its report.</p>
+        <p>A few things have shifted on the routes we follow. Pick any one to see the story behind it.</p>
       </header>
       <ReelRings />
       <ol class="updates" role="list">
@@ -418,19 +418,19 @@ const schema = [
         <header class="section-head">
         <span class="stop" aria-hidden="true"></span>
           <h2 id="meet-title">Where the lines meet</h2>
-          <p>Stations where two tracked lines come together, measured between the two published station points.</p>
+          <p>Where two of our tracked lines meet, we measure between the station points. So the walk on the ground may differ.</p>
         </header>
         <div class="meet">
           {kalyan && (
             <p>
-              <b>Kalyan.</b> Lines 12 and 5 both end by the railway junction.{' '}
+              <b>Kalyan.</b> Lines 12 and 5 both come to an end at the railway junction.{' '}
               <a href={`${lineBase(kalyan.line.id)}stations/${kalyan.st.id}/`}>{kalyan.line.info.label}'s {kalyan.st.name}</a> station is planned about {kalyan.distance} m from{' '}
               <a href={`${lineBase(kalyan.other.id)}stations/${kalyan.otherStation.id}/`}>{kalyan.other.info.label}'s {kalyan.otherStation.name}</a>.
             </p>
           )}
           {kapurbawdi && (
             <p>
-              <b>Kapurbawdi.</b> Line 5 starts at a station built as part of Line 4.{' '}
+              <b>Kapurbawdi.</b> Line 5 starts at a stop made for Line 4.{' '}
               <a href={`${lineBase(kapurbawdi.line.id)}stations/${kapurbawdi.st.id}/`}>{kapurbawdi.line.info.label}'s {kapurbawdi.st.name}</a> point is {kapurbawdi.distance} m from{' '}
               <a href={`${lineBase(kapurbawdi.other.id)}stations/${kapurbawdi.otherStation.id}/`}>{kapurbawdi.other.info.label}'s {kapurbawdi.otherStation.name}</a>.
             </p>
@@ -451,14 +451,14 @@ const schema = [
           )}
           {dongripada && (
             <p>
-              <b>Dongripada.</b> The Thane Ring meets Line 4.{' '}
+              <b>Dongripada.</b> The Thane Ring meets Line 4 along the way.{' '}
               <a href={`${lineBase(dongripada.line.id)}stations/${dongripada.st.id}/`}>The ring's {dongripada.st.name}</a> point is {dongripada.distance} m from{' '}
               <a href={`${lineBase(dongripada.other.id)}stations/${dongripada.otherStation.id}/`}>{dongripada.other.info.label}'s {dongripada.otherStation.name}</a>.
             </p>
           )}
           {(eeh || dongripada) && (
             <p class="meet__credit">
-              The interchanges at EEH and Dongripada are also in the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>), with news reports.
+              The interchanges at EEH and Dongripada are also in the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>), along with the news reports behind them.
             </p>
           )}
         </div>
