@@ -234,7 +234,7 @@
       "length_km": { "value": 16, "status": "unverified", "source_url": "https://www.freepressjournal.in/mumbai/navi-mumbai-with-4-metro-links-nmia-set-to-become-major-transit-hub", "last_verified": "2026-10-29" },
       "stations": { "value": null, "status": "unverified", "source_url": "https://www.freepressjournal.in/mumbai/navi-mumbai-with-4-metro-links-nmia-set-to-become-major-transit-hub", "last_verified": "2026-10-29" },
       "parts": [
-        { "name": "Whole line", "stage": "proposed", "note": "CIDCO merged its planned Lines 2, 3 and 4 into one line; project report in progress. Not checked on CIDCO's site.", "status": "unverified", "source_url": "https://www.freepressjournal.in/mumbai/navi-mumbai-with-4-metro-links-nmia-set-to-become-major-transit-hub", "last_verified": "2026-10-29" }
+        { "name": "Whole line", "stage": "proposed", "note": "An extension of Line 1 from Pendhar to the airport's Terminal 4. CIDCO sent the proposal to the Central government for approval; work starts after clearance (reported, Free Press Journal, 14 Dec 2026). Earlier reports (Oct 2026) said CIDCO merged its planned Lines 2, 3 and 4 into this one line.", "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/navi-mumbai-airport-naina-set-for-metro-connectivity-as-draft-project-reports-for-2-corridors-are-ready", "last_verified": "2026-12-15" }
       ]
     },
     {
