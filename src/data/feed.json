@@ -1,11 +1,11 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-16T08:44:35.263Z",
+    "updated_at": "2026-12-16T21:16:35.724Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
-      "line-5": "2026-12-10T03:24:09.827Z",
+      "line-5": "2026-12-16T21:16:35.724Z",
       "line-2b": "2026-12-16T08:44:35.263Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-11-10T15:12:35.309Z",
@@ -14,6 +14,33 @@
     }
   },
   "news": [
+    {
+      "title": "Metro 5 safety trials begin on Thane-Bhiwandi first phase",
+      "outlet": "Urban Acres",
+      "date": "2026-12-16",
+      "url": "https://urbanacres.in/metro-5-safety-trials-begin-uab587559a5a31a0d3/",
+      "lines": [
+        "line-5"
+      ]
+    },
+    {
+      "title": "Metro Line 5 Safety Checks Begin, Thane-Bhiwandi Services Targeted for 2027",
+      "outlet": "Urban Acres",
+      "date": "2026-12-16",
+      "url": "https://urbanacres.in/metro-line-5-safety-checks-b-uadf94b6396a8cc49f/",
+      "lines": [
+        "line-5"
+      ]
+    },
+    {
+      "title": "Thane-Bhiwandi Metro 5 Enters Safety Checks Ahead of 2027 Target",
+      "outlet": "Urban Acres",
+      "date": "2026-12-16",
+      "url": "https://urbanacres.in/thane-bhiwandi-metro-5-enter-uaec3a8eb9a506e2b3/",
+      "lines": [
+        "line-5"
+      ]
+    },
     {
       "title": "Maharashtra Releases ₹79.94 Crore for Mumbai Metro 5, 6",
       "outlet": "Urban Acres",
