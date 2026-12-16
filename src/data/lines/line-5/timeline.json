@@ -252,6 +252,17 @@
       "last_verified": "2026-12-10"
     },
     {
+      "id": "cmrs-final-inspection",
+      "title": "CMRS begins the final safety inspection",
+      "summary": "A CMRS team came to Mumbai on Saturday 12 Dec and began the final safety inspection of Phase 1, Thane to Dhamankar Naka (11.9 km, 6 stations). It should take about a week. A temporary pit line serves Phase 1, because the Kasheli depot needs a few more years. If the safety certificate comes, Phase 1 is expected to open next month. Lokmat, Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila.",
+      "date": "2026-12-12",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+      "last_verified": "2026-12-16"
+    },
+    {
       "id": "phase1-opening-target",
       "date": "2026-12",
       "date_precision": "month",

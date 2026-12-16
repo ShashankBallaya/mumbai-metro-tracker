@@ -313,11 +313,11 @@
     "last_verified": "2026-10-19"
   },
   "current_phase": {
-    "value": "First stretch, Gaimukh to Cadbury Junction, built and in trial runs; RDSO certification on 2 Jun 2026; CMRS inspected the Gaimukh pit line and its report is awaited. The rest of the line is under construction.",
+    "value": "First stretch, Gaimukh to Cadbury Junction, built; the CMRS final safety inspection began on 12 Dec 2026, and three of its ten stations are not finished (reported). The rest of the line is under construction.",
     "status": "reported",
-    "source_url": "https://www.freepressjournal.in/mumbai/thane-metro-4-4a-trial-runs-resume-as-gaimukh-cadbury-stretch-moves-closer-to-launch",
-    "last_verified": "2026-10-19",
-    "notes": "Free Press Journal (10 Sep 2026): trial runs resumed; RDSO certification after about 209 days of testing; no opening date announced. MMRDA's progress table (dated 31 Aug 2026, read 30 Nov 2026) shows the civil works of the whole line 92% to 99% complete."
+    "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+    "last_verified": "2026-12-16",
+    "notes": "Before 16 Dec 2026: First stretch, Gaimukh to Cadbury Junction, built and in trial runs; RDSO certification on 2 Jun 2026; CMRS inspected the Gaimukh pit line and its report is awaited. The rest of the line is under construction. Source then: https://www.freepressjournal.in/mumbai/thane-metro-4-4a-trial-runs-resume-as-gaimukh-cadbury-stretch-moves-closer-to-launch. Free Press Journal (10 Sep 2026): trial runs resumed; RDSO certification after about 209 days of testing; no opening date announced. MMRDA's progress table (dated 31 Aug 2026, read 30 Nov 2026) shows the civil works of the whole line 92% to 99% complete."
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",

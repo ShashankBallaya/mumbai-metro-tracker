@@ -245,6 +245,17 @@
       "status": "reported",
       "source_url": "https://www.railwaygazette.com/india/2026/10/19/mumbai-metro-line-4-4a-train-rolled-out-in-record-time/",
       "last_verified": "2026-10-19"
+    },
+    {
+      "id": "cmrs-final-inspection",
+      "title": "CMRS begins the final safety inspection",
+      "summary": "A CMRS team came to Mumbai on Saturday 12 Dec and began the final safety inspection of Gaimukh to Cadbury Junction (10.5 km, 10 stations). It should take about a week. Work at three of the ten stations is not finished, and MMRDA is thinking of running trains past them. If the safety certificate comes, the stretch is expected to open next month. Lokmat, Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila.",
+      "date": "2026-12-12",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+      "last_verified": "2026-12-16"
     }
   ]
 }
