@@ -152,7 +152,7 @@ function line5(line: Line): Answer[] {
     {
       id: 'opening',
       q: 'When will Mumbai Metro Line 5 open?',
-      a: `Phase 1, Kapurbawdi to Dhamankar Naka, has a target of the end of 2026: MMRDA's press release of May 2026 quotes the Chief Minister saying it will open by then, with no exact date. Its overhead wires were energised from 7 Sep 2026, ahead of the safety inspection and trial runs; a report that month, quoting MMRDA, puts the trial runs at about six months, which does not fit the target. The rest of the line, Phases 2 and 3 and the Line 5A spur, has a reported target of ${t.rest_of_line.value}.`,
+      a: `Phase 1, Kapurbawdi to Dhamankar Naka, has a reported target of January 2027. The safety commissioner (CMRS) began its final inspection on 12 Dec 2026, and Lokmat (16 Dec 2026) reports that Phase 1 is expected to open the next month, once the safety certificate comes. There is no exact date. The earlier target, the end of 2026, came from MMRDA's press release of May 2026, quoting the Chief Minister. The rest of the line, Phases 2 and 3 and the Line 5A spur, has a reported target of ${t.rest_of_line.value}.`,
       grades: [
         { status: t.status, source: t.source_url },
         { status: cur.status, source: cur.source_url },
@@ -301,7 +301,7 @@ function line4(line: Line): Answer[] {
     {
       id: 'opening',
       q: 'When will Mumbai Metro Line 4 open?',
-      a: `MMRDA has announced no opening date. The latest news report, of 22 Oct 2026, says the first stretch, ${ph1.value}, is targeted to open by the end of December 2026. The site counts down to 31 Dec 2026 as a reported target. The safety commissioner (CMRS) cleared the trains in August 2026; its final approval for passenger service is not reported yet. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026 and around Diwali 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
+      a: `MMRDA has announced no opening date. The latest news report, Lokmat of 16 Dec 2026, says the safety commissioner (CMRS) began its final inspection of the first stretch, ${ph1.value}, on 12 Dec 2026, and the stretch is expected to open the next month, once the safety certificate comes. Three of its ten stations are not finished. The site counts down to 31 Jan 2027 as a reported target. The CMRS cleared the trains in August 2026. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026, around Diwali 2026 and the end of December 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
       grades: [
         { status: t.status, source: t.source_url },
         { status: cur.status, source: cur.source_url },

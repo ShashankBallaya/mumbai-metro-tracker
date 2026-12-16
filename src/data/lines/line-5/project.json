@@ -444,19 +444,20 @@
     "notes": "MMRDA's table does not say which stretch it covers. Its items (station spines and wings) match the Phase 1 design, and work beyond Bhiwandi has not begun, so it describes Phase 1. MMRDA's Marathi Line 5 page shows a Line 7A table here instead (checked 9 Oct 2026)."
   },
   "target_completion": {
-    "value": "2026-12",
-    "countdown_date": "2026-12-31",
+    "value": "2027-01",
+    "countdown_date": "2027-01-31",
     "precision": "month",
     "scope": "Phase 1, Kapurbawdi to Dhamankar Naka",
-    "status": "verified",
-    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-05/extended_metro_line_5_to_strengthen_connectivity_across_thane_bhiwandi_kalyan_and_ulhasnagar.pdf",
-    "last_verified": "2026-10-09",
+    "status": "reported",
+    "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+    "last_verified": "2026-12-16",
     "also_see": [
+      "https://mmrda.maharashtra.gov.in/sites/default/files/2026-05/extended_metro_line_5_to_strengthen_connectivity_across_thane_bhiwandi_kalyan_and_ulhasnagar.pdf",
       "https://www.freepressjournal.in/mumbai/mmrda-nears-completion-of-metro-line-5-phase-1-thanebhiwandi-services-set-for-december-2026-launch",
       "https://www.freepressjournal.in/mumbai/mumbai-metro-line-5-trial-run-preparations-gain-momentum-as-mmrda-begins-25000-volt-overhead-wire-energisation",
       "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/centre-approves-mumbai-metro-line-five-and-five-a/97055"
     ],
-    "notes": "MMRDA's press release (28 May 2026) quotes the Chief Minister: Phase 1 will open by the end of 2026. A news report of September 2026 says trial runs take about six months, which does not fit. No exact date. The site counts down to 31 Dec 2026 for Phase 1, labelled as a target (owner's decision, 2026-10-09).",
+    "notes": "MMRDA has announced no exact date. Lokmat (Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila) reports that the CMRS final safety inspection began on 12 Dec 2026 and Phase 1 is expected to open next month, subject to the safety certificate. Before that, MMRDA's press release (28 May 2026) quoted the Chief Minister: Phase 1 will open by the end of 2026. The site counts down to 31 Jan 2027, labelled as a reported target (owner's decision, 2026-12-16).",
     "rest_of_line": {
       "value": "2030-31",
       "context": "Phases 2 and 3 towards Kalyan, and the Line 5A spur to Ulhasnagar",
@@ -465,7 +466,14 @@
       "last_verified": "2026-10-09"
     },
     "countdown": true,
-    "countdown_label": "Phase 1 target: end of 2026"
+    "countdown_label": "Phase 1 target: January 2027",
+    "history": [
+      {
+        "value": "End of December 2026",
+        "context": "MMRDA press release (28 May 2026), quoting the Chief Minister; replaced when the CMRS inspection began in December",
+        "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-05/extended_metro_line_5_to_strengthen_connectivity_across_thane_bhiwandi_kalyan_and_ulhasnagar.pdf"
+      }
+    ]
   },
   "underground_section": {
     "value": "Bhiwandi station, the only underground station",

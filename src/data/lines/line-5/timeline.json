@@ -264,14 +264,14 @@
     },
     {
       "id": "phase1-opening-target",
-      "date": "2026-12",
+      "date": "2027-01",
       "date_precision": "month",
       "kind": "future",
       "title": "Target: Phase 1 opens",
-      "summary": "Reported target for passenger service from Kapurbawdi to Dhamankar Naka, after trial runs and safety approval.",
+      "summary": "Reported target for passenger service from Kapurbawdi to Dhamankar Naka, once the CMRS gives its safety certificate. The earlier target was the end of 2026.",
       "status": "reported",
-      "source_url": "https://www.freepressjournal.in/mumbai/mmrda-nears-completion-of-metro-line-5-phase-1-thanebhiwandi-services-set-for-december-2026-launch",
-      "last_verified": "2026-10-09"
+      "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+      "last_verified": "2026-12-16"
     },
     {
       "id": "rest-of-line-target",

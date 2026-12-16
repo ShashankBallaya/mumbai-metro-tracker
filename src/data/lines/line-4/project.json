@@ -515,19 +515,25 @@
     "notes": "MMRDA's review of 2023 gave 65% for the civil works of Lines 4 and 4A together at the end of 2023."
   },
   "target_completion": {
-    "value": "2026-12",
-    "countdown_date": "2026-12-31",
+    "value": "2027-01",
+    "countdown_date": "2027-01-31",
     "precision": "month",
     "scope": "Phase 1, Gaimukh to Cadbury Junction",
     "status": "reported",
-    "source_url": "https://www.freepressjournal.in/mumbai/thane-metro-line-4-construction-gains-momentum-services-likely-to-begin-by-december",
-    "last_verified": "2026-12-08",
+    "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
+    "last_verified": "2026-12-16",
     "also_see": [
+      "https://www.freepressjournal.in/mumbai/thane-metro-line-4-construction-gains-momentum-services-likely-to-begin-by-december",
       "https://www.freepressjournal.in/mumbai/thane-metro-line-4-and-4a-to-begin-operations-by-december-bringing-major-relief-for-ghodbunder-road-commuters",
       "https://swarajyamag.com/news-brief/thanes-metro-4-gaimukh-cadbury-metro-stretch-inches-towards-launch-with-rolling-stock-safety-clearance",
       "https://www.freepressjournal.in/mumbai/mumbai-infra-update-metro-4-pit-line-clears-cmrs-inspection-mmrda-awaits-safety-report-ahead-of-diwali-launch"
     ],
     "history": [
+      {
+        "value": "End of December 2026",
+        "context": "Free Press Journal, Oct to Dec 2026; replaced when the CMRS inspection began in December",
+        "source_url": "https://www.freepressjournal.in/mumbai/thane-metro-line-4-construction-gains-momentum-services-likely-to-begin-by-december"
+      },
       {
         "value": "Around Diwali 2026",
         "context": "Free Press Journal, Aug and Sep 2026, given with 'by the end of 2026'; Diwali passed",
@@ -544,7 +550,7 @@
         "source_url": "https://indianinfrastructure.com/2018/05/13/rinfra-astaldi-to-construct-mumbai-metro-line-4/"
       }
     ],
-    "notes": "MMRDA has announced no date. Free Press Journal (22 Oct 2026) reports the first stretch is targeted to open by the end of December 2026, and MMRDA has sped up work to meet it. FPJ (12 Sep 2026), citing officials and posts by Eknath Shinde and Pratap Sarnaik, also gave end of December, but for Gaimukh to Vijay Garden (four stations) first. The earlier 'around Diwali' target has passed. CMRS cleared the trains in Aug 2026 (Swarajya, Metro Rail Today); final CMRS approval for passenger service is not reported. No newer report found on 8 Dec 2026. The site counts down to 31 Dec 2026, labelled as a reported target.",
+    "notes": "MMRDA has announced no date. Lokmat (Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila) reports that the CMRS final safety inspection began on 12 Dec 2026 and the stretch is expected to open next month, subject to the safety certificate. Three of its ten stations are not finished. Before that, Free Press Journal (Oct and Dec 2026) gave end of December 2026. The site counts down to 31 Jan 2027, labelled as a reported target (owner's decision, 2026-12-16).",
     "rest_of_line": {
       "value": "October 2026 to Gandhi Nagar, October 2027 to Wadala",
       "context": "Targets reported in September 2025; the first has passed",
@@ -553,7 +559,7 @@
       "last_verified": "2026-10-19"
     },
     "countdown": true,
-    "countdown_label": "Phase 1 reported target: end of 2026"
+    "countdown_label": "Phase 1 target: January 2027"
   },
   "technical": {
     "gauge_mm": 1435,
