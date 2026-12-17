@@ -1,12 +1,12 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-16T21:16:35.724Z",
+    "updated_at": "2026-12-17T06:12:20.190Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
       "line-5": "2026-12-16T21:16:35.724Z",
-      "line-2b": "2026-12-16T08:44:35.263Z",
+      "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-11-10T15:12:35.309Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
@@ -854,15 +854,6 @@
       "url": "https://remumbai.in/2025/12/18/thane-ring-metro-to-ease-commute-for-ghodbunder-and-wagle-estate-residents/",
       "lines": [
         "thane-ring"
-      ]
-    },
-    {
-      "title": "Landmark Corporation Receives LoA for Architectural Finishing Works Contract of Mumbai Metro Line 2B",
-      "outlet": "Metro Rail News",
-      "date": "2025-12-17",
-      "url": "https://metrorailnews.in/architectural-finishing-contract-of-mumbai-metro-2/",
-      "lines": [
-        "line-2b"
       ]
     }
   ],
