@@ -69,6 +69,17 @@
         "video_t": 272,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/income-tax-office-2026-12-18-a.jpg",
+        "alt": "The concrete station deck over the road at Income Tax Office, Bandra East, with steel bars sticking up from the deck, a pier with its cap above and traffic queued below",
+        "caption": "The station deck, with bars ready for the next pour",
+        "width": 1600,
+        "height": 1011,
+        "date": "2026-12-18",
+        "credit": "Me Mumbaikar",
+        "handle": "MeMumbaikar15",
+        "source_url": "https://x.com/MeMumbaikar15/status/2133902124123828558"
       }
     ],
     "eeh": [
@@ -619,6 +630,80 @@
   },
   "watch_points": [
     {
+      "id": "chembur-monorail-skywalk",
+      "title": "Skywalk to the Monorail, Chembur Naka",
+      "kind": "other",
+      "status": "open",
+      "added": "2026-12-18",
+      "lat": 19.053934,
+      "lng": 72.892644,
+      "between": [
+        "eeh",
+        "chembur"
+      ],
+      "note": "A skywalk is being built at Chembur Naka to link Line 2B with the Mumbai Monorail. Column bars, steel frames and a stair base are up, but a reader who photographed the site on 17 Dec 2026 saw hardly any progress in the past year. The map point is at Chembur station and is approximate.",
+      "sources": [
+        "https://x.com/Crio96/status/2133615718948348402"
+      ],
+      "photos": [
+        {
+          "src": "/photos/chembur-monorail-skywalk-2026-12-17-a.jpg",
+          "alt": "The Chembur Monorail station and the Line 2B viaduct above a corner wrapped in green netting, with old drums and debris on the pavement",
+          "caption": "The skywalk site at Chembur Naka, below the Monorail station",
+          "date": "2026-12-17",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2133615718948348402",
+          "width": 1000,
+          "height": 2197
+        },
+        {
+          "src": "/photos/chembur-monorail-skywalk-2026-12-17-b.jpg",
+          "alt": "Steel bars rising from a small concrete base on a broken pavement, with the Line 2B viaduct overhead and green netting behind",
+          "caption": "Column bars waiting, with rubble around them",
+          "date": "2026-12-17",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2133615718948348402",
+          "width": 1000,
+          "height": 2197
+        },
+        {
+          "src": "/photos/chembur-monorail-skywalk-2026-12-17-c.jpg",
+          "alt": "A row of tall steel bars for a skywalk column on the pavement, with the yellow and white Chembur Monorail station and a metro sign behind",
+          "caption": "Bars for a skywalk column, outside the Monorail station",
+          "date": "2026-12-17",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2133615718948348402",
+          "width": 1000,
+          "height": 2197
+        },
+        {
+          "src": "/photos/chembur-monorail-skywalk-2026-12-17-d.jpg",
+          "alt": "Steel frames and wooden formwork for the skywalk deck under the Line 2B viaduct, covered in netting, with a metro sign on the scaffold",
+          "caption": "Steel frames and formwork for the skywalk deck",
+          "date": "2026-12-17",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2133615718948348402",
+          "width": 1000,
+          "height": 2197
+        },
+        {
+          "src": "/photos/chembur-monorail-skywalk-2026-12-17-e.jpg",
+          "alt": "A sloping concrete stair base beside an old building, with a heap of paver blocks in front and scaffolding behind",
+          "caption": "A stair base and a pile of paver blocks",
+          "date": "2026-12-17",
+          "credit": "Crio",
+          "handle": "Crio96",
+          "source_url": "https://x.com/Crio96/status/2133615718948348402",
+          "width": 1000,
+          "height": 2197
+        }
+      ]
+    },
+    {
       "id": "kurla-rail-crossing",
       "title": "Steel spans over the Central Railway, Kurla",
       "kind": "crossing",
@@ -727,6 +812,17 @@
           "handle": "Maha7Arindam",
           "width": 1280,
           "height": 816
+        },
+        {
+          "src": "/photos/shunya-bridge-bkc-2026-12-18-a.jpg",
+          "alt": "The zero-shaped pylon of the Shunya bridge beside the viaduct at dusk, with a tall hotel under construction and cranes behind it, and cars and an auto-rickshaw in traffic in front",
+          "caption": "The pylon at dusk, beside the BKC hotel site",
+          "width": 1200,
+          "height": 1899,
+          "date": "2026-12-18",
+          "credit": "Me Mumbaikar",
+          "handle": "MeMumbaikar15",
+          "source_url": "https://x.com/MeMumbaikar15/status/2133902124123828558"
         }
       ]
     },
