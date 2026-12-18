@@ -263,6 +263,17 @@
       "last_verified": "2026-12-16"
     },
     {
+      "id": "temporary-control-system",
+      "title": "Phase 1 to start on a temporary control system",
+      "summary": "With the CMRS inspection under way, Phase 1 will first run on a temporary SCADA control system at the receiving substation, until the operations and backup control centres are built at the depot. Much integration and testing is still to be done before opening. Posted on X by Sahil P (photo by Bharat Kumar); MMRDA has not said this yet.",
+      "date": "2026-12-18",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "unverified",
+      "source_url": "https://x.com/Sahilinfra2/status/2133766272311779563",
+      "last_verified": "2026-12-18"
+    },
+    {
       "id": "phase1-opening-target",
       "date": "2027-01",
       "date_precision": "month",
