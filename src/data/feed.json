@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-17T13:32:20.876Z",
+    "updated_at": "2026-12-18T05:40:29.184Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
@@ -10,7 +10,7 @@
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-12-17T13:32:20.876Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
-      "thane-ring": "2026-12-05T20:44:30.168Z"
+      "thane-ring": "2026-12-18T05:40:29.184Z"
     }
   },
   "news": [
@@ -855,15 +855,6 @@
       "url": "https://railanalysis.in/metro/mumbai-metro-line-2b-achieves-key-milestone-with-completion-of-the-iconic-shunya-bridge/",
       "lines": [
         "line-2b"
-      ]
-    },
-    {
-      "title": "Thane Ring Metro To Ease Commute For Ghodbunder And Wagle Estate Residents",
-      "outlet": "Re-Mumbai",
-      "date": "2025-12-18",
-      "url": "https://remumbai.in/2025/12/18/thane-ring-metro-to-ease-commute-for-ghodbunder-and-wagle-estate-residents/",
-      "lines": [
-        "thane-ring"
       ]
     }
   ],
