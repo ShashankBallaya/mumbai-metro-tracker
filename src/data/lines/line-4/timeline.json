@@ -256,6 +256,17 @@
       "status": "reported",
       "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
       "last_verified": "2026-12-16"
+    },
+    {
+      "id": "cadbury-junction-fit-out",
+      "title": "Cadbury Junction: gates and screens going in",
+      "summary": "The cladding is done for one entry and exit, and the footpath below is being restored. Ticket gates and display screens are being installed, along with computers and other systems, and the announcements are switched on. Photos and notes by Swarup Bodke on X.",
+      "date": "2026-12-17",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2133535132695044253",
+      "last_verified": "2026-12-18"
     }
   ]
 }
