@@ -137,6 +137,28 @@
       "last_verified": "2026-11-03"
     },
     {
+      "id": "ddc-elevated-systra",
+      "title": "Design of six elevated stations goes to Systra",
+      "summary": "The detailed design consultancy for six elevated stations has been awarded to Systra MVA Consulting India Pvt. Ltd. The post does not say which of the two six-station design packages this is, and MahaMetro's tender page shows no award yet (checked 19 Dec 2026). Reported on X by Swarup Bodke.",
+      "date": "2026-12-18",
+      "date_precision": "day",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2133940046634061955",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "ddc-underground-systra",
+      "title": "Design of the underground section goes to Systra",
+      "summary": "The detailed design consultancy for the underground section (Thane Junction and New Thane stations, about 3 km with ramps) has been awarded to Systra MVA Consulting India Pvt. Ltd. MahaMetro's tender page shows no award yet (checked 19 Dec 2026). Reported on X by Swarup Bodke.",
+      "date": "2026-12-18",
+      "date_precision": "day",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2133940231032467504",
+      "last_verified": "2026-12-19"
+    },
+    {
       "id": "target",
       "date": "2029-09",
       "date_precision": "month",

@@ -137,6 +137,17 @@
       "last_verified": "2026-11-12"
     },
     {
+      "id": "phase-2-cmrs-three-stations",
+      "title": "CMRS inspection done for three new stations",
+      "summary": "The safety commissioner (CMRS) has finished its inspection of three stations past Kashigaon. The last station, Netaji Subhash Chandra Bose Stadium, will open at a later date. Reported on X by Sahil P, with a photo by Sunilkumar Solanki.",
+      "date": "2026-12-19",
+      "date_precision": "day",
+      "kind": "approval",
+      "status": "reported",
+      "source_url": "https://x.com/Sahilinfra2/status/2134160994314440707",
+      "last_verified": "2026-12-19"
+    },
+    {
       "id": "phase-2-target",
       "date": "2026-12",
       "date_precision": "month",
