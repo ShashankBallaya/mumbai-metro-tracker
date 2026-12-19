@@ -659,7 +659,7 @@
         "laxmi-nagar",
         "shreyas-cinema"
       ],
-      "note": "Line 4 crosses the Central Railway main line between Laxmi Nagar and Shreyas Cinema. On 30 Nov 2026 a photo from a train showed two bare pier columns beside the tracks, with no pier caps and no span. On 1 Dec 2026 photos from a local train showed the same: pier columns standing beside the tracks, with the crossing work still to start.",
+      "note": "Line 4 crosses the Central Railway main line between Laxmi Nagar and Shreyas Cinema. On 30 Nov 2026 a photo from a train showed two bare pier columns beside the tracks, with no pier caps and no span. On 1 Dec 2026 photos from a local train showed the same: pier columns standing beside the tracks, with the crossing work still to start. On 19 Dec 2026 the two columns still had steel bars sticking out of their tops, with no caps on them.",
       "sources": [
         "https://x.com/imbevda/status/2127592034408292712"
       ],
@@ -695,6 +695,16 @@
           "source_url": "https://x.com/imbevda/status/2127592034408292712",
           "width": 1200,
           "height": 1600
+        },
+        {
+          "src": "/photos/ghatkopar-rail-crossing-2026-12-19-a.jpg",
+          "alt": "Two round pier columns with steel bars sticking out of their tops, behind blue barricades beside the Central Railway tracks, with a glass office tower behind",
+          "caption": "Still two bare columns, with no caps",
+          "date": "2026-12-19",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 960,
+          "height": 1146
         }
       ]
     },
