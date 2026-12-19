@@ -277,9 +277,10 @@ export function getLine(id: LineId): Line {
     socialPosts: (social?.posts ?? []) as SocialPost[],
     stationPhotos: (photos?.stations ?? {}) as Record<string, StationPhoto[]>,
     photoPairs: photos?.pairs ?? [],
-    watchPoints: [...((photos as { watch_points?: WatchPoint[] } | undefined)?.watch_points ?? [])].sort(
-      (a, b) => Number(a.status === 'cleared') - Number(b.status === 'cleared') || b.added.localeCompare(a.added),
-    ),
+    // Each watch point leads with its newest photo, whatever order the file lists them in (the sort is stable, so same-day photos keep theirs).
+    watchPoints: [...((photos as { watch_points?: WatchPoint[] } | undefined)?.watch_points ?? [])]
+      .map((w) => ({ ...w, photos: [...w.photos].sort((x, y) => y.date.localeCompare(x.date)) }))
+      .sort((a, b) => Number(a.status === 'cleared') - Number(b.status === 'cleared') || b.added.localeCompare(a.added)),
     stages: fillStages(id, (project as { stages?: { sections: StageSection[] } }).stages?.sections ?? [], project.progress.as_of, timeline?.events ?? []),
     beforeAfter: file('beforeafter.json'),
     stationModel: file('station-model.json'),
