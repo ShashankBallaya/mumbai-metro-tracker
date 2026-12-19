@@ -715,7 +715,7 @@
         "sg-barve-marg",
         "kurla-east"
       ],
-      "note": "Steel spans take the line over the Central Railway tracks beside the Santacruz-Chembur Link Road flyover. MMRDA launched three steel girders over the tracks between Kurla and Vidyavihar in July 2026. On 30 Nov 2026 the steel was in place, with no deck on it in these photos, and the viaduct stopped short of it on one side.",
+      "note": "Steel spans take the line over the Central Railway tracks beside the Santacruz-Chembur Link Road flyover. MMRDA launched three steel girders over the tracks between Kurla and Vidyavihar in July 2026. On 30 Nov 2026 the steel was in place, with no deck on it in these photos, and the viaduct stopped short of it on one side. On 19 Dec 2026 a reader saw girder launching under way near Vidyavihar station, with a crane at the site.",
       "sources": [
         "https://x.com/MMRDAOfficial/status/2077643162039030203"
       ],
@@ -739,6 +739,16 @@
           "handle": "Maha7Arindam",
           "width": 960,
           "height": 1100
+        },
+        {
+          "src": "/photos/kurla-rail-crossing-2026-12-19-a.jpg",
+          "alt": "Line 2B viaduct reaching the Central Railway tracks near Vidyavihar, with a red crane and an excavator below the span, deck formwork on the right and overhead wire masts in front",
+          "caption": "Girder launching under way near Vidyavihar",
+          "date": "2026-12-19",
+          "credit": "Arindam Mahapatra",
+          "handle": "Maha7Arindam",
+          "width": 1200,
+          "height": 1424
         }
       ]
     },
