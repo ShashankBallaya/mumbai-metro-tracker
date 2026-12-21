@@ -267,6 +267,17 @@
       "status": "reported",
       "source_url": "https://x.com/bodkeitis/status/2133535132695044253",
       "last_verified": "2026-12-18"
+    },
+    {
+      "id": "rto-thane-roofing",
+      "title": "RTO Thane: roof going on",
+      "summary": "Roof sheets are going on at RTO Thane station, a Phase 2 stop, and other station work is under way. A foot overbridge over the Eastern Express Highway, on the Modi Hyundai side, is also being built. Photos and notes by Amey Kulkarni on X.",
+      "date": "2026-12-21",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/AmeyKulkarni_21/status/2134907664287330589",
+      "last_verified": "2026-12-21"
     }
   ]
 }
