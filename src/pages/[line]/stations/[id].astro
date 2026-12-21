@@ -106,6 +106,9 @@ const pagePath = `${base}stations/${s.id}/`;
 // Search titles and descriptions: what people who search "<name> metro station" want first, whether it
 // is open, and where it is. Names that already end in "Metro" (Bhandup Metro, MTNL Metro) do not get it twice.
 const stationName = metroStation(s.name, true);
+// The section headings ask the questions people search for; a section with nothing to show is left out.
+const hasPlaces = (!!nearbyMeta && loc.lat !== null) || s.context.length > 0;
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const nowState = opened
   ? `open since ${formatDate(opened.date)}`
   : (s.construction_status?.value ?? '').split('.')[0].replace(/^./, (c) => c.toLowerCase()) || 'planned';
@@ -189,6 +192,8 @@ const schema: Record<string, unknown>[] = [
       )}
     </div>
 
+    <section class="inner__block st-sec" aria-labelledby="sec-where">
+    <h2 id="sec-where">Where is {metroStation(s.name)}?</h2>
     <dl class="facts">
       <div>
         <dt>Where</dt>
@@ -288,6 +293,13 @@ const schema: Record<string, unknown>[] = [
         </dd>
       </div>
 
+    </dl>
+    </section>
+
+    {hasPlaces && (
+    <section class="inner__block st-sec" aria-labelledby="sec-near">
+    <h2 id="sec-near">What is near {metroStation(s.name)}?</h2>
+    <dl class="facts">
       {nearbyMeta && loc.lat !== null && (
         <div id="nearby">
           <dt>Nearby</dt>
@@ -344,6 +356,13 @@ const schema: Record<string, unknown>[] = [
         </div>
       )}
 
+    </dl>
+    </section>
+    )}
+
+    <section class="inner__block st-sec" aria-labelledby="sec-open">
+    <h2 id="sec-open">{opened ? `${capital(metroStation(s.name))}: trains and fares` : `When will ${metroStation(s.name)} open?`}</h2>
+    <dl class="facts">
       <div>
         <dt>Construction</dt>
         <dd>
@@ -381,6 +400,12 @@ const schema: Record<string, unknown>[] = [
         </dd>
       </div>
 
+    </dl>
+    </section>
+
+    <section class="inner__block st-sec" aria-labelledby="sec-name">
+    <h2 id="sec-name">The station's name</h2>
+    <dl class="facts">
       <div>
         <dt>Name</dt>
         <dd>
@@ -398,6 +423,7 @@ const schema: Record<string, unknown>[] = [
         </dd>
       </div>
     </dl>
+    </section>
 
     {more.length > 0 && (
       <section class="inner__block" aria-labelledby="more-photos">
