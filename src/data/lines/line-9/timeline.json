@@ -137,6 +137,17 @@
       "last_verified": "2026-11-12"
     },
     {
+      "id": "phase-2-cmrs-inspection",
+      "title": "CMRS begins the inspection past Kashigaon",
+      "summary": "A team of the safety commissioner (CMRS) came to Mumbai on Saturday 12 Dec to inspect the stretch past Kashigaon, together with Line 5's Phase 1. The inspection was expected to take about a week; commercial service can start only after the safety certificate. Free Press Journal, 17 Dec 2026.",
+      "date": "2026-12-12",
+      "date_precision": "day",
+      "kind": "approval",
+      "status": "reported",
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-lines-5-and-9-undergo-final-safety-inspections-bringing-thane-bhiwandi-and-mira-bhayandar-closer-to-metro-connectivity",
+      "last_verified": "2026-12-21"
+    },
+    {
       "id": "phase-2-cmrs-three-stations",
       "title": "CMRS inspection done for three new stations",
       "summary": "The safety commissioner (CMRS) has finished its inspection of three stations past Kashigaon. The last station, Netaji Subhash Chandra Bose Stadium, will open at a later date. Reported on X by Sahil P, with a photo by Sunilkumar Solanki.",

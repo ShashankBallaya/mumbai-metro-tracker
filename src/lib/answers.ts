@@ -702,9 +702,11 @@ function line9(line: Line): Answer[] {
     {
       id: 'rest',
       q: 'When will Line 9 reach Bhayandar?',
-      a: `The rest of the line, ${x.target_completion.scope} (${list(restStations.map((s) => s.name))}), is reported for ${x.target_completion.value}, after the Commissioner of Metro Rail Safety inspects it. Power was switched on along it from ${formatDate(event('phase-2-power').date)}. No day has been announced; the site counts down to the end of December. An earlier report, of August 2026, expected it within two to three months.`,
+      a: `The rest of the line, ${x.target_completion.scope} (${list(restStations.map((s) => s.name))}), is reported for ${x.target_completion.value}. The Commissioner of Metro Rail Safety began inspecting it on ${formatDate(event('phase-2-cmrs-inspection').date)} and, as reported on ${formatDate(event('phase-2-cmrs-three-stations').date)}, finished with three of the four new stations; Subhash Chandra Bose Stadium is to open later. Trains can carry riders once the safety certificate comes. Power was switched on along it from ${formatDate(event('phase-2-power').date)}. No day has been announced; the site counts down to the end of December. An earlier report, of August 2026, expected it within two to three months.`,
       grades: [
         { status: x.target_completion.status, source: x.target_completion.source_url },
+        { status: event('phase-2-cmrs-inspection').status, source: event('phase-2-cmrs-inspection').source_url },
+        { status: event('phase-2-cmrs-three-stations').status, source: event('phase-2-cmrs-three-stations').source_url },
         { status: event('phase-2-power').status, source: event('phase-2-power').source_url },
       ],
     },

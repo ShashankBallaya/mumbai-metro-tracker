@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-11-10"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 9",
@@ -18,13 +18,13 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Mumbai Metropolitan Region Development Authority (MMRDA)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "line_color": {
     "value": "Red",
@@ -42,7 +42,7 @@
     "notes": "From Dahisar (E), Line 7's north end, the line runs north through Mira Road to Kashigaon, then west to Bhayandar (W), where it ends at Subhash Chandra Bose Stadium (MMRDA's alignment file, March 2025). Trains run through from Line 7: Gundavali to Kashigaon is one ride (Free Press Journal, 7 Apr 2026).",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "length_km": {
     "value": 10.5,
@@ -79,7 +79,7 @@
     "history": [],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "completion_cost_crore_inr": {
     "value": 6607,
@@ -89,7 +89,7 @@
     "notes": "J Kumar Infraprojects' civil contract for Lines 9 and 7A is reported at Rs 1,998 crore (Business Standard, Sep 2019). No figure for Line 9 alone was read from MMRDA.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "funding": {
     "value": "Not published for Line 9 alone",
@@ -161,10 +161,10 @@
     "last_verified": "2026-11-10"
   },
   "current_phase": {
-    "value": "Dahisar (E) to Kashigaon open since 7 Apr 2026 (four stations). Kashigaon to Subhash Chandra Bose Stadium under construction: U-girder erection 98%, station T-girder erection 97% (MMRDA, 31 Aug 2026); power on since 29 Jul 2026; reported for December 2026.",
+    "value": "Dahisar (E) to Kashigaon open since 7 Apr 2026 (four stations). Kashigaon to Subhash Chandra Bose Stadium under construction: U-girder erection 98%, station T-girder erection 97% (MMRDA, 31 Aug 2026); power on since 29 Jul 2026. The safety commissioner began inspecting it on 12 Dec 2026 and, as reported on 19 Dec, finished with three of the four new stations; Subhash Chandra Bose Stadium opens later. Reported for December 2026.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-12-21"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",
@@ -258,8 +258,8 @@
           },
           {
             "name": "Civil construction",
-            "state": "now",
-            "note": "U-girders erected 98%, station T-girders 97%, {progress_as_of}"
+            "state": "started",
+            "note": "In its final stages (reported); MMRDA's table: U-girders erected 98%, station T-girders 97%, {progress_as_of}"
           },
           {
             "name": "Systems and trains",
@@ -268,13 +268,13 @@
           },
           {
             "name": "Testing and safety approval",
-            "state": "next",
-            "note": "Safety commissioner's inspection still to come"
+            "state": "now",
+            "note": "Safety commissioner's inspection from {event:phase-2-cmrs-inspection}; done for three stations, {event:phase-2-cmrs-three-stations} (reported). No safety certificate reported yet"
           },
           {
             "name": "Opening",
             "state": "next",
-            "note": "Reported target: December 2026"
+            "note": "Reported target: December 2026; Subhash Chandra Bose Stadium later (reported)"
           }
         ],
         "service": {
@@ -329,7 +329,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-11-10",
+    "last_verified": "2026-12-21",
     "notes": "MMRDA's Line 9 tables: elevated viaduct (14 items, all 100% except U-girder casting 99% and erection 98%), elevated stations (20 items, 95% to 100%) and a flyover (13 items; I-girder erection 98%, deck slab 95%). The page heads its tables 'Updates as on 31st August 2026' above the 7A table; the Line 9 tables carry no date of their own. Construction World (23 Oct 2026, citing MMRDA) and Swarajya (21 Oct 2026) put the rest of the line at 96%."
   },
   "target_completion": {
@@ -339,7 +339,7 @@
     "scope": "Kashigaon to Subhash Chandra Bose Stadium",
     "status": "reported",
     "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
-    "last_verified": "2026-11-10",
+    "last_verified": "2026-12-21",
     "history": [
       {
         "value": "December 2025 for Phase I; December 2026 for the rest",
@@ -352,7 +352,7 @@
         "source_url": "https://www.freepressjournal.in/business/mmrda-energises-final-metro-line-9-stretch-full-dahisar-eastmira-bhayandar-corridor-nears-completion"
       }
     ],
-    "notes": "Construction World (23 Oct 2026) says MMRDA expects the stretch to be completed in December; Swarajya (21 Oct 2026, citing the Times of India) says the same. The safety commissioner must inspect and certify the stretch first. No day announced; the site counts to the end of December.",
+    "notes": "Construction World (23 Oct 2026) says MMRDA expects the stretch to be completed in December; Swarajya (21 Oct 2026, citing the Times of India) says the same. The safety commissioner's team began its inspection on 12 Dec 2026 (Free Press Journal, 17 Dec 2026), and Sahil P reported on X on 19 Dec that it was done for three stations, with Subhash Chandra Bose Stadium to open later. No day announced; the site counts to the end of December.",
     "rest_of_line": {
       "value": "December 2026",
       "context": "Reported in October 2026; no day",
