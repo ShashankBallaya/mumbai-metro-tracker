@@ -46,7 +46,19 @@ const graph = {
       url: siteUrl,
       sameAs: ['https://www.instagram.com/mumbaimetrotracker/'],
       inLanguage: 'en-IN',
-      publisher: { '@id': `${siteUrl}#maintainer` },
+      publisher: { '@id': `${siteUrl}#org` },
+    },
+    // The site as a named organisation, so search and AI answers can tell "Mumbai Metro Tracker" is one thing, with its maker.
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#org`,
+      name: SITE_NAME,
+      url: siteUrl,
+      logo: { '@type': 'ImageObject', url: `${siteUrl}favicon-192.png`, width: 192, height: 192 },
+      description: 'An independent, unofficial tracker of the Mumbai Metro lines being built, run or planned, with a graded source for every fact and dated ground photos from readers. Not affiliated with MMRDA or MahaMetro.',
+      areaServed: { '@type': 'Place', name: 'Mumbai Metropolitan Region' },
+      sameAs: ['https://www.instagram.com/mumbaimetrotracker/'],
+      founder: { '@id': `${siteUrl}#maintainer` },
     },
     { '@type': 'Person', '@id': `${siteUrl}#maintainer`, name: 'Shashank Ballaya', url: 'https://x.com/SBallaya' },
     ...(line
