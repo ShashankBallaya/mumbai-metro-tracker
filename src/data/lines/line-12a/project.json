@@ -2,7 +2,7 @@
   "_meta": {
     "description": "Headline facts about Mumbai Metro Line 12A (Manpada-Katai Naka to Taloja via Kalyan Phata). MMRDA has published no project page, report or route file for Line 12A (checked 2026-10-28). Its posts on X of 28 and 31 Oct 2026 (a route map, the interchanges, length, stations and cost) are graded verified; the other facts come from news reports of the State's approvals of February and October 2026 and are graded reported at best. Line 12A is a separate project from Line 12, and its figures are not counted in Line 12's.",
     "status_values": "verified: MMRDA says it. reported: a news or trade outlet says it, MMRDA does not (yet). unverified: one weak source, or the site's own drawing. conflicting: sources disagree.",
-    "last_reviewed": "2026-11-17"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 12A",
@@ -91,8 +91,11 @@
     "value": "MMRDA, interest-free subordinate loans from the State, and loans from financial institutions",
     "status": "reported",
     "source_url": "https://www.newsband.in/article_detail/state-approves-metro-12a-and-integrated-double-decker-corridor",
-    "last_verified": "2026-10-28",
-    "notes": "The committee also approved the transfer of government land in the corridor's influence zone to MMRDA, to develop and raise money for the project (Financial Express, 28 Oct 2026). No lender is named."
+    "last_verified": "2026-12-21",
+    "notes": "The committee also approved the transfer of government land in the corridor's influence zone to MMRDA, to develop and raise money for the project (Financial Express, 28 Oct 2026). In May 2026 MMRDA planned to borrow Rs 9,950 crore for Lines 5A and 12A together (Re-Mumbai, 27 May 2026). No lender is named.",
+    "also_see": [
+      "https://remumbai.in/2026/05/27/mmrda-plans-rs-9950-crore-borrowing-for-metro-line-5a-12a-projects-in-mumbai-region/"
+    ]
   },
   "depot": {
     "value": "Link to the Nilje depot (Line 12)",
@@ -157,7 +160,7 @@
     "value": "Approved by the state Cabinet Infrastructure Committee on 27 Oct 2026; no tenders yet",
     "status": "reported",
     "source_url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
-    "last_verified": "2026-10-28"
+    "last_verified": "2026-12-21"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. One section, label null: Line 12A is built as one. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}. 'service' is opening mode; each part is null until a source gives it.",
@@ -211,7 +214,7 @@
     "items": [],
     "status": "reported",
     "source_url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
-    "last_verified": "2026-10-28"
+    "last_verified": "2026-12-21"
   },
   "target_completion": {
     "value": "2030-04",
@@ -219,7 +222,7 @@
     "precision": "month",
     "status": "reported",
     "source_url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
-    "last_verified": "2026-10-28",
+    "last_verified": "2026-12-21",
     "also_see": [
       "https://metrorailnews.in/mumbai-metro-line-12a-approved-3-5-year-deadline/"
     ],
