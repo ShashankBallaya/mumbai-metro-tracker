@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-09-28"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 12",
@@ -43,7 +43,7 @@
     "structure": "Fully elevated",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-12/overview",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "history": [
       {
         "value": 20.756,
@@ -63,7 +63,7 @@
     "structure": "All elevated",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-12/overview",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "history": [
       {
         "value": 17,
@@ -151,14 +151,14 @@
     "display": "2.62 lakh",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-12/overview",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "notes": "Matches the DPR projection of 2,62,320 for 2031 with property development."
   },
   "travel_time_benefit": {
     "value": "Reduces current travel time by 50% to 75%, depending on road conditions",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-12/overview",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "minutes_saved": 45,
     "minutes_saved_source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf",
     "notes": "MMRDA's loan invitation (March 2026) says the line saves about 45 minutes between Kalyan and Taloja."
@@ -217,7 +217,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for the whole corridor, updated monthly. It does not publish progress by station.",
+    "summary": "MMRDA publishes one progress table for the whole corridor. It does not publish progress by station. On 21 Dec 2026 its page still carries the table dated 31 August 2026, so these are the latest official figures.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -243,7 +243,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-12/overview",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "notes": "MMRDA updates this table monthly. The Phase 5 feed job could re-check it.",
     "overall_reported": {
       "percent_complete": 53.87,
@@ -260,7 +260,7 @@
     "precision": "month",
     "status": "conflicting",
     "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-update-kalyantaloja-line-key-link-to-navi-mumbai-airport-crosses-100th-u-girder-milestone-target-completion-may-2028",
-    "last_verified": "2026-09-28",
+    "last_verified": "2026-12-21",
     "alternatives": [
       {
         "value": "2027-12-31",
