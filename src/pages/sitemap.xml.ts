@@ -1,11 +1,15 @@
 // The sitemap, built from the data so every station page is listed. lastmod is the day the facts
-// were last checked, not the build date, so search engines only see a change when facts change.
+// were last checked or the date of the newest ground photo the page shows, whichever is later, not
+// the build date: search engines (and IndexNow on deploy) see a change when facts or photos change.
 import type { APIRoute } from 'astro';
 import { getLine, lines, lineBase, lastReviewed as siteReviewed } from '../lib/data';
 import { hasStatusPage } from '../lib/answers';
 import { PRESS } from '../lib/press';
 import water from '../data/water-metro.json';
 import { AS_OF_ISO, files, lineMaps } from '../lib/route-map';
+
+/** The latest of some ISO dates (YYYY-MM-DD sorts as text). */
+const latest = (...dates: (string | undefined)[]) => dates.filter((d): d is string => !!d).sort().at(-1)!;
 
 export const GET: APIRoute = ({ site }) => {
   const url = (path: string) => new URL(path, site).toString();
@@ -14,11 +18,18 @@ export const GET: APIRoute = ({ site }) => {
     ...lines.flatMap(({ id }) => {
       const line = getLine(id);
       const base = lineBase(id);
+      // A station page shows its own photos; the line page shows them all, with the watch-point photos.
+      const photoDate = (stationId: string) => latest(...(line.stationPhotos[stationId] ?? []).map((p) => p.date));
+      const lineDate = latest(
+        line.lastReviewed,
+        ...Object.keys(line.stationPhotos).map(photoDate),
+        ...line.watchPoints.flatMap((w) => w.photos.map((p) => p.date)),
+      );
       return [
-        { loc: url(base), lastmod: line.lastReviewed, priority: '1.0' },
+        { loc: url(base), lastmod: lineDate, priority: '1.0' },
         ...(hasStatusPage(line) ? [{ loc: url(`${base}status/`), lastmod: line.lastReviewed, priority: '0.9' }] : []),
         { loc: url(`${base}stations/`), lastmod: line.lastReviewed, priority: '0.8' },
-        ...[...line.stations, ...line.spurStations].map((s) => ({ loc: url(`${base}stations/${s.id}/`), lastmod: s.last_verified, priority: '0.7' })),
+        ...[...line.stations, ...line.spurStations].map((s) => ({ loc: url(`${base}stations/${s.id}/`), lastmod: latest(s.last_verified, photoDate(s.id)), priority: '0.7' })),
       ];
     }),
     { loc: url('/water-metro/'), lastmod: water._meta.last_verified, priority: '0.8' },
