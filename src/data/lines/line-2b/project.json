@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-10-30"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 2B",
@@ -18,13 +18,13 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Mumbai Metropolitan Region Development Authority (MMRDA)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "line_color": {
     "value": "Yellow",
@@ -37,7 +37,7 @@
     "value": "D N Nagar to Mandale, via Bandra, Bandra Kurla Complex, Kurla and Chembur",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "notes": "From D N Nagar in Andheri, where it leaves Line 2A, the line runs south along S V Road to Bandra, turns east through Bandra Kurla Complex to Kurla, crosses the Central Railway and the Eastern Express Highway to Chembur, and runs on to Mandale near Mankhurd (MMRDA's alignment file, March 2025). MMRDA: it 'shall provide connectivity between the Eastern & Western Suburban Mumbai'."
   },
   "length_km": {
@@ -45,7 +45,7 @@
     "structure": "Fully elevated",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "context": "From D N Nagar to Mandale. ESIC Nagar, the first station, is about 1.3 km from D N Nagar on MMRDA's alignment file.",
     "notes": "The centre line the site derives from MMRDA's file is 24.18 km from the corridor's tip at D N Nagar to its tip past Mandale. Indian Infrastructure (2025) gives 24.6 km, counting a 1 km extension to Cheetah Camp (see related_projects).",
     "history": [
@@ -89,7 +89,7 @@
     "label": "Project completion cost, including state taxes, 7.5% a year escalation and interest during construction",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "context": "The figure of the project report approved by the State Cabinet in September 2016 (The Metro Rail Guy, Dec 2016); MMRDA's page still gives it.",
     "history": [
       {
@@ -198,20 +198,20 @@
     "display": "10.5 lakh",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "notes": "Peak-hour peak-direction traffic 38,509 (MMRDA's page). The open stretch carried far fewer: Free Press Journal (25 Apr 2026, citing Loksatta) reports about 300 riders a day between Mandale and Diamond Garden, before Chembur opened."
   },
   "travel_time_benefit": {
     "value": "Reduces current travel time by 50% to 75%, depending on road conditions",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "current_phase": {
     "value": "Mandale to Chembur open (six stations). Chembur to D N Nagar under construction: piers 99%, U and I girders 93% (MMRDA's page, 30 Nov 2026).",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-11-30"
+    "last_verified": "2026-12-21"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",
@@ -384,7 +384,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for Line 2B, updated monthly. It covers the whole line, open stretch included, and does not split it by station or phase. MMRDA raised the girder figure from 90% to 93% on its page on 23 Nov 2026, but the table still carries the date 31 August 2026.",
+    "summary": "MMRDA publishes one progress table for Line 2B. It covers the whole line, open stretch included, and does not split it by station or phase. MMRDA raised the girder figure from 90% to 93% on its page on 23 Nov 2026, but the table still carries the date 31 August 2026.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -417,7 +417,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
-    "last_verified": "2026-11-30"
+    "last_verified": "2026-12-21"
   },
   "target_completion": {
     "value": "2027-03-31",
@@ -426,7 +426,7 @@
     "scope": "Andheri West (D N Nagar) to Saraswat Nagar, 7.53 km",
     "status": "reported",
     "source_url": "https://x.com/manthanmTOI/status/2121848935535018243",
-    "last_verified": "2026-11-15",
+    "last_verified": "2026-12-21",
     "history": [
       {
         "value": "2027 for Diamond Garden to Saraswat Nagar; no month",
@@ -449,7 +449,7 @@
         "source_url": "https://indianinfrastructure.com/2016/05/14/draft-plan-for-the-dn-nagar-mankhurd-corridor-of-mumbai-metro-approved/"
       }
     ],
-    "notes": "MMRDA has announced no date. Manthan K Mehta of the Times of India (X, 15 Nov 2026) gives 31 Mar 2027 as the target for the 7.53 km stretch from Andheri West to Saraswat Nagar, with the last three girders near Juhu Circle due by 18 Nov 2026. The Indian Express (15 Nov 2026) also calls the Andheri to Khar stretch the one due to open next, held up by 185 m at Juhu Circle. Free Press Journal (25 Apr 2026) gave 2027, no month, for Diamond Garden to Saraswat Nagar.",
+    "notes": "MMRDA has announced no date. Manthan K Mehta of the Times of India (X, 15 Nov 2026) gives 31 Mar 2027 as the target for the 7.53 km stretch from Andheri West to Saraswat Nagar, with the last three girders near Juhu Circle due by 18 Nov 2026. The Indian Express (15 Nov 2026) also calls the Andheri to Khar stretch the one due to open next, held up by 185 m at Juhu Circle. The buildings there were vacated on 16 Nov 2026 and demolition began the next day (Free Press Journal), and MMRDA had all 12 girders at Juhu Circle in place by 19 Nov. Metro Rail News (20 Nov 2026), citing the Gujarati daily News Continuous, says service may start only by the 2027 monsoon. Free Press Journal (25 Apr 2026) gave 2027, no month, for Diamond Garden to Saraswat Nagar.",
     "rest_of_line": {
       "value": "2027 to Saraswat Nagar",
       "context": "Reported in April 2026; no month",
