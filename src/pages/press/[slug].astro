@@ -62,7 +62,7 @@ const start = [
       <h1 class="inner__title">Thank you, {story.outlet}</h1>
       <p class="inner__mr mr" lang="mr">धन्यवाद, {story.outlet_mr}</p>
       <p class="inner__standfirst">
-        On {formatDate(story.date)}, {story.outlet} told its readers about {SITE_NAME}. Our thanks to {story.writer} sir and the whole {story.outlet} team for giving a small, independent project a place in the paper.
+        On {formatDate(story.date)}, {story.outlet} told its readers about {SITE_NAME}. {story.thanks}
       </p>
     </header>
 
@@ -100,9 +100,7 @@ const start = [
       <p>
         I started this site to answer one question for my own town: when will the Metro reach Kalyan? Every number on it comes from a tender, a press release or a news report, with the source next to it. It is slow work, and for a long time only a few friends read it.
       </p>
-      <p>
-        {story.writer} sir has written about Mumbai's railways for many years. Readers trust his reporting because he checks his facts. For him to look at this site, ask hard questions and then write about it means a great deal to me.
-      </p>
+      {story.writer_note && <p>{story.writer_note}</p>}
       <p>
         To every reader who comes here from {story.outlet}: welcome. If a fact is wrong, tell me. If you have a photo of the work near your home, send it. The site gets better with each one.
       </p>

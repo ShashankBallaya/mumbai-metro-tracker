@@ -4,6 +4,7 @@ import anekUrl from '@fontsource-variable/anek-latin/files/anek-latin-latin-stan
 import muktaUrl from '@fontsource/mukta/files/mukta-latin-400-normal.woff2?url';
 import { schematic } from '../lib/route';
 import { lastReviewed as siteReviewed, lineNodeId, SITE_NAME, type Line } from '../lib/data';
+import { PRESS } from '../lib/press';
 
 interface Props {
   title: string;
@@ -59,6 +60,15 @@ const graph = {
       areaServed: { '@type': 'Place', name: 'Mumbai Metropolitan Region' },
       sameAs: ['https://www.instagram.com/mumbaimetrotracker/'],
       founder: { '@id': `${siteUrl}#maintainer` },
+      // Press stories about the site: they tie the name to this address for search and AI answers.
+      subjectOf: PRESS.map((p) => ({
+        '@type': 'NewsArticle',
+        headline: p.headline,
+        url: p.href,
+        datePublished: p.date,
+        author: { '@type': 'Person', name: p.writer },
+        publisher: { '@type': 'Organization', name: p.outlet },
+      })),
     },
     { '@type': 'Person', '@id': `${siteUrl}#maintainer`, name: 'Shashank Ballaya', url: 'https://x.com/SBallaya' },
     ...(line

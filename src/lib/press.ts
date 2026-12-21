@@ -14,6 +14,10 @@ export interface PressStory {
   posts: { label: string; href: string }[];
   /** A few words the writer sent for the thank-you page, word for word. */
   words?: { text: string; by: string };
+  /** The thank-you sentence under the headline, after "On <date>, <outlet> told its readers about the site." */
+  thanks: string;
+  /** The maker's paragraph about this writer, between the opening and closing paragraphs of the note. */
+  writer_note?: string;
 }
 
 export const PRESS: PressStory[] = [
@@ -35,6 +39,19 @@ export const PRESS: PressStory[] = [
       text: 'A fantastic initiative by a young mind! Public infrastructure projects affect all of us, and citizens deserve to know how they’re progressing, where their money is going, and why delays occur. Making this information easily accessible is a meaningful step towards greater transparency and accountability. It also shows how individual initiative and smart use of technology can help bridge the information gap between authorities and citizens. We need more such efforts that encourage public awareness, informed discussions and better governance. Truly commendable!',
       by: 'Rajendra B. Aklekar',
     },
+    thanks: 'Our thanks to Rajendra B. Aklekar sir and the whole mid-day team for giving a small, independent project a place in the paper.',
+    writer_note: 'Rajendra B. Aklekar sir has written about Mumbai\'s railways for many years. Readers trust his reporting because he checks his facts. For him to look at this site, ask hard questions and then write about it means a great deal to me.',
+  },
+  {
+    slug: 'curly-tales',
+    outlet: 'Curly Tales',
+    outlet_mr: 'कर्ली टेल्स',
+    headline: "A 24-Year-Old From Kalyan Builds A Website To Track Mumbai's Entire Metro Network",
+    writer: 'Tanvi Shrivastava',
+    date: '2026-11-09',
+    href: 'https://curlytales.com/india/trending/a-year-old-from-kalyan-builds-a-website-to-track-mumbais-entire-metro-network/',
+    posts: [],
+    thanks: 'Our thanks to Tanvi Shrivastava and the whole Curly Tales team for sharing a small, independent project with their readers.',
   },
 ];
 
