@@ -192,6 +192,17 @@
       "last_verified": "2026-11-12"
     },
     {
+      "id": "swami-samarth-nagar-roof-track",
+      "title": "Swami Samarth Nagar: roof done, tracks laid",
+      "summary": "The station roof is done and the tracks are laid. The flyover is almost ready, with only the sound barriers left, and the area under the bridge over the nallah has been cleared. Photos and notes by Sampath Iyengar on X.",
+      "date": "2026-12-21",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/skiy7/status/2134849438955053392",
+      "last_verified": "2026-12-21"
+    },
+    {
       "id": "target-2027",
       "date": "2027",
       "date_precision": "year",
