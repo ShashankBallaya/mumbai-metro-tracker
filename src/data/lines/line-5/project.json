@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-10-09"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 5",
@@ -17,13 +17,13 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview",
-    "last_verified": "2026-10-09"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Mumbai Metropolitan Region Development Authority (MMRDA)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview",
-    "last_verified": "2026-10-09"
+    "last_verified": "2026-12-21"
   },
   "line_color": {
     "value": "Orange Line",
@@ -236,7 +236,7 @@
     "display": "3.025 lakh",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview",
-    "last_verified": "2026-10-09",
+    "last_verified": "2026-12-21",
     "notes": "Peak-hour peak-direction traffic 26,143. MMRDA's Marathi page says 3.023 lakh and the Phase 1 environmental report 3.03 lakh."
   },
   "travel_time_benefit": {
@@ -398,7 +398,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for Line 5, updated monthly. It does not say which stretch the table covers; its items match Phase 1, the only part being built. It does not publish progress by station.",
+    "summary": "MMRDA publishes one progress table for Line 5. On 21 Dec 2026 its page still carries the table dated 31 August 2026. It does not say which stretch the table covers; its items match Phase 1, the only part being built. It does not publish progress by station.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -440,7 +440,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview",
-    "last_verified": "2026-10-09",
+    "last_verified": "2026-12-21",
     "notes": "MMRDA's table does not say which stretch it covers. Its items (station spines and wings) match the Phase 1 design, and work beyond Bhiwandi has not begun, so it describes Phase 1. MMRDA's Marathi Line 5 page shows a Line 7A table here instead (checked 9 Oct 2026)."
   },
   "target_completion": {
