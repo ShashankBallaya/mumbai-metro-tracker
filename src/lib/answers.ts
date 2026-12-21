@@ -301,11 +301,20 @@ function line4(line: Line): Answer[] {
     {
       id: 'opening',
       q: 'When will Mumbai Metro Line 4 open?',
-      a: `MMRDA has announced no opening date. The latest news report, Lokmat of 16 Dec 2026, says the safety commissioner (CMRS) began its final inspection of the first stretch, ${ph1.value}, on 12 Dec 2026, and the stretch is expected to open the next month, once the safety certificate comes. Three of its ten stations are not finished. The site counts down to 31 Jan 2027 as a reported target. The CMRS cleared the trains in August 2026. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026, around Diwali 2026 and the end of December 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
+      a: `The first stretch, ${ph1.value}, is expected to open in January 2027, as reported. The safety commissioner (CMRS) began its final inspection of it on 12 Dec 2026, Lokmat reported on 16 Dec 2026, and the stretch opens once the safety certificate comes. MMRDA has announced no date. Three of its ten stations are not finished. The site counts down to 31 Jan 2027 as a reported target. The CMRS cleared the trains in August 2026. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026, around Diwali 2026 and the end of December 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
       grades: [
         { status: t.status, source: t.source_url },
         { status: cur.status, source: cur.source_url },
         { status: t.rest_of_line.status, source: t.rest_of_line.source_url },
+      ],
+    },
+    {
+      id: 'completion',
+      q: 'When will all of Metro Line 4 be complete?',
+      a: `MMRDA gives no completion date for the whole line. The targets reported in September 2025 are ${t.rest_of_line.value.replace(/,/, ', and')}; the first has passed, and we have found no newer date. MMRDA's progress table for ${formatDate(prog.as_of)} puts the civil work on the whole line at ${Math.min(...pcts)}% to ${Math.max(...pcts)}%.`,
+      grades: [
+        { status: t.rest_of_line.status, source: t.rest_of_line.source_url },
+        { status: prog.status, source: prog.source_url },
       ],
     },
     {

@@ -6,6 +6,8 @@ import Colophon from '../../../components/Colophon.astro';
 import Grade from '../../../components/Grade.astro';
 import LineMark from '../../../components/LineMark.astro';
 import { changesFor, getLine, lines, lineBase, fitTitle, lineCopy, SITE_NAME, INTERCHANGE_TABLE, type LineId } from '../../../lib/data';
+import { hasStatusPage } from '../../../lib/answers';
+import { files, FRAMES, lineMaps, statusOf } from '../../../lib/route-map';
 import '../../../styles/inner.css';
 
 export function getStaticPaths() {
@@ -23,6 +25,12 @@ const title = fitTitle(
   `${about.name} Stations and Route: all ${total}`,
 );
 const description = lineCopy(line, 'stations_page_description');
+// The route in words and as the drawn route map: people search for a line's "route" as often as for its stations.
+const route = line.project.route;
+const mapLine = lineMaps.find((l) => l.id === line.id);
+const routeMap = mapLine ? files(line.id) : undefined;
+// Pointers to lines that searchers mix up with this one (lines.json copy.stations_related).
+const related = (line.info.copy as { stations_related?: { text: string; label: string; href: string }[] }).stations_related ?? [];
 
 const schema = [
   {
@@ -58,6 +66,21 @@ const schema = [
       <p class="inner__mr mr" lang="mr">{line.info.mark_mr}: सर्व स्थानके</p>
       <p class="inner__standfirst">{lineCopy(line, 'stations_page')}</p>
     </header>
+
+    <div class="inner__block st-route">
+      <p>
+        <strong>Route:</strong> {route.value.replace(/\.$/, '')}. <Grade status={route.status} source={route.source_url} />
+      </p>
+      {mapLine && (
+        <p>
+          <strong>Status:</strong> {statusOf(mapLine)}.
+          {hasStatusPage(line) && <> <a href={`${base}status/`}>When it opens and how much is built</a>.</>}
+        </p>
+      )}
+      {related.map((r) => (
+        <p>{r.text} <a href={r.href}>{r.label}</a>.</p>
+      ))}
+    </div>
 
     <ol class="stlist">
       {stations.map((s) => (
@@ -95,6 +118,15 @@ const schema = [
       </section>
     )}
 
+    {routeMap && (
+      <figure class="inner__block st-map">
+        <a href={`/maps/${line.id}/`}>
+          <img src={routeMap.post} width={FRAMES.post.w} height={FRAMES.post.h} alt={`${about.name} route map: ${total} stations from ${stations[0].name} to ${stations[total - 1].name}, every station named.`} loading="lazy" decoding="async" />
+        </a>
+        <figcaption class="inner__note">The {label} route map. <a href={`/maps/${line.id}/`}>Open it full size or download it</a>.</figcaption>
+      </figure>
+    )}
+
     <p class="inner__block fact__note">
       Station list and order <Grade status={(stationsMeta as { order_status?: string }).order_status ?? 'reported'} source={stationsMeta.order_source_url} />
       <span aria-hidden="true">,</span> station count <Grade status="verified" source={stationsMeta.count_source_url} />
@@ -104,6 +136,20 @@ const schema = [
 </Base>
 
 <style>
+  .st-route p {
+    max-width: 60ch;
+    margin: 0 0 var(--s-2);
+  }
+  .st-map {
+    margin-inline: 0;
+  }
+  .st-map img {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    border: var(--rule-w) solid var(--rule);
+  }
   .stlist {
     margin: 0;
     padding: 0;

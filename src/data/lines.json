@@ -198,8 +198,8 @@
           }
         ],
         "page_description": "Unofficial, sourced tracker for Mumbai Metro Line 4 (Green Line), Wadala to Thane, and Line 4A to Gaimukh: opening target of the first stretch, progress, all 32 stations, map, tenders and trains. Every figure links to its source.",
-        "status_title": "Mumbai Metro Line 4 Status: opening date, progress, route",
-        "status_description": "When will Metro Line 4 (Wadala to Thane and Gaimukh) open, which stretch opens first, cost and trains. Answers from MMRDA and news sources, checked {checked}.",
+        "status_title": "Mumbai Metro Line 4 Status: opening and completion date, progress",
+        "status_description": "When will Metro Line 4 (Wadala to Thane and Gaimukh) open and be complete, which stretch opens first, cost and trains. Answers from MMRDA and news sources, checked {checked}.",
         "status_h1": "Metro Line 4 status, answered",
         "status_mr": "वडाळा-ठाणे-कासारवडवली मेट्रो ४",
         "status_lead": "The questions people ask about Mumbai Metro Line 4, Wadala to Thane and Gaimukh.",
@@ -249,6 +249,9 @@
         "stations_section": "All {total} on the line, in order from Kapurbawdi, then the three on the Line 5A spur and the three the 2017 plan had. Names follow MMRDA. Select a station to ride to it, or open its own page.",
         "stations_page": "All {total} on the line, in order from Kapurbawdi in Thane to Kalyan, then the Line 5A spur from Bhoirwadi to Ulhasnagar. Bhiwandi is underground; every other station is elevated. The line is {km} km long with the spur.",
         "stations_page_description": "The stations of {name} in order, from Kapurbawdi in Thane through Bhiwandi and Durgadi to Kalyan, and the Line 5A spur to Ulhasnagar, with interchanges and a page for each station.",
+        "stations_related": [
+          {"text": "Going from Kalyan towards Dombivli or Taloja? That is Metro Line 12:", "label": "Line 12 stations", "href": "/line-12/stations/"}
+        ],
         "route_section": "Eighteen stations, Kapurbawdi to Kalyan, and the Line 5A spur to Ulhasnagar. Scroll to ride the line station by station. Distances follow MMRDA's alignment file of March 2025 to Dhamankar Naka, and MMRDA's civil tenders of October 2026 past it.",
         "route_legend": "A hollow line marks track that is not yet open, and a dashed outline the underground stretch. No part of Line 5 has opened.",
         "drawn_from": [
@@ -644,6 +647,10 @@
         "stations_section": "All nineteen, in order from Kalyan. Names follow the civil contract. Select a station to ride to it, or open its own page.",
         "stations_page": "All {total}, in order from Kalyan to Amandoot in Taloja. Every station is elevated. The line is {km} km long.",
         "stations_page_description": "The {total} stations of {name} in order, from Kalyan through Dombivli MIDC and Nilje to Amandoot in Taloja, with interchanges and a page for each station.",
+        "stations_related": [
+          {"text": "Going from Kalyan towards Bhiwandi or Thane? That is Metro Line 5:", "label": "Line 5 stations", "href": "/line-5/stations/"},
+          {"text": "Line 12A is a different line, from Manpada to Amandoot through Kalyan Phata:", "label": "Line 12A stations", "href": "/line-12a/stations/"}
+        ],
         "route_section": "Nineteen stations, Kalyan to Amandoot. Scroll to ride the line station by station. Distances follow MMRDA's approved alignment of 20 March 2025.",
         "route_legend": "A hollow line marks track that is under construction. No part of Line 12 has opened.",
         "drawn_from": [
@@ -739,6 +746,9 @@
         "stations_section": "All twelve, in order from Manpada to Amandoot, as MMRDA's route map shows them. MMRDA has published no station positions; five stations are not yet on the map. Select a station to ride to it, or open its own page.",
         "stations_page": "All {total}, in order from Manpada to Amandoot, as MMRDA's route map shows them. Every station is elevated. The line is {km} km long. MMRDA has published no station positions, so the map is indicative.",
         "stations_page_description": "The {total} planned stations of {name} in order, from Manpada through Katai Naka and Kalyan Phata to Amandoot in Taloja, with interchanges and a page for each station.",
+        "stations_related": [
+          {"text": "Line 12 is a different line, from Kalyan to Amandoot through Dombivli MIDC:", "label": "Line 12 stations", "href": "/line-12/stations/"}
+        ],
         "route_section": "Twelve stations, Manpada to Amandoot. Scroll to ride the line station by station. MMRDA has published no route: distances follow the roads between the places OpenStreetMap names, and the stations it does not name are spaced evenly.",
         "route_legend": "A dashed outline marks an indicative route: MMRDA has published none. Construction has not started.",
         "drawn_from": [
