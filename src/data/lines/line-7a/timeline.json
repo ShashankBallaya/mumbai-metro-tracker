@@ -115,15 +115,37 @@
       "last_verified": "2026-10-30"
     },
     {
-      "id": "target-2027",
-      "date": "2027",
-      "date_precision": "year",
+      "id": "work-resumes",
+      "date": "2026-10-14",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "Work resumes near the airport, clearance awaited",
+      "summary": "MMRDA has restarted the work that stopped over the airport height limit, while the Airports Authority of India decides on a relaxation for the overhead wire. Swarajya, citing the Hindustan Times.",
+      "status": "reported",
+      "source_url": "https://swarajyamag.com/news-brief/mumbai-metro-line-7a-construction-resumes-despite-airport-height-breach-aai-clearance-awaited",
+      "last_verified": "2026-12-21"
+    },
+    {
+      "id": "airport-survey",
+      "date": "2026-10-19",
+      "date_precision": "day",
+      "kind": "related",
+      "title": "Airport survey: the extra height does not block flights",
+      "summary": "The airport operator's survey, done with its new instrument landing system, found the extra height near Airport Colony would not obstruct flight paths, and went to the Airports Authority of India to update the clearances. No written clearance yet; work has resumed at the Airport Colony station.",
+      "status": "reported",
+      "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-airport-metro-viaduct-height-issue-nears-resolution/98984",
+      "last_verified": "2026-12-21"
+    },
+    {
+      "id": "target-2028",
+      "date": "2028-03",
+      "date_precision": "month",
       "kind": "future",
       "title": "Earliest reported opening",
-      "summary": "The Metro Rail Guy (Jul 2025) expects operations no sooner than the third quarter of 2027. MMRDA has announced no date.",
+      "summary": "An MMRDA official told the Hindustan Times in October 2026 that operations could begin in March 2028 at the earliest. MMRDA has announced no date. An earlier trade press estimate (The Metro Rail Guy, Jul 2025) said no sooner than the third quarter of 2027.",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/2025/07/15/j-kumars-mumbai-metro-tbm-dhruv-records-final-breakthrough-for-line-7a/",
-      "last_verified": "2026-10-30"
+      "source_url": "https://swarajyamag.com/news-brief/mumbai-metro-line-7a-construction-resumes-despite-airport-height-breach-aai-clearance-awaited",
+      "last_verified": "2026-12-21"
     }
   ]
 }

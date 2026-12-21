@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-10-30"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 7A",
@@ -18,13 +18,13 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Mumbai Metropolitan Region Development Authority (MMRDA)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "line_color": {
     "value": "Red",
@@ -41,7 +41,7 @@
     "notes": "From Gundavali, Line 7's end at Andheri (E), the line runs south along the Western Express Highway to Airport Colony, then goes underground and east beneath the airport to its station at Terminal 2 (MMRDA's alignment file, March 2025). MMRDA: 'Andheri (E) to CSIA extension'.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "length_km": {
     "value": 3.42,
@@ -80,7 +80,7 @@
     "history": [],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "completion_cost_crore_inr": {
     "value": 6607,
@@ -90,7 +90,7 @@
     "notes": "Re-Mumbai (Aug 2026) puts the 7A project at Rs 812 crore; the civil contract CA-48 alone is reported at Rs 1,998 crore (The Metro Rail Guy). No figure for 7A alone was read from MMRDA.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "funding": {
     "value": "Not published for 7A alone",
@@ -154,10 +154,10 @@
     "last_verified": "2026-10-30"
   },
   "current_phase": {
-    "value": "Under construction: viaduct and tunnels bored, airport station roof slab 64%, the short mined tunnels (NATM) not started (MMRDA, 31 Aug 2026). Work near Airport Colony is held up by an airport height limit (reported).",
+    "value": "Under construction: viaduct and tunnels bored, airport station roof slab 64%, the short mined tunnels (NATM) not started (MMRDA, 31 Aug 2026). Work near Airport Colony, held up by an airport height limit, restarted in October 2026 while the Airports Authority decides (reported).",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}. 'service' is opening mode, null until a source gives it. 7A is one section.",
@@ -187,12 +187,12 @@
           {
             "name": "Testing and safety approval",
             "state": "next",
-            "note": "Waits on the airport height decision"
+            "note": "Waits on the Airports Authority's height clearance"
           },
           {
             "name": "Opening",
             "state": "next",
-            "note": "Reported: not before the third quarter of 2027"
+            "note": "Reported: March 2028 at the earliest"
           }
         ],
         "service": {
@@ -247,27 +247,32 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "notes": "MMRDA's table, 'Updates as on 31st August 2026', headed 'Metro Line 7A'. Every viaduct item is 100%. Both mined tunnels, NATM-1 and NATM-2, are at 0%."
   },
   "target_completion": {
-    "value": "2027",
-    "countdown_date": "2027-12-31",
-    "precision": "year",
+    "value": "2028-03",
+    "countdown_date": "2028-03-31",
+    "precision": "month",
     "scope": "The whole line",
     "status": "reported",
-    "source_url": "https://themetrorailguy.com/2025/07/15/j-kumars-mumbai-metro-tbm-dhruv-records-final-breakthrough-for-line-7a/",
-    "last_verified": "2026-10-30",
+    "source_url": "https://swarajyamag.com/news-brief/mumbai-metro-line-7a-construction-resumes-despite-airport-height-breach-aai-clearance-awaited",
+    "last_verified": "2026-12-21",
     "history": [
+      {
+        "value": "2027, no sooner than the third quarter",
+        "context": "The Metro Rail Guy, Jul 2025; overtaken by the official's estimate of October 2026",
+        "source_url": "https://themetrorailguy.com/2025/07/15/j-kumars-mumbai-metro-tbm-dhruv-records-final-breakthrough-for-line-7a/"
+      },
       {
         "value": "December 2026",
         "context": "Oneindia, Apr 2025; not met: the height issue and the mined tunnels remain",
         "source_url": "https://www.oneindia.com/mumbai/mumbai-metro-line-7a-tunnel-update-two-new-stations-one-big-airport-link-coming-soon-4127161.html"
       }
     ],
-    "notes": "MMRDA has announced no date. The Metro Rail Guy (Jul 2025) expects operations 'no sooner than Q3 2027'. Since August 2026 the airport height limit near Airport Colony has held up part of the work; the Airports Authority of India's assessment was still pending on 8 Oct 2026 (Construction World). No month; the site counts to the end of 2027.",
+    "notes": "MMRDA has announced no date. In October 2026 an MMRDA official told the Hindustan Times that operations could begin in March 2028 at the earliest (Swarajya, 14 Oct 2026). The airport height limit near Airport Colony held up part of the work from August 2026; MMRDA restarted it in October while the Airports Authority of India decides on a relaxation, and no written clearance was reported by 21 Dec 2026. The site counts to the end of March 2028.",
     "countdown": true,
-    "countdown_label": "Earliest reported: 2027"
+    "countdown_label": "Earliest reported: March 2028"
   },
   "technical": {
     "structure": "Elevated from Gundavali to Airport Colony, then underground (2.195 km)",
@@ -291,10 +296,12 @@
       "value": "Part of the elevated stretch near Airport Colony is above the height the airport allows for the overhead wire; up to about Rs 250 crore of work may have to be rebuilt.",
       "status": "reported",
       "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-7a-viaduct-at-risk-of-reconstruction-as-mmrda-consultant-missed-ohe-height-requirements",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-21",
       "also_see": [
         "https://remumbai.in/2026/08/27/mmrda-faces-potential-rs-250-crore-setback-over-metro-7a-air-funnel-violation/",
-        "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-7a-faces-airport-height-clearance-hurdle/98277"
+        "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-7a-faces-airport-height-clearance-hurdle/98277",
+        "https://swarajyamag.com/news-brief/mumbai-metro-line-7a-construction-resumes-despite-airport-height-breach-aai-clearance-awaited",
+        "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-airport-metro-viaduct-height-issue-nears-resolution/98984"
       ],
       "notes": "Free Press Journal (27 Aug 2026): the Airport Colony ramp needs 2.4 m more for the overhead wire masts, other places 0.025 m to 2.244 m; more than Rs 260 crore of civil works at risk; MMRDA's Director (Metro Project) said the requirement was not flagged at the design stage by the general consultant, SYSTRA-CEG-SMCIPL. Re-Mumbai: the Airports Authority of India's permits of 2 Jan 2024 (station and ramp) and March 2024 (viaduct) set heights below the design; work stopped in the affected areas. Construction World (8 Oct 2026): the Airports Authority's final technical assessment is pending."
     }

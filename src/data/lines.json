@@ -464,7 +464,7 @@
         "headline_html": "Follow Mumbai Metro Line&nbsp;7A<br> from Andheri to the airport.",
         "front_standfirst": "Line 7A carries Line 7 on from Andheri (E) to the airport: one elevated station at Airport Colony, then a tunnel to Terminal 2. Both tunnels are bored; on {as_of}, MMRDA put the airport station's roof slab at {pct:Airport station, roof slab} per cent. An airport height limit near Airport Colony holds up part of the work. {stations} stations in all.",
         "countdown_title": "Days to Line 7A's earliest reported date",
-        "target_html": "Earliest reported: <strong>{target}</strong>, not before the third quarter, by a trade press estimate. No month; the site counts to the end of the year. MMRDA has announced no date.",
+        "target_html": "Earliest reported: <strong>{target}</strong>, by an MMRDA official speaking to the Hindustan Times in October 2026. MMRDA has announced no date; the site counts to the end of the month.",
         "lead_scene": null,
         "map_section": "The line on a street map. Choose a station to see where it sits, what surrounds it and what the street looks like today. The route and stations come from MMRDA's alignment file of March 2025.",
         "map_legend": "Route, MMRDA's alignment file; under construction",

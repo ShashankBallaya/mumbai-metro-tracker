@@ -920,7 +920,7 @@ function line7a(line: Line): Answer[] {
     {
       id: 'opening',
       q: 'When will Mumbai Metro Line 7A open?',
-      a: `MMRDA has announced no date. A trade press estimate of July 2025 puts the opening no sooner than the third quarter of ${x.target_completion.value}; the site counts down to the end of ${x.target_completion.value}. An earlier report's December 2026 will not be met: the short mined tunnels had not started by August 2026, and an airport height limit holds up part of the work.`,
+      a: `MMRDA has announced no date. In October 2026 an MMRDA official told the Hindustan Times that trains could run from March 2028 at the earliest; the site counts down to the end of that month. An earlier trade press estimate said the third quarter of 2027, and an earlier report's December 2026 will not be met: the short mined tunnels had not started by August 2026, and the airport height limit near Airport Colony is not yet cleared.`,
       grades: [
         { status: x.target_completion.status, source: x.target_completion.source_url },
         { status: prog.status, source: prog.source_url },
@@ -929,7 +929,7 @@ function line7a(line: Line): Answer[] {
     {
       id: 'height',
       q: 'What is the Line 7A airport height problem?',
-      a: `Near Airport Colony, the elevated stretch and the ramp are lower than the overhead wire needs: the airport's permits of 2024 set heights up to about 2.4 m below the design. Work in that area stopped, and up to about Rs 250 crore of work may have to be rebuilt. MMRDA blamed its general consultant for not flagging the limit. On 8 Oct 2026 the Airports Authority of India was still making its final assessment. All as reported.`,
+      a: `Near Airport Colony, the elevated stretch and the ramp are lower than the overhead wire needs: the airport's permits of 2024 set heights up to about 2.4 m below the design. Work in that area stopped, and up to about Rs 250 crore of work may have to be rebuilt. MMRDA blamed its general consultant for not flagging the limit. In October 2026 MMRDA restarted the work while the Airports Authority of India decides on a relaxation, and the airport operator's survey found the extra height does not block flight paths. No written clearance was reported by 21 Dec 2026. All as reported.`,
       grades: [{ status: height.status, source: height.source_url }, ...(height.also_see ?? []).slice(0, 1).map((u) => ({ status: 'reported', source: u }))],
     },
     {
