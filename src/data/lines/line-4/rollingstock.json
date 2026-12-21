@@ -33,7 +33,7 @@
   "notes": "Railway Gazette (19 Oct 2026) confirms MMRDA awarded L&T the integrated systems contract. MMRDA re-tendered the trains in February 2024 at an estimate of Rs 4,297.49 crore (The Metro Rail Guy; NBM gives Rs 4,279.49 crore). An earlier order for 234 cars, won by Bombardier in January 2021, was cancelled by Alstom in March 2022."
  },
  "first_train": {
-  "value": "The first train was unveiled at Alstom's factory at Sri City on 14 Oct 2026, built in 14 months. Alstom expects to ship it by the end of November and to reach Mumbai in the first or second week of December 2026",
+  "value": "The first train was unveiled at Alstom's factory at Sri City on 14 Oct 2026, built in 14 months. Alstom expects to ship it by the end of November and to reach Mumbai in the first or second week of December 2026. By 21 Dec 2026 we have found no report that it has arrived",
   "date": "2026-10-14",
   "status": "reported",
   "source_url": "https://www.railwaygazette.com/india/2026/10/19/mumbai-metro-line-4-4a-train-rolled-out-in-record-time/",
@@ -42,7 +42,7 @@
    "https://metrorailnews.in/alstom-rolls-out-first-driverless-metropolis-trainset-for-mumbai-metro-lines-4-and-4a/",
    "https://psuwatch.com/newsupdates/alstom-to-deliver-first-metro-line-4-train-in-mumbai-by-december-official"
   ],
-  "last_verified": "2026-10-19",
+  "last_verified": "2026-12-21",
   "notes": "Railway Gazette describes a green and blue livery. Champak Panda, Alstom India's head of rolling stock, gave PTI the shipping and arrival dates (PSU Watch, 14 Oct 2026)."
  },
  "specs": {
