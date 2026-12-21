@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-10-30"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Mumbai Metro Line 6",
@@ -18,13 +18,13 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Mumbai Metropolitan Region Development Authority (MMRDA)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "line_color": {
     "value": "Pink",
@@ -38,7 +38,7 @@
     "notes": "From Swami Samarth Nagar near Lokhandwala in Andheri (W), the line runs east past Jogeshwari and across the Western Express Highway, then mostly along the median of the Jogeshwari-Vikhroli Link Road past SEEPZ and Powai to Kanjurmarg and the Eastern Express Highway at Vikhroli (MMRDA's page and its alignment file, March 2025). MMRDA: it 'connects Western Express & Eastern Express Highways'.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "length_km": {
     "value": 15.31,
@@ -54,7 +54,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "stations_count": {
     "value": 13,
@@ -190,13 +190,13 @@
     "value": "Of the 4.75 km from Swami Samarth Nagar to Mahakali, 2.58 km carries a road flyover with the metro on the same single pier in the road median, built with the BMC (MCGM)",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "current_phase": {
     "value": "Under construction: piers 97.88%, U girders 93.40% erected, station works 87.35% (MMRDA, 31 Aug 2026). No stretch is open.",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30"
+    "last_verified": "2026-12-21"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it. MMRDA names no phases for Line 6, so the line is one section.",
@@ -244,7 +244,7 @@
     ]
   },
   "progress": {
-    "summary": "MMRDA publishes one progress table for Line 6, updated monthly. It covers the whole line, not each station.",
+    "summary": "MMRDA publishes one progress table for Line 6. On 21 Dec 2026 its page still carries the table dated 31 August 2026. It covers the whole line, not each station.",
     "as_of": "2026-08-31",
     "items": [
       {
@@ -274,7 +274,7 @@
     ],
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "notes": "MMRDA's table says 'Erection completed' for the pier caps and the U girders, 'completed' for the rest."
   },
   "target_completion": {
@@ -284,7 +284,7 @@
     "scope": "The whole line",
     "status": "reported",
     "source_url": "https://english.lokshahi.com/maharashtra/mumbai-metro-6-car-shed-dispute-continues-as-mmrda-plans-corridor-launch-before-land-issue-resolution-12228435",
-    "last_verified": "2026-10-30",
+    "last_verified": "2026-12-21",
     "history": [
       {
         "value": "Second half of 2026, without the Kanjurmarg depot",
