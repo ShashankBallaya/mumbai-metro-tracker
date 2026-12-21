@@ -137,6 +137,31 @@
       "last_verified": "2026-11-03"
     },
     {
+      "id": "hc-tree-authority",
+      "date": "2026-11",
+      "date_precision": "month",
+      "kind": "related",
+      "title": "High Court limits tree permissions until Thane sets up its Tree Authority",
+      "summary": "Hearing a public interest petition against the tree-felling permissions for the ring metro, the Bombay High Court told the Thane Municipal Corporation to set up its Tree Authority within three weeks; until then the commissioner may not approve felling more than 25 trees at a time. No report says the metro work was stopped. Urban Acres (19 Nov 2026), citing Loksatta.",
+      "status": "reported",
+      "source_url": "https://urbanacres.in/thane-ring-metro-faces-high-court-scrutiny-over-tree-authority-ua75195dc135956283/",
+      "last_verified": "2026-12-21"
+    },
+    {
+      "id": "piles-100",
+      "date": "2026-12-02",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "First 100 foundation piles",
+      "summary": "MahaMetro said the first 100 foundation piles are done on Package 1, the 20.5 km elevated stretch from Raila Devi to Balkum Naka, with 15 pile caps. Piling is under way at Wagle Estate Circle, Vijay Nagari, Waghbil and Patlipada; soil tests are done at 349 of 878 pier points; 4.8 km is barricaded; 120 trees were moved to Kharegaon.",
+      "status": "reported",
+      "source_url": "https://metrorailnews.in/thane-ring-metro-100-foundation-piles/",
+      "also_see": [
+        "https://remumbai.in/2026/12/04/thane-ring-metro-completes-first-100-foundation-piles-advances-on-29-km-corridor/"
+      ],
+      "last_verified": "2026-12-21"
+    },
+    {
       "id": "ddc-elevated-systra",
       "title": "Design of six elevated stations goes to Systra",
       "summary": "The detailed design consultancy for six elevated stations has been awarded to Systra MVA Consulting India Pvt. Ltd. The post does not say which of the two six-station design packages this is, and MahaMetro's tender page shows no award yet (checked 19 Dec 2026). Reported on X by Swarup Bodke.",

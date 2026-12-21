@@ -7,7 +7,7 @@
       "unverified": "Single weak source, or could not be confirmed. Show with a warning in the UI.",
       "conflicting": "Sources disagree. The value is the most recent credible figure; see 'alternatives'."
     },
-    "last_reviewed": "2026-11-03"
+    "last_reviewed": "2026-12-21"
   },
   "name": {
     "value": "Thane Integral Ring Metro",
@@ -19,13 +19,13 @@
     ],
     "status": "verified",
     "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082",
-    "last_verified": "2026-11-03"
+    "last_verified": "2026-12-21"
   },
   "implementing_agency": {
     "value": "Maharashtra Metro Rail Corporation (MahaMetro)",
     "status": "verified",
     "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082",
-    "last_verified": "2026-11-03",
+    "last_verified": "2026-12-21",
     "notes": "The Cabinet release: 'Maha Metro will execute the project, along with civil, electro-mechanical, other associated facilities'. MahaMetro runs the Thane Metro website and issues the project's tenders. MMRDA builds Lines 4 and 5, which the ring meets."
   },
   "line_color": {
@@ -50,7 +50,7 @@
     "structure": "26 km elevated, 3 km underground",
     "status": "verified",
     "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082",
-    "last_verified": "2026-11-03",
+    "last_verified": "2026-12-21",
     "context": "The whole ring, as the Cabinet approved it.",
     "notes": "Some reports give 29.1 km. The centre line in MahaMetro's map file measures 27.45 km round; the 29 km may include the depot link, about 2 km to the depot at Kasarvadavali. The viaduct contract covers 20.527 km, from the end of the underground ramp to Balkum Naka, with the depot approach (reported).",
     "history": []
@@ -62,7 +62,7 @@
     "history": [],
     "status": "verified",
     "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082",
-    "last_verified": "2026-11-03"
+    "last_verified": "2026-12-21"
   },
   "completion_cost_crore_inr": {
     "value": 12200.1,
@@ -77,7 +77,7 @@
     ],
     "status": "verified",
     "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082",
-    "last_verified": "2026-11-03"
+    "last_verified": "2026-12-21"
   },
   "funding": {
     "value": "Equal equity from the Government of India and the Government of Maharashtra, with part-funding from bilateral agencies",
@@ -146,10 +146,10 @@
     "notes": "No travel-time figure was read from MahaMetro or the Cabinet release."
   },
   "current_phase": {
-    "value": "Under construction: viaduct contract awarded Dec 2025, test pile May 2026, piling begun Nov 2026 (reported); station contracts not yet awarded",
+    "value": "Under construction: viaduct contract awarded Dec 2025, test pile May 2026, piling begun Nov 2026, first 100 piles by 2 Dec 2026 (reported); station contracts not yet awarded",
     "status": "reported",
     "source_url": "https://x.com/Sunny29223375/status/2117214187919450176",
-    "last_verified": "2026-11-03",
+    "last_verified": "2026-12-21",
     "notes": "MahaMetro's own photos show the first test pile on 1 May 2026. Free Press Journal reported that construction began in the Ghodbunder area on 15 Apr 2026."
   },
   "stages": {
@@ -171,7 +171,7 @@
           {
             "name": "Civil construction",
             "state": "started",
-            "note": "Test pile, {event:test-pile}; piling began, {event:piling} (reported)"
+            "note": "Test pile, {event:test-pile}; piling began, {event:piling}; first 100 piles, {event:piles-100} (reported)"
           },
           {
             "name": "Systems and trains",
@@ -204,7 +204,7 @@
     "items": [],
     "status": "verified",
     "source_url": "https://thanemetrorail.com/Project-update",
-    "last_verified": "2026-11-03"
+    "last_verified": "2026-12-21"
   },
   "target_completion": {
     "value": "2029-09",
@@ -213,7 +213,7 @@
     "scope": "The whole ring",
     "status": "reported",
     "source_url": "https://www.freepressjournal.in/mumbai/thane-ring-metro-route-based-on-technical-feasibility-not-political-pressure-says-mahametro-md-shravan-hardikar",
-    "last_verified": "2026-11-03",
+    "last_verified": "2026-12-21",
     "also_see": [
       "https://pib.gov.in/PressReleasePage.aspx?PRID=2046082"
     ],
@@ -250,11 +250,12 @@
       "value": "About 3,200 trees are to be removed, with permissions under way; residents objected to the route near Manorama Nagar and Azad Nagar. MahaMetro plans to plant 37,000 trees and says route changes will rest on feasibility, cost and public interest.",
       "status": "reported",
       "source_url": "https://www.freepressjournal.in/mumbai/thane-ring-metro-route-based-on-technical-feasibility-not-political-pressure-says-mahametro-md-shravan-hardikar",
-      "last_verified": "2026-11-03",
+      "last_verified": "2026-12-21",
       "also_see": [
-        "https://www.freepressjournal.in/mumbai/thanes-12000-crore-internal-ring-metro-project-begins-construction-in-ghodbunder-to-ease-traffic-woes"
+        "https://www.freepressjournal.in/mumbai/thanes-12000-crore-internal-ring-metro-project-begins-construction-in-ghodbunder-to-ease-traffic-woes",
+        "https://urbanacres.in/thane-ring-metro-faces-high-court-scrutiny-over-tree-authority-ua75195dc135956283/"
       ],
-      "notes": "Free Press Journal (15 Apr 2026): the Thane Municipal Corporation sanctioned the felling of 3,000 trees. Hiranandani residents' feedback on station planning is being evaluated (16 Oct 2026)."
+      "notes": "Free Press Journal (15 Apr 2026): the Thane Municipal Corporation sanctioned the felling of 3,000 trees. Hiranandani residents' feedback on station planning is being evaluated (16 Oct 2026). In November 2026 the Bombay High Court, on a public interest petition, told the Thane Municipal Corporation to set up its Tree Authority within three weeks and barred its commissioner from approving more than 25 trees at a time until then (Urban Acres, citing Loksatta)."
     }
   ],
   "related_projects": [
