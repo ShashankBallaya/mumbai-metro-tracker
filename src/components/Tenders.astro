@@ -26,7 +26,7 @@ const noAward = (t: { tender_status: string }) => (pending(t) ? 'Not yet' : t.te
 
 <section id="tenders" class="section page" aria-labelledby="tenders-title">
   <header class="section-head">
-    <h2 id="tenders-title">Tenders and contracts</h2>
+    <h2 id="tenders-title">{line.info.label} tenders and contracts</h2>
     <p>
       {(line.info.copy as { tenders_intro?: string }).tenders_intro ??
         'Every package we could trace, with its value in crore rupees. MMRDA keeps only current notices online, so most of these come from trade press.'}

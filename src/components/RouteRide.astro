@@ -53,7 +53,7 @@ const km = (m: number) => (m / 1000).toLocaleString('en-IN', { minimumFractionDi
 <section id="route" class:list={['ride section', dense && 'ride--dense']} aria-labelledby="route-title" data-ride>
   <div class="page">
     <header class="section-head">
-      <h2 id="route-title">Route</h2>
+      <h2 id="route-title">{line.info.label} route</h2>
       <p>{lineCopy(line, 'route_section')}</p>
     </header>
   </div>

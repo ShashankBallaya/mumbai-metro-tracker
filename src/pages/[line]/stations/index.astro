@@ -68,6 +68,7 @@ const schema = [
     </header>
 
     <div class="inner__block st-route">
+      <h2 id="route-status">{label} route and status</h2>
       <p>
         <strong>Route:</strong> {route.value.replace(/\.$/, '')}. <Grade status={route.status} source={route.source_url} />
       </p>
@@ -82,6 +83,7 @@ const schema = [
       ))}
     </div>
 
+    <h2 id="all-stations" class="inner__block">All {total} {label} stations, in order</h2>
     <ol class="stlist">
       {stations.map((s) => (
         <li class="stlist__row">

@@ -27,7 +27,7 @@ const kindLabel: Record<string, string> = {
 <section id="timeline" class="section tl" aria-labelledby="timeline-title" data-timeline>
   <div class="page">
     <header class="section-head">
-      <h2 id="timeline-title">Timeline</h2>
+      <h2 id="timeline-title">{line.info.label} timeline</h2>
       <p>From the first report in {timeline.find((e) => e.date)?.date?.slice(0, 4)} to the reported opening target. Dates show only as much precision as the source gives.</p>
     </header>
   </div>

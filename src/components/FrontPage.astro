@@ -91,7 +91,7 @@ const spurEnd = line.spurStations.at(-1)?.name;
       </>
     ) : announced ? (
       <>
-        <h2 id="countdown-title" class="front__countdown-title">Days to opening</h2>
+        <h2 id="countdown-title" class="front__countdown-title">Days to {line.info.label}'s opening</h2>
         <p class="front__days num" data-countdown={countTo} aria-live="off">
           <span data-countdown-value>{daysLeft.toLocaleString('en-IN')}</span>
         </p>

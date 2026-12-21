@@ -4,7 +4,7 @@
  * three downloads. On a wide screen the downloads sit beside the picture; anything in the slot (the
  * terms of use) follows them. Files come from scripts/route-maps.mjs (src/lib/route-map.ts).
  */
-import { AS_OF, files, FRAMES } from '../lib/route-map';
+import { AS_OF, files, FRAMES, lineById } from '../lib/route-map';
 
 interface Props {
   view: string;
@@ -13,6 +13,8 @@ interface Props {
 }
 const { view, alt, caption } = Astro.props;
 const f = files(view);
+// The heading names the map: the whole network, or one line by its label.
+const mapName = view === 'network' ? 'Mumbai Metro' : (lineById(view)?.label ?? 'Mumbai Metro');
 const name = (p: string) => p.split('/').pop();
 const items = [
   { href: f.post, what: 'Instagram size', spec: 'PNG, 1080 × 1350' },
@@ -31,7 +33,7 @@ const items = [
 
   <div class="mapdl__side">
     <section class="mapdl__get" aria-labelledby={`get-${view}`}>
-      <h2 id={`get-${view}`}>Download</h2>
+      <h2 id={`get-${view}`}>Download the {mapName} route map</h2>
       <ul>
         {
           items.map((i) => (
