@@ -1,7 +1,7 @@
 ---
 import Grade from './Grade.astro';
 import LineMark from './LineMark.astro';
-import { changesFor, extensionOf, lineCopy, stationHref, getLine, plannedInterchanges, isOpen, type Line, type LineId, type Station } from '../lib/data';
+import { changesFor, extensionOf, lineCopy, metroStation, stationHref, getLine, plannedInterchanges, isOpen, type Line, type LineId, type Station } from '../lib/data';
 
 interface Props {
   line: Line;
@@ -9,6 +9,8 @@ interface Props {
 const { line } = Astro.props;
 const { stations, spurStations, droppedStations, stationsMeta } = line;
 const page = (s: Station) => stationHref(line.id, s.id);
+/** The words after the shown name in "<name> metro station", for screen readers and search engines. */
+const nameRest = (s: Station) => metroStation(s.name).slice(s.name.length);
 /** Readers whose station lists give some of the names shown (stations.json name_by). */
 const credits = [...new Set([...stations, ...spurStations].map((s) => (s as { name_by?: string }).name_by).filter((h): h is string => !!h))];
 type SameSite = { line: LineId; station: string };
@@ -35,9 +37,9 @@ const sameSite = (s: Station) => {
   <ol class="directory">
     {stations.map((s) => (
       <li class="entry">
-        <a class="entry__link" href={`#station-${s.id}`}>
+        <a class="entry__link" href={page(s) ?? `#station-${s.id}`}>
           <span class="entry__order num">{String(s.order).padStart(2, '0')}</span>
-          <span class="entry__name">{s.name}</span>
+          <span class="entry__name">{s.name}<span class="visually-hidden">{nameRest(s)}</span></span>
         </a>
         <span class="entry__mr mr" lang="mr">{s.name_mr}</span>
         {changesFor(s).length > 0 && <span class="entry__change">Interchange: {changesFor(s).map((v, k) => <>{k > 0 && ', '}<LineMark text={v} />{v}</>)}</span>}
@@ -51,7 +53,7 @@ const sameSite = (s: Station) => {
         {isOpen(line, s) && <span class="entry__change">Open</span>}
         {s.type !== 'Elevated' && <span class="entry__change">{s.type}</span>}
         {s.location.lat === null && <span class="entry__change">Position not yet mapped</span>}
-        {page(s) && <a class="entry__page" href={page(s)}>Station page<span class="visually-hidden">: {s.name}</span></a>}
+        {page(s) && <span class="entry__page" aria-hidden="true">Station page</span>}
       </li>
     ))}
   </ol>
@@ -62,13 +64,13 @@ const sameSite = (s: Station) => {
       <ol class="directory">
         {spurStations.map((s) => (
           <li class="entry">
-            <a class="entry__link" href={`#station-${s.id}`}>
+            <a class="entry__link" href={page(s) ?? `#station-${s.id}`}>
               <span class="entry__order num">{String(s.order).padStart(2, '0')}</span>
-              <span class="entry__name">{s.name}</span>
+              <span class="entry__name">{s.name}<span class="visually-hidden">{nameRest(s)}</span></span>
             </a>
             {s.name_mr && <span class="entry__mr mr" lang="mr">{s.name_mr}</span>}
             {isOpen(line, s) && <span class="entry__change">Open</span>}
-            {page(s) && <a class="entry__page" href={page(s)}>Station page<span class="visually-hidden">: {s.name}</span></a>}
+            {page(s) && <span class="entry__page" aria-hidden="true">Station page</span>}
           </li>
         ))}
       </ol>
@@ -122,6 +124,7 @@ const sameSite = (s: Station) => {
     border-top: var(--rule-heavy) solid var(--rule-strong);
   }
   .entry {
+    position: relative;
     break-inside: avoid;
     display: grid;
     gap: var(--s-1);
@@ -134,6 +137,16 @@ const sameSite = (s: Station) => {
     gap: var(--s-3);
     min-height: 44px;
     text-decoration: none;
+  }
+  /* The whole entry opens the station page; a link to another line's station stays its own link above it. */
+  a.entry__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .entry__change :global(a) {
+    position: relative;
+    z-index: 1;
   }
   .entry__order {
     font-size: var(--step--1);
@@ -167,7 +180,7 @@ const sameSite = (s: Station) => {
     scale: 1 1;
   }
   @media (hover: hover) and (pointer: fine) {
-    .entry__link:hover .entry__name::after {
+    .entry:hover a.entry__link .entry__name::after {
       scale: 1 1;
     }
   }
@@ -183,6 +196,10 @@ const sameSite = (s: Station) => {
     min-height: 44px;
     margin-left: calc(1.6rem + var(--s-3));
     font-size: var(--step--1);
+    text-decoration: underline;
+    text-decoration-color: var(--signal-graphic);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
   }
   .entry__change {
     padding-left: calc(1.6rem + var(--s-3));
