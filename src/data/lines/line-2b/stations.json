@@ -15,7 +15,8 @@
       "id": "esic-nagar",
       "order": 1,
       "name": "Hare Ram Hare Krishna Mandir (Juhu)",
-      "name_mr": "एसिक नगर",
+      "name_mr": "हरे राम हरे कृष्ण मंदिर (जुहू)",
+      "name_mr_ours": true,
       "phase": 3,
       "type": "Elevated",
       "name_status": "reported",
@@ -53,6 +54,7 @@
       "dpr_chainage_m": null,
       "official_name": {
         "value": "ESIC Nagar",
+        "value_mr": "एसिक नगर",
         "status": "verified",
         "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-2b/overview",
         "last_verified": "2026-10-30"

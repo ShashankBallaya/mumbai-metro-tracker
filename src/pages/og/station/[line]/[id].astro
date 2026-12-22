@@ -24,7 +24,7 @@ const ring = !spur && isRing(line);
 const stops = [-1, 0, 1].map((off) => (ring ? track[(at + off + track.length) % track.length] : track[at + off]));
 const photo = line.stationPhotos[s.id]?.[0];
 // The Marathi names are MMRDA's: left out where the station shows another name (official_name).
-const renamed = 'official_name' in s;
+const renamed = 'official_name' in s && !('name_mr_ours' in s);
 const size = s.name.length > 24 ? 74 : s.name.length > 15 ? 92 : 116;
 ---
 <!doctype html>

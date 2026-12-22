@@ -1,14 +1,15 @@
 # Small font cuts that keep large font files off the first load.
 #   1. The masthead's Marathi mark: Anek Devanagari at weight 700, only the mark's glyphs
 #      (710 KB -> about 2.6 KB).
-#   2. Marathi text on the pages: every Marathi station name in src/data/lines/line-12/stations.json plus the
-#      fixed phrases below, at weight 700 like the mark (a variable cut would be about 450 KB).
+#   2. Marathi text on the pages: every Marathi station name of every line (src/data/lines/*/stations.json) plus
+#      the fixed phrases below. Run this again when a name_mr changes, at weight 700 like the mark (a variable cut would be about 450 KB).
 #   3. The rupee sign: U+20B9 sits in the Latin Extended range, so one ₹ would otherwise
 #      pull in each family's whole latin-ext file (Anek 81 KB, Mukta 15 KB per weight).
 #      These cuts hold only ₹; tokens.css declares them after the full faces, so the
 #      browser uses them for ₹ and fetches latin-ext only for other extended letters.
 # Needs: pip install fonttools brotli
-# Run from the repo root: python scripts/subset-mark-font.py
+# Run from the repo root: python scripts/subset-fonts.py
+import glob
 import json
 
 from fontTools import subset
@@ -21,8 +22,12 @@ with open('src/data/lines.json', encoding='utf-8') as f:
 RUPEE = '₹'
 # Fixed Marathi phrases used in the pages (keep in step with the .astro files that print them).
 PHRASES = 'मेट्रो स्थानक कल्याण-तळोजा मेट्रो १२ सर्व स्थानके'
-with open('src/data/lines/line-12/stations.json', encoding='utf-8') as f:
-    NAMES = ' '.join(s['name_mr'] for s in json.load(f)['stations'])
+NAMES = ''
+for path in sorted(glob.glob('src/data/lines/*/stations.json')):
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    for s in data['stations'] + data.get('spur_stations', []):
+        NAMES += f" {s.get('name_mr') or ''} {(s.get('official_name') or {}).get('value_mr', '')}"
 OUT = 'src/assets/fonts/'
 ANEK_DEV = 'node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-standard-normal.woff2'
 ANEK_EXT = 'node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-ext-standard-normal.woff2'
