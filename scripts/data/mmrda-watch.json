@@ -6,12 +6,14 @@
         "Press Release and Published News",
         "Published News",
         "Sr. No. | Title | Start Date | End Date | Download/Details",
-        "1 | MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC | 21-12-2026 | 28-12-2026 | Download(1.21 MB) | Press Release",
+        "1 | MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station | 22-12-2026 | 29-12-2026 | Download(2.16 MB) | Press Release",
+        "2 | MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC | 21-12-2026 | 28-12-2026 | Download(1.21 MB) | Press Release",
         "Archive Published News",
         "<a href=\"https://"
       ],
       "links": {
-        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/mmrda_secures_rs1_163.35_crore_in_bid_value_for_lease_of_two_residential_plots_in_bkc.pdf": "1 MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC 21-12-2026 28-12-2026"
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/financial_services_centre_to_come_up_in_bkc_a_new_leap_for_mumbai_s_global_economic_strength.pdf": "1 MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station 22-12-2026 29-12-2026",
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/mmrda_secures_rs1_163.35_crore_in_bid_value_for_lease_of_two_residential_plots_in_bkc.pdf": "2 MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC 21-12-2026 28-12-2026"
       }
     },
     "/en/tenders/tender-notices": {
@@ -25,11 +27,17 @@
         "Type",
         "- Any - Circular Drawing EOI Invitations IT Hardware List Notice Pre-Bid Meetings Pre-Qualification RFP Tender Corrigendum",
         "Sr. No. | Division | Type | Title | Date of Issue | Valid Upto",
-        "1 | Town and Country Planning | Notice | e-Tender for Lease of Commercial Plots from 'G' Block of Bandra-Kurla Complex for 80 years (202.91 KB) | 18-Dec-2026 | 4-Jan-2027",
+        "1 | Finance & Accounts | Tender | ML 10 & ML13 (449.73 KB) | 22-Dec-2026 | 29-Dec-2026",
+        "2 | Tender | Road work saket amne and TCR 2 (496.61 KB) | 22-Dec-2026 | 29-Dec-2026",
+        "3 | Finance & Accounts | Tender | ML 5A,ML12,ML12A (526.62 KB) | 22-Dec-2026 | 29-Dec-2026",
+        "4 | Town and Country Planning | Notice | e-Tender for Lease of Commercial Plots from 'G' Block of Bandra-Kurla Complex for 80 years (202.91 KB) | 18-Dec-2026 | 4-Jan-2027",
         "Archive Tender and Notices",
         "<a href=\"https://"
       ],
       "links": {
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_10_and_13.pdf": "ML 10 & ML13 (449.73 KB)",
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_saket_amane_and_thane_coastal_road.pdf": "Road work saket amne and TCR 2 (496.61 KB)",
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf": "ML 5A,ML12,ML12A (526.62 KB)",
         "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/corrigendum_12_commercial_18_12_2026.pdf": "e-Tender for Lease of Commercial Plots from 'G' Block of Bandra-Kurla Complex for 80 years (202.91 KB)"
       }
     },
@@ -77,6 +85,7 @@
     "/en": {
       "lines": [],
       "links": {
+        "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrdas-ambitious-plan-develop-world-class-financial-services-centre-above": "MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station",
         "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrda-secures-rs116335-crore-bid-value-lease-two-residential-plots-bkc": "MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC",
         "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrda-takes-decisive-action-combat-construction-dust-and-improve-air-quality": "MMRDA Takes Decisive Action to Combat Construction Dust and Improve Air Quality in Mumbai",
         "https://mmrda.maharashtra.gov.in/en/photo-gallery/honble-cm-devendra-fadnavis-launched-slurry-shield-tbm-orange-gate-marine-drive": "Hon’ble CM Devendra Fadnavis launched Slurry-Shield TBM for Orange Gate–Marine Drive Tunnel on 3rd December, 2025",
