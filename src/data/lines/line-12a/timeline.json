@@ -47,6 +47,17 @@
       "last_verified": "2026-10-28"
     },
     {
+      "id": "state-gr",
+      "title": "The State issues its formal approval",
+      "summary": "The Government of Maharashtra approved Line 12A by a government resolution dated 6 November 2026, MMRDA's loan invitation says.",
+      "date": "2026-11-06",
+      "date_precision": "day",
+      "kind": "approval",
+      "status": "verified",
+      "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+      "last_verified": "2026-12-22"
+    },
+    {
       "id": "mmrda-budget-2027-28",
       "title": "MMRDA budget for 2027-28 includes Line 12A",
       "summary": "MMRDA's 2027-28 budget provides funds for Line 12A and its proposed extensions. The report gives no figure for the line. Metro work as a whole gets Rs 13,771.61 crore.",
@@ -56,6 +67,17 @@
       "status": "reported",
       "source_url": "https://www.freepressjournal.in/mumbai/mmrda-approves-42336-cr-budget-for-2027-28-metro-roads-tunnels-and-growth-centres-get-major-push",
       "last_verified": "2026-12-10"
+    },
+    {
+      "id": "mmrda-loan-invitation-dec-2026",
+      "title": "MMRDA invites banks to lend Rs 9,090 crore",
+      "summary": "The loan is for Line 12A, which MMRDA puts at Rs 13,856 crore. It is part of a Rs 21,411 crore invitation for Lines 5A, 12 and 12A. Offers are due by 31 December and open on 1 January 2027.",
+      "date": "2026-12-21",
+      "date_precision": "day",
+      "kind": "tender",
+      "status": "verified",
+      "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+      "last_verified": "2026-12-22"
     },
     {
       "id": "deadline",

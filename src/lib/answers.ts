@@ -65,7 +65,7 @@ function line12(line: Line): Answer[] {
     {
       id: 'cost',
       q: 'How much does Metro Line 12 cost?',
-      a: `MMRDA's loan invitation of March 2026 gives an estimated cost of Rs ${inr(p.completion_cost_crore_inr.value)} crore, plus interest during construction. MMRDA's project page still gives Rs ${inr(p.completion_cost_crore_inr.alternatives[0].value)} crore, the 2019 report's completion cost. To pay for it, MMRDA invited banks in March 2026 to lend Rs 7,800 crore; no lender has been named yet.`,
+      a: `MMRDA's loan invitation of December 2026 gives an estimated cost of Rs ${inr(p.completion_cost_crore_inr.value)} crore, with taxes and interest during construction. MMRDA's project page still gives Rs ${inr(p.completion_cost_crore_inr.alternatives[0].value)} crore, the 2019 report's completion cost. To pay for it, MMRDA invited banks in December 2026 to lend Rs 9,071 crore, up from Rs 7,800 crore in March; no lender has been named yet.`,
       grades: [
         { status: p.completion_cost_crore_inr.status, source: p.completion_cost_crore_inr.source_url },
         { status: p.funding.status, source: p.funding.source_url },
@@ -215,7 +215,7 @@ function line5(line: Line): Answer[] {
     {
       id: 'cost',
       q: 'How much does Metro Line 5 cost?',
-      a: `MMRDA's press release of May 2026 gives Rs ${inr(cost.value)} crore for the expanded corridor: Phase 1 Rs 6,741 crore, Phase 2 Rs 7,326 crore and Phase 5A Rs 4,063 crore. The 2017 plan's cost was Rs ${inr(cost.history[0].value)} crore. AIIB approved a loan concept for the trains, signalling and power in April 2020; the final loan amounts are not published.`,
+      a: `MMRDA's press release of May 2026 gives Rs ${inr(cost.value)} crore for the expanded corridor: Phase 1 Rs 6,741 crore, Phase 2 Rs 7,326 crore and Phase 5A Rs 4,063 crore. The 2017 plan's cost was Rs ${inr(cost.history[0].value)} crore. AIIB approved a loan concept for the trains, signalling and power in April 2020; the final loan amounts are not published. In December 2026 MMRDA invited banks to lend Rs 3,250 crore for Phase 5A.`,
       grades: [
         { status: cost.status, source: cost.source_url },
         { status: funding.status, source: funding.source_url },
@@ -500,7 +500,7 @@ function line12a(line: Line): Answer[] {
     {
       id: 'cost',
       q: 'How much will Line 12A cost?',
-      a: `Rs ${inr(cost.value)} crore, as cleared on ${formatDate(approved.date)}. The figure includes ${flyovers.summary.split(':')[0].toLowerCase()}. No source splits it between the metro and the roads. In February 2026 the administrative approval was Rs ${inr(cost.history[0].value)} crore. Funding: ${x.funding.value}, as reported.`,
+      a: `Rs ${inr(cost.value)} crore, as cleared on ${formatDate(approved.date)}. The figure includes ${flyovers.summary.split(':')[0].toLowerCase()}. No source splits it between the metro and the roads. In February 2026 the administrative approval was Rs ${inr(cost.history[0].value)} crore. ${x.funding.value}; no lender has been named yet.`,
       grades: [
         { status: cost.status, source: cost.source_url },
         { status: x.funding.status, source: x.funding.source_url },

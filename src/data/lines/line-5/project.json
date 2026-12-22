@@ -180,7 +180,10 @@
     "status": "reported",
     "source_url": "https://themetrorailguy.com/2020/05/08/aiib-to-lend-236-million-for-mumbai-metro-line-5-thane-kalyan/",
     "last_verified": "2026-10-09",
-    "notes": "AIIB approved a concept for a USD 236 million loan on 21 Apr 2020, for rolling stock, signalling, telecom, fare collection, power and depot machinery, within a USD 436 million systems cost: AIIB 54%, OPEC Fund (then OFID) 23%, MMRDA 23%. MMRDA's Phase 1 environmental report (Sep 2023) confirms that AIIB funds Phase 1 (verified). The final loan amounts were not found on AIIB's or MMRDA's sites."
+    "notes": "AIIB approved a concept for a USD 236 million loan on 21 Apr 2020, for rolling stock, signalling, telecom, fare collection, power and depot machinery, within a USD 436 million systems cost: AIIB 54%, OPEC Fund (then OFID) 23%, MMRDA 23%. MMRDA's Phase 1 environmental report (Sep 2023) confirms that AIIB funds Phase 1 (verified). The final loan amounts were not found on AIIB's or MMRDA's sites. On 21 Dec 2026 MMRDA invited banks to lend Rs 3,250 crore for Line 5A (Durgadi to Kalyan and the Ulhasnagar spur), whose cost it gives as Rs 4,063.08 crore.",
+    "also_see": [
+      "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf"
+    ]
   },
   "depot": {
     "value": "Kasheli",

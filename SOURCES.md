@@ -25,6 +25,9 @@ Note: the MMRDA server has an incomplete TLS certificate chain. Some tools refus
    https://mmrda.maharashtra.gov.in/en/division/metro-piu/metro-influence-zone-noc (file: https://mmrda.maharashtra.gov.in/sites/default/files/2025-03/metro_line_12_4.kmz)
 4. **MMRDA, Invitation of Expression of Interest for a Rs 14,100 Cr loan for Metro Lines 10 and 12, March 2026.** Page 7: MMRDA approval (146th Authority Meeting, 21 Nov 2018), State approval (GR dated 6 Sep 2019), civil contract awarded March 2024, estimated cost Rs 11,516 Cr plus IDC, loan requirement Rs 7,800 Cr, about 45 minutes saved, interchanges at Kalyan and Amandoot. It also repeats the 2019 DPR length and station count (20.756 km plus 0.5 km, 17 stations).
    https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf
+   Superseded on 21 Dec 2026 by two new invitations: Rs 21,411 Cr for Lines 5A (Rs 3,250 Cr), 12 (Rs 9,071 Cr) and 12A (Rs 9,090 Cr), and Rs 19,550 Cr for Lines 10 (Rs 6,256 Cr) and 13 (Rs 13,294 Cr). The first gives Line 12 as 23.5 km, 19 stations, Rs 11,516 Cr including taxes and IDC.
+   https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf
+   https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_10_and_13.pdf
 
 ## Secondary sources (reputable news and trade press)
 

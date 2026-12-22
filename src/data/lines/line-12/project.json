@@ -74,10 +74,10 @@
   },
   "completion_cost_crore_inr": {
     "value": 11516,
-    "label": "Estimated project cost, excluding interest during construction",
+    "label": "Estimated project cost, including taxes and interest during construction",
     "status": "conflicting",
-    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf",
-    "last_verified": "2026-09-29",
+    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+    "last_verified": "2026-12-22",
     "alternatives": [
       {
         "value": 5865,
@@ -86,16 +86,17 @@
       }
     ],
     "also_see": [
-      "https://mmrda.maharashtra.gov.in/sites/default/files/2021-10/Metro%20Line%2012.pdf"
+      "https://mmrda.maharashtra.gov.in/sites/default/files/2021-10/Metro%20Line%2012.pdf",
+      "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf"
     ],
-    "notes": "MMRDA's loan invitation (EOI, March 2026) gives an estimated project cost of Rs 11,516 crore plus IDC for Line 12. MMRDA's project page still gives Rs 5,865 crore. The DPR (April 2019) gives Rs 4,738 crore at March 2018 prices (with taxes, duties and land) and Rs 5,865 crore as completion cost including land and IDC, escalated at 5% a year to March 2026. The DPR's own year-wise table totals Rs 5,459 crore, so the DPR is internally inconsistent. Some trade press quotes Rs 4,132 crore and Rs 5,494 crore; no primary source was found for those figures."
+    "notes": "MMRDA's loan invitation of December 2026 gives Rs 11,516 crore including taxes and IDC. Its March 2026 invitation gave the same figure as 'plus IDC'; the newer document is used. MMRDA's project page still gives Rs 5,865 crore. The DPR (April 2019) gives Rs 4,738 crore at March 2018 prices (with taxes, duties and land) and Rs 5,865 crore as completion cost including land and IDC, escalated at 5% a year to March 2026. The DPR's own year-wise table totals Rs 5,459 crore, so the DPR is internally inconsistent. Some trade press quotes Rs 4,132 crore and Rs 5,494 crore; no primary source was found for those figures."
   },
   "funding": {
-    "value": "MMRDA is seeking a Rs 7,800 crore loan",
+    "value": "MMRDA is seeking a Rs 9,071 crore loan",
     "status": "verified",
-    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf",
-    "last_verified": "2026-09-29",
-    "notes": "In March 2026 MMRDA invited banks and financial institutions to lend Rs 7,800 crore for Line 12 (with Rs 6,300 crore for Line 10, Rs 14,100 crore together). Revenue sources it names: fare and non-fare revenue, and Urban Transport Fund support from the Government of Maharashtra. No lender had been announced as of the last check. Earlier: The DPR (April 2019) recommends that the project be built fully as a Government initiative, and says the Maharashtra Government will give the Rs 368 crore of land free of cost. It also models an SPV pattern with GoI equity Rs 837 crore, GoM equity Rs 837 crore and a multilateral loan of Rs 3,005 crore, but that is an option, not a decision. Wikipedia says AIIB and the OPEC Fund lent Rs 2,357.25 crore to the Orange Line, but no AIIB or MMRDA document ties that loan to Line 12. Do not show a funding split in the UI until a primary source is found."
+    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+    "last_verified": "2026-12-22",
+    "notes": "On 21 Dec 2026 MMRDA invited banks and financial institutions to lend Rs 9,071 crore for Line 12, within Rs 21,411 crore for Lines 5A, 12 and 12A. Offers are due 31 Dec 2026 and open 1 Jan 2027. Tenor 25 years, with a 5-year moratorium. In March 2026 MMRDA invited banks and financial institutions to lend Rs 7,800 crore for Line 12 (with Rs 6,300 crore for Line 10, Rs 14,100 crore together). Revenue sources it names: fare and non-fare revenue, and Urban Transport Fund support from the Government of Maharashtra. No lender had been announced as of the last check. Earlier: The DPR (April 2019) recommends that the project be built fully as a Government initiative, and says the Maharashtra Government will give the Rs 368 crore of land free of cost. It also models an SPV pattern with GoI equity Rs 837 crore, GoM equity Rs 837 crore and a multilateral loan of Rs 3,005 crore, but that is an option, not a decision. Wikipedia says AIIB and the OPEC Fund lent Rs 2,357.25 crore to the Orange Line, but no AIIB or MMRDA document ties that loan to Line 12. Do not show a funding split in the UI until a primary source is found."
   },
   "depot": {
     "value": "Nilje",

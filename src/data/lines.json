@@ -275,7 +275,7 @@
           "cost_unit": ", Phases 1, 2 and 5A",
           "cost_note": "Phase 1 ₹6,741 crore, Phase 2 ₹7,326 crore, Phase 5A (Phase 3 and the spur) ₹4,063 crore, MMRDA, May 2026.",
           "funding_head": "Loans for the systems",
-          "funding_note": "In April 2020 AIIB approved a loan concept of USD 236 million for the trains, signalling and power, with the OPEC Fund planned to lend too; MMRDA funds the rest. The final loan amounts are not published.",
+          "funding_note": "In April 2020 AIIB approved a loan concept of USD 236 million for the trains, signalling and power, with the OPEC Fund planned to lend too; MMRDA funds the rest. The final loan amounts are not published. In December 2026 MMRDA invited banks to lend ₹3,250 crore for Line 5A.",
           "depot_history": [
             [
               "Kon (MIDC) or APMC Kalyan",
@@ -668,10 +668,10 @@
         "numbers": {
           "length_unit": "km, fully elevated",
           "stations_unit": "all elevated",
-          "cost_unit": ", plus interest during construction",
-          "cost_note": "MMRDA's loan invitation, March 2026. MMRDA's project page still gives ₹{alt} crore, the 2019 report's figure.",
+          "cost_unit": ", with taxes and interest",
+          "cost_note": "MMRDA's loan invitation, December 2026. MMRDA's project page still gives ₹{alt} crore, the 2019 report's figure.",
           "funding_head": "Loan sought",
-          "funding_note": "In March 2026 MMRDA invited banks to lend ₹7,800 crore for Line 12, alongside fares and State support. No lender has been named yet.",
+          "funding_note": "In December 2026 MMRDA invited banks to lend ₹9,071 crore for Line 12, up from ₹7,800 crore in March. Offers are due by 31 December. No lender has been named yet.",
           "depot_history": [
             [
               "Near Pisarve, 20 ha",
@@ -698,9 +698,9 @@
             "url": "https://mmrda.maharashtra.gov.in/en/division/metro-piu/metro-influence-zone-noc"
           },
           {
-            "name": "Loan invitation for Metro Lines 10 and 12 (MMRDA, March 2026)",
+            "name": "Loan invitation for Metro Lines 5A, 12 and 12A (MMRDA, December 2026)",
             "note": "Approval dates, estimated cost, the loan sought, time saved.",
-            "url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf"
+            "url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf"
           }
         ],
         "page_description": "Unofficial, sourced tracker for Mumbai Metro Line 12, the Kalyan-Dombivli-Taloja metro: opening date, construction progress, all 19 stations, map, tenders and trains. Every figure links to its source.",
@@ -768,8 +768,8 @@
           "stations_unit": "all elevated, as reported",
           "cost_unit": ", with the integrated road flyovers",
           "cost_note": "Cleared by the state Cabinet Infrastructure Committee, 27 Oct 2026. The figure includes 15.62 km of road flyovers; no source splits it.",
-          "funding_head": "MMRDA, State and lenders",
-          "funding_note": "MMRDA, interest-free subordinate loans from the State and loans from financial institutions, as reported. Government land along the corridor goes to MMRDA to raise money. No lender is named.",
+          "funding_head": "Loan sought",
+          "funding_note": "In December 2026 MMRDA invited banks to lend ₹9,090 crore for Line 12A. Interest-free State loans are also planned, and government land along the corridor goes to MMRDA to raise money (reported). No lender is named.",
           "depot_history": [],
           "travel_head": "40 to 50% shorter",
           "travel_unit": "than by road (MMRDA, as reported)",

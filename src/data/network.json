@@ -151,10 +151,10 @@
       "name": "Gaimukh to Shivaji Chowk (Mira Road)",
       "agency": { "value": "MMRDA", "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening", "last_verified": "2026-10-29" },
       "ends": ["Gaimukh", "Chhatrapati Shivaji Maharaj Chowk"],
-      "length_km": { "value": 9.676, "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening", "last_verified": "2026-10-29" },
+      "length_km": { "value": 9.679, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_10_and_13.pdf", "last_verified": "2026-12-22" },
       "stations": { "value": 5, "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening", "last_verified": "2026-10-29" },
       "parts": [
-        { "name": "Whole line", "stage": "planned", "note": "Revised state approval, Rs 8,535.49 crore with the Ghodbunder Road widening (Aug 2026). Forest, environment, CRZ and wildlife clearances still needed. No works contract found.", "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/maharashtra-approves-8535-crore-mumbai-metro-line-10-project-with-ghodbunder-road-widening", "last_verified": "2026-10-29" }
+        { "name": "Whole line", "stage": "planned", "note": "Revised state approval on 20 Aug 2026, Rs 8,535.47 crore. On 21 Dec 2026 MMRDA invited banks to lend Rs 6,256 crore for it. Forest, environment, CRZ and wildlife clearances still needed (reported). No works contract found.", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_10_and_13.pdf", "last_verified": "2026-12-22" }
       ]
     },
     {
@@ -196,7 +196,7 @@
       "length_km": { "value": 25.03, "status": "verified", "note": "21.78 km elevated and 3.25 km underground.", "source_url": "https://x.com/MMRDAOfficial/status/2094370679206629747", "last_verified": "2026-11-17" },
       "stations": { "value": 16, "status": "verified", "note": "13 elevated and 3 underground.", "source_url": "https://x.com/MMRDAOfficial/status/2094370679206629747", "last_verified": "2026-11-17" },
       "parts": [
-        { "name": "Whole line", "stage": "planned", "note": "Approved by the state's Cabinet Infrastructure Committee, Rs 17,724.99 crore (MMRDA, 31 Aug 2026). Through Mira-Bhayandar, Vasai, Naigaon, Nalasopara and Virar, with a 4.92 km road and metro bridge across Vasai Creek. Interchanges with suburban rail at Naigaon, Nalasopara and Virar; a connection with Line 9 at Netaji Subhash Chandra Bose Stadium is proposed. Depot proposed at Chikhal Dongri. Target five years from approval (reported). MMRDA's 2027-28 budget sets aside Rs 200 crore for it (reported, Free Press Journal, 9 Dec 2026).", "status": "verified", "source_url": "https://x.com/MMRDAOfficial/status/2094370679206629747", "last_verified": "2026-11-17" }
+        { "name": "Whole line", "stage": "planned", "note": "Approved by the state's Cabinet Infrastructure Committee, Rs 17,724.99 crore (MMRDA, 31 Aug 2026). Through Mira-Bhayandar, Vasai, Naigaon, Nalasopara and Virar, with a 4.92 km road and metro bridge across Vasai Creek. Interchanges with suburban rail at Naigaon, Nalasopara and Virar; a connection with Line 9 at Netaji Subhash Chandra Bose Stadium is proposed. Depot proposed at Chikhal Dongri. Target five years from approval (reported). MMRDA's 2027-28 budget sets aside Rs 200 crore for it (reported, Free Press Journal, 9 Dec 2026). On 21 Dec 2026 MMRDA invited banks to lend Rs 13,294 crore for it (loan invitation for Lines 10 and 13).", "status": "verified", "source_url": "https://x.com/MMRDAOfficial/status/2094370679206629747", "last_verified": "2026-11-17" }
       ]
     },
     {

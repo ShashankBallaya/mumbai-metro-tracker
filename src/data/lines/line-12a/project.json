@@ -43,13 +43,14 @@
   "length_km": {
     "value": 18.4,
     "structure": "Fully elevated",
-    "status": "reported",
-    "source_url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
-    "last_verified": "2026-10-28",
+    "status": "verified",
+    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+    "last_verified": "2026-12-22",
     "context": "Including the link to the car shed (Loksatta, 27 Oct 2026).",
     "notes": "Every report since February 2026 gives 18.4 km. Free Press Journal (20 Feb 2026) says about 10.5 km of it was already under construction then, without saying which part; this may be the stretch shared with Line 12 or Line 14.",
     "history": [],
     "also_see": [
+      "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
       "https://x.com/MMMOCL_Official/status/2115474295317283326"
     ]
   },
@@ -71,10 +72,11 @@
   "completion_cost_crore_inr": {
     "value": 13856.37,
     "label": "Project cost, with 15.62 km of integrated road flyovers",
-    "status": "reported",
-    "source_url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
-    "last_verified": "2026-10-28",
+    "status": "verified",
+    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+    "last_verified": "2026-12-22",
     "also_see": [
+      "https://www.financialexpress.com/business/infrastructure-mumbai-metro-line-12ars-13856-crore-project-to-connectkalyan-dombivli-navi-mumbai-andcut-travel-time-by-50-4371131/",
       "https://timesofindia.indiatimes.com/city/mumbai/mumbais-13856-crore-metro-line-12a-project-gets-cabinet-approval-with-an-18-4-km-elevated-corridor-connecting-manpada-katai-naka-to-taloja-via-kalyan-phata-heres-a-look-at-the-route-12-elevated-stations-integrated-road-flyovers-and-expected-connectivity-benefits/photostory/135260632.cms"
     ],
     "context": "Cleared by the state Cabinet Infrastructure Committee on 27 Oct 2026. The flyovers are 6.93 km of four-lane and 8.69 km of six-lane road.",
@@ -85,15 +87,16 @@
         "source_url": "https://www.freepressjournal.in/mumbai/metro-12a-extension-approved-at-8414-cr-to-boost-kalyan-connectivity"
       }
     ],
-    "notes": "No source splits Rs 13,856.37 crore between the metro and the flyovers. The Kalyan Phata to Rajnoli double-decker corridor (Rs 5,909.21 crore) is a separate project (see related_projects)."
+    "notes": "MMRDA's loan invitation of December 2026 gives Rs 13,856 crore including taxes and IDC. No source splits Rs 13,856.37 crore between the metro and the flyovers. The Kalyan Phata to Rajnoli double-decker corridor (Rs 5,909.21 crore) is a separate project (see related_projects)."
   },
   "funding": {
-    "value": "MMRDA, interest-free subordinate loans from the State, and loans from financial institutions",
-    "status": "reported",
-    "source_url": "https://www.newsband.in/article_detail/state-approves-metro-12a-and-integrated-double-decker-corridor",
-    "last_verified": "2026-12-21",
-    "notes": "The committee also approved the transfer of government land in the corridor's influence zone to MMRDA, to develop and raise money for the project (Financial Express, 28 Oct 2026). In May 2026 MMRDA planned to borrow Rs 9,950 crore for Lines 5A and 12A together (Re-Mumbai, 27 May 2026). No lender is named.",
+    "value": "MMRDA is seeking a Rs 9,090 crore loan",
+    "status": "verified",
+    "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/eoi_metro_line_5a_12_and_12a.pdf",
+    "last_verified": "2026-12-22",
+    "notes": "On 21 Dec 2026 MMRDA invited banks and financial institutions to lend Rs 9,090 crore for Line 12A, within Rs 21,411 crore for Lines 5A, 12 and 12A. Offers are due 31 Dec 2026 and open 1 Jan 2027. Earlier reports gave the funding as: MMRDA, interest-free subordinate loans from the State, and loans from financial institutions. The committee also approved the transfer of government land in the corridor's influence zone to MMRDA, to develop and raise money for the project (Financial Express, 28 Oct 2026). In May 2026 MMRDA planned to borrow Rs 9,950 crore for Lines 5A and 12A together (Re-Mumbai, 27 May 2026). No lender is named.",
     "also_see": [
+      "https://www.newsband.in/article_detail/state-approves-metro-12a-and-integrated-double-decker-corridor",
       "https://remumbai.in/2026/05/27/mmrda-plans-rs-9950-crore-borrowing-for-metro-line-5a-12a-projects-in-mumbai-region/"
     ]
   },
