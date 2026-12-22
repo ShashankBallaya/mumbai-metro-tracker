@@ -76,5 +76,7 @@ export const smallCopies = () => {
   return [
     ...[...people.map((p) => p.pic), ...ARINDAM_MORE.map(photoByName)].map((p) => ({ p, width: 640 as const })),
     { p: lead, width: 1280 as const },
+    // The lead photo of /mumbai-metro-2026/.
+    ...([640, 1280] as const).map((width) => ({ p: getLine('line-9').stationPhotos['kashigaon'][0], width })),
   ].map(({ p, width }) => ({ file: smallCopy(p, width).split('/').at(-1)!, src: p.src, width }));
 };

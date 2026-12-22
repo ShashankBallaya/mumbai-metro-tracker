@@ -637,6 +637,30 @@
   border-top: var(--rule-heavy) solid var(--rule-strong);
   max-width: 62rem;
 }
+/* The year on one page, under the latest updates. */
+.updates__year {
+  margin-top: var(--s-4);
+}
+.updates__year a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 87.5%;
+  font-size: var(--step-1);
+  line-height: 1.1;
+  transform-origin: left center;
+  transition: transform 160ms var(--ease-out);
+}
+.updates__year a:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .updates__year a:active {
+    transform: none;
+  }
+}
 .update {
   display: grid;
   grid-template-columns: 8.5rem auto minmax(0, 1fr);

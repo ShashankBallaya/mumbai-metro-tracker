@@ -6,6 +6,7 @@ import { getLine, lines, lineBase, lastReviewed as siteReviewed } from '../lib/d
 import { hasStatusPage } from '../lib/answers';
 import { PRESS } from '../lib/press';
 import water from '../data/water-metro.json';
+import year from '../data/year-2026.json';
 import { AS_OF_ISO, files, lineMaps } from '../lib/route-map';
 
 /** The day every station page got its new layout, the short answers and the route map: a real change to each page. */
@@ -36,6 +37,7 @@ export const GET: APIRoute = ({ site }) => {
       ];
     }),
     { loc: url('/water-metro/'), lastmod: water._meta.last_verified, priority: '0.8' },
+    { loc: url('/mumbai-metro-2026/'), lastmod: year._meta.as_of, priority: '0.9', image: url('/og/mumbai-metro-2026.png') },
     // The route maps, each with its picture, so image search finds the map with its page.
     { loc: url('/maps/'), lastmod: AS_OF_ISO, priority: '0.9', image: url(files('network').post) },
     ...lineMaps.map((l) => ({ loc: url(`/maps/${l.id}/`), lastmod: AS_OF_ISO, priority: '0.8', image: url(files(l.id).post) })),

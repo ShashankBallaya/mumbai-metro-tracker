@@ -557,6 +557,10 @@ export function outletName(url: string | null | undefined): string {
     'alstom.com': 'Alstom',
     'rajendrabaklekar.in': 'Rajendra B. Aklekar',
     'indianexpress.com': 'The Indian Express',
+    'financialexpress.com': 'Financial Express',
+    'indiatvnews.com': 'India TV',
+    'mumbailive.com': 'Mumbai Live',
+    'english.lokshahi.com': 'Lokshahi',
   };
   if (url.includes('Metro%20Line%2012.pdf')) return 'MMRDA DPR (2019)';
   if (url.includes('Metro%20Line%204.pdf')) return 'MMRDA DPR (2016)';

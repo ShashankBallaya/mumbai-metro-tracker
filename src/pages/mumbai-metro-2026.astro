@@ -1,0 +1,549 @@
+---
+/**
+ * /mumbai-metro-2026/: the year on one page. What opened, what slipped, what comes in 2027, what was approved.
+ * Facts: src/data/year-2026.json, each with its grade and source. The slip chart is the page's one drawing:
+ * the date we were told against the date now, on one ruler, with the same dates in words beside it.
+ */
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Colophon from '../components/Colophon.astro';
+import Grade from '../components/Grade.astro';
+import LineMark from '../components/LineMark.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import { smallCopy } from '../lib/about-photos';
+import { formatDate, getLine, keepTogether, lineBase, lines, outletName, SITE_NAME, type LineId } from '../lib/data';
+import facts from '../data/year-2026.json';
+import '../styles/inner.css';
+
+const stations = facts.opened.reduce((n, o) => n + o.stations, 0);
+const km = facts.opened.reduce((n, o) => n + o.km, 0).toFixed(1);
+const labelOf = (id: string) => lines.find((l) => l.id === id)!.label;
+const base = (id: string) => lineBase(id as LineId);
+const stationsOf = (line: string, ids: string[]) =>
+  ids.map((id) => ({ name: getLine(line as LineId).stations.find((s) => s.id === id)!.name, href: `${base(line)}stations/${id}/` }));
+const photo = getLine('line-9' as LineId).stationPhotos['kashigaon'][0];
+
+// The ruler: months from January 2026 to June 2028. A mark sits at the end of the month, season or year its source gives.
+const SPAN = 30;
+const at = (m: number) => `${((m / SPAN) * 100).toFixed(2)}%`;
+const years = [{ y: 2026, m: 0 }, { y: 2027, m: 12 }, { y: 2028, m: 24 }];
+const dayMonth = (d: string) => formatDate(d).replace(/ 2026$/, '');
+
+const title = 'Mumbai Metro 2026: new stations, delays and 2027 openings';
+const description = `${stations} new Mumbai Metro stations opened in 2026, on Lines 9 and 2B. Lines 4 and 5 moved to January 2027. See every date on one page, each with its source.`;
+const site = Astro.site!.toString();
+const url = new URL(Astro.url.pathname, site).toString();
+const card = { src: '/og/mumbai-metro-2026.png', width: 1200, height: 630, alt: `Mumbai Metro in 2026: ${stations} stations opened, five openings slipped` };
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Mumbai Metro in 2026', item: url },
+    ],
+  },
+  {
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: facts._meta.published,
+    dateModified: facts._meta.as_of,
+    image: [new URL(photo.src, site).toString()],
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: SITE_NAME, url: new URL('/about/', site).toString() },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: site },
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema} card={card}>
+  <Masthead home={false} />
+  <main id="main" class="page inner yr">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li aria-current="page">Mumbai Metro in 2026</li>
+      </ol>
+    </nav>
+
+    <div class="inner__lead">
+      <header class="inner__head">
+        <h1 class="inner__title">Mumbai Metro in 2026</h1>
+        <p class="inner__mr mr" lang="mr">मुंबई मेट्रो</p>
+        <p class="inner__standfirst">
+          {stations} new stations and {km}&nbsp;km of metro opened this year, on <a href="/line-9/">Line&nbsp;9</a> and <a href="/line-2b/">Line&nbsp;2B</a>. <a href="/line-4/">Line&nbsp;4</a> and <a href="/line-5/">Line&nbsp;5</a> in Thane were meant to open too. Both are now expected in January 2027.
+        </p>
+        <p class="yr__asof">Correct to <time datetime={facts._meta.as_of}>{formatDate(facts._meta.as_of)}</time>. We change this page when a line opens or a date moves.</p>
+      </header>
+      <figure class="shot shot--wide">
+        <img src={smallCopy(photo, 1280)} srcset={`${smallCopy(photo, 640)} 640w, ${smallCopy(photo, 1280)} 1280w`} sizes="(min-width: 64rem) 42vw, 100vw" width="1600" height="900" alt="Line 9 curving into Kashigaon station, from above" fetchpriority="high" />
+        <figcaption>
+          <span>Kashigaon on Line 9, the end of the stretch that opened in April</span>
+          <PhotoCredit photo={photo} />
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="inner__block" aria-labelledby="yr-opened">
+      <h2 id="yr-opened">New stations that opened in 2026</h2>
+      <ol class="yr__rows" role="list">
+        {facts.opened.map((o) => (
+          <li>
+            <p class="yr__when"><time datetime={o.date}>{dayMonth(o.date)}</time></p>
+            <div class="yr__what">
+              <h3><LineMark lineId={o.line as LineId} /><a href={o.station_page ? `${base(o.line)}stations/${o.station_page}/` : base(o.line)}>{keepTogether(o.title)}</a></h3>
+              <p>{o.text}</p>
+              {o.station_ids && (
+                <ul class="yr__stations" role="list" aria-label="Stations">
+                  {stationsOf(o.line, o.station_ids).map((s) => <li><a href={s.href}>{s.name}</a></li>)}
+                </ul>
+              )}
+              <p class="yr__fig">{o.stations} {o.stations === 1 ? 'station' : 'stations'}, {o.km}&nbsp;km</p>
+            </div>
+            <Grade status={o.status} source={o.source_url} />
+          </li>
+        ))}
+      </ol>
+      <h3 class="yr__sub">Who rode it</h3>
+      <dl class="yr__riders">
+        {facts.riders.map((r) => (
+          <div>
+            <dt>{r.value}</dt>
+            <dd>{r.text} <Grade status={r.status} source={r.source_url} /></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="inner__block" aria-labelledby="yr-slipped">
+      <h2 id="yr-slipped">Openings that slipped</h2>
+      <p class="yr__intro">Five stretches had a 2026 date and will miss it. The open ring is the date that was given. The solid mark is the date now.</p>
+      <div class="slip">
+        <div class="slip__axis" aria-hidden="true">
+          <div class="slip__ruler">{years.map((y) => <span style={`left:${at(y.m)}`}>{y.y}</span>)}</div>
+        </div>
+        <ol class="slip__rows" role="list">
+          {facts.slipped.map((s) => (
+            <li>
+              <div class="slip__name">
+                <h3><LineMark lineId={s.line as LineId} /><a href={base(s.line)}>{labelOf(s.line)}</a></h3>
+                <p>{s.stretch}</p>
+              </div>
+              <div class="slip__body">
+                <div class="slip__ruler" aria-hidden="true">
+                  {years.slice(1).map((y) => <i class="slip__tick" style={`left:${at(y.m)}`}></i>)}
+                  <i class="slip__bar" style={`left:${at(s.was_at)};right:${at(SPAN - s.now_at)}`}></i>
+                  <i class="slip__was" style={`left:${at(s.was_at)}`}></i>
+                  <i class="slip__now" style={`left:${at(s.now_at)}`}></i>
+                </div>
+                <p class="slip__dates">
+                  <span><span class="slip__lab">Was</span> <a href={s.was_source} rel="noopener" target="_blank">{s.was}<span class="visually-hidden">, source: {outletName(s.was_source)} (opens in a new tab)</span></a></span>
+                  <span><span class="slip__lab">Now</span> <b>{s.now}</b></span>
+                  <span class="slip__by">{s.by}</span>
+                </p>
+                <p>{s.why}</p>
+                <Grade status={s.status} source={s.source_url} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="inner__note">Where a source gives only a season or a year, the mark sits at its end. MMRDA has announced no opening day for any of these, so each new date is a reported one.</p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="yr-next">
+      <h2 id="yr-next">Mumbai Metro in&nbsp;2027: what opens next</h2>
+      <ol class="yr__rows" role="list">
+        {facts.next.map((n) => (
+          <li>
+            <p class="yr__when">{n.when}</p>
+            <div class="yr__what">
+              <h3><LineMark lineId={n.line as LineId} /><a href={base(n.line)}>{keepTogether(n.title)}</a></h3>
+              <p>{n.text}</p>
+              {n.station_ids && (
+                <ul class="yr__stations" role="list" aria-label="Stations">
+                  {stationsOf(n.line, n.station_ids).map((s) => <li><a href={s.href}>{s.name}</a></li>)}
+                </ul>
+              )}
+            </div>
+            <Grade status={n.status} source={n.source_url} />
+          </li>
+        ))}
+      </ol>
+      <p class="inner__note">After 2027: <a href="/line-7a/">Line&nbsp;7A</a> in March 2028 at the earliest, <a href="/line-12/">Line&nbsp;12</a> in May 2028 and the <a href="/thane-ring/">Thane Ring Metro</a> in September 2029, as reported.</p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="yr-approved">
+      <h2 id="yr-approved">New lines approved in 2026</h2>
+      <ol class="yr__rows" role="list">
+        {facts.approved.map((a) => (
+          <li>
+            <p class="yr__when"><time datetime={a.date}>{dayMonth(a.date)}</time></p>
+            <div class="yr__what">
+              <h3>{a.number && <LineMark text={`Metro Line ${a.number}`} />}{a.line ? <a href={base(a.line)}>{keepTogether(a.name)}</a> : keepTogether(a.name)}</h3>
+              <p class="yr__fig">{[a.km, a.stations && `${a.stations} stations`, a.cost, a.by === 'Centre' ? 'approved by the Centre' : 'approved by the state'].filter(Boolean).join(', ')}</p>
+            </div>
+            <Grade status={a.status} source={a.source_url} />
+          </li>
+        ))}
+      </ol>
+      <p class="yr__intro yr__after">{facts.approval_note.text} <Grade status={facts.approval_note.status} source={facts.approval_note.source_url} /></p>
+    </section>
+
+    <section class="inner__block" aria-labelledby="yr-stops">
+      <h2 id="yr-stops">The year in {facts.year.length} stops</h2>
+      <ol class="stops" role="list">
+        {facts.year.map((e) => (
+          <li class:list={[e.open && 'is-open']}>
+            <time datetime={e.date}>{dayMonth(e.date)}</time>
+            <p>{keepTogether(e.text)} <Grade status={e.status} source={e.source_url} />{e.also && <Grade status={e.status} source={e.also} />}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="inner__note">A solid stop is a day when stations opened.</p>
+    </section>
+
+    <p class="send-cta yr__send">
+      <span>Did we miss something from 2026, or do you have a photo from an opening day?</span>
+      <a href="/send/">Send it to us</a>
+    </p>
+  </main>
+  <Colophon />
+</Base>
+
+<style>
+  .yr__asof {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  .yr__intro {
+    max-width: var(--measure);
+    margin-bottom: var(--s-5);
+    color: var(--ink-2);
+  }
+  .yr__after {
+    margin: var(--s-5) 0 0;
+  }
+  /* Dated rows: the date on the left, the news on the right. */
+  .yr__rows,
+  .slip__rows,
+  .stops {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .yr__rows {
+    border-top: var(--rule-heavy) solid var(--rule-strong);
+  }
+  .yr__rows > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-4);
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .yr__when {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-1);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--signal-line);
+  }
+  .yr__what {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .yr h3 {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 87.5%;
+    font-size: var(--step-1);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .yr__fig {
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--ink-2);
+  }
+  .yr__intro :global(.grade),
+  .stops :global(.grade),
+  .yr__riders :global(.grade) {
+    display: flex;
+    width: fit-content;
+    margin-top: var(--s-1);
+  }
+  .yr .yr__sub {
+    margin: var(--s-6) 0 var(--s-3);
+  }
+  .yr__riders {
+    display: grid;
+    gap: var(--s-4) var(--s-6);
+    margin: 0;
+  }
+  .yr__riders dt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-2);
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .yr__riders dd {
+    max-width: 44ch;
+    margin: var(--s-2) 0 0;
+    color: var(--ink-2);
+  }
+  .yr__rows > li > :global(.grade) {
+    justify-self: start;
+  }
+  /* The stations of a stretch, each a link to its page. */
+  .yr__stations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-5);
+    margin: calc(-1 * var(--s-2)) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .yr__stations a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  /* A press gives a little, so the tap is felt before the next page loads. */
+  .yr__stations a,
+  .yr h3 a {
+    transition: transform 160ms var(--ease-out);
+  }
+  .yr h3 a {
+    position: relative;
+    display: inline-block;
+    transform-origin: left center;
+  }
+  /* The heading's tap area reaches 44px without moving the text. */
+  .yr h3 a::after {
+    content: '';
+    position: absolute;
+    inset: -0.65rem 0;
+  }
+  .yr__stations a:active,
+  .yr h3 a:active {
+    transform: scale(0.97);
+  }
+  @media (min-width: 48rem) {
+    .yr__rows > li > :global(.grade) {
+      grid-column-start: 2;
+    }
+    .yr__rows > li {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .yr__riders {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+
+  /* On a wide page each source moves to the right edge, so the sources read down one column. */
+  @media (min-width: 64rem) {
+    .yr__rows > li {
+      grid-template-columns: 14rem minmax(0, 1fr) 15rem;
+    }
+    .yr__rows > li > :global(.grade) {
+      grid-column: 3;
+    }
+  }
+  /* The slip chart. Every ruler shares one width, so the marks line up down the page. */
+  .slip__rows > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3) var(--s-5);
+    padding-block: var(--s-4) var(--s-5);
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .slip__name p {
+    margin-top: var(--s-1);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .slip__body {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .slip__body > p {
+    max-width: var(--measure);
+  }
+  .slip__ruler {
+    position: relative;
+    height: 1.75rem;
+    margin-inline: 0.5rem;
+  }
+  .slip__axis .slip__ruler span {
+    position: absolute;
+    bottom: var(--s-1);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step--1);
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--ink-2);
+  }
+  /* The years stay in view while the reader goes down the rows. */
+  .slip__axis {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+    border-bottom: var(--rule-heavy) solid var(--rule-strong);
+  }
+  .slip__body .slip__ruler::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 0.5px) 0 auto;
+    height: 1px;
+    background: var(--rule);
+  }
+  .slip__tick {
+    position: absolute;
+    top: 25%;
+    width: 1px;
+    height: 50%;
+    background: var(--ink-3);
+  }
+  .slip__bar {
+    position: absolute;
+    top: calc(50% - var(--bar) / 2);
+    height: var(--bar);
+    background: var(--signal-graphic);
+    transform-origin: left;
+  }
+  .slip__was,
+  .slip__now {
+    position: absolute;
+    top: 50%;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+  .slip__was {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+  }
+  .slip__now {
+    background: var(--ink);
+  }
+  .slip__dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-1) var(--s-5);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .slip__lab {
+    color: var(--ink-3);
+  }
+  .slip__by {
+    font-weight: 700;
+  }
+  @media (min-width: 48rem) {
+    .slip__rows > li {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+    .slip__axis {
+      padding-left: calc(14rem + var(--s-5));
+    }
+  }
+  /* The bar runs from the old date to the new one as its row comes into view. It is drawn in full where this is not supported. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .slip__bar {
+        animation: slip-run linear both;
+        /* Through a variable: the build merges a plain view() into the shorthand, which browsers reject. */
+        --slip-timeline: view();
+        animation-timeline: var(--slip-timeline);
+        animation-range: entry 40% cover 35%;
+      }
+    }
+  }
+  @keyframes slip-run {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* The year as a line: a stop for each date. Solid stops are openings. */
+  .stops {
+    position: relative;
+    max-width: 60rem;
+  }
+  .stops li {
+    position: relative;
+    display: grid;
+    gap: 0 var(--s-5);
+    padding: 0 0 var(--s-5) 2.5rem;
+  }
+  .stops li::before {
+    content: '';
+    position: absolute;
+    left: calc(0.75rem - var(--bar) / 2);
+    top: 0.85rem;
+    bottom: -0.85rem;
+    width: var(--bar);
+    background: var(--signal-graphic);
+  }
+  .stops li:last-child::before {
+    display: none;
+  }
+  .stops li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+  }
+  .stops .is-open::after {
+    background: var(--ink);
+  }
+  .stops time {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-1);
+    line-height: 1.75rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .stops p {
+    max-width: var(--measure);
+  }
+  @media (min-width: 48rem) {
+    .stops li {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+  .yr__send {
+    margin-top: var(--s-6);
+  }
+  .yr__send a {
+    transition: transform 160ms var(--ease-out);
+  }
+  .yr__send a:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yr__stations a:active,
+    .yr h3 a:active,
+    .yr__send a:active {
+      transform: none;
+    }
+  }
+</style>
