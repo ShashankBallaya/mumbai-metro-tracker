@@ -18,7 +18,7 @@ const f = files('network');
 const hasMap = new Set(lineMaps.map((l) => l.id));
 const total = stageGroups.reduce((t, g) => t + g.lines.length, 0);
 const title = `Mumbai Metro route map ${AS_OF.split(' ')[1]}: every line, free to download`;
-const description = `The Mumbai Metro route map as of ${AS_OF}: all ${total} lines, open, being built and planned, on one map. Download it free as a phone wallpaper, an Instagram post or an A4 PDF, with a map for each line.`;
+const description = `Mumbai Metro route map, ${AS_OF}: all ${total} lines, open, being built and planned. Free phone wallpaper, image and A4 PDF, with a map for each line.`;
 const alt = `Mumbai Metro route map as of ${AS_OF}, showing every line in its colour: open lines solid, lines being built dashed, planned lines dotted, with the places to change lines.`;
 
 const schema = [
@@ -88,13 +88,24 @@ const schema = [
                       </span>
                     </a>
                   </li>
+                ) : l.pieces.length ? (
+                  /* Drawn, but with no station list: the row opens the line on the hub map. */
+                  <li>
+                    <a href={`/?line=${l.id}#map`}>
+                      <span class="mmark" style={markVars(l)} aria-hidden="true">{l.mark}</span>
+                      <span>
+                        <span class="maps__name">{l.label} on the hub map</span>
+                        <span class="maps__route">{l.route}. No station list yet</span>
+                      </span>
+                    </a>
+                  </li>
                 ) : (
                   <li>
                     <span class="maps__nomap">
                       <span class="mmark" style={markVars(l)} aria-hidden="true">{l.mark}</span>
                       <span>
                         <span class="maps__name">{l.label}</span>
-                        <span class="maps__route">{l.pieces.length ? 'On the network map; no station list published yet' : 'No route published yet'}</span>
+                        <span class="maps__route">No route published yet</span>
                       </span>
                     </span>
                   </li>

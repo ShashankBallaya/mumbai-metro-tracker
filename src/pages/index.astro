@@ -24,6 +24,10 @@ import waterFacts from '../data/water-metro.json';
 import waterRaw from '../data/water-metro.geojson?raw';
 import '../styles/hub.css';
 import '../styles/hub-stage.css';
+import { lineMaps } from '../lib/route-map';
+
+/** Lines with a route map page of their own (/maps/<line>/). */
+const hasMap = new Set(lineMaps.map((x) => x.id));
 
 const drawing = networkDrawing(JSON.parse(geometryRaw));
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -368,12 +372,13 @@ const schema = [
                     <div><dt>Sources</dt><dd>{sourcesOf(l).map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}<span class="visually-hidden"> (opens in a new tab)</span></a></>)}</dd></div>
                   )}
                 </dl>
-                {r && (
+                {(r || hasMap.has(l.id)) && (
                   <p class="record__links">
-                    <a class="record__open" href={r.base}>Open the {r.info.label} tracker</a>
-                    {r.tenders > 0 && <a href={`${r.base}#tenders`}>Tenders</a>}
-                    <a href={`${r.base}stations/`}>Stations</a>
-                    {r.status && <a href={`${r.base}status/`}>Status, answered</a>}
+                    {r && <a class="record__open" href={r.base}>Open the {r.info.label} tracker</a>}
+                    {r && r.tenders > 0 && <a href={`${r.base}#tenders`}>Tenders</a>}
+                    {r && <a href={`${r.base}stations/`}>Stations</a>}
+                    {r?.status && <a href={`${r.base}status/`}>Status, answered</a>}
+                    {hasMap.has(l.id) && <a href={`/maps/${l.id}/`}>{r ? 'Route map' : `${titleOf(l)} route map and stations`}</a>}
                   </p>
                 )}
               </article>

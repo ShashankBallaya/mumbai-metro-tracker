@@ -13,7 +13,7 @@
     "status": "unverified",
     "indicative": true,
     "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2023-05/Map2.jpg",
-    "length_m": 16488
+    "length_m": 15745
    },
    "geometry": {
     "type": "LineString",
@@ -111,8 +111,8 @@
       18.993829
      ],
      [
-      73.058643,
-      18.991417
+      73.065748,
+      18.991351
      ]
     ]
    }

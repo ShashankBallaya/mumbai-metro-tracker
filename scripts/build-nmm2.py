@@ -9,6 +9,8 @@
 # Method: the centre of the drawn line, read by eye in pixels from the full image (8271 x 11698), then placed on the
 # ground by a least-squares similarity fit to four railway and metro stations the map also shows (CONTROL). The route
 # starts at Line 1's Pendhar station, which the map marks as "Taloja" about 400 m west of its own "Pendhar" ring.
+# The map ends Line 8 and this route at one NMIA ring, so the route ends at Line 8's NMIA Terminal 2 station here; run
+# to the traced pixel, it would lie on top of Line 8 for its last stretch.
 # Indicative: CIDCO's own alignment is not published.
 # Run from the repo root: python scripts/build-nmm2.py   (no downloads)
 import json
@@ -28,7 +30,7 @@ CONTROL = [
 ]
 ROUTE = [(940, 250), (1000, 298), (1097, 235), (1140, 245), (1205, 285), (1230, 318), (1268, 388), (1170, 446), (1125, 475),
          (1120, 595), (1092, 655), (1002, 678), (1002, 822), (915, 824), (915, 945), (931, 975), (931, 1038), (880, 1108),
-         (882, 1150), (875, 1210), (842, 1340), (780, 1410), (365, 1465)]
+         (882, 1150), (875, 1210), (842, 1340), (780, 1410),]
 KX = 111_319.49 * math.cos(math.radians(19.03))
 KY = 111_132.954
 
@@ -44,6 +46,10 @@ def main():
         print(f'  {name}: {abs(ground(p) - g):.0f} m off')
     pts = [ground(complex(x, -y)) for x, y in ROUTE]
     pts.insert(0, gr[1])
+    line8 = json.load(open('src/data/planned-stations.json', encoding='utf-8'))['lines']['line-8']['stations']
+    nmia = next(s for s in line8 if s['name'] == 'NMIA Terminal 2')
+    pts.append(complex(nmia['lng'] * KX, nmia['lat'] * KY))
+    print(f'  NMIA ring to Line 8 end: {abs(ground(complex(365, -1465)) - pts[-1]):.0f} m')
     km = sum(abs(q - p) for p, q in zip(pts, pts[1:])) / 1000
     coords = [[round(p.real / KX, 6), round(p.imag / KY, 6)] for p in pts]
     gj = {

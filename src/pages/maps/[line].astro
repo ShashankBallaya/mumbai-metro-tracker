@@ -28,12 +28,20 @@ const first = l.stations[0].name;
 const last = l.stations[n - 1].name;
 // Labels such as "Thane Ring Metro" already name the system; long end names fall back to shorter forms (TITLE_MAX).
 const named = /Metro/.test(l.label) ? l.label : `Mumbai Metro ${l.label}`;
+const plainRoute = l.route.replace(/ \([^)]*\)/g, '');
 const title = fitTitle(
   `${named} route map: ${n} stations, ${first} to ${last}`,
   `${named} route map: ${n} stations, ${first.replace(/ \(.*\)$/, '')} to ${last.replace(/ \(.*\)$/, '')}`,
+  `${named} route map: ${l.route}, ${n} stations`,
+  `${named} route map: ${l.route}`,
+  `${named} route map: ${plainRoute}`,
   `${named} route map: all ${n} stations`,
 );
-const description = `${l.label} route map as of ${AS_OF}: ${l.route}, ${n} stations in order, with the lines you can change to. ${status}. Download it free as a phone wallpaper, an Instagram post or an A4 PDF.`;
+// Search results cut a description at about 160 characters: the line, its stations and the free files come first.
+const openers = [`${n} stations in order, ${first} to ${last}, with every change`, `${n} stations in order, ${l.route}`, `${n} stations, ${plainRoute}`, `all ${n} stations in order`].map(
+  (t) => `${named} route map: ${t}. ${status}, as of ${AS_OF}. Free image, wallpaper and PDF.`,
+);
+const description = openers.find((t) => t.length <= 160) ?? openers[openers.length - 1];
 const alt = `Mumbai Metro ${l.label} route map as of ${AS_OF}: ${n} stations from ${first} to ${last}, every station named, with the rest of the network in grey.`;
 const changeIds = [...new Set(l.stations.flatMap((s) => s.changes))];
 const unplaced = l.stations.filter((s) => !s.placed);
@@ -46,7 +54,9 @@ const source =
     ? `Stations and positions come from this site's ${l.label} tracker, where every fact names its source.`
     : l.stationSource === 'osm'
       ? 'Stations and positions come from OpenStreetMap (© OpenStreetMap contributors).'
-      : 'Stations and positions come from the agency documents and news reports listed on the hub map; positions are indicative.';
+      : credit?.list_by
+        ? `We placed the stations from OpenStreetMap, nearby lines and the pictures in ${credit.list_by.replace(/ on X$/, '')}'s post. Positions are indicative.`
+        : 'Stations and positions come from the agency documents and news reports listed on the hub map; positions are indicative.';
 
 const schema = [
   {
@@ -89,7 +99,7 @@ import plannedStations from '../../data/planned-stations.json';
     </nav>
 
     <header class="inner__head">
-      <h1 class="inner__title">{l.label} route map</h1>
+      <h1 class="inner__title">{named} route map</h1>
       <p class="inner__standfirst">
         {l.label} has {n} stations, from {first} to {last}. {status} as of {AS_OF}.
         {l.href && <> For the work on the ground, dates and sources, see the <a href={l.href}>{l.label} tracker</a>.</>}
@@ -139,7 +149,7 @@ import plannedStations from '../../data/planned-stations.json';
           Station names and order: <a href={credit.list}>{credit.list_by}</a>, not yet confirmed by MMRDA.
         </p>
       )}
-      {credit?.also && <p class="inner__note">{credit.also.text} <a href={credit.also.url}>{credit.also.label}</a>.</p>}
+      {credit?.also && <p class="inner__note"><a href={credit.also.url}>{credit.also.label}</a> {credit.also.text}</p>}
       {!credit?.list_by && credit?.list_label && credit.list?.startsWith('http') && (
         <p class="inner__note">
           Station names and order: <a href={credit.list}>{credit.list_label}</a>. Positions are indicative.
