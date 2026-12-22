@@ -258,6 +258,28 @@
       "last_verified": "2026-11-19"
     },
     {
+      "id": "mithi-bridge-joined",
+      "title": "Mithi river bridge joined at Kurla",
+      "summary": "The two arms of the cantilever bridge over the Mithi river are joined. U-girders are also in place on either side of Halav bridge in Kurla. Photos and notes by Sahil P on X.",
+      "date": "2026-12-22",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/Sahilinfra2/status/2135216973743346155",
+      "last_verified": "2026-12-22"
+    },
+    {
+      "id": "bandra-bridge-deck-segments",
+      "title": "Bandra cable-stayed bridge: deck segments going in",
+      "summary": "Deck segments are being placed on either side of the pylons of the cable-stayed bridge over the Western Railway at Bandra. Photos and notes by Sahil P on X.",
+      "date": "2026-12-22",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/Sahilinfra2/status/2135216977832759664",
+      "last_verified": "2026-12-22"
+    },
+    {
       "id": "saraswat-nagar-target",
       "date": "2027",
       "date_precision": "year",

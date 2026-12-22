@@ -585,6 +585,17 @@
         "video_t": 523,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/sg-barve-marg-2026-12-22-a.jpg",
+        "alt": "New concrete U-girders on round piers beside a road in Kurla, meeting a portal beam on the left, with a truck passing below",
+        "caption": "U-girders placed on either side of Halav bridge, Kurla",
+        "date": "2026-12-22",
+        "credit": "Sahil P",
+        "handle": "Sahilinfra2",
+        "source_url": "https://x.com/Sahilinfra2/status/2135216973743346155",
+        "width": 1600,
+        "height": 600
       }
     ],
     "kurla-east": [
@@ -620,6 +631,17 @@
         "video_t": 618,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/kurla-east-2026-12-22-a.jpg",
+        "alt": "The Line 2B viaduct curving away from a station with a yellow-edged roof on the left, over low houses, with green netting along the unfinished deck",
+        "caption": "The curve between the Harbour and Central railway lines",
+        "date": "2026-12-22",
+        "credit": "Sahil P",
+        "handle": "Sahilinfra2",
+        "source_url": "https://x.com/Sahilinfra2/status/2135216973743346155",
+        "width": 1600,
+        "height": 545
       }
     ],
     "chembur": [
@@ -850,7 +872,7 @@
       "id": "mithi-bridge-kurla",
       "title": "Mithi river bridge, Kapadia Nagar",
       "kind": "crossing",
-      "status": "open",
+      "status": "cleared",
       "added": "2026-11-11",
       "lat": 19.07433,
       "lng": 72.87179,
@@ -858,9 +880,10 @@
         "mtnl-metro",
         "sg-barve-marg"
       ],
-      "note": "A balanced cantilever bridge takes the line over the Mithi river by Kapadia Nagar, Kurla. On 11 Nov 2026 the arms from the two banks were not yet joined. On 5 Dec 2026 the traveller was working on the last gap between them.",
+      "note": "A balanced cantilever bridge takes the line over the Mithi river by Kapadia Nagar, Kurla. On 11 Nov 2026 the arms from the two banks were not yet joined. On 5 Dec 2026 the traveller was working on the last gap between them. On 22 Dec 2026 a reader reported that the two arms are joined.",
       "sources": [
-        "https://x.com/NathanDrakeSir/status/2120450237731102941"
+        "https://x.com/NathanDrakeSir/status/2120450237731102941",
+        "https://x.com/Sahilinfra2/status/2135216973743346155"
       ],
       "photos": [
         {
@@ -938,8 +961,20 @@
           "handle": "Maha7Arindam",
           "width": 1500,
           "height": 1000
+        },
+        {
+          "src": "/photos/mithi-bridge-kurla-2026-12-22-a.jpg",
+          "alt": "The Line 2B bridge over the Mithi river seen from the water, its two arms now meeting in the middle, with a red crane on the deck and a road flyover behind",
+          "caption": "The two arms of the bridge, now joined over the river",
+          "date": "2026-12-22",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2135216973743346155",
+          "width": 1600,
+          "height": 658
         }
-      ]
+      ],
+      "cleared": "2026-12-22"
     },
     {
       "id": "lbs-marg-kurla",
@@ -995,9 +1030,10 @@
         "bandra-metro",
         "income-tax-office"
       ],
-      "note": "A cable-stayed bridge takes the line over the Western Railway and Harbour Line tracks at Bandra. On 11 Nov 2026 both pylons were still in scaffolding and safety net, on steel props.",
+      "note": "A cable-stayed bridge takes the line over the Western Railway and Harbour Line tracks at Bandra. On 11 Nov 2026 both pylons were still in scaffolding and safety net, on steel props. On 22 Dec 2026 deck segments were being placed on either side of the pylons.",
       "sources": [
-        "https://x.com/NathanDrakeSir/status/2120453003962626215"
+        "https://x.com/NathanDrakeSir/status/2120453003962626215",
+        "https://x.com/Sahilinfra2/status/2135216977832759664"
       ],
       "photos": [
         {
@@ -1043,6 +1079,28 @@
           "source_url": "https://x.com/NathanDrakeSir/status/2120453003962626215",
           "width": 1200,
           "height": 1600
+        },
+        {
+          "src": "/photos/bandra-rail-bridge-2026-12-22-a.jpg",
+          "alt": "A pylon of the Bandra cable-stayed bridge in safety net, with a steel deck segment on props beside it and the second pylon and its crane behind",
+          "caption": "A steel deck segment in place beside the pylon",
+          "date": "2026-12-22",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2135216977832759664",
+          "width": 1600,
+          "height": 622
+        },
+        {
+          "src": "/photos/bandra-rail-bridge-2026-12-22-b.jpg",
+          "alt": "Rows of steel props leading up to a deck segment at the foot of a netted pylon of the Bandra cable-stayed bridge, with the other pylon at the far right",
+          "caption": "Rows of steel props, ready for the next deck segments",
+          "date": "2026-12-22",
+          "credit": "Sahil P",
+          "handle": "Sahilinfra2",
+          "source_url": "https://x.com/Sahilinfra2/status/2135216977832759664",
+          "width": 1600,
+          "height": 739
         }
       ]
     },
