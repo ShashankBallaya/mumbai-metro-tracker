@@ -8,6 +8,7 @@
 import { formatDate, stationHref, type Line } from '../lib/data';
 import { kindLabel } from '../lib/watch';
 import PhotoViewer from './PhotoViewer.astro';
+import PostLink from './PostLink.astro';
 
 interface Props {
   line: Line;
@@ -62,7 +63,7 @@ const tally =[open && `${open} open`, cleared && `${cleared} cleared`].filter(Bo
                   </a>
                   <figcaption>
                     {formatDate(lead.date)}. Photo by {lead.handle ? <a href={`https://x.com/${lead.handle}`} rel="noopener" target="_blank">{lead.credit}</a> : lead.credit}
-                    {lead.caption && <>. {lead.caption}</>}
+                    {lead.caption && <>. {lead.caption}</>}. <PostLink url={lead.source_url} by={lead.credit} />
                   </figcaption>
                 </figure>
               )}
@@ -92,7 +93,7 @@ const tally =[open && `${open} open`, cleared && `${cleared} cleared`].filter(Bo
                         <a href={p.src} data-photo data-caption={p.caption} data-meta={meta(p)}>
                           <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
                         </a>
-                        <span>{formatDate(p.date)}</span>
+                        <span>{formatDate(p.date)} <PostLink url={p.source_url} by={p.credit} /></span>
                       </li>
                     ))}
                   </ul>

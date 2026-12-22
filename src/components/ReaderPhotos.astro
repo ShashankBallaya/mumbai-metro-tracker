@@ -1,10 +1,11 @@
 ---
 /**
  * The newest reader photos of one line, on its page: station photos and watch point photos together, each with
- * the sender's name and X handle, and a link to where the photo lives (its station page or its watch point).
+ * the sender's name and X handle, a link to the X post it came from, and a link to where the photo lives (its station page or its watch point).
  * Reader photos are ground photos not by the owner; video stills are left out. Hidden when a line has none.
  */
 import { formatDate, stationHref, type Line } from '../lib/data';
+import PostLink from './PostLink.astro';
 
 interface Props {
   line: Line;
@@ -15,7 +16,7 @@ const { line, max = 8 } = Astro.props;
 const OWNER = 'Shashank Ballaya';
 const stations = [...line.stations, ...line.spurStations];
 
-type Tile = { count?: number; src: string; alt: string; date: string; credit: string; handle?: string; place: string; href: string; width: number; height: number };
+type Tile = { count?: number; src: string; alt: string; date: string; credit: string; handle?: string; source_url?: string; place: string; href: string; width: number; height: number };
 const all: Tile[] = [
   ...Object.entries(line.stationPhotos).flatMap(([id, list]) =>
     list
@@ -61,6 +62,7 @@ const tiles = [...groups.values()].slice(0, max);
                   </a>
                 </>
               )}
+              {t.source_url && '. '}<PostLink url={t.source_url} by={t.credit} />
             </span>
           </li>
         ))}
