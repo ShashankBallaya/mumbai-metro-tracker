@@ -39,10 +39,11 @@ const rotate = (lng: number, lat: number) => {
   return [x * cos - y * sin, -(x * sin + y * cos)] as const;
 };
 
-// Room above for the station name, and a little below for the end name.
 const W = 640;
 const PAD_X = 22;
-const PAD_TOP = 64;
+// The north arrow needs room above only where it stands in a top corner.
+const corner = (alignment.properties as { locator_north?: string }).locator_north ?? 'bottom-left';
+const PAD_TOP = corner.startsWith('top') ? 50 : 14;
 const PAD_BOTTOM = 24;
 const turned = [...line, ...(spurLine ?? [])].map(([lng, lat]) => rotate(lng, lat));
 const xs = turned.map((p) => p[0]);
@@ -68,14 +69,26 @@ const dots = [...stations, ...spurStations]
 const here = dots.find((d) => d.here)!;
 const first = dots[0];
 const last = dots[stations.filter((s) => s.location.lat !== null).length - 1];
-// An end label gives way when the marked station sits close to that end, so labels never collide.
-const clear = (d: (typeof dots)[number]) => !d.here && Math.abs(here.at[0] - d.at[0]) > 150;
+// The end names stand under the drawing, left and right, so no name is ever printed on the line.
+// A ring has no left and right end: it gets none.
+const hasEnds = first.at[0] < W * 0.35 && last.at[0] > W * 0.65;
 const align = here.at[0] < W * 0.2 ? 'start' : here.at[0] > W * 0.8 ? 'end' : 'middle';
 // The name sits above the highest point of the line under it, so it never lands on the line.
-// Its reach covers a long name at phone width, where it spans the most of the drawing.
-const REACH = 260;
+/** A ring's drawing is narrow: a long name takes two lines there. */
+const twoLines = !hasEnds && station.name.length > 14;
+// Its reach is the name's own width on a phone, where it spans the most of the drawing.
+const wide = station.name.length * 23 * (twoLines ? 0.65 : 1);
+const REACH = wide + 16;
 const [from, to] = align === 'start' ? [here.at[0] - 20, here.at[0] + REACH] : align === 'end' ? [here.at[0] - REACH, here.at[0] + 20] : [here.at[0] - REACH / 2, here.at[0] + REACH / 2];
-const nameY = Math.min(here.at[1], ...line.map(([lng, lat]) => place(lng, lat)).filter(([x]) => x >= from && x <= to).map(([, y]) => y));
+const nameY = Math.min(here.at[1], ...[...line, ...(spurLine ?? [])].map(([lng, lat]) => place(lng, lat)).filter(([x]) => x >= from && x <= to).map(([, y]) => y));
+
+// Far below that point (the side of a ring), the name stands beside its stop instead, where the line leaves room for it.
+const drawn = [line, spurLine ?? []].flatMap((part) => {
+  const pts = part.map(([lng, lat]) => place(lng, lat));
+  return pts.flatMap((p, i) => (i ? Array.from({ length: 8 }, (_, j) => [p[0] + ((pts[i - 1][0] - p[0]) * j) / 8, p[1] + ((pts[i - 1][1] - p[1]) * j) / 8]) : [[...p]]));
+});
+const isFree = (x0: number, x1: number) => x0 > 0 && x1 < W && !drawn.some(([x, y]) => x > x0 && x < x1 && Math.abs(y - here.at[1]) < (twoLines ? 46 : 26));
+const side = here.at[1] - nameY < 90 ? null : isFree(here.at[0] + 24, here.at[0] + 24 + wide) ? 'right' : isFree(here.at[0] - 24 - wide, here.at[0] - 24) ? 'left' : null;
 
 // North, turned the same way as the line: the screen direction of a step due north.
 const [n0x, n0y] = rotate(73.1, 19.1);
@@ -84,17 +97,17 @@ const nLen = Math.hypot(n1x - n0x, n1y - n0y);
 const [nx, ny] = [(n1x - n0x) / nLen, (n1y - n0y) / nLen];
 // SVG turns clockwise from straight up.
 const northDeg = +((Math.atan2(nx, -ny) * 180) / Math.PI).toFixed(1);
-// Bottom left by default: always empty on Line 12, which leaves Kalyan near the top of the drawing.
+// `corner` is bottom left by default: always empty on Line 12, which leaves Kalyan near the top of the drawing.
 // A line whose start sits there names another corner in its alignment (Line 5: `locator_north` top-left).
-const corner = (alignment.properties as { locator_north?: string }).locator_north ?? 'bottom-left';
 const NORTH = ({ 'bottom-left': [52, H - 34], 'bottom-right': [W - 52, H - 34], 'top-left': [52, PAD_TOP], 'top-right': [W - 52, PAD_TOP] } as const)[corner as 'bottom-left'];
 
 const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${stations[0].name} to ${stations.at(-1)!.name} with ${station.name} marked, station ${station.order} of ${stations.length}.`;
 ---
 
 <figure class="locator">
-  <div class="locator__plot">
+  <div class="locator__plot" style={side ? undefined : `margin-top:max(0px, ${twoLines ? 5 : 3.1}rem - ${((nameY / W) * 100).toFixed(2)}%)`}>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      {!side && here.at[1] - nameY > 24 && <path class="locator__lead" d={`M${here.at[0]},${here.at[1]}V${nameY - 4}`} />}
       <path class="locator__casing" d={path} />
       {spurPath && <path class="locator__casing" d={spurPath} />}
       <path class="locator__core" d={path} />
@@ -113,11 +126,10 @@ const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${st
       <circle class="locator__here" cx={here.at[0]} cy={here.at[1]} r="10" />
       <path class="locator__north" d="M0,-17 L8,11 L0,5 L-8,11 Z" transform={`translate(${NORTH[0]} ${NORTH[1]}) rotate(${northDeg})`} />
     </svg>
-    <span class={`locator__name locator__name--${align}`} style={pct(here.at[0], nameY)} aria-hidden="true">{station.name}</span>
-    {clear(first) && <span class="locator__end locator__end--first" style={pct(first.at[0], first.at[1])} aria-hidden="true">{first.s.name}</span>}
-    {clear(last) && <span class="locator__end locator__end--last" style={pct(last.at[0], last.at[1])} aria-hidden="true">{last.s.name}</span>}
+    <span class={`locator__name locator__name--${side ?? align}${twoLines ? ' locator__name--two' : ''}`} style={pct(here.at[0], side ? here.at[1] : nameY) + (twoLines ? `;max-width:${(station.name.length * 0.31).toFixed(1)}em` : '')} aria-hidden="true">{station.name}</span>
     <span class="locator__n" style={pct(NORTH[0] + nx * 32, NORTH[1] + ny * 32)} aria-hidden="true">N</span>
   </div>
+  {hasEnds && <p class="locator__ends" aria-hidden="true"><span>{first.s.name}</span><span>{last.s.name}</span></p>}
   <figcaption>
     <span class="locator__keys" aria-hidden="true">
       <span class="locator__key">
@@ -128,7 +140,7 @@ const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${st
       </span>
     </span>
     <span>
-      Drawn from <a href={alignment.properties.source_url} rel="noopener">{drawnLink}</a>{drawnAfter}, turned so {stations[0].name} is on the left.
+      Drawn from <a href={alignment.properties.source_url} rel="noopener">{drawnLink}</a>{drawnAfter}{hasEnds && <>, turned so {stations[0].name} is on the left</>}.
     </span>
   </figcaption>
 </figure>
@@ -191,7 +203,6 @@ const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${st
   }
 
   .locator__name,
-  .locator__end,
   .locator__n {
     position: absolute;
     white-space: nowrap;
@@ -214,8 +225,25 @@ const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${st
   .locator__name--end {
     transform: translate(calc(-100% + 0.6rem), calc(-100% - 0.85rem));
   }
+  .locator__name--two {
+    width: max-content;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .locator__name--right {
+    transform: translate(1.1rem, -50%);
+  }
+  .locator__name--left {
+    transform: translate(calc(-100% - 1.1rem), -50%);
+  }
+  /* The thin line from the name down to its stop. */
+  .locator__lead {
+    stroke: var(--ink-3);
+    stroke-width: 1.25;
+  }
   /* End names and the north letter: label type. */
-  .locator__end,
+  .locator__ends,
   .locator__n {
     font-size: var(--step--1);
     font-weight: 500;
@@ -224,11 +252,16 @@ const label = `Drawing of ${inSentence(lineData, lineData.info.label)} from ${st
     text-transform: uppercase;
     color: var(--ink-2);
   }
-  .locator__end--first {
-    transform: translate(-0.4rem, calc(-100% - 0.7rem));
+  .locator__ends {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-5);
+    margin: 0;
+    padding-bottom: var(--s-2);
+    border-bottom: var(--rule-w) solid var(--rule);
   }
-  .locator__end--last {
-    transform: translate(calc(-100% + 0.4rem), 0.9rem);
+  .locator__ends span + span {
+    text-align: right;
   }
   .locator__n {
     font-weight: 700;

@@ -6,7 +6,7 @@
  */
 ---
 
-<span class="views" data-views>Page views since 22 Dec 2026: <b class="num" data-views-n>...</b></span>
+<span class="views" data-views>Page views since 22 Dec 2026: <b class="num" data-views-n></b></span>
 
 <script>
   const spots = document.querySelectorAll<HTMLElement>('[data-views]');
@@ -18,13 +18,17 @@
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(({ views }: { views: number }) => {
         if (!Number.isFinite(views)) return hide();
-        document.querySelectorAll('[data-views-n]').forEach((el) => (el.textContent = views.toLocaleString('en-IN')));
+        document.querySelectorAll('[data-views-n]').forEach((el) => {
+          el.textContent = views.toLocaleString('en-IN');
+          el.classList.add('is-in');
+        });
       })
       .catch(hide);
   if (spots.length) run();
 </script>
 
 <style>
-  .views b { display: inline-block; min-width: 4ch; font-weight: 700; }
+  .views b { display: inline-block; min-width: 4ch; font-weight: 700; opacity: 0; transition: opacity 200ms ease; }
+  .views b:global(.is-in) { opacity: 1; }
   [hidden] { display: none; }
 </style>

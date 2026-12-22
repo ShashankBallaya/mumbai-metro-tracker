@@ -62,6 +62,8 @@ const section = stages.find((sec) => sec.phases?.includes(s.phase!));
 // Opening mode: the station's section has opened, or has an announced opening date.
 const own = sectionOf(line, s);
 const opened = openedOf(own);
+/** An open station's construction line only repeats the "Open" row below it. */
+const saidTwice = !!opened && !s.construction_status.notes && /^Open since/.test(s.construction_status.value);
 const announced = announcedOf(own);
 const service = own?.service;
 /** A stretch that opened later has no published hours or fares of its own: point to the first stretch's. */
@@ -274,7 +276,9 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
     {(lead || loc.lat !== null) && (
     <section aria-labelledby="sec-seen">
       <h2 id="sec-seen">{rest.length ? `Seen at ${s.name}` : lead ? `Been to ${s.name} lately?` : `Nobody has shown us ${s.name} yet`}</h2>
-      {lead ? (
+      {lead && !rest.length ? (
+        <a class="ask" href={sendHref}><b>{ask}</b><span>Your photo goes here with the date and your name.</span></a>
+      ) : lead ? (
         <ol class="log" role="list">
           {rest.map((p) => (
             <li><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" /><div><time datetime={p.date}>{formatDate(p.date)}</time>{p.caption && <p>{dot(p.caption)}</p>}<PhotoCredit photo={p} /></div></li>
@@ -290,14 +294,16 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
     <section aria-labelledby="sec-open">
     <h2 id="sec-open">{opened ? `${capital(metroStation(s.name))}: trains and fares` : `When will ${metroStation(s.name)} open?`}</h2>
     <dl class="facts">
-      <div>
-        <dt>Construction</dt>
-        <dd>
-          <p>{s.construction_status.value}</p>
-          {s.construction_status.notes && <p class="fact__note">{s.construction_status.notes}</p>}
-          <p class="grades"><Grade status={s.construction_status.status} source={s.construction_status.source_url} /></p>
-        </dd>
-      </div>
+      {!saidTwice && (
+        <div>
+          <dt>Construction</dt>
+          <dd>
+            <p>{s.construction_status.value}</p>
+            {s.construction_status.notes && <p class="fact__note">{s.construction_status.notes}</p>}
+            <p class="grades"><Grade status={s.construction_status.status} source={s.construction_status.source_url} /></p>
+          </dd>
+        </div>
+      )}
 
       <div>
         <dt>{opened ? 'Open' : 'When it opens'}</dt>
@@ -481,8 +487,8 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
           In a straight line from the station point, to the centre of large sites; the walk is longer. Places from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, checked {formatDate(nearbyMeta.last_verified)}.
           {nearbyMissing.length > 0 && <> None mapped close by: {nearbyMissing.map((k) => k.label.charAt(0).toLowerCase() + k.label.slice(1)).join(', ')}.</>}
           {' '}<Grade status={nearbyMeta.status} source={nearbyMeta.source_url} compact />
-          {' '}<a href={`/correct/?page=${encodeURIComponent(pagePath)}`}>A place missing or wrong? Tell us</a>
         </p>
+        <p class="stp-note"><a href={`/correct/?page=${encodeURIComponent(pagePath)}`}>A place missing or wrong? Tell us</a></p>
       </section>
     )}
 
@@ -515,12 +521,12 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
   .strip__end { display: flex; align-items: center; gap: var(--s-2); height: var(--bar-h); padding-inline: var(--s-3); background: var(--signal); color: var(--on-signal); font-size: var(--step--1); font-weight: 700; white-space: nowrap; }
   /* Placed by name: at a line's first or last stop there is no end label, and the track takes its room. */
   .strip ol { grid-column: 2; list-style: none; margin: 0; padding: 0; display: flex; }
-  .strip li { position: relative; flex: 1; min-width: 0; display: grid; justify-items: center; text-align: center; }
+  .strip li { position: relative; flex: 1; min-width: 0; display: grid; align-content: start; justify-items: center; text-align: center; }
   /* The track: solid where trains run, hollow (casing and paper core) where it is still being built. */
   .strip li::before { content: ''; justify-self: stretch; margin-right: -1px; height: var(--bar-h); background: var(--signal); }
   .strip li.is-hollow::before, .strip__end.is-hollow { background: linear-gradient(var(--signal-graphic) 0 5px, var(--paper) 5px calc(100% - 5px), var(--signal-graphic) calc(100% - 5px)); color: var(--ink); }
   .strip__end.is-hollow { font-size: 0.72rem; line-height: 1; }
-  .strip li::after { content: ''; position: absolute; top: calc(var(--bar-h) / 2 - 0.5rem); width: 1rem; height: 1rem; border-radius: 50%; background: var(--on-signal); }
+  .strip li::after { content: ''; position: absolute; top: calc(var(--bar-h) / 2 - 0.5rem); width: 1rem; height: 1rem; border-radius: 50%; background: var(--on-signal); pointer-events: none; transition: scale 160ms var(--ease-out); }
   .strip li.is-hollow::after { background: var(--ink); }
   .strip li.is-here::after { top: calc(var(--bar-h) / 2 - 1rem); width: 2rem; height: 2rem; background: var(--paper); border: 0.45rem solid var(--ink); }
   .train { position: absolute; bottom: 100%; width: 8.25rem; max-width: none; height: auto; margin-bottom: 0.3rem; }
@@ -531,26 +537,29 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
   .train__band { fill: var(--signal); }
   /* Once, as the page opens: the track is laid, the stops drop on, and a train pulls in and halts here. */
   @media (prefers-reduced-motion: no-preference) {
-    .strip li::before { transform-origin: left; animation: lay 240ms linear calc(var(--k) * 110ms) backwards; }
-    .strip__end--r { animation: stop-on 300ms var(--ease-out) 560ms backwards; }
-    .strip li::after { animation: stop-on 320ms var(--ease-out) calc(180ms + var(--k) * 60ms) backwards; }
-    .train { animation: arrive 1500ms cubic-bezier(0.12, 0.8, 0.2, 1) 350ms backwards; }
-    .strip li.is-here::after { animation: stop-on 320ms var(--ease-out) calc(180ms + var(--k) * 60ms) backwards, halt 520ms var(--ease-out) 1450ms; }
+    .strip li::before { transform-origin: left; animation: lay 180ms linear calc(var(--k) * 80ms) backwards; }
+    .strip__end--r { animation: stop-on 260ms var(--ease-out) 420ms backwards; }
+    .strip li::after { animation: stop-on 260ms var(--ease-out) calc(120ms + var(--k) * 60ms) backwards; }
+    .train { animation: arrive 1050ms cubic-bezier(0.12, 0.8, 0.2, 1) 200ms backwards; }
+    .strip li.is-here::after { animation: stop-on 260ms var(--ease-out) calc(120ms + var(--k) * 60ms) backwards, halt 420ms var(--ease-out) 950ms; }
   }
   @keyframes lay { from { scale: 0 1; } }
   @keyframes stop-on { from { scale: 0.8; opacity: 0; } }
   @keyframes arrive { from { translate: var(--from, -70vw) 0; } }
   @keyframes halt { 40% { scale: 1.18; } }
-  .strip li > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; line-height: 1.1; color: var(--ink-2); text-decoration: none; }
+  .strip li > :is(a, span) { min-height: 44px; padding: 0.7rem var(--s-2) 0; font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; line-height: 1.1; color: var(--ink-2); text-decoration: none; }
   .strip li.is-here > span { color: var(--ink); font-weight: 800; font-size: var(--step-1); }
-  @media (hover: hover) and (pointer: fine) { .strip a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--signal-graphic); } }
+  /* The stop is part of the link: its dot and its piece of track can be pressed too, and the dot answers. */
+  .strip a::before { content: ''; position: absolute; inset: 0; }
+  .strip li:has(a:active)::after { scale: 0.8; }
+  @media (hover: hover) and (pointer: fine) { .strip li:has(a:hover):not(:has(a:active))::after { scale: 1.2; } .strip a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--signal-graphic); } }
   .stp-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
   .stp-words { display: grid; gap: var(--s-5); align-content: start; }
   .stp-title { display: grid; gap: var(--s-3); }
   .stp-title h1 { font-size: var(--step-4); line-height: 0.88; text-wrap: balance; }
   .answers { margin: 0; border-top: var(--rule-heavy) solid var(--rule-strong); }
-  .answers > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
-  .answers dt { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); padding-top: 0.3em; }
+  .answers > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: var(--s-3); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
+  .answers dt { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); }
   .answers dd { margin: 0; display: grid; gap: var(--s-1); justify-items: start; }
   .answers b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1; text-transform: uppercase; }
   .answers__open b { background: var(--signal); color: var(--on-signal); padding: 0.12em 0.3em 0.08em; }
@@ -562,12 +571,16 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
     .strip ol { grid-column: 1; }
     .strip { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--gutter)); }
     .strip .is-far { display: none; }
-    /* The name and the picture come first on a phone, then the answers. */
+  }
+  /* One column: the name and the picture come first, then the answers. */
+  @media (max-width: 59.99rem) {
     .stp-words { display: contents; }
     .stp-title { order: 0; } .stp-photo { order: 1; } .answers { order: 2; } .stp-words .stp-acts { order: 3; }
   }
 
   .stp section > :global(.locator), .stp section > .facts { margin-top: var(--s-5); }
+  /* The heading above carries the heavy rule: a second one under it reads as an empty section. */
+  .stp section > .facts { border-top: var(--rule-w) solid var(--rule); }
   .strip li.is-first::before { margin-left: 50%; }
   .strip li.is-last::before { margin-right: 50%; }
   /* The ring's map is as tall as it is wide: held back so the answers stay beside it. */
@@ -589,12 +602,14 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
   /* What was seen here */
   .log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6) var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-  .log img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  .log time { display: block; margin-top: var(--s-2); font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
+  .log img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: right bottom; /* keeps the credit label */ }
+  .log time { display: block; margin-top: var(--s-2); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-1); }
   .log :global(.shot__meta) { font-size: var(--step--1); color: var(--ink-2); }
-  .log__you a, .ask { display: grid; align-content: center; gap: var(--s-2); min-height: 12rem; aspect-ratio: 4 / 3; padding: var(--s-5); border: 2px dashed var(--ink-3); color: var(--ink); text-decoration: none; }
-  .log__you b, .ask b { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--signal-graphic); text-underline-offset: 0.15em; }
-  .ask { aspect-ratio: auto; max-width: 48rem; }
+  .log__you a, .ask { display: grid; align-content: center; gap: var(--s-2); min-height: 12rem; aspect-ratio: 4 / 3; padding: var(--s-5); border: 2px dashed var(--ink-3); color: var(--ink); text-decoration: none; transition: scale 160ms var(--ease-out), border-color 160ms ease; }
+  .log__you a:active, .ask:active { scale: 0.985; }
+  @media (hover: hover) and (pointer: fine) { .log__you a:hover, .ask:hover { border-color: var(--ink); } }
+  .log__you b, .ask b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--signal-graphic); text-underline-offset: 0.15em; }
+  .ask { aspect-ratio: auto; min-height: 9rem; }
   .news { list-style: none; margin: 0; padding: 0; }
   .news li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); padding-block: var(--s-3); border-top: var(--rule-w) solid var(--rule); }
   .news a { grid-column: 1 / -1; font-weight: 600; }

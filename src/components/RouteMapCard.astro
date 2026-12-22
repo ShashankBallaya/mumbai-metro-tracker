@@ -36,14 +36,16 @@ const n = map?.stations.length;
 )}
 
 <style>
-  .rmap__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--s-7); align-items: end; }
-  .rmap__pic { display: block; max-width: 36rem; border: var(--rule-w) solid var(--rule); transition: scale 160ms var(--ease-out); }
+  .rmap__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--s-7); align-items: start; }
+  .rmap__pic { display: block; max-width: 36rem; border: var(--rule-w) solid var(--rule); transition: scale 160ms var(--ease-out), border-color 160ms ease; }
   .rmap__pic:active { scale: 0.985; }
   .rmap__pic img { display: block; width: 100%; height: auto; }
   .rmap__words { display: grid; gap: var(--s-4); max-width: 34rem; }
   .rmap__words p { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
   .rmap__words ul { list-style: none; margin: 0; padding: 0; }
   .rmap__words li { border-top: var(--rule-w) solid var(--rule); }
-  .rmap__words li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  .rmap__words li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; transition: scale 160ms var(--ease-out); }
+  .rmap__words li a:active { scale: 0.97; }
+  @media (hover: hover) and (pointer: fine) { .rmap__pic:hover { border-color: var(--ink); } }
   @media (min-width: 60rem) { .rmap__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 </style>

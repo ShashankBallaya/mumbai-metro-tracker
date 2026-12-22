@@ -54,7 +54,9 @@ const size = s.name.length > 24 ? 74 : s.name.length > 15 ? 92 : 116;
       .bar i.none { visibility: hidden; }
       .names { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 18px; text-align: center; font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; font-size: 25px; line-height: 1.05; color: var(--ink-2); }
       .names b { color: var(--ink); font-size: 30px; font-weight: 800; }
-    </style>
+      /* The ring is drawn small here and the title says the name: only the stop is marked. */
+  .pic--ring :global(:is(.locator__name, .locator__lead)) { display: none; }
+</style>
   </head>
   <body>
     <div class="card">
