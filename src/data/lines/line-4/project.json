@@ -566,6 +566,8 @@
           "rto-thane",
           "mahapalika-marg"
         ],
+        "when": "No new date",
+        "of": "The target for Cadbury Junction to Gandhi Nagar was October 2026, and it has passed",
         "text": "For the stretch from Cadbury Junction to Gandhi Nagar, the target reported in September 2025 was October 2026. That has passed, and we have found no new date.",
         "status": "reported",
         "source_url": "https://www.freepressjournal.in/mumbai/thane-enters-metro-era-trial-run-of-line-4-and-4a-marks-historic-milestone-in-mumbais-transit-future",
@@ -585,6 +587,8 @@
           "vikhroli",
           "surya-nagar"
         ],
+        "when": "Oct 2027",
+        "of": "The target reported in September 2025 for Gandhi Nagar to Wadala",
         "text": "For the stretch from Gandhi Nagar to Wadala, the reported target is October 2027 (September 2025).",
         "status": "reported",
         "source_url": "https://www.freepressjournal.in/mumbai/thane-enters-metro-era-trial-run-of-line-4-and-4a-marks-historic-milestone-in-mumbais-transit-future",

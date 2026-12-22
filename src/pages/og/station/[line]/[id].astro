@@ -1,0 +1,86 @@
+---
+/* The share picture of one station, 1200x630. The live build makes no such pages: only a build with OG_STATIONS=1 does;
+   scripts/og-stations.mjs captures each into public/og/stations/<line>/<station>.jpg.
+   It shows only what stays true: the name, the line, the stops either side and the dated photo with its credit.
+   Whether the station is open is left to the page, because a picture in a chat cannot be updated. */
+import '../../../../styles/global.css';
+import LocatorMap from '../../../../components/LocatorMap.astro';
+import { formatDate, getLine, isRing, lines, SITE_NAME, type LineId } from '../../../../lib/data';
+
+export function getStaticPaths() {
+  // @ts-expect-error the project has no Node types
+  if (!process.env.OG_STATIONS) return [];
+  return lines.flatMap((l) => {
+    const line = getLine(l.id);
+    return [...line.stations, ...line.spurStations].map((s) => ({ params: { line: l.id, id: s.id } }));
+  });
+}
+const line = getLine(Astro.params.line as LineId);
+const spur = line.spurStations.some((x) => x.id === Astro.params.id);
+const track = spur ? [line.spurFrom!, ...line.spurStations] : line.stations;
+const at = track.findIndex((x) => x.id === Astro.params.id);
+const s = track[at];
+const ring = !spur && isRing(line);
+const stops = [-1, 0, 1].map((off) => (ring ? track[(at + off + track.length) % track.length] : track[at + off]));
+const photo = line.stationPhotos[s.id]?.[0];
+// The Marathi names are MMRDA's: left out where the station shows another name (official_name).
+const renamed = 'official_name' in s;
+const size = s.name.length > 24 ? 74 : s.name.length > 15 ? 92 : 116;
+---
+<!doctype html>
+<html lang="en" data-theme="light" data-accent={line.info.colour !== 'line-orange' ? line.info.colour : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{s.name} card</title>
+    <style>
+      body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); }
+      .card { display: grid; grid-template-columns: 600px 600px; grid-template-rows: 510px 120px; height: 630px; }
+      .words { overflow: hidden; height: 510px; box-sizing: border-box; padding: 44px 36px 0 48px; display: grid; align-content: start; gap: 20px; }
+      .top { margin: 0; display: flex; align-items: center; gap: 18px; font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; font-size: 30px; white-space: nowrap; }
+      .mark { background: var(--signal); color: var(--on-signal); padding: 12px 16px 6px; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 1.45em; line-height: 1; text-transform: uppercase; }
+      h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; line-height: 0.88; text-transform: uppercase; }
+      .mr { margin: 0; font-size: 36px; line-height: 1.2; color: var(--ink-2); }
+      .pic { position: relative; overflow: hidden; background: var(--paper-2); }
+      .pic img { width: 600px; height: 510px; object-fit: cover; display: block; }
+      .pic p { position: absolute; left: 0; bottom: 0; margin: 0; padding: 7px 14px 5px; background: var(--paper); color: var(--ink); font-size: 18px; }
+      .pic--map { display: grid; align-items: center; padding: 0 28px; background: var(--paper); }
+      .pic--ring { padding: 24px 190px 0; }
+      .pic--map :global(p), .pic--map :global(figcaption) { display: none !important; }
+      .foot { grid-column: 1 / -1; position: relative; }
+      .bar { display: grid; grid-template-columns: repeat(3, 1fr); height: 26px; background: var(--signal); }
+      .bar i { justify-self: center; align-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--on-signal); }
+      .bar i:nth-child(2) { width: 24px; height: 24px; background: var(--paper); border: 9px solid var(--ink); }
+      .bar i.none { visibility: hidden; }
+      .names { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 18px; text-align: center; font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; font-size: 25px; line-height: 1.05; color: var(--ink-2); }
+      .names b { color: var(--ink); font-size: 30px; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="words">
+        <p class="top"><span class="mark">{line.info.label}</span>{SITE_NAME}</p>
+        <h1 style={`font-size:${size}px`}>{s.name} metro station</h1>
+        {s.name_mr && !renamed && <p class="mr" lang="mr">{s.name_mr} मेट्रो स्थानक</p>}
+      </div>
+      {photo ? (
+        <div class="pic"><img src={photo.src} alt="" /><p>{photo.kind ? `From ${photo.credit}'s video` : `Photo: ${photo.credit}`}, {formatDate(photo.date)}</p></div>
+      ) : s.location.lat !== null ? (
+        <div class:list={["pic pic--map", ring && "pic--ring"]}><LocatorMap line={line} station={s} /></div>
+      ) : <div class="pic pic--map"></div>}
+      <div class="foot">
+        <div class="bar" style={!stops[0] ? 'clip-path:inset(-10px 0 -10px 588px)' : !stops[2] ? 'clip-path:inset(-10px 588px -10px 0)' : undefined}>{stops.map((x) => <i class:list={[!x && 'none']}></i>)}</div>
+        <div class="names"><span>{stops[0]?.name}</span><b>{s.name}</b><span>{stops[2]?.name}</span></div>
+      </div>
+    </div>
+    <script is:inline>
+      // Long names: step the type down until the words fit their half of the card.
+      const box = document.querySelector('.words');
+      const shrink = (el, over, min) => { for (let px = parseFloat(getComputedStyle(el).fontSize); over() && px > min; px -= 2) el.style.fontSize = px - 2 + 'px'; };
+      window.fitted = document.fonts.ready.then(() => {
+        shrink(document.querySelector('.top'), () => box.scrollWidth > box.clientWidth, 18);
+        shrink(document.querySelector('h1'), () => box.scrollWidth > box.clientWidth || box.lastElementChild.getBoundingClientRect().bottom > 492, 50);
+      });
+    </script>
+  </body>
+</html>

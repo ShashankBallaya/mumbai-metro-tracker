@@ -184,6 +184,18 @@ It rewrites `src/data/lines/line-12/beforeafter.json` with the latest release an
 
 The pair appears under the satellite comparison.
 
+### Share picture of a station page
+
+Each station page has its own share picture (WhatsApp, X): `public/og/stations/<line>/<station>.jpg`. Draw it again after you change a station's name, its first photo or its neighbours, or after you add a line. The steps are at the top of `scripts/og-stations.mjs`. A station without a picture uses its line's picture.
+
+### The short answers on a station page
+
+"When" comes from `target_completion` in the line's `project.json`. Where a line opens in stretches, each entry of `station_targets` has the short form in `when` and `of`, and the full sentence in `text`. Change all three together.
+
+### Page view count
+
+The hub and the footer show the page views since 22 Dec 2026. `functions/api/views.js` keeps the number in the private R2 bucket (`stats/views.json`). It stores no cookie and nothing about the reader.
+
 ### Photos on a station page
 
 Every station page has a photo slot beside its headline. Until you add a photo, it shows a dashed frame that says "No ground photo yet".

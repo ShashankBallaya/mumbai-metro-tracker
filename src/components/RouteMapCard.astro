@@ -1,0 +1,49 @@
+---
+/** The line's drawn route map (/maps/<line>/, src/lib/route-map.ts) on its line page and its station pages, with the ways to keep it. */
+import { inSentence, type Line } from '../lib/data';
+import { AS_OF, files, FRAMES, lineMaps } from '../lib/route-map';
+
+interface Props {
+  line: Line;
+  class?: string;
+}
+const { line, class: extra } = Astro.props;
+const map = lineMaps.find((l) => l.id === line.id);
+const f = files(line.id);
+const file = (p: string) => p.split('/').pop();
+const name = inSentence(line, line.info.label);
+const n = map?.stations.length;
+---
+
+{map && (
+  <section id="route-map" class:list={['rmap', extra]} aria-labelledby="route-map-title">
+    {extra ? <header class="section-head"><h2 id="route-map-title">{line.info.label} route map</h2></header> : <h2 id="route-map-title">{line.info.label} route map</h2>}
+    <div class="rmap__in">
+      <a class="rmap__pic" href={`/maps/${map.id}/`} aria-label={`Open the ${line.info.label} route map`}>
+        <img src={f.post} width={FRAMES.post.w} height={FRAMES.post.h} loading="lazy" decoding="async" alt={`Mumbai Metro ${line.info.label} route map: ${n} stations, ${map.stations[0].name} to ${map.stations[n! - 1].name}, as of ${AS_OF}.`} />
+      </a>
+      <div class="rmap__words">
+        <p>All {n} stations of {name} on one map, in order, with every place to change lines. As of {AS_OF}.</p>
+        <ul role="list">
+          <li><a href={`/maps/${map.id}/`}>Open the {line.info.label} route map</a></li>
+          <li><a href={f.wall} download={file(f.wall)}>Save it as a phone wallpaper</a></li>
+          <li><a href={f.pdf} download={file(f.pdf)}>Print it on A4 (PDF)</a></li>
+          <li><a href="/maps/">Maps of all the lines</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .rmap__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--s-7); align-items: end; }
+  .rmap__pic { display: block; max-width: 36rem; border: var(--rule-w) solid var(--rule); transition: scale 160ms var(--ease-out); }
+  .rmap__pic:active { scale: 0.985; }
+  .rmap__pic img { display: block; width: 100%; height: auto; }
+  .rmap__words { display: grid; gap: var(--s-4); max-width: 34rem; }
+  .rmap__words p { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
+  .rmap__words ul { list-style: none; margin: 0; padding: 0; }
+  .rmap__words li { border-top: var(--rule-w) solid var(--rule); }
+  .rmap__words li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+  @media (min-width: 60rem) { .rmap__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+</style>

@@ -7,6 +7,7 @@
 import { PRESS } from '../lib/press';
 import { formatDate, lastReviewed as siteReviewed, REPO_URL, correctionUrl, SITE_NAME, lines, lineBase, photoContributorsFor, type Line } from '../lib/data';
 import LineMark from './LineMark.astro';
+import ViewCount from './ViewCount.astro';
 import BackPageScene from './BackPageScene.astro';
 
 interface Props {
@@ -92,6 +93,8 @@ const press = PRESS[0];
       Page built <time datetime={builtAt}>{formatDate(builtAt)}</time>
       <span aria-hidden="true">/</span>
       Drawing: an original illustration, not an official design
+      <span aria-hidden="true">/</span>
+      <ViewCount />
     </p>
     <p class="colophon__credit">
       Maintained by{' '}

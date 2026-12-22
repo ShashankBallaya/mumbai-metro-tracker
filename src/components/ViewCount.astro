@@ -1,0 +1,30 @@
+---
+/**
+ * How many times the site's pages have been opened, on the hub and in the footer (functions/api/views.js).
+ * No cookie and nothing about the reader is kept: the server adds one to a number. A reload adds nothing.
+ * Hidden if the count cannot be read.
+ */
+---
+
+<span class="views" data-views>Page views since 22 Dec 2026: <b class="num" data-views-n>...</b></span>
+
+<script>
+  const spots = document.querySelectorAll<HTMLElement>('[data-views]');
+  const hide = () => spots.forEach((el) => (el.closest<HTMLElement>('.masthead__item') ?? el).setAttribute('hidden', ''));
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  const fresh = !nav || nav.type === 'navigate';
+  const run = () =>
+    fetch('/api/views', { method: fresh ? 'POST' : 'GET', signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(({ views }: { views: number }) => {
+        if (!Number.isFinite(views)) return hide();
+        document.querySelectorAll('[data-views-n]').forEach((el) => (el.textContent = views.toLocaleString('en-IN')));
+      })
+      .catch(hide);
+  if (spots.length) run();
+</script>
+
+<style>
+  .views b { display: inline-block; min-width: 4ch; font-weight: 700; }
+  [hidden] { display: none; }
+</style>

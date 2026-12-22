@@ -8,6 +8,9 @@ import { PRESS } from '../lib/press';
 import water from '../data/water-metro.json';
 import { AS_OF_ISO, files, lineMaps } from '../lib/route-map';
 
+/** The day every station page got its new layout, the short answers and the route map: a real change to each page. */
+const STATION_PAGES_REDONE = '2026-12-22';
+
 /** The latest of some ISO dates (YYYY-MM-DD sorts as text). */
 const latest = (...dates: (string | undefined)[]) => dates.filter((d): d is string => !!d).sort().at(-1)!;
 
@@ -29,7 +32,7 @@ export const GET: APIRoute = ({ site }) => {
         { loc: url(base), lastmod: lineDate, priority: '1.0' },
         ...(hasStatusPage(line) ? [{ loc: url(`${base}status/`), lastmod: line.lastReviewed, priority: '0.9' }] : []),
         { loc: url(`${base}stations/`), lastmod: line.lastReviewed, priority: '0.8' },
-        ...[...line.stations, ...line.spurStations].map((s) => ({ loc: url(`${base}stations/${s.id}/`), lastmod: latest(s.last_verified, photoDate(s.id)), priority: '0.7' })),
+        ...[...line.stations, ...line.spurStations].map((s) => ({ loc: url(`${base}stations/${s.id}/`), lastmod: latest(s.last_verified, photoDate(s.id), STATION_PAGES_REDONE), priority: '0.7', image: line.stationPhotos[s.id]?.[0] && url(line.stationPhotos[s.id][0].src) })),
       ];
     }),
     { loc: url('/water-metro/'), lastmod: water._meta.last_verified, priority: '0.8' },

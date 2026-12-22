@@ -2,6 +2,8 @@
 /**
  * One page per station: everything the data holds about it, each fact with its grade.
  * Built from the line's stations.json; nothing here is typed by hand.
+ * The layout is the owner's choice of 22 Dec 2026: the stations either side as a route strip, the short answers
+ * beside the photo, then what was seen here, the facts in full, the route map, and a distance ruler last.
  */
 import Base from '../../../layouts/Base.astro';
 import Masthead from '../../../components/Masthead.astro';
@@ -10,8 +12,11 @@ import Grade from '../../../components/Grade.astro';
 import LocatorMap from '../../../components/LocatorMap.astro';
 import LineMark from '../../../components/LineMark.astro';
 import PhotoCredit from '../../../components/PhotoCredit.astro';
-import { getLine, dprLabel, inSentence, isRing, lines, lineNodeId, lineBase, SITE_NAME, stationHref, positionBasis, streetViewUrl, plannedInterchanges, tableInterchanges, INTERCHANGE_TABLE, formatDate, fitTitle, metroStation, sectionOf, openedOf, announcedOf, sectionName, clock, frequencyText, inr, videoTime, distanceText, type LineId, type Station, type StationPhoto } from '../../../lib/data';
+import { aboutLine, changesFor, feed, isOpen, getLine, dprLabel, inSentence, isRing, lines, lineNodeId, lineBase, SITE_NAME, stationHref, positionBasis, streetViewUrl, plannedInterchanges, tableInterchanges, INTERCHANGE_TABLE, formatDate, fitTitle, metroStation, sectionOf, openedOf, announcedOf, sectionName, clock, frequencyText, inr, videoTime, distanceText, type LineId, type Station } from '../../../lib/data';
 import { hasStatusPage } from '../../../lib/answers';
+import RouteMapCard from '../../../components/RouteMapCard.astro';
+import { stationCards, shortStatus } from '../../../lib/station-cards';
+import { stationCardImage } from '../../../lib/station-share';
 import '../../../styles/inner.css';
 
 interface PageProps {
@@ -83,7 +88,7 @@ const target = project.target_completion;
 type Target = typeof target & { scope?: string; rest_of_line?: { value: string; context: string; status: string; source_url: string } };
 const t = target as Target;
 /** Where a line opens in stretches, the data writes out the target sentence for each stretch's stations. */
-type StationTarget = { stations: string[]; text: string; status: string; source_url: string };
+type StationTarget = { stations: string[]; text: string; when: string; of: string; status: string; source_url: string };
 const stretch = (target as { station_targets?: StationTarget[] }).station_targets?.find((x) => x.stations.includes(s.id));
 const opening =
   stretch
@@ -96,12 +101,9 @@ const opening =
 const site = Astro.site!.toString();
 // Dated ground photos (the maintainer's, or shared with permission), when there are any; otherwise the slot waits for them.
 const photos = stationPhotos[s.id] ?? [];
-const [lead, ...more] = photos;
-// Drone stills are 16:9 video frames; ground photos keep the 4:3 frame.
-const wide = (ph: StationPhoto) => ph.width / ph.height > 1.5;
-const moreTitle = more.every((ph) => ph.kind === 'drone')
-  ? lead?.kind === 'drone' ? 'More from the air' : 'From the air'
-  : more.some((ph) => ph.kind === 'drone') ? 'More pictures' : 'More from the ground';
+const lead = photos[0];
+// What was seen at the station after the lead photo, newest first.
+const rest = photos.slice(1).sort((a, b) => b.date.localeCompare(a.date));
 // The flight past this station in the line's drone video, when there is one.
 const flight = line.aerial?.stops.find((st) => st.station === s.id);
 // Places near the station from OpenStreetMap, in the kinds' order; kinds with nothing nearby are left out.
@@ -115,7 +117,6 @@ const pagePath = `${base}stations/${s.id}/`;
 // is open, and where it is. Names that already end in "Metro" (Bhandup Metro, MTNL Metro) do not get it twice.
 const stationName = metroStation(s.name, true);
 // The section headings ask the questions people search for; a section with nothing to show is left out.
-const hasPlaces = (!!nearbyMeta && loc.lat !== null) || s.context.length > 0;
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const nowState = opened
   ? `open since ${formatDate(opened.date)}`
@@ -149,226 +150,142 @@ const schema: Record<string, unknown>[] = [
     url: `${site}${base.slice(1)}stations/${s.id}/`,
     address: { '@type': 'PostalAddress', addressRegion: 'Maharashtra', addressCountry: 'IN' },
     ...(loc.lat !== null ? { geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng } } : {}),
+    ...(lead ? { image: new URL(lead.src, site).toString() } : {}),
     containedInPlace: { '@id': lineNodeId(site, line) },
   },
 ];
+
+// ----- The route strip: two stops either side (a phone shows one), solid where trains run -----
+type Stop = { x: Station; off: number; open: boolean };
+const stop = (x: Station, off: number): Stop => ({ x, off, open: isOpen(line, x) });
+const track: Station[] = spur ? [spurFrom!, ...list] : list;
+const at = spur ? i + 1 : i;
+const strip: Stop[] = [-2, -1, 0, 1, 2].flatMap((off) => {
+  const x = ring ? track[(at + off + track.length) % track.length] : track[at + off];
+  return x ? [stop(x, off)] : [];
+});
+const atStart = !ring && strip[0].x === track[0];
+const atEnd = !ring && strip.at(-1)!.x === track.at(-1);
+const [leftEnd, rightEnd] = ring ? ['Anticlockwise', 'Clockwise'] : [endA, endB];
+// The train pulls in over open track: from the right when only that side runs, or at the first station.
+const fromRight = !prev || (!!next && isOpen(line, next) && !isOpen(line, prev));
+
+// ----- The short answers -----
+const answer = announced
+  ? { when: formatDate(announced.date), of: 'The announced opening date', status: announced.status, source_url: announced.source_url }
+  : stretch
+    ? { when: stretch.when, of: stretch.of, status: stretch.status, source_url: stretch.source_url }
+    : opening.scope
+      ? { when: opening.when, of: `The ${opening.reported ? 'reported ' : ''}target for ${opening.scope}`, status: opening.status, source_url: opening.source_url }
+      : { when: formatDate(target.value), of: `The reported target for all of ${inSentence(line, label)}`, status: target.status, source_url: target.source_url };
+const fares = service?.fares ?? firstService?.fares;
+const rupees = (f: { min_inr: number; max_inr: number }) => (f.min_inr === f.max_inr ? `₹${inr(f.min_inr)}` : `₹${inr(f.min_inr)} to ₹${inr(f.max_inr)}`);
+const changes = changesFor(s);
+const work = shortStatus(s.construction_status.value);
+const notStarted = /^not started/i.test(work);
+
+// ----- Other metro stations, by straight-line distance from this one -----
+const rad = Math.PI / 180;
+const metresTo = (lat: number, lng: number) => {
+  const h = Math.sin(((lat - loc.lat!) * rad) / 2) ** 2 + Math.cos(loc.lat! * rad) * Math.cos(lat * rad) * Math.sin(((lng - loc.lng!) * rad) / 2) ** 2;
+  return Math.round((12742000 * Math.asin(Math.sqrt(h))) / 10) * 10;
+};
+const around = loc.lat === null ? [] : stationCards().filter((c) => c.id !== `${line.id}/${s.id}`).map((c) => ({ ...c, m: metresTo(c.lat, c.lng) })).sort((x, y) => x.m - y.m);
+const others = around.filter((c) => c.line !== line.id && c.m <= 3000).slice(0, 4);
+const nearestOpen = around.find((c) => c.open && c.m <= 5000);
+
+// ----- The ruler: every place near the station, from the station outwards -----
+const ONE: Record<string, string> = { 'Railway stations': 'Railway station', 'Bus stops': 'Bus stop', 'Chowks and nakas': 'Chowk', Colleges: 'College', Hospitals: 'Hospital', Malls: 'Mall' };
+type Mark = { name: string; m: number; kind: string; href: string | undefined; metro: boolean };
+const ruler: Mark[] = [
+  ...nearby.flatMap((k) => k.places.map((p) => ({ name: p.name, m: p.distance_m, kind: ONE[k.label] ?? k.label.replace(/^Offices.*$/, 'Office'), href: p.osm ? `https://www.openstreetmap.org/${p.osm}` : p.link, metro: false }))),
+  ...others.map((o) => ({ name: `${o.name}, ${o.label}`, m: o.m, kind: o.open ? 'Metro, open' : 'Metro, not open yet', href: o.href ?? undefined, metro: true })),
+]
+  .sort((x, y) => x.m - y.m)
+  // One place that OpenStreetMap lists under two kinds appears once.
+  .filter((p, k, all) => all.findIndex((q) => q.name === p.name && Math.abs(q.m - p.m) < 60) === k);
+const furthest = Math.max(500, ...ruler.map((p) => p.m));
+
+const news = feed.news.filter((item) => aboutLine(item, line)).slice(0, 3);
+const says = opened ? `${stationName} is open.` : `${stationName} is not open yet. ${answer.when === 'No new date' ? 'No new date has been given.' : `${announced ? 'Opening date' : 'Reported target'}: ${answer.when}.`}`;
+const share = `https://wa.me/?text=${encodeURIComponent(`${says} Photos, map and what is nearby: ${site}${pagePath.slice(1)}`)}`;
+const ask = `Send a photo of ${s.name}`;
+const card = stationCardImage(line, s);
+const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 ---
 
-<Base title={title} description={description} schema={schema} line={line}>
+<Base title={title} description={description} schema={schema} line={line} card={card}>
   <Masthead line={line} home={false} />
-  <main id="main" class="page inner">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">All lines</a></li>
-        <li><a href={base}>{label}</a></li>
-        <li><a href={`${base}stations/`}>Stations</a></li>
-        <li aria-current="page">{s.name}</li>
-      </ol>
-    </nav>
-
-    <div class="inner__lead">
-      <header class="inner__head">
-        <h1 class="inner__title">{metroStation(s.name)}</h1>
-        {s.name_mr && <p class="inner__mr mr" lang="mr">{s.name_mr} मेट्रो स्थानक</p>}
-        <p class="inner__standfirst">
-          Station {s.order} of {total} on {on}, {copy.runs}.{' '}
-          {s.type}. {state}
-        </p>
-      </header>
-
-      {lead ? (
-        <figure class:list={['shot', wide(lead) && 'shot--wide']}>
-          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} decoding="async" />
-          <figcaption>
-            {lead.caption && <span>{lead.caption}</span>}
-            <PhotoCredit photo={lead} />
-          </figcaption>
-        </figure>
-      ) : (
-        <figure class="shot shot--empty">
-          <div class="shot__frame">
-            <svg viewBox="0 0 48 36" aria-hidden="true" focusable="false">
-              <rect x="2" y="7" width="44" height="27" rx="2" fill="none" stroke="currentColor" stroke-width="2.5" />
-              <path d="M16 7l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-              <circle cx="24" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
-            </svg>
-            <p class="shot__empty-head">No ground photo yet</p>
-            <p>Dated photos of {s.name} from the street will appear here.</p>
-            <a class="shot__send" href={sendHref}>Send a photo of {s.name}</a>
-          </div>
-        </figure>
-      )}
-    </div>
-
-    <section class="inner__block st-sec" aria-labelledby="sec-where">
-    <h2 id="sec-where">Where is {metroStation(s.name)}?</h2>
-    <dl class="facts">
-      <div>
-        <dt>Where</dt>
-        <dd>
-          {loc.lat !== null ? (
-            <>
-              <p class="num">{loc.lat.toFixed(5)}, {loc.lng!.toFixed(5)} ({where})</p>
-              <p>
-                <a href={`${base}?station=${s.id}#map`}>See it on the map</a>
-                <span aria-hidden="true"> / </span>
-                <a href={`https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=17/${loc.lat}/${loc.lng}`} target="_blank" rel="noopener">OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a>
-                {(s as { street_view?: unknown }).street_view && (
-                  <>
-                    <span aria-hidden="true"> / </span>
-                    <a href={streetViewUrl(s)!} target="_blank" rel="noopener">Street View of the station<span class="visually-hidden"> (opens in a new tab)</span></a>
-                  </>
-                )}
-                {flight && (
-                  <>
-                    <span aria-hidden="true"> / </span>
-                    <a href={`${base}?flight=${s.id}#from-the-air`}>The drone flight past it, from {videoTime(flight.t)}</a>
-                  </>
-                )}
-              </p>
-            </>
-          ) : (
-            <p>Position not yet mapped.</p>
-          )}
-          {moved.map((e) => (
-            <p class="fact__note">{cap(e.basis)} put it {e.distance_m.toLocaleString('en-IN')} m from here.</p>
+  <main id="main" class="page stp">
+    <header class="stp-top">
+      <nav class="strip" aria-label={`Stations either side of ${s.name}`}>
+        {!atStart && <p class:list={['strip__end', !strip[0].open && 'is-hollow']}><span aria-hidden="true">←</span> {leftEnd}</p>}
+        <ol>
+          {strip.map(({ x, off, open }, k) => (
+            <li class:list={[off === 0 && 'is-here', Math.abs(off) > 1 && 'is-far', !open && 'is-hollow', atStart && k === 0 && 'is-first', atEnd && k === strip.length - 1 && 'is-last']} style={`--k:${k}`}>
+              {off === 0 && (
+                <svg class:list={['train', fromRight && 'train--left']} viewBox="0 0 132 26" aria-hidden="true" focusable="false">
+                  <path class="train__body" d="M2 3h38v18H2zM43 3h38v18H43zM84 3h30c8 0 14 8 16 18H84z" />
+                  <path class="train__glass" d="M6 7h7v6H6zM17 7h7v6h-7zM28 7h7v6h-7zM47 7h7v6h-7zM58 7h7v6h-7zM69 7h7v6h-7zM88 7h7v6h-7zM99 7h7v6h-7zM111 7h4c4 0 7 3 9 7h-13z" />
+                  <path class="train__band" d="M2 16h38v3H2zM43 16h38v3H43zM84 16h44.600l.8 3H84z" />
+                  <path class="train__body" d="M7 22h8v3H7zM27 22h8v3h-8zM48 22h8v3h-8zM68 22h8v3h-8zM89 22h8v3h-8zM111 22h8v3h-8z" />
+                </svg>
+              )}
+              {off === 0 ? <span aria-current="page">{x.name}</span> : <a href={`${base}stations/${x.id}/`}>{x.name}</a>}
+            </li>
           ))}
-          <p class="grades"><Grade status={loc.status} source={loc.source_url} /></p>
-        </dd>
-      </div>
+        </ol>
+        {!atEnd && <p class:list={['strip__end strip__end--r', !strip.at(-1)!.open && 'is-hollow']}>{rightEnd} <span aria-hidden="true">→</span></p>}
+      </nav>
 
-      <div>
-        <dt>Along the line</dt>
-        <dd>
-          {loc.lat !== null && <LocatorMap line={line} station={s} />}
-          {loc.along_m !== null && (
-            <p>
-              {km(loc.along_m)} km {spur ? `along the spur from ${spurFrom!.name}` : ring ? `round the ring from ${stations[0].name}` : `from the start of the line at ${stations[0].name}`}
-              {ch != null && <span class="fact__note num"> ({cap(dprLabel(line).replace(/^the /, ''))}: chainage {ch.toLocaleString('en-IN')} m)</span>}
-            </p>
-          )}
-        </dd>
-      </div>
-
-      <div>
-        <dt>Next stations</dt>
-        <dd>
-          <ul>
-            {ring ? (
-              <>
-                <li>Clockwise: <a href={`${base}stations/${next!.id}/`}>{next!.name}</a></li>
-                <li>Anticlockwise: <a href={`${base}stations/${prev!.id}/`}>{prev!.name}</a></li>
-              </>
-            ) : (
-              <>
-                {prev && <li>Towards {endA}: <a href={`${base}stations/${prev.id}/`}>{prev.name}</a></li>}
-                {next && <li>Towards {endB}: <a href={`${base}stations/${next.id}/`}>{next.name}</a></li>}
-              </>
+      <div class="stp-main">
+        <div class="stp-words">
+          <div class="stp-title">
+            <p class="stp-where"><LineMark lineId={line.id} /><span>Station {s.order} of {total} on {on}. {s.type}.</span></p>
+            <h1>{metroStation(s.name)}</h1>
+            {s.name_mr && <p class="stp-mr" lang="mr">{s.name_mr} मेट्रो स्थानक</p>}
+          </div>
+          <dl class="answers">
+            <div class="answers__open"><dt>Open?</dt><dd><b>{opened ? 'Yes' : 'Not yet'}</b><span>{opened ? `Since ${formatDate(opened.date)}` : work}</span></dd></div>
+            {!opened && <div><dt>When</dt><dd><b>{answer.when}</b><span>{answer.of} <Grade status={answer.status} source={answer.source_url} compact /></span></dd></div>}
+            {opened && fares && (
+              <div><dt>Fare</dt><dd><b>{rupees(fares)}</b><span>{service?.fares ? `A single fare on ${sectionName(line, own!)}.` : `On ${firstOpen!.label}, when it opened. We found no fare to ${s.name} itself.`} <Grade status={fares.status} source={fares.source_url} compact /></span></dd></div>
             )}
-            {!prev && <li>{s.name} is the first station{s.name === endA ? '' : `, at the ${endA} end`}.</li>}
-            {!next && <li>{s.name} is the last station{s.name === endB ? '' : `, at the ${endB} end`}.</li>}
-          </ul>
-        </dd>
-      </div>
-
-      <div>
-        <dt>Interchange</dt>
-        <dd>
-          {(s.interchanges.value.length > 0 || !tableInterchanges(s)) && (
-            <>
-              <p>{s.interchanges.value.length ? <>{s.interchanges.value.map((v, k) => <>{k > 0 && ', '}<LineMark text={v} />{v}</>)}</> : 'None announced'}</p>
-              <p class="grades"><Grade status={s.interchanges.status} source={s.interchanges.source_url} /></p>
-            </>
-          )}
-          {tableInterchanges(s) && (
-            <>
-              <p>{s.interchanges.value.length > 0 && 'Also: '}{tableInterchanges(s)!.value.map((v, k) => <>{k > 0 && ', '}<LineMark text={v} />{v}</>)}</p>
-              <p class="fact__note">From the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>).</p>
-              <p class="grades"><Grade status={tableInterchanges(s)!.status} source={tableInterchanges(s)!.source_url} /></p>
-            </>
-          )}
-          {!tableInterchanges(s) && INTERCHANGE_TABLE.lines.includes(line.id) && (
-            <p class="fact__note">Checked against the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>).</p>
-          )}
-          {plannedInterchanges(s) && (
-            <>
-              <p>Planned: {plannedInterchanges(s)!.value.join(', ')}.</p>
-              {plannedInterchanges(s)!.notes && <p class="fact__note">{plannedInterchanges(s)!.notes}</p>}
-              <p class="grades"><Grade status={plannedInterchanges(s)!.status} source={plannedInterchanges(s)!.source_url} /></p>
-            </>
-          )}
-          {sameSite && <p>Same site as <LineMark lineId={other!.line} />{sameSite.href ? <a href={sameSite.href}>{sameSite.label}</a> : sameSite.label}.</p>}
-        </dd>
-      </div>
-
-    </dl>
-    </section>
-
-    {hasPlaces && (
-    <section class="inner__block st-sec" aria-labelledby="sec-near">
-    <h2 id="sec-near">What is near {metroStation(s.name)}?</h2>
-    <dl class="facts">
-      {nearbyMeta && loc.lat !== null && (
-        <div id="nearby">
-          <dt>Nearby</dt>
-          <dd>
-            {nearby.length > 0 ? (
-              <dl class="nearby">
-                {nearby.map((k) => (
-                  <div>
-                    <dt>{k.label}</dt>
-                    <dd>
-                      <ul>
-                        {k.places.map((p) => (
-                          <li>
-                            {p.osm ? (
-                              <a href={`https://www.openstreetmap.org/${p.osm}`} target="_blank" rel="noopener">{p.name}<span class="visually-hidden"> on OpenStreetMap (opens in a new tab)</span></a>
-                            ) : (
-                              <a href={p.link} target="_blank" rel="noopener">{p.name}<span class="visually-hidden"> (source, opens in a new tab)</span></a>
-                            )}
-                            <span class="nearby__dist num">{distanceText(p.distance_m)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p>OpenStreetMap shows none of the places we list near this station yet.</p>
-            )}
-            <p class="fact__note">
-              From <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="visually-hidden"> (opens in a new tab)</span></a>, checked {formatDate(nearbyMeta.last_verified)}.
-              Distances are in a straight line from the station point, to the centre of large sites; the walk is longer.
-              {nearbyMissing.length > 0 && <> None mapped close by: {nearbyMissing.map((k) => k.label.charAt(0).toLowerCase() + k.label.slice(1)).join(', ')}.</>}
-            </p>
-            <p class="grades"><Grade status={nearbyMeta.status} source={nearbyMeta.source_url} /></p>
-            <p><a href={`/correct/?page=${encodeURIComponent(pagePath)}`}>A place missing or wrong? Tell us</a></p>
-          </dd>
+            <div><dt>Change for</dt><dd>{changes.length ? <span class="answers__changes">{changes.map((c) => <span><LineMark text={c} />{c}</span>)}</span> : <span>{plannedInterchanges(s) ? `Planned: ${plannedInterchanges(s)!.value.join(', ')}` : 'No interchange announced'}</span>}</dd></div>
+            {nearestOpen && <div><dt>{opened ? 'Next nearest open metro' : 'Nearest open metro'}</dt><dd><b>{distanceText(nearestOpen.m)}</b><span>{nearestOpen.name}, {nearestOpen.label}, in a straight line</span></dd></div>}
+          </dl>
+          <p class="stp-acts"><a class="stp-share" href={share} rel="noopener" target="_blank">Share on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a><a class="stp-quiet" href={sendHref}>{ask}</a></p>
         </div>
-      )}
+        {lead ? (
+          <figure class="stp-photo">
+            <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} fetchpriority="high" decoding="async" />
+            <figcaption>{lead.caption && <>{dot(lead.caption)} </>}<PhotoCredit photo={lead} /></figcaption>
+          </figure>
+        ) : loc.lat !== null ? (
+          <div class:list={['stp-photo stp-photo--map', ring && 'is-ring']}><LocatorMap line={line} station={s} /></div>
+        ) : (
+          <a class="ask stp-photo" href={sendHref}><b>{ask}</b><span>Its exact place is not published yet. A dated photo of the spot would be the first.</span></a>
+        )}
+      </div>
+    </header>
 
-      {s.context.length > 0 && (
-        <div>
-          <dt>Around the station</dt>
-          <dd>
-            <ul class="graded">
-              {s.context.map((c) => (
-                <li>
-                  <span>{cap(c.text.replace(/^DPR: /, `In ${dprLabel(line)}: `))}</span>
-                  <span class="grades"><Grade status={c.status} source={c.source_url} /></span>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+    {(lead || loc.lat !== null) && (
+    <section aria-labelledby="sec-seen">
+      <h2 id="sec-seen">{rest.length ? `Seen at ${s.name}` : lead ? `Been to ${s.name} lately?` : `Nobody has shown us ${s.name} yet`}</h2>
+      {lead ? (
+        <ol class="log" role="list">
+          {rest.map((p) => (
+            <li><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" /><div><time datetime={p.date}>{formatDate(p.date)}</time>{p.caption && <p>{dot(p.caption)}</p>}<PhotoCredit photo={p} /></div></li>
+          ))}
+          <li class="log__you"><a href={sendHref}><b>{ask}</b><span>Your photo goes here with the date and your name.</span></a></li>
+        </ol>
+      ) : (
+        <a class="ask" href={sendHref}><b>Be the first to photograph {s.name}</b><span>{notStarted ? 'Work has not started here. A picture of the road today will be the "before" photo.' : 'A picture from the street shows how far the work has come.'} We print it with the date and your name.</span></a>
       )}
-
-    </dl>
     </section>
     )}
 
-    <section class="inner__block st-sec" aria-labelledby="sec-open">
+    <section aria-labelledby="sec-open">
     <h2 id="sec-open">{opened ? `${capital(metroStation(s.name))}: trains and fares` : `When will ${metroStation(s.name)} open?`}</h2>
     <dl class="facts">
       <div>
@@ -419,9 +336,102 @@ const schema: Record<string, unknown>[] = [
     </dl>
     </section>
 
-    <section class="inner__block st-sec" aria-labelledby="sec-name">
-    <h2 id="sec-name">The station's name</h2>
+    <section aria-labelledby="sec-where">
+    <h2 id="sec-where">Where is {metroStation(s.name)}?</h2>
+    {lead && loc.lat !== null && <LocatorMap line={line} station={s} />}
     <dl class="facts">
+      <div>
+        <dt>Where</dt>
+        <dd>
+          {loc.lat !== null ? (
+            <>
+              <p class="num">{loc.lat.toFixed(5)}, {loc.lng!.toFixed(5)} ({where})</p>
+              <p>
+                <a href={`${base}?station=${s.id}#map`}>See it on the map</a>
+                <span aria-hidden="true"> / </span>
+                <a href={`https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=17/${loc.lat}/${loc.lng}`} target="_blank" rel="noopener">OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a>
+                {(s as { street_view?: unknown }).street_view && (
+                  <>
+                    <span aria-hidden="true"> / </span>
+                    <a href={streetViewUrl(s)!} target="_blank" rel="noopener">Street View of the station<span class="visually-hidden"> (opens in a new tab)</span></a>
+                  </>
+                )}
+                {flight && (
+                  <>
+                    <span aria-hidden="true"> / </span>
+                    <a href={`${base}?flight=${s.id}#from-the-air`}>The drone flight past it, from {videoTime(flight.t)}</a>
+                  </>
+                )}
+              </p>
+            </>
+          ) : (
+            <p>Position not yet mapped.</p>
+          )}
+          {moved.map((e) => (
+            <p class="fact__note">{cap(e.basis)} put it {e.distance_m.toLocaleString('en-IN')} m from here.</p>
+          ))}
+          <p class="grades"><Grade status={loc.status} source={loc.source_url} /></p>
+        </dd>
+      </div>
+
+      {loc.along_m !== null && (
+        <div>
+          <dt>Along the line</dt>
+          <dd>
+            <p>
+              {km(loc.along_m)} km {spur ? `along the spur from ${spurFrom!.name}` : ring ? `round the ring from ${stations[0].name}` : `from the start of the line at ${stations[0].name}`}
+              {ch != null && <span class="fact__note num"> ({cap(dprLabel(line).replace(/^the /, ''))}: chainage {ch.toLocaleString('en-IN')} m)</span>}
+            </p>
+          </dd>
+        </div>
+      )}
+
+      <div>
+        <dt>Interchange</dt>
+        <dd>
+          {(s.interchanges.value.length > 0 || !tableInterchanges(s)) && (
+            <>
+              <p>{s.interchanges.value.length ? <>{s.interchanges.value.map((v, k) => <>{k > 0 && ', '}<LineMark text={v} />{v}</>)}</> : 'None announced'}</p>
+              <p class="grades"><Grade status={s.interchanges.status} source={s.interchanges.source_url} /></p>
+            </>
+          )}
+          {tableInterchanges(s) && (
+            <>
+              <p>{s.interchanges.value.length > 0 && 'Also: '}{tableInterchanges(s)!.value.map((v, k) => <>{k > 0 && ', '}<LineMark text={v} />{v}</>)}</p>
+              <p class="fact__note">From the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>).</p>
+              <p class="grades"><Grade status={tableInterchanges(s)!.status} source={tableInterchanges(s)!.source_url} /></p>
+            </>
+          )}
+          {!tableInterchanges(s) && INTERCHANGE_TABLE.lines.includes(line.id) && (
+            <p class="fact__note">Checked against the interchange table by {INTERCHANGE_TABLE.credit} (<a href={INTERCHANGE_TABLE.href} rel="noopener" target="_blank">@{INTERCHANGE_TABLE.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>).</p>
+          )}
+          {plannedInterchanges(s) && (
+            <>
+              <p>Planned: {plannedInterchanges(s)!.value.join(', ')}.</p>
+              {plannedInterchanges(s)!.notes && <p class="fact__note">{plannedInterchanges(s)!.notes}</p>}
+              <p class="grades"><Grade status={plannedInterchanges(s)!.status} source={plannedInterchanges(s)!.source_url} /></p>
+            </>
+          )}
+          {sameSite && <p>Same site as <LineMark lineId={other!.line} />{sameSite.href ? <a href={sameSite.href}>{sameSite.label}</a> : sameSite.label}.</p>}
+        </dd>
+      </div>
+
+      {s.context.length > 0 && (
+        <div>
+          <dt>Around the station</dt>
+          <dd>
+            <ul class="graded">
+              {s.context.map((c) => (
+                <li>
+                  <span>{cap(c.text.replace(/^DPR: /, `In ${dprLabel(line)}: `))}</span>
+                  <span class="grades"><Grade status={c.status} source={c.source_url} /></span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+
       <div>
         <dt>Name</dt>
         <dd>
@@ -441,31 +451,40 @@ const schema: Record<string, unknown>[] = [
     </dl>
     </section>
 
-    {more.length > 0 && (
-      <section class="inner__block" aria-labelledby="more-photos">
-        <h2 id="more-photos">{moreTitle}</h2>
-        <ul class="shots">
-          {more.map((ph) => (
-            <li>
-              <figure class:list={['shot', wide(ph) && 'shot--wide']}>
-                <img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" decoding="async" />
-                <figcaption>
-                  {ph.caption && <span>{ph.caption}</span>}
-                  <PhotoCredit photo={ph} />
-                </figcaption>
-              </figure>
-            </li>
-          ))}
+    <RouteMapCard line={line} />
+
+    {news.length > 0 && (
+      <section aria-labelledby="sec-news">
+        <h2 id="sec-news">In the news on {inSentence(line, label)}</h2>
+        <ul class="news" role="list">
+          {news.map((item) => <li><a href={item.url} rel="noopener">{item.title}</a><span>{item.outlet}</span><time datetime={item.date}>{formatDate(item.date)}</time></li>)}
         </ul>
       </section>
     )}
 
-    <p class="inner__block send-cta">
-      <span>Been to {s.name} lately? Send us your photos or what you saw. We check every entry and credit you by name.</span>
-      <a href={sendHref}>Send a photo or update</a>
-    </p>
+    {nearbyMeta && loc.lat !== null && (
+      <section id="nearby" aria-labelledby="sec-near">
+        <h2 id="sec-near">What is near {metroStation(s.name)}?</h2>
+        {ruler.length > 0 ? (
+          <ol class="ruler" role="list">
+            <li class="ruler__zero"><span class="ruler__m">0 m</span><b>{s.name}</b></li>
+            {ruler.map((p) => (
+              <li class:list={[p.metro && 'is-metro']} style={`--at:${((p.m / furthest) * 100).toFixed(1)}%`}>
+                <span class="ruler__m">{distanceText(p.m)}</span><span class="ruler__bar" aria-hidden="true"></span>{p.href ? <a href={p.href} rel={p.metro ? undefined : 'noopener'}>{p.name}</a> : <span class="ruler__name">{p.name}</span>}<small>{p.kind}</small>
+              </li>
+            ))}
+          </ol>
+        ) : <p>OpenStreetMap shows none of the places we list near this station yet.</p>}
+        <p class="stp-note">
+          In a straight line from the station point, to the centre of large sites; the walk is longer. Places from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, checked {formatDate(nearbyMeta.last_verified)}.
+          {nearbyMissing.length > 0 && <> None mapped close by: {nearbyMissing.map((k) => k.label.charAt(0).toLowerCase() + k.label.slice(1)).join(', ')}.</>}
+          {' '}<Grade status={nearbyMeta.status} source={nearbyMeta.source_url} compact />
+          {' '}<a href={`/correct/?page=${encodeURIComponent(pagePath)}`}>A place missing or wrong? Tell us</a>
+        </p>
+      </section>
+    )}
 
-    <p class="inner__block fact__note">
+    <p class="stp-note">
       Facts checked <time datetime={s.last_verified}>{formatDate(s.last_verified)}</time>.{' '}
       <a href={`${base}stations/`}>All {total} stations</a>
       <span aria-hidden="true"> / </span>
@@ -474,3 +493,109 @@ const schema: Record<string, unknown>[] = [
   </main>
   <Colophon line={line} stationId={s.id} />
 </Base>
+
+<style>
+  .stp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); padding-block: var(--s-5) var(--s-8); }
+  .stp h1, .stp :global(section > h2) { font-family: var(--font-display); text-transform: uppercase; margin: 0; }
+  .stp :global(section > h2) { font-size: var(--step-3); line-height: 0.95; padding-top: var(--s-4); border-top: var(--rule-heavy) solid var(--rule-strong); margin-bottom: var(--s-5); text-wrap: balance; }
+  .stp-mr { font-size: var(--step-2); line-height: 1.2; color: var(--ink-2); }
+  .stp-note { margin-top: var(--s-4); font-size: var(--step--1); color: var(--ink-2); max-width: 70ch; }
+  .stp-acts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; }
+  .stp-share { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-5); font-weight: 700; background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 4px; transition: scale 160ms var(--ease-out); }
+  .stp-share:active { scale: 0.97; }
+  .stp-quiet { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+  .stp-where { display: flex; align-items: center; gap: var(--s-2); color: var(--ink-2); }
+
+  /* The strip: the sign's colour is a route line with stops on it, not a block. */
+  .stp-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .strip { --bar-h: 1.5rem; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; padding-top: 2.1rem; overflow-x: clip; }
+  .strip__end--r { grid-column: 3; }
+  .strip__end { display: flex; align-items: center; gap: var(--s-2); height: var(--bar-h); padding-inline: var(--s-3); background: var(--signal); color: var(--on-signal); font-size: var(--step--1); font-weight: 700; white-space: nowrap; }
+  /* Placed by name: at a line's first or last stop there is no end label, and the track takes its room. */
+  .strip ol { grid-column: 2; list-style: none; margin: 0; padding: 0; display: flex; }
+  .strip li { position: relative; flex: 1; min-width: 0; display: grid; justify-items: center; text-align: center; }
+  /* The track: solid where trains run, hollow (casing and paper core) where it is still being built. */
+  .strip li::before { content: ''; justify-self: stretch; margin-right: -1px; height: var(--bar-h); background: var(--signal); }
+  .strip li.is-hollow::before, .strip__end.is-hollow { background: linear-gradient(var(--signal-graphic) 0 5px, var(--paper) 5px calc(100% - 5px), var(--signal-graphic) calc(100% - 5px)); color: var(--ink); }
+  .strip__end.is-hollow { font-size: 0.72rem; line-height: 1; }
+  .strip li::after { content: ''; position: absolute; top: calc(var(--bar-h) / 2 - 0.5rem); width: 1rem; height: 1rem; border-radius: 50%; background: var(--on-signal); }
+  .strip li.is-hollow::after { background: var(--ink); }
+  .strip li.is-here::after { top: calc(var(--bar-h) / 2 - 1rem); width: 2rem; height: 2rem; background: var(--paper); border: 0.45rem solid var(--ink); }
+  .train { position: absolute; bottom: 100%; width: 8.25rem; max-width: none; height: auto; margin-bottom: 0.3rem; }
+  .strip li > .train { min-height: 0; padding: 0; }
+  .train--left { transform: scaleX(-1); --from: 70vw; }
+  .train__body { fill: var(--ink); }
+  .train__glass { fill: var(--paper); }
+  .train__band { fill: var(--signal); }
+  /* Once, as the page opens: the track is laid, the stops drop on, and a train pulls in and halts here. */
+  @media (prefers-reduced-motion: no-preference) {
+    .strip li::before { transform-origin: left; animation: lay 240ms linear calc(var(--k) * 110ms) backwards; }
+    .strip__end--r { animation: stop-on 300ms var(--ease-out) 560ms backwards; }
+    .strip li::after { animation: stop-on 320ms var(--ease-out) calc(180ms + var(--k) * 60ms) backwards; }
+    .train { animation: arrive 1500ms cubic-bezier(0.12, 0.8, 0.2, 1) 350ms backwards; }
+    .strip li.is-here::after { animation: stop-on 320ms var(--ease-out) calc(180ms + var(--k) * 60ms) backwards, halt 520ms var(--ease-out) 1450ms; }
+  }
+  @keyframes lay { from { scale: 0 1; } }
+  @keyframes stop-on { from { scale: 0.8; opacity: 0; } }
+  @keyframes arrive { from { translate: var(--from, -70vw) 0; } }
+  @keyframes halt { 40% { scale: 1.18; } }
+  .strip li > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; line-height: 1.1; color: var(--ink-2); text-decoration: none; }
+  .strip li.is-here > span { color: var(--ink); font-weight: 800; font-size: var(--step-1); }
+  @media (hover: hover) and (pointer: fine) { .strip a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--signal-graphic); } }
+  .stp-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .stp-words { display: grid; gap: var(--s-5); align-content: start; }
+  .stp-title { display: grid; gap: var(--s-3); }
+  .stp-title h1 { font-size: var(--step-4); line-height: 0.88; text-wrap: balance; }
+  .answers { margin: 0; border-top: var(--rule-heavy) solid var(--rule-strong); }
+  .answers > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
+  .answers dt { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); padding-top: 0.3em; }
+  .answers dd { margin: 0; display: grid; gap: var(--s-1); justify-items: start; }
+  .answers b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1; text-transform: uppercase; }
+  .answers__open b { background: var(--signal); color: var(--on-signal); padding: 0.12em 0.3em 0.08em; }
+  .answers dd > span { font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); }
+  .answers__changes { display: grid; gap: var(--s-1); }
+  @media (min-width: 60rem) { .stp-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .stp-photo--map { align-self: center; } }
+  @media (max-width: 47.99rem) {
+    .strip__end { display: none; }
+    .strip ol { grid-column: 1; }
+    .strip { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--gutter)); }
+    .strip .is-far { display: none; }
+    /* The name and the picture come first on a phone, then the answers. */
+    .stp-words { display: contents; }
+    .stp-title { order: 0; } .stp-photo { order: 1; } .answers { order: 2; } .stp-words .stp-acts { order: 3; }
+  }
+
+  .stp section > :global(.locator), .stp section > .facts { margin-top: var(--s-5); }
+  .strip li.is-first::before { margin-left: 50%; }
+  .strip li.is-last::before { margin-right: 50%; }
+  /* The ring's map is as tall as it is wide: held back so the answers stay beside it. */
+  .stp-photo--map.is-ring { width: 100%; max-width: 28rem; justify-self: center; }
+  .stp-photo { margin: 0; }
+  .stp-photo img { display: block; width: 100%; height: auto; }
+  .stp-photo figcaption { padding-top: var(--s-2); font-size: var(--step--1); color: var(--ink-2); }
+
+  /* The distance ruler */
+  .ruler { list-style: none; margin: 0; padding: 0; }
+  .ruler li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 0 var(--s-3); align-items: baseline; padding-block: var(--s-3) var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
+  .ruler__m { font-variant-numeric: tabular-nums lining-nums; font-weight: 700; }
+  .ruler__bar { grid-column: 1 / -1; grid-row: 2; height: 6px; width: max(var(--at), 6px); background: var(--ink-3); margin-top: var(--s-2); }
+  .is-metro .ruler__bar { background: var(--signal-graphic); }
+  .ruler small { color: var(--ink-2); font-size: var(--step--1); }
+  .ruler__zero { font-size: var(--step-1); border-bottom: var(--rule-heavy) solid var(--signal-graphic) !important; }
+  @media (min-width: 60rem) { .ruler li { grid-template-columns: 5rem minmax(0, 1.2fr) minmax(0, 1fr) 11rem; } .ruler__bar { grid-column: 2; grid-row: 1; align-self: center; margin: 0; } .ruler li a { grid-column: 3; } .ruler__zero b { grid-column: 2 / -1; } }
+
+
+  /* What was seen here */
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6) var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .log img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .log time { display: block; margin-top: var(--s-2); font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
+  .log :global(.shot__meta) { font-size: var(--step--1); color: var(--ink-2); }
+  .log__you a, .ask { display: grid; align-content: center; gap: var(--s-2); min-height: 12rem; aspect-ratio: 4 / 3; padding: var(--s-5); border: 2px dashed var(--ink-3); color: var(--ink); text-decoration: none; }
+  .log__you b, .ask b { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--signal-graphic); text-underline-offset: 0.15em; }
+  .ask { aspect-ratio: auto; max-width: 48rem; }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); padding-block: var(--s-3); border-top: var(--rule-w) solid var(--rule); }
+  .news a { grid-column: 1 / -1; font-weight: 600; }
+  .news :is(span, time) { color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; }
+  @media (min-width: 48rem) { .news li { grid-template-columns: minmax(0, 1fr) 12rem 7rem; } .news a { grid-column: 1; } .news time { text-align: right; } }
+</style>

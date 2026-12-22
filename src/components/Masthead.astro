@@ -1,6 +1,7 @@
 ---
 import { agencyOf, formatDate, lineBase, hasService, lastReviewed as siteReviewed, type Line } from '../lib/data';
 import HubBoard from './HubBoard.astro';
+import ViewCount from './ViewCount.astro';
 
 interface Props {
   /** The line this page is about. Off a line page (the hub), dates are site-wide and the band is the site's own. */
@@ -86,6 +87,7 @@ if (!line && sections) inside.push(...sections);
       <span class="masthead__item">{line && <span class="sep" aria-hidden="true"></span>}Edition of <time datetime={edition}>{formatDate(edition)}</time></span>
       <span class="masthead__item"><span class="sep" aria-hidden="true"></span>Facts checked <time datetime={lastReviewed}>{formatDate(lastReviewed)}</time></span>
       <span class="masthead__item"><span class="sep" aria-hidden="true"></span>Not affiliated with {line ? agencyOf(line) : 'MMRDA'}</span>
+      {!line && board && <span class="masthead__item"><span class="sep" aria-hidden="true"></span><ViewCount /></span>}
     </p>
     <button class="theme-toggle" type="button" data-theme-toggle data-magnetic aria-pressed="false">
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor" /></svg>
