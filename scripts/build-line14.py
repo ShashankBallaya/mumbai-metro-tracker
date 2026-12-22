@@ -2,7 +2,7 @@
 #   src/data/line-14-alignment.geojson   (the route)
 #   src/data/planned-stations.json       (the "line-14" entry: its stations, in order)
 #
-# MMRDA has published no route or station list for Line 14 (Kanjurmarg to Badlapur); its project report is being
+# MMRDA has published no station list for Line 14 (Kanjurmarg to Badlapur); its project report is being
 # redone (checked 2026-12-10). Source for the 23 stations and their order: @haldilal's "Detailed Plans/station" post
 # on X (21 May 2026), stations 1 to 10 in the post and 11 to 23 in his two replies, with four satellite images of the
 # trace. Sent by the owner on 10 Dec 2026; graded unverified. The images show the line leaving Line 6 at Kanjur Marg (W)
@@ -18,6 +18,11 @@ import math
 
 CHECKED = '2026-12-10'
 POST = 'https://x.com/haldilal/status/2057321486449250647'
+# MMRDA's undated master plan map (upload folder May 2023, sent by the owner on 22 Dec 2026) draws Line 14 too, "Indicative,
+# under study": within about 0.4 km of these stations from Ghansoli to Pale, up to 3.8 km away at the Badlapur end.
+MASTER = 'https://mmrda.maharashtra.gov.in/sites/default/files/2023-05/Map2.jpg'
+MASTER_NOTE = ("MMRDA's Mumbai Metro Master Plan shows a similar route from Ghansoli to Pale, marked indicative and "
+               'under study. Its path differs at the Badlapur end.')
 OUT_LINE = 'src/data/line-14-alignment.geojson'
 OUT_STATIONS = 'src/data/planned-stations.json'
 
@@ -97,7 +102,8 @@ def main():
         fh.write('\n')
     data = json.load(open(OUT_STATIONS, encoding='utf-8'))
     data['lines']['line-14'] = {'sources': {'list': POST, 'list_by': '@haldilal on X', 'list_status': 'unverified',
-                                            'positions_status': 'unverified'},
+                                            'positions_status': 'unverified',
+                                            'also': {'text': MASTER_NOTE, 'label': 'See the MMRDA map', 'url': MASTER}},
                                 'last_verified': CHECKED, 'stations': out}
     with open(OUT_STATIONS, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(data, fh, ensure_ascii=False, indent=2)

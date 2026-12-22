@@ -14,7 +14,9 @@
 #   - OpenStreetMap (ODbL) for Line 3 and Navi Mumbai Metro Line 1, which have no agency file.
 #   - Line 10: src/data/line-10-alignment.geojson (scripts/build-line10.py), from MMRDA's DPR (March 2019); indicative.
 #   - Line 14: src/data/line-14-alignment.geojson (scripts/build-line14.py), from @haldilal's post; indicative.
-# Lines with no published route (Navi Mumbai Line 2, Virar to Alibaug) get no geometry.
+#   - Navi Mumbai Line 2: src/data/nmm-2-alignment.geojson (scripts/build-nmm2.py), traced from MMRDA's master plan map;
+#     indicative, and without stations (no list is published).
+# Lines with no published route (Virar to Alibaug) get no geometry.
 # Run from the repo root: python scripts/build-network-geometry.py [cache-dir]
 # With a cache dir, files already there are read instead of downloaded. Standard library only.
 import io
@@ -206,11 +208,12 @@ PLANNED_FILES = {
     'line-8': ('src/data/line-8-alignment.geojson', {'main': 'Straight lines between reported station places'}),
     'line-10': ('src/data/line-10-alignment.geojson', {'main': "The borehole line of MMRDA's Line 10 DPR (March 2019)"}),
     'line-14': ('src/data/line-14-alignment.geojson', {'main': "Straight lines between the stations of @haldilal's post (X, May 2026)"}),
+    'nmm-2': ('src/data/nmm-2-alignment.geojson', {'main': "Traced from MMRDA's Mumbai Metro Master Plan map"}),
 }
 
 
 def planned_features(net):
-    """Lines 8, 10, 11, 13 and 14: their routes, by part (stage from network.json), and their stations."""
+    """Lines 8, 10, 11, 13 and 14, and Navi Mumbai Line 2: their routes, by part (stage from network.json), and their stations."""
     out = []
     stations = json.load(open('src/data/planned-stations.json', encoding='utf-8'))['lines']
     for line_id, (path, names) in PLANNED_FILES.items():
@@ -221,7 +224,7 @@ def planned_features(net):
             src = {'name': names[pr['part']], 'url': pr['source_url'], 'status': pr['status'], 'checked': '2026-11-17'}
             out.append(line_feature(line_id, stages[pr['part']], [[to_xy(c) for c in f['geometry']['coordinates']]], src,
                                     indicative=pr.get('indicative') or None))
-        for st in stations[line_id]['stations']:
+        for st in stations.get(line_id, {'stations': []})['stations']:
             out.append(feature('Point', list(to_ll(to_xy((st['lng'], st['lat'])))), line=line_id, kind='station'))
     return out
 

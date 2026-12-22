@@ -94,7 +94,7 @@ const schema = [
                       <span class="mmark" style={markVars(l)} aria-hidden="true">{l.mark}</span>
                       <span>
                         <span class="maps__name">{l.label}</span>
-                        <span class="maps__route">No route published yet</span>
+                        <span class="maps__route">{l.pieces.length ? 'On the network map; no station list published yet' : 'No route published yet'}</span>
                       </span>
                     </span>
                   </li>

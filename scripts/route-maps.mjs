@@ -13,14 +13,20 @@ const ids = readdirSync('dist/maps/art').filter((d) => statSync(`dist/maps/art/$
 const views = [...new Set(ids.map((id) => id.split('--')[0]))];
 const stem = (v) => (v === 'network' ? 'mumbai-metro-route-map' : `mumbai-metro-${v}-route-map`);
 
+// Four workers, each with its own browser, take the views from one queue.
+const WORKERS = 4;
+const queue = [...views.keys()];
+async function work() {
 const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const p = await b.newPage();
 const open = async (id, width, height, scale = 1) => {
   await p.setViewport({ width, height, deviceScaleFactor: scale });
-  await p.goto(`${BASE}/maps/art/${id}/`, { waitUntil: 'networkidle0' });
+  const res = await p.goto(`${BASE}/maps/art/${id}/`, { waitUntil: 'networkidle0' });
+  if (!res || res.status() >= 400) throw new Error(`${id}: HTTP ${res?.status()}`);
   await p.evaluate(() => document.fonts.ready);
 };
-for (const v of views) {
+for (let i; (i = queue.shift()) !== undefined; ) {
+  const v = views[i];
   for (const [frame, w, h, suffix] of [['post', 1080, 1350, ''], ['wall', 1080, 1920, '-wallpaper']]) {
     await open(`${v}--${frame}`, w, h);
     const png = await p.screenshot({ type: 'png' });
@@ -33,3 +39,5 @@ for (const v of views) {
   console.log(`Wrote ${stem(v)}: post, wallpaper, A4 PDF`);
 }
 await b.close();
+}
+await Promise.all(Array.from({ length: WORKERS }, work));

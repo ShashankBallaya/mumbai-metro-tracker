@@ -572,7 +572,12 @@
         "list": "https://x.com/haldilal/status/2057321486449250647",
         "list_by": "@haldilal on X",
         "list_status": "unverified",
-        "positions_status": "unverified"
+        "positions_status": "unverified",
+        "also": {
+          "text": "MMRDA's Mumbai Metro Master Plan shows a similar route from Ghansoli to Pale, marked indicative and under study. Its path differs at the Badlapur end.",
+          "label": "See the MMRDA map",
+          "url": "https://mmrda.maharashtra.gov.in/sites/default/files/2023-05/Map2.jpg"
+        }
       },
       "last_verified": "2026-12-10",
       "stations": [
