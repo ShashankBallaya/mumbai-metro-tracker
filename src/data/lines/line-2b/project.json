@@ -450,6 +450,37 @@
       }
     ],
     "notes": "MMRDA has announced no date. Manthan K Mehta of the Times of India (X, 15 Nov 2026) gives 31 Mar 2027 as the target for the 7.53 km stretch from Andheri West to Saraswat Nagar, with the last three girders near Juhu Circle due by 18 Nov 2026. The Indian Express (15 Nov 2026) also calls the Andheri to Khar stretch the one due to open next, held up by 185 m at Juhu Circle. The buildings there were vacated on 16 Nov 2026 and demolition began the next day (Free Press Journal), and MMRDA had all 12 girders at Juhu Circle in place by 19 Nov. Metro Rail News (20 Nov 2026), citing the Gujarati daily News Continuous, says service may start only by the 2027 monsoon. Free Press Journal (25 Apr 2026) gave 2027, no month, for Diamond Garden to Saraswat Nagar.",
+    "station_targets": [
+      {
+        "stations": [
+          "esic-nagar",
+          "prem-nagar",
+          "indira-nagar",
+          "nanavati-hospital",
+          "khira-nagar",
+          "saraswat-nagar"
+        ],
+        "text": "For the stretch from Andheri West to Saraswat Nagar, the reported target is 31 Mar 2027.",
+        "status": "reported",
+        "source_url": "https://x.com/manthanmTOI/status/2121848935535018243",
+        "last_verified": "2026-12-21"
+      },
+      {
+        "stations": [
+          "bandra-metro",
+          "income-tax-office",
+          "ilfs",
+          "mtnl-metro",
+          "sg-barve-marg",
+          "kurla-east",
+          "eeh"
+        ],
+        "text": "For the stretch from Chembur to Saraswat Nagar, the reported target is 2027, with no month given (April 2026).",
+        "status": "reported",
+        "source_url": "https://www.freepressjournal.in/mumbai/chembur-metro-station-in-mumbai-set-for-early-launch-as-line-2b-witnesses-low-ridership-report",
+        "last_verified": "2026-10-30"
+      }
+    ],
     "rest_of_line": {
       "value": "2027 to Saraswat Nagar",
       "context": "Reported in April 2026; no month",

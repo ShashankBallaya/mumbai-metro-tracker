@@ -545,12 +545,12 @@
       },
       "interchanges": {
         "value": [
-          "Central Railway Harbour line, Chembur (about 200 m)",
+          "Central Railway Harbour line, Chembur (about 1.3 km)",
           "Mumbai Monorail, V N Purav Marg (about 100 m)"
         ],
         "status": "reported",
         "source_url": "https://www.businesstoday.in/india/story/mumbai-metro-2b-chembur-station-opens-how-it-connects-metro-rail-monorail-549058-2026-08-13",
-        "notes": "Distances as Business Today reported them at the opening, 13 Aug 2026. MMRDA names the Monorail among the line's connections."
+        "notes": "The Monorail distance is as Business Today reported it at the opening, 13 Aug 2026. That report puts Chembur railway station about 200 m away; between MMRDA's station point and the railway station on OpenStreetMap it is about 1.3 km in a straight line, so the page gives that (checked 22 Dec 2026). MMRDA names the Monorail among the line's connections."
       },
       "context": [
         {

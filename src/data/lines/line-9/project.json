@@ -353,6 +353,20 @@
       }
     ],
     "notes": "Construction World (23 Oct 2026) says MMRDA expects the stretch to be completed in December; Swarajya (21 Oct 2026, citing the Times of India) says the same. The safety commissioner's team began its inspection on 12 Dec 2026 (Free Press Journal, 17 Dec 2026), and Sahil P reported on X on 19 Dec that it was done for three stations, with Subhash Chandra Bose Stadium to open later. No day announced; the site counts to the end of December.",
+    "station_targets": [
+      {
+        "stations": [
+          "sai-baba-nagar",
+          "meditiya-nagar",
+          "shahid-bhagat-singh-garden",
+          "subhash-chandra-bose-stadium"
+        ],
+        "text": "For the stretch from Kashigaon to Subhash Chandra Bose Stadium, the reported target is December 2026.",
+        "status": "reported",
+        "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
+        "last_verified": "2026-12-21"
+      }
+    ],
     "rest_of_line": {
       "value": "December 2026",
       "context": "Reported in October 2026; no day",
