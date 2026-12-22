@@ -1,0 +1,238 @@
+---
+/**
+ * /about/: who runs the site, whose photos these are, how a fact gets its grade, and how to reach us.
+ * A photo front page: Arindam's picture leads with the story beside it, then a wall with one photo by
+ * each person (owner's choice of three directions, 2026-12-22). The people come from the photo data
+ * (src/lib/about-photos.ts), so a new photographer joins the wall with their first photo.
+ */
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Colophon from '../../components/Colophon.astro';
+import LineMark from '../../components/LineMark.astro';
+import { formatDate, lines, REPO_URL, SITE_NAME } from '../../lib/data';
+import { ARINDAM_MORE, photoByName, smallCopy, wallPeople, type AboutPhoto } from '../../lib/about-photos';
+import { PRESS } from '../../lib/press';
+import '../../styles/inner.css';
+
+const title = `About ${SITE_NAME}: who runs it, how we check facts`;
+const description = `Who runs ${SITE_NAME}, the independent site from Kalyan that follows every Mumbai Metro line, how we check facts, and the people whose photos we use.`;
+const site = Astro.site!.toString();
+const page = new URL(Astro.url.pathname, site).toString();
+
+
+const people = wallPeople();
+const arindam = people.find((p) => p.handle === 'Maha7Arindam')!;
+const drone = people.find((p) => p.credit === 'InfraUnfiltered')!;
+const ground = people.filter((p) => p !== arindam && p !== drone);
+const mostGround = ground.every((p) => p.photos < arindam.photos);
+const total = people.reduce((n, p) => n + p.photos, 0);
+const count = (n: number) => `${n} ${n === 1 ? 'photo' : 'photos'}`;
+const more = ARINDAM_MORE.map(photoByName);
+/** The width over height a wall photo prints at: its own shape, within limits. */
+const ratio = (p: AboutPhoto) => Math.min(2, Math.max(0.8, p.width / p.height)).toFixed(3);
+
+const grades = [
+  { name: 'Verified', note: 'An official source says it: MMRDA, MahaMetro, a government order or a tender paper.' },
+  { name: 'Reported', note: 'A news report or trade paper says it, and we have not found it in an official source yet.' },
+  { name: 'Unverified', note: 'We have only one weak source, or we could not confirm it. We show it with a warning.' },
+  { name: 'Conflicting', note: 'The sources disagree. We show the latest credible figure and name the others.' },
+];
+
+// People who gave the site data or an idea, not a photo.
+const helpers = [
+  { name: 'Rohan Shanbhag', handle: 'rohanshanbhag', what: 'The table of interchanges between the lines' },
+  { name: 'hrishii', handle: 'Hrishix_', what: 'The everyday names of the stations' },
+  { name: 'Rahul Gandla', handle: 'Rahul_H_G', what: 'The idea for the station cards on the network map' },
+  { name: 'ketan_jn', handle: 'ketan_jn', what: 'The idea for the Nearby list on station pages' },
+];
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'About', item: page },
+    ],
+  },
+  // The same node as the layout's WebPage, so the page is typed once and is about the organisation.
+  { '@type': 'AboutPage', '@id': `${page}#page`, mainEntity: { '@id': `${site}#org` } },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <Masthead home={false} />
+  <main id="main" class="page about">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li aria-current="page">About</li>
+      </ol>
+    </nav>
+    <h1 class="about__title">About {SITE_NAME}</h1>
+
+    <section class="lead" aria-labelledby="about-who">
+      <figure class="lead__shot">
+        <a href={arindam.pic.page}><img src={smallCopy(arindam.pic, 1280)} srcset={`${smallCopy(arindam.pic, 640)} 640w, ${smallCopy(arindam.pic, 1280)} 1280w`} sizes="(min-width: 60rem) 66vw, 100vw" alt={arindam.pic.alt} width={arindam.pic.width} height={arindam.pic.height} fetchpriority="high" /></a>
+        <figcaption>The Shunya bridge at BKC, Line 2B, {formatDate(arindam.pic.date)}. Photo: {arindam.credit}</figcaption>
+      </figure>
+      <div class="text">
+        <h2 id="about-who">Who runs {SITE_NAME}?</h2>
+        <p>
+          Shashank Ballaya, a computer engineering graduate from Kalyan, runs this site as a spare-time project. The interest began with a first metro ride in Bengaluru in 2014. Then came metro updates on X, and a gap: commuters had no single place to follow the work.
+        </p>
+        <p>
+          The site began with one question from Kalyan: when will the Metro get here? It started in September 2026 as Line 12 Tracker, a weekend project about one line. In October 2026 it grew to more lines and took the name {SITE_NAME}. Today {lines.length} lines have their own full pages, and the <a href="/#map">network map</a> shows the rest.
+        </p>
+        <p>We are independent. We are not part of MMRDA, MahaMetro, MMRCL or the Government of Maharashtra.</p>
+      </div>
+    </section>
+
+    <section class="block" id="people" aria-labelledby="about-people">
+      <h2 id="about-people" class="big">The people who help</h2>
+      <p class="stand">{total} photos on this site come from {people.length} people who stopped, looked up and took a picture.</p>
+
+      <div class="star">
+        <div class="star__words">
+          <h3>{arindam.credit}</h3>
+          <p>
+            A special thank you to Arindam, for {count(arindam.photos)}{mostGround && ', more than from any other photographer on the ground'}. Arindam also finds tender documents and route plans, and had the idea for our <a href="/send/">photo form</a>.
+          </p>
+          <p class="star__by">
+            <a href={arindam.href} rel="noopener" target="_blank">@{arindam.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a>
+            <span class="visually-hidden">Photos on {arindam.lines.join(', ')}</span>{arindam.ids.map((id) => <LineMark lineId={id} />)}
+          </p>
+        </div>
+        <div class="star__shots">
+          {more.map((p) => <a href={p.page}><img src={smallCopy(p, 640)} alt={p.alt} width={p.width} height={p.height} loading="lazy" /></a>)}
+        </div>
+      </div>
+
+      <ul class="wall" role="list">
+        {[drone, ...ground].map((p) => (
+          <li style={`--r:${ratio(p.pic)}`}>
+            <a class="wall__shot" href={p.pic.page}><img src={smallCopy(p.pic, 640)} alt={p.pic.alt} width={p.pic.width} height={p.pic.height} loading="lazy" /></a>
+            <p class="wall__name">{p.href ? <a href={p.href} rel="noopener" target="_blank">{p.credit}<span class="visually-hidden"> on {p.handle ? 'X' : 'YouTube'} (opens in a new tab)</span></a> : p.credit}</p>
+            <p class="wall__meta"><span>{p === drone ? `${p.photos} video stills` : count(p.photos)}</span><span><span class="visually-hidden">{p.lines.join(', ')}</span>{p.ids.map((id) => <LineMark lineId={id} />)}</span></p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="sub">Data and ideas</h3>
+      <ul class="helpers" role="list">
+        {helpers.map((h) => (
+          <li><b>{h.name}</b><span>{h.what}</span><a href={`https://x.com/${h.handle}`} rel="noopener" target="_blank">@{h.handle}<span class="visually-hidden"> on X (opens in a new tab)</span></a></li>
+        ))}
+      </ul>
+      <p class="join">
+        <a href="/send/">Send us a photo</a>
+        <span>Do you pass metro work near your home or office? Your name joins this wall. If a photo here is yours and you want it changed or removed, <a href="/correct/?page=/about/">tell us</a> and we will do it.</span>
+      </p>
+    </section>
+
+    <section class="block" id="facts" aria-labelledby="about-facts">
+      <h2 id="about-facts" class="big">How we check facts</h2>
+      <p class="stand">Every fact on a line page has a grade, so you know how sure we are.</p>
+      <dl class="grades">{grades.map((g) => <div><dt>{g.name}</dt><dd>{g.note}</dd></div>)}</dl>
+      <div class="text">
+        <p>Opening dates are targets until a line opens. When MMRDA gives no date, we say so. Each line page shows the day we last checked its facts.</p>
+        <p>We make mistakes. If you find one, <a href="/correct/">send a correction</a>. We check it against the source and fix the page.</p>
+      </div>
+    </section>
+
+    <div class="block foot">
+      <section aria-labelledby="about-press">
+        <h2 id="about-press">In the press</h2>
+        {PRESS.map((p) => (
+          <p class="cut"><a href={p.href} rel="noopener" target="_blank">{p.headline}<span class="visually-hidden"> (opens in a new tab)</span></a><span>{p.outlet}, by {p.writer}, <time datetime={p.date}>{formatDate(p.date)}</time>. <a href={`/press/${p.slug}/`}>Our thanks<span class="visually-hidden"> to {p.outlet}</span></a></span></p>
+        ))}
+      </section>
+      <section aria-labelledby="about-reach">
+        <h2 id="about-reach">Reach us</h2>
+        <p class="cut"><a href="https://www.instagram.com/mumbaimetrotracker/" rel="noopener me" target="_blank">@mumbaimetrotracker<span class="visually-hidden"> (opens in a new tab)</span></a><span>Instagram</span></p>
+        <p class="cut"><a href="https://x.com/SBallaya" rel="noopener me" target="_blank">@SBallaya<span class="visually-hidden"> (opens in a new tab)</span></a><span>X</span></p>
+        <p class="cut"><a href={REPO_URL} rel="noopener" target="_blank">Source code and data<span class="visually-hidden"> (opens in a new tab)</span></a><span>GitHub, open for anyone to read</span></p>
+      </section>
+    </div>
+  </main>
+  <Colophon />
+</Base>
+
+<style>
+  .about { padding-block: var(--s-5) var(--s-8); }
+  .about h1, .about h2, .about h3 { text-transform: uppercase; text-wrap: balance; }
+  .about__title { font-size: clamp(3rem, 1rem + 8.6vw, 8.5rem); line-height: 0.84; letter-spacing: -0.02em; margin-bottom: var(--s-6); }
+  .about h2 { font-size: var(--step-2); line-height: 1; margin-bottom: var(--s-4); }
+  .about .big { font-size: var(--step-4); line-height: 0.88; letter-spacing: -0.02em; padding-top: var(--s-5); border-top: var(--rule-heavy) solid var(--rule-strong); }
+  .text, .text p { max-width: var(--measure); font-size: var(--step-0); line-height: 1.6; }
+  .text p + p { margin-top: var(--s-4); }
+  .stand { max-width: 44ch; font-size: var(--step-1); line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+  .block { margin-top: var(--s-8); }
+  /* The burnt-in credit sits bottom right, so a crop keeps that corner. */
+  .about img { display: block; object-fit: cover; object-position: right bottom; background: var(--paper-2); }
+  .about a { text-underline-offset: 0.2em; }
+
+  /* The thank-you to Arindam: the name at headline size, then four more of the photos. */
+  .star { display: grid; gap: var(--s-5) var(--s-6); margin-block: var(--s-6); }
+  .star h3 { font-size: clamp(3rem, 1.4rem + 5.4vw, 6rem); line-height: 0.84; letter-spacing: -0.02em; }
+  .star__words { display: grid; gap: var(--s-4); align-content: start; }
+  .star__words p { max-width: 46ch; font-size: var(--step-1); line-height: 1.45; }
+  .star__by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .star__by a { margin-right: var(--s-3); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  .star__by :global(.line-mark) { margin: 0; font-size: var(--step-1); }
+  .star__shots { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-2); }
+  .star__shots a { aspect-ratio: 3 / 2; }
+  .star__shots a:nth-child(even) { position: relative; aspect-ratio: auto; }
+  .star__shots img { width: 100%; height: 100%; }
+  .star__shots a:nth-child(even) img { position: absolute; inset: 0; }
+  @media (min-width: 60rem) { .star { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; } }
+
+  .sub { margin-block: var(--s-7) var(--s-3); font-size: var(--step-2); }
+  .helpers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .helpers li { display: grid; align-content: start; gap: var(--s-1); padding-top: var(--s-3); border-top: var(--rule-w) solid var(--ink-3); }
+  .helpers b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1; text-transform: uppercase; }
+  .helpers span { color: var(--ink-2); }
+  .helpers a { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+  .join { display: grid; gap: var(--s-3) var(--s-6); align-items: center; margin-top: var(--s-7); padding: var(--s-5); background: var(--signal); color: var(--on-signal); }
+  .join > a { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-3); line-height: 0.9; text-transform: uppercase; color: inherit; }
+  .join span a { color: inherit; }
+  @media (min-width: 48rem) { .join { grid-template-columns: auto minmax(0, 1fr); } }
+
+  .grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-5) var(--s-6); margin: var(--s-5) 0 var(--s-6); }
+  .grades dt { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-3); line-height: 0.9; text-transform: uppercase; }
+  .grades dd { margin: var(--s-3) 0 0; color: var(--ink-2); }
+  .foot { display: grid; gap: var(--s-7); padding-top: var(--s-5); border-top: var(--rule-heavy) solid var(--rule-strong); }
+  @media (min-width: 60rem) { .foot { grid-template-columns: 1.6fr 1fr; } }
+  .cut { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
+  .cut > a { font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; font-size: var(--step-1); line-height: 1.15; color: var(--ink); }
+  .cut span { font-size: var(--step--1); color: var(--ink-2); }
+
+  /* The front: the lead photo with its orange caption band, the story beside it. */
+  .lead { display: grid; gap: var(--s-5) var(--s-6); }
+  .lead__shot { margin: 0; }
+  .lead__shot img { width: 100%; height: auto; aspect-ratio: 8 / 5; }
+  .lead__shot figcaption { padding: var(--s-2) var(--s-3); background: var(--signal); color: var(--on-signal); font-size: var(--step--1); }
+  @media (min-width: 60rem) { .lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  /* The wall: rows of photos at one height, each in its own shape. */
+  .wall { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .wall li { flex: var(--r) 1 calc(var(--r) * 13.5rem); min-width: 0; }
+  .wall::after { content: ''; flex: 4 1 0; }
+  .wall img { width: 100%; height: auto; aspect-ratio: var(--r); }
+  .wall__name { margin-top: var(--s-2); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-1); line-height: 1; text-transform: uppercase; }
+  .wall__name a { color: var(--ink); }
+  .wall__meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin-top: var(--s-1); font-size: var(--step--1); color: var(--ink-2); }
+  .wall__meta :global(.line-mark) { margin: 0 0.25em 0 0; }
+  /* On a phone: two a row in one shape, the drone photo across the top. */
+  @media (max-width: 36rem) {
+    .wall li { flex: 0 0 calc(50% - var(--s-1)); }
+    .wall li:first-child { flex-basis: 100%; }
+    .wall li:not(:first-child) img { aspect-ratio: 4 / 3; }
+    .wall::after { display: none; }
+  }
+  .lead__shot a, .star__shots a, .wall__shot { display: block; overflow: hidden; }
+  .lead__shot a:focus-visible, .star__shots a:focus-visible, .wall__shot:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .star__shots img, .wall__shot img { transition: scale 400ms var(--ease-out); }
+    .star__shots a:hover img, .wall__shot:hover img { scale: 1.03; }
+  }
+
+</style>

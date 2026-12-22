@@ -59,7 +59,10 @@ const graph = {
       description: 'An independent, unofficial tracker of the Mumbai Metro lines being built, run or planned, with a graded source for every fact and dated ground photos from readers. Not affiliated with MMRDA or MahaMetro.',
       areaServed: { '@type': 'Place', name: 'Mumbai Metropolitan Region' },
       sameAs: ['https://www.instagram.com/mumbaimetrotracker/'],
+      foundingDate: '2026-09',
       founder: { '@id': `${siteUrl}#maintainer` },
+      // The About page says how each fact gets its grade.
+      publishingPrinciples: `${siteUrl}about/#facts`,
       // Press stories about the site: they tie the name to this address for search and AI answers.
       subjectOf: PRESS.map((p) => ({
         '@type': 'NewsArticle',
@@ -70,7 +73,7 @@ const graph = {
         publisher: { '@type': 'Organization', name: p.outlet },
       })),
     },
-    { '@type': 'Person', '@id': `${siteUrl}#maintainer`, name: 'Shashank Ballaya', url: 'https://x.com/SBallaya' },
+    { '@type': 'Person', '@id': `${siteUrl}#maintainer`, name: 'Shashank Ballaya', url: `${siteUrl}about/`, sameAs: ['https://x.com/SBallaya'] },
     ...(line
       ? [
           {

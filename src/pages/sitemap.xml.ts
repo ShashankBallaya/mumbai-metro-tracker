@@ -36,6 +36,7 @@ export const GET: APIRoute = ({ site }) => {
     // The route maps, each with its picture, so image search finds the map with its page.
     { loc: url('/maps/'), lastmod: AS_OF_ISO, priority: '0.9', image: url(files('network').post) },
     ...lineMaps.map((l) => ({ loc: url(`/maps/${l.id}/`), lastmod: AS_OF_ISO, priority: '0.8', image: url(files(l.id).post) })),
+    { loc: url('/about/'), lastmod: '2026-12-22', priority: '0.6' },
     ...PRESS.map((p) => ({ loc: url(`/press/${p.slug}/`), lastmod: p.date, priority: '0.5' })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

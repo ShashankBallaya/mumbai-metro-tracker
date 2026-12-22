@@ -472,6 +472,44 @@ export const photoContributorsFor = (line: Line, stationId: string) => {
   return [...byCredit.values()];
 };
 
+/** One photographer across the whole site, for the About page. */
+export interface Contributor {
+  credit: string;
+  /** Their X profile or YouTube channel, when we have one. */
+  href?: string;
+  handle?: string;
+  photos: number;
+  /** Labels of the lines their photos are on, in hub order ("Line 4"). */
+  lines: string[];
+}
+
+/** Credits that are not a reader or creator: the maintainer, and official or maker pictures. */
+const NOT_CONTRIBUTORS = ['Shashank Ballaya', 'MMRDA', 'MahaMetro', 'MMRCL', 'BEML', 'Alstom', 'Titagarh Rail Systems'];
+
+/** Everyone else whose photos are in a line's photos.json (stations and watch points), most photos first. */
+export const contributors = (): Contributor[] => {
+  const people = new Map<string, Contributor & { srcs: Set<string> }>();
+  for (const l of lines) {
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== 'object') return;
+      const ph = node as Partial<StationPhoto>;
+      if (ph.credit && ph.src && !NOT_CONTRIBUTORS.includes(ph.credit)) {
+        const p = people.get(ph.credit) ?? { credit: ph.credit, photos: 0, lines: [], srcs: new Set<string>() };
+        if (ph.handle) Object.assign(p, { handle: ph.handle, href: `https://x.com/${ph.handle}` });
+        else if (ph.channel_url && !p.href) p.href = ph.channel_url;
+        p.srcs.add(ph.src);
+        p.photos = p.srcs.size;
+        if (!p.lines.includes(l.label)) p.lines.push(l.label);
+        people.set(ph.credit, p);
+      }
+      Object.values(node).forEach(walk);
+    };
+    walk(jsonFiles[`../data/lines/${l.id}/photos.json`]);
+  }
+  return [...people.values()].map(({ srcs, ...p }) => p).sort((a, b) => b.photos - a.photos || a.credit.localeCompare(b.credit));
+};
+
 /** Plain-language labels for each grade, used in text next to every mark. */
 export const gradeLabel: Record<Grade, string> = {
   verified: 'Verified',

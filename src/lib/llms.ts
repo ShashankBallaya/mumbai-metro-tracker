@@ -89,6 +89,7 @@ ${parts.join('\n\n')}
 ## Optional
 
 ${stationLinks.join('\n')}
+- [About](${url('/about/')}): who runs the site, how each fact gets its grade, and the people whose photos it uses.
 - [Full source list](https://github.com/ShashankBallaya/mumbai-metro-tracker/blob/main/SOURCES.md)
 `;
 }
