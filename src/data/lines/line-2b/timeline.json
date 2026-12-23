@@ -258,6 +258,17 @@
       "last_verified": "2026-11-19"
     },
     {
+      "id": "juhu-circle-building-gone",
+      "date": "2026-12-11",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "Juhu Circle: the old building is gone",
+      "summary": "The building under the curve at Juhu Circle is down and the ground is open. Photos and note by Suyog Vyawahare on X.",
+      "status": "reported",
+      "source_url": "https://x.com/suyogvyawahare/status/2131244314194030671",
+      "last_verified": "2026-12-23"
+    },
+    {
       "id": "mithi-bridge-joined",
       "title": "Mithi river bridge joined at Kurla",
       "summary": "The two arms of the cantilever bridge over the Mithi river are joined. U-girders are also in place on either side of Halav bridge in Kurla. Photos and notes by Sahil P on X.",
