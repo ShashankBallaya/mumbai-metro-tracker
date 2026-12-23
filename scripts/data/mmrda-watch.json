@@ -6,14 +6,16 @@
         "Press Release and Published News",
         "Published News",
         "Sr. No. | Title | Start Date | End Date | Download/Details",
-        "1 | MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station | 22-12-2026 | 29-12-2026 | Download(2.16 MB) | Press Release",
-        "2 | MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC | 21-12-2026 | 28-12-2026 | Download(1.21 MB) | Press Release",
+        "1 | Poshir and Shilar Dams to Supply 1,667 MLD of Water Daily under the Mumbai Metropolitan Region’s Water Management Plan | 23-12-2026 | 30-12-2026 | Download(2.45 MB) | Press Release",
+        "2 | MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station | 22-12-2026 | 29-12-2026 | Download(2.16 MB) | Press Release",
+        "3 | MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC | 21-12-2026 | 28-12-2026 | Download(1.21 MB) | Press Release",
         "Archive Published News",
         "<a href=\"https://"
       ],
       "links": {
-        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/financial_services_centre_to_come_up_in_bkc_a_new_leap_for_mumbai_s_global_economic_strength.pdf": "1 MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station 22-12-2026 29-12-2026",
-        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/mmrda_secures_rs1_163.35_crore_in_bid_value_for_lease_of_two_residential_plots_in_bkc.pdf": "2 MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC 21-12-2026 28-12-2026"
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/poshir_and_shilar_dams_to_supply_1_667_mld_of_water_daily_under_the_mumbai_metropolitan_region_s_water_management_plan.pdf": "1 Poshir and Shilar Dams to Supply 1,667 MLD of Water Daily under the Mumbai Metropolitan Region’s Water Management Plan 23-12-2026 30-12-2026",
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/financial_services_centre_to_come_up_in_bkc_a_new_leap_for_mumbai_s_global_economic_strength.pdf": "2 MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station 22-12-2026 29-12-2026",
+        "https://mmrda.maharashtra.gov.in/sites/default/files/2026-12/mmrda_secures_rs1_163.35_crore_in_bid_value_for_lease_of_two_residential_plots_in_bkc.pdf": "3 MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC 21-12-2026 28-12-2026"
       }
     },
     "/en/tenders/tender-notices": {
@@ -85,6 +87,7 @@
     "/en": {
       "lines": [],
       "links": {
+        "https://mmrda.maharashtra.gov.in/en/news-and-announcements/poshir-and-shilar-dams-supply-1667-mld-water-daily-under-mumbai-metropolitan": "Poshir and Shilar Dams to Supply 1,667 MLD of Water Daily under the Mumbai Metropolitan Region’s Water Management Plan",
         "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrdas-ambitious-plan-develop-world-class-financial-services-centre-above": "MMRDA’s ambitious plan to develop a world-class financial services centre above the underground Bullet Train station",
         "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrda-secures-rs116335-crore-bid-value-lease-two-residential-plots-bkc": "MMRDA Secures ₹1,163.35 Crore in Bid Value for Lease of Two Residential Plots in BKC",
         "https://mmrda.maharashtra.gov.in/en/news-and-announcements/mmrda-takes-decisive-action-combat-construction-dust-and-improve-air-quality": "MMRDA Takes Decisive Action to Combat Construction Dust and Improve Air Quality in Mumbai",
