@@ -1,19 +1,37 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-18T05:40:29.184Z",
+    "updated_at": "2026-12-23T14:06:43.528Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
       "line-5": "2026-12-17T13:32:20.876Z",
       "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
-      "line-9": "2026-12-17T13:32:20.876Z",
+      "line-9": "2026-12-23T14:06:43.528Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
       "thane-ring": "2026-12-18T05:40:29.184Z"
     }
   },
   "news": [
+    {
+      "title": "Metro Line 9: Second phase from Kashigaon to Mira-Bhayandar to open in Jan",
+      "outlet": "Mid-day",
+      "date": "2026-12-23",
+      "url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-metro-line-9-updates-second-phase-from-kashigaon-to-mira-bhayandar-to-open-in-january-2027-says-sarnaik-23665281",
+      "lines": [
+        "line-9"
+      ]
+    },
+    {
+      "title": "Metro Line 9’s Mira-Bhayandar phase targeted for January 2027",
+      "outlet": "Urban Acres",
+      "date": "2026-12-23",
+      "url": "https://urbanacres.in/metro-line-9s-mira-bhayandar-ua577a0ba4131433ae/",
+      "lines": [
+        "line-9"
+      ]
+    },
     {
       "title": "Mumbai Metro Lines 5 and 9 Enter Final Safety Inspections, Bringing Thane, Bhiwandi and Mira-Bhayandar Closer to Connectivity",
       "outlet": "Metro Rail News",
