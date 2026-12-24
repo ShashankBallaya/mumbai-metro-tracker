@@ -1060,7 +1060,7 @@ function thaneRing(line: Line): Answer[] {
     {
       id: 'interchanges',
       q: 'Where does the Thane Ring Metro meet other lines?',
-      a: `${x.interchanges.value.map((i) => `${i.station}: ${i.connects_to}`).join('. ')}. The distances are from MahaMetro's map. Neither MahaMetro nor MMRDA has named an interchange station, so all of this is as reported.`,
+      a: `${x.interchanges.value.map((i) => `${i.station}: ${i.connects_to}`).join('. ')}. The distances are from MahaMetro's map. Lokmat (22 Sep 2026) names Dongripada for the link with Line 4 and Balkum Naka for Line 5. Neither MahaMetro nor MMRDA has named an interchange station, so all of this is as reported.`,
       grades: [{ status: x.interchanges.status, source: x.interchanges.source_url }],
     },
     {
