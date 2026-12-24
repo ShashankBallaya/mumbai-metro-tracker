@@ -922,3 +922,122 @@
   font-size: 1.5rem;
   cursor: pointer;
 }
+
+/* ---------- The way to the ride (/ride/): a button that stays by the slips, and an invitation the first time ---------- */
+.dock__ride,
+.rideask__go,
+.rideask button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: 4px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font: 700 0.95rem/1.1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: scale 0.16s var(--ease-out);
+}
+.dock__ride {
+  align-self: flex-end;
+}
+.rideask button {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dock__ride svg,
+.rideask__go svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+:is(.dock__ride, .rideask__go, .rideask button):active {
+  scale: 0.96;
+  transition-duration: 0.06s;
+}
+:is(.dock__ride, .rideask__go, .rideask button):focus-visible {
+  outline: 3px solid var(--signal-line);
+  outline-offset: 2px;
+}
+.dock__hint,
+.dock__count {
+  align-self: flex-end;
+}
+.rideask {
+  position: absolute;
+  z-index: 5;
+  inset: auto var(--s-3) var(--s-3) 0;
+  padding: var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 5px solid var(--signal);
+  transition: opacity 0.24s var(--ease-out), translate 0.24s var(--ease-out);
+}
+/* One invitation at a time: the button by the slips comes when the first one has gone. */
+.rideask:not([hidden]) ~ .dock .dock__top {
+  visibility: hidden;
+}
+.dock__hint {
+  white-space: nowrap;
+}
+/* On a phone the button is short; a screen reader still hears the whole name. */
+@media (max-width: 39.99rem) {
+  .dock__ride-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.rideask[hidden] {
+  display: none;
+}
+@starting-style {
+  .rideask {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.rideask.is-out {
+  opacity: 0;
+  translate: 0 8px;
+  transition-duration: 0.14s;
+}
+.rideask p {
+  margin: 0 0 var(--s-3);
+  text-wrap: pretty;
+}
+.rideask b {
+  display: block;
+  margin-bottom: var(--s-1);
+  font: 800 1.5rem/1 var(--font-display);
+  font-stretch: 75%;
+  text-transform: uppercase;
+}
+.rideask div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+@media (min-width: 64rem) {
+  .rideask {
+    inset: auto var(--s-4) 13rem auto;
+    width: 26rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rideask,
+  .dock__ride,
+  .rideask__go,
+  .rideask button {
+    transition: none;
+  }
+}

@@ -1,0 +1,46 @@
+---
+/** The ride's controls, for a computer and for a phone: on the page (src/pages/ride.astro) and in the ride's own panel. */
+interface Props {
+  /** Only the list for the reader's own device (the panel in the ride). */
+  only?: boolean;
+}
+const { only = false } = Astro.props;
+const desk: [string[], string][] = [
+  [['←', '→'], 'The line before, the next line'],
+  [['+', '-'], 'Zoom in, zoom out'],
+  [['0'], 'Back to the whole line'],
+  [['I'], 'More info about the line'],
+  [['F'], 'Full screen, on and off'],
+  [['M'], 'Train sounds, on and off'],
+  [['?'], 'This list'],
+  [['Esc'], 'Close what is open, then leave the ride'],
+];
+const mouse: [string, string][] = [
+  ['Drag the map', 'Look around'],
+  ['Turn the wheel on the map', 'Zoom'],
+  ['Turn the wheel on the train', 'The next line, or the one before'],
+  ['Click a station dot', 'Open the card of the station'],
+];
+const touch: [string, string][] = [
+  ['Swipe the card or the train', 'The next line, or the one before'],
+  ['Drag the map with one finger', 'Look around'],
+  ['Pinch the map', 'Zoom'],
+  ['Tap a station dot', 'Open the card of the station'],
+  ['Tap "More info"', 'Read more about the line'],
+];
+const names: Record<string, string> = { '←': 'Left arrow', '→': 'Right arrow', '+': 'Plus', '-': 'Minus', '?': 'Question mark' };
+---
+
+<div class:list={['rkeys', only && 'rkeys--only']}>
+  <div class="rkeys__desk">
+    <h3>On a computer</h3>
+    <dl>
+      {desk.map(([keys, what]) => <div><dt>{keys.map((k) => <kbd aria-label={names[k]}>{k === '←' || k === '→' ? <svg viewBox="0 0 24 24" aria-hidden="true" style={k === '←' ? 'scale:-1 1' : undefined}><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg> : k}</kbd>)}</dt><dd>{what}</dd></div>)}
+      {mouse.map(([how, what]) => <div><dt>{how}</dt><dd>{what}</dd></div>)}
+    </dl>
+  </div>
+  <div class="rkeys__touch">
+    <h3>On a phone</h3>
+    <dl>{touch.map(([how, what]) => <div><dt>{how}</dt><dd>{what}</dd></div>)}</dl>
+  </div>
+</div>

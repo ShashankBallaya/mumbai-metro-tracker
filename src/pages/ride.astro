@@ -1,0 +1,152 @@
+---
+/**
+ * /ride/: the network as a ride. The hub's map stage (src/components/NetworkStage.astro) with a train along its foot;
+ * a press opens it in full screen, one line per stop (src/scripts/ride.ts, src/scripts/ride-train.ts).
+ * The pictures of the train, the stations and the ferry are our own renders (hero/blender/ride_rake.py), in public/ride/.
+ */
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Colophon from '../components/Colophon.astro';
+import { lines } from '../lib/data';
+import { workStage, stageShort, mark, colourStyle, ORDER, rideNetwork } from '../lib/network-slips';
+import '../styles/hub.css';
+import RideInfo from '../components/RideInfo.astro';
+import RideControls from '../components/RideControls.astro';
+import NetworkStage from '../components/NetworkStage.astro';
+import '../styles/ride.css';
+
+// The stops, in the order of the slips.
+const stops = ORDER.filter((s) => s !== 'future').flatMap((s) => rideNetwork.filter((l) => workStage(l) === s)).map((l) => {
+  const own = lines.find((x) => x.id === l.trackedId);
+  return {
+    l,
+    id: l.id,
+    mark: mark(l),
+    plain: !l.colour,
+    style: colourStyle(l),
+    name: own?.label ?? (l.system ? l.name.split(', ')[0] : `Line ${l.number}`),
+    route: own?.route_short ?? (l.system ? l.name.split(', ').slice(1).join(', ') || l.ends.join(' to ') : l.name),
+  };
+});
+const count = stops.length + 2; // with the network at the start and the Water Metro at the end
+const title = 'Mumbai Metro interactive map: ride every line';
+const description = `Explore the Mumbai Metro on an interactive map. Ride ${stops.length} lines by train, and a ferry at the end, and see the route, stations and latest news of each line.`;
+// "8 being built, 5 approved, ..." in the order of the ride.
+const WORDS: Record<string, string> = { under_construction: 'being built', planned: 'approved', proposed: 'proposed', operational: 'running' };
+const tally = ORDER.filter((s) => s !== 'future').map((s) => `${stops.filter((x) => workStage(x.l) === s).length} ${WORDS[s] ?? stageShort(s).toLowerCase()}`);
+const card = { src: '/og/mumbai-metro-ride.png', width: 1200, height: 630, alt: 'The Mumbai Metro interactive map with every line in its colour, and a metro train at a station below it' };
+const site = Astro.site!.toString();
+const here = new URL(Astro.url.pathname, site).toString();
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Interactive map ride', item: here },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Ride the Mumbai Metro',
+    url: here,
+    description,
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Needs JavaScript and WebGL',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' },
+    image: new URL(card.src, site).toString(),
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${site}#org` },
+  },
+];
+const DISCLAIMER =
+  'We are a site that operates in the public interest. We are not connected to, or supported by, MMRDA, MMRCL, CIDCO, MahaMetro or the Government of Maharashtra. The map is built using OpenStreetMap data. Always verify information with official sources before making any decisions.';
+---
+
+<Base title={title} description={description} schema={schema} card={card}>
+  <Masthead home={false} />
+  <main id="main">
+    <NetworkStage tour="ride">
+      <div class="ridestart" slot="front" data-ride-start>
+        <h1>Ride the Mumbai Metro</h1>
+        <p>An interactive map of the metro lines of the Mumbai region, seen from a train, with a boat at the end. {count} stops, one line at a time.</p>
+        <div>
+          <button type="button" class="tbtn" data-go>Start the ride <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button>
+          <button type="button" class="tbtn tbtn--quiet" data-sound aria-pressed="true">Train sounds</button>
+        </div>
+      </div>
+    </NetworkStage>
+
+    <section class="section page" aria-labelledby="geton">
+      <header class="section-head">
+        <h2 id="geton">Ride any Mumbai Metro line</h2>
+        <p>The map has {stops.length} metro lines: {tally.slice(0, -1).join(', ')} and {tally.at(-1)}. Pick one and the train takes you straight there.</p>
+      </header>
+      <ul class="rideat" role="list" data-ride-lines>
+        {stops.map((s) => (
+          <li><a href={`/ride/?line=${s.id}`} data-stop={s.id} style={s.style}>
+            <span class:list={['lmark', s.plain && 'lmark--none']} aria-hidden="true">{s.mark}</span>
+            <span><b>{s.name}</b><small>{s.route}</small></span>
+          </a></li>
+        ))}
+        <li><a href="/ride/?line=water" data-stop="water" style="--c:var(--water);--on-c:var(--on-water)">
+          <span class="lmark" aria-hidden="true">WM</span>
+          <span><b>Water Metro</b><small>Boat routes across the creeks and the harbour</small></span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="section page" aria-labelledby="controls">
+      <header class="section-head">
+        <h2 id="controls">How to use the interactive map</h2>
+        <p>The ride shows this list too, behind the button with the question mark.</p>
+      </header>
+      <RideControls />
+    </section>
+
+    <section class="section page" aria-labelledby="real">
+      <header class="section-head"><h2 id="real">What is real, and what is for show</h2></header>
+      <div class="ridetrue">
+        <p>The routes, lengths, station counts and dates are the same ones we keep on <a href="/#lines">every line's record</a>.</p>
+        <p>The train is for show. We drew it ourselves, and it is not the real train of any line. It takes the colour we use for the line you are on. Lines without a colour yet get a plain train.</p>
+        <p>The train goes underground on lines that have an underground part, but the stations and the city outside are not real places.</p>
+        <p>The <a href="/water-metro/">Water Metro</a> is only proposed, so there is no Mumbai boat to draw yet. Ours takes after the boats of the Kochi Water Metro.</p>
+        <p>Do you want a map to keep? Get the <a href="/maps/">Mumbai Metro route maps</a> as a picture, a phone wallpaper or a PDF. To see what opened this year, read <a href="/mumbai-metro-2026/">the Mumbai Metro in 2026</a>.</p>
+      </div>
+      <div class="ridepics">
+        <figure><img src="/ride/mumbai-metro-train-at-station.webp" alt="Our drawing of a metro train with an orange band at a Mumbai Metro Line 5 platform, with platform doors and people waiting" width="1440" height="225" loading="lazy" decoding="async" /><figcaption>The train at the Line 5 stop</figcaption></figure>
+        <figure><img src="/ride/mumbai-water-metro-ferry.webp" alt="Our drawing of a purple and white Water Metro ferry at an orange jetty, with the Mumbai skyline behind" width="1440" height="225" loading="lazy" decoding="async" /><figcaption>The ferry at the last stop, the proposed Water Metro</figcaption></figure>
+      </div>
+    </section>
+    <template data-info="">
+      <div>
+        <div class="rinfo__head"><h2>The network</h2><p>{rideNetwork.length} metro lines, Mumbai region</p></div>
+        <p>{tally.slice(0, -1).join(', ')} and {tally.at(-1)}.</p>
+        <a class="tbtn" href="/#lines">Read every line's record</a>
+        <h3>Explore the network</h3>
+        <ul class="rinfo__links" role="list">
+          <li><a href="/#updates">Latest updates</a></li>
+          <li><a href="/maps/">Route maps to download</a></li>
+          <li><a href="/mumbai-metro-2026/">The Mumbai Metro in 2026</a></li>
+          <li><a href="/#meet">Where the lines meet</a></li>
+        </ul>
+      </div>
+    </template>
+    {stops.map((s) => <template data-info={s.id}><RideInfo l={s.l} name={s.name} route={s.route} style={s.style} mark={s.mark} /></template>)}
+    <template data-info="water">
+      <div style="--c:var(--water);--on-c:var(--on-water)">
+        <div class="rinfo__head"><span class="lmark" aria-hidden="true">WM</span><h2>Water Metro</h2><p>Boat routes across the creeks and the harbour</p></div>
+        <h3>Where it stands</h3>
+        <ul role="list"><li><span class="stroke stroke--proposed" aria-hidden="true"></span><span><b>Proposed.</b> No boat runs yet.</span></li></ul>
+        <a class="tbtn" href="/water-metro/">Open the Water Metro page</a>
+      </div>
+    </template>
+    <template data-info-controls><RideControls only /></template>
+  </main>
+  <Colophon disclaimer={DISCLAIMER} />
+</Base>
+
+<script>
+  import '../scripts/ride';
+</script>

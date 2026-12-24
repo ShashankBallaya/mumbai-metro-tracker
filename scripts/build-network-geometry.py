@@ -16,6 +16,8 @@
 #   - Line 14: src/data/line-14-alignment.geojson (scripts/build-line14.py), from @haldilal's post; indicative.
 #   - Navi Mumbai Line 2: src/data/nmm-2-alignment.geojson (scripts/build-nmm2.py), traced from MMRDA's master plan map;
 #     indicative, and without stations (no list is published).
+#   - Thane-Diva: src/data/thane-diva-alignment.geojson (scripts/build-thane-diva.py), straight lines between reported
+#     stations; indicative.
 # Lines with no published route (Virar to Alibaug) get no geometry.
 # Run from the repo root: python scripts/build-network-geometry.py [cache-dir]
 # With a cache dir, files already there are read instead of downloaded. Standard library only.
@@ -208,12 +210,13 @@ PLANNED_FILES = {
     'line-8': ('src/data/line-8-alignment.geojson', {'main': 'Straight lines between reported station places'}),
     'line-10': ('src/data/line-10-alignment.geojson', {'main': "The borehole line of MMRDA's Line 10 DPR (March 2019)"}),
     'line-14': ('src/data/line-14-alignment.geojson', {'main': "Straight lines between the stations of @haldilal's post (X, May 2026)"}),
+    'thane-diva': ('src/data/thane-diva-alignment.geojson', {'main': 'Straight lines between reported station places'}),
     'nmm-2': ('src/data/nmm-2-alignment.geojson', {'main': "Traced from MMRDA's Mumbai Metro Master Plan map"}),
 }
 
 
 def planned_features(net):
-    """Lines 8, 10, 11, 13 and 14, and Navi Mumbai Line 2: their routes, by part (stage from network.json), and their stations."""
+    """Lines 8, 10, 11, 13 and 14, Thane-Diva and Navi Mumbai Line 2: their routes, by part (stage from network.json), and their stations."""
     out = []
     stations = json.load(open('src/data/planned-stations.json', encoding='utf-8'))['lines']
     for line_id, (path, names) in PLANNED_FILES.items():

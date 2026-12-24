@@ -16,40 +16,26 @@ import SendBanner from '../components/SendBanner.astro';
 import Grade from '../components/Grade.astro';
 import { getLine, lines, lineBase, formatDate, outletName, inr, SITE_NAME, INTERCHANGE_TABLE, type LineId } from '../lib/data';
 import { hasStatusPage } from '../lib/answers';
-import { stationCards } from '../lib/station-cards';
-import { network, STAGES, networkReviewed, networkDrawing, bundleColours, type NetworkLine, type Stage } from '../lib/network';
-import geometryRaw from '../data/network-geometry.geojson?raw';
+import { network as everyLine, networkReviewed, bundleColours, type NetworkLine } from '../lib/network';
+import { km, workStage, partlyOpen, mark, stageLabel, stageShort, colourStyle, ORDER, rideNetwork } from '../lib/network-slips';
 import ReelRings from '../components/ReelRings.astro';
-import waterFacts from '../data/water-metro.json';
-import waterRaw from '../data/water-metro.geojson?raw';
 import '../styles/hub.css';
-import '../styles/hub-stage.css';
+import NetworkStage from '../components/NetworkStage.astro';
 import { lineMaps } from '../lib/route-map';
+
+/** Set only by the tour prototypes (src/pages/lab/tour-[v].astro, local): the stage then does not pin. */
+const { tour } = Astro.props as { tour?: string };
+const network = tour ? rideNetwork : everyLine;
 
 /** Lines with a route map page of their own (/maps/<line>/). */
 const hasMap = new Set(lineMaps.map((x) => x.id));
 
-const drawing = networkDrawing(JSON.parse(geometryRaw));
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
-// Figures as the source gives them (32.32 km stays 32.32), at most two decimals.
-const km = (v: number | null) => (v === null ? null : `${v.toLocaleString('en-IN', { maximumFractionDigits: 2 })} km`);
-const rank = (s: Stage) => STAGES.findIndex((x) => x.id === s);
-/** Where a line's work stands: the most advanced stage among its parts not yet running. A line with one
- *  stretch open and another being built (2B, 9) is filed with the work still going on, as partly open. */
-const workStage = (l: NetworkLine): Stage => {
-  const unfinished = l.parts.filter((p) => p.stage !== 'operational').map((p) => p.stage);
-  return unfinished.length ? unfinished.sort((a, b) => rank(a) - rank(b))[0] : 'operational';
-};
-const partlyOpen = (l: NetworkLine) => workStage(l) !== 'operational' && l.parts.some((p) => p.stage === 'operational');
 /** "Phase 1, Gaimukh to Cadbury Junction" reads "Phase 1"; "The whole line" reads "the whole line". */
 const scopeOf = (scope?: string) => (scope ? scope.split(',')[0].replace(/^The /, 'the ') : null);
 const titleOf = (l: NetworkLine) => (l.system ? l.name : `Line ${l.number}`);
 const routeOf = (l: NetworkLine) => (l.system ? (l.system === l.name ? null : l.system) : l.name);
-const mark = (l: NetworkLine) => l.number.replace(/^NM/, 'N');
-const stageLabel = (s: Stage) => STAGES.find((x) => x.id === s)!.label;
-const stageShort = (s: Stage) => STAGES.find((x) => x.id === s)!.short;
-const colourStyle = (l: NetworkLine) => (l.colour ? `--c:var(--${l.colour});--on-c:var(--on-${l.colour})` : undefined);
 
 /** A tracked line's record, from its own files. */
 function record(l: NetworkLine) {
@@ -81,7 +67,6 @@ function record(l: NetworkLine) {
 }
 
 // The register runs from what is being built to what is only an idea; running lines close it.
-const ORDER: Stage[] = ['under_construction', 'planned', 'proposed', 'operational', 'future'];
 const groups = ORDER.map((id) => ({ id, label: stageLabel(id), lines: network.filter((l) => workStage(l) === id).map((l) => ({ l, r: record(l) })) })).filter((g) => g.lines.length);
 const upcoming = groups.filter((g) => ['under_construction', 'planned', 'proposed'].includes(g.id));
 const running = groups.find((g) => g.id === 'operational');
@@ -136,30 +121,6 @@ const sourcesOf = (l: NetworkLine) => {
   return [...seen].map(([name, url]) => ({ name, url }));
 };
 
-// ----- The front's stage: the map, its key, and one slip per line of the index -----
-const drawnIds = new Set(drawing.paths.map((p) => p.line));
-// The tracked lines' stations, for station names on hover and a card on a click (src/scripts/station-card.ts).
-const stageStations = JSON.stringify(stationCards());
-const stageData = JSON.stringify(network.filter((l) => drawnIds.has(l.id)).map((l) => ({ id: l.id, n: mark(l), colour: l.colour ?? null })));
-// The key names the strokes drawn (no counts: the register below counts lines by work stage).
-const stageKeys = STAGES.filter((s) => s.id !== 'future' && network.some((l) => l.parts.some((p) => p.stage === s.id)));
-// The rail runs like the register: work going on first, running lines last. A line only studied has no slip.
-const slipGroups = groups.filter((g) => g.id !== 'future').map((g) => ({ id: g.id, lines: g.lines.map(({ l }) => l) }));
-const slips = slipGroups.flatMap((g) => g.lines);
-// The last slip: the proposed Water Metro (owner's choice A + D, /lab/hub-water/, 2026-12-10). Choosing it frames the boat routes.
-const waterKinds = (JSON.parse(waterRaw) as GeoJSON.FeatureCollection).features.map((f) => f.properties!.kind as string);
-const water = { routes: waterKinds.filter((k) => k === 'route').length, terminals: waterKinds.filter((k) => k === 'terminal').length, target: waterFacts.phase_1.target };
-// A tracked line prints its short label and route (lines.json), so a slip's head stays on one line where it can.
-// A line of another system is named "System Line n, from to": the name is the head, the rest is the route.
-const slipInfo = (l: NetworkLine) => lines.find((x) => x.id === l.trackedId);
-const slipTitle = (l: NetworkLine) => slipInfo(l)?.label ?? (l.system ? l.name.split(', ')[0] : `Line ${l.number}`);
-const slipRoute = (l: NetworkLine) =>
-  slipInfo(l)?.route_short ?? (l.system ? l.name.split(', ').slice(1).join(', ') || (l.system === l.name ? null : l.system) : l.name);
-const slipTarget = (l: NetworkLine) => {
-  const r = record(l);
-  return r?.target?.value ? formatDate(r.target.value) : null;
-};
-
 // The bundle: one stroke per primary line colour, in line-number order (bundleColours in src/lib/network.ts).
 // It runs across the top of the page and bends down its left side; each section hangs off it at a stop.
 // Sizes are desktop px, scaled on phones by --k in hub.css.
@@ -201,8 +162,8 @@ const schema = [
 ];
 ---
 
-<Base title={title} description={description} schema={schema}>
-  <Masthead board sections={[['map', 'Map'], ['lines', 'Every line'], ['updates', 'Updates'], ['meet', 'Where lines meet'], ['/water-metro/', 'Water Metro'], ['/maps/', 'Route maps']]} />
+<Base title={title} description={description} schema={schema} noindex={Boolean(tour)}>
+  <Masthead board sections={[['map', 'Map'], ['/ride/', 'Ride the map'], ['lines', 'Every line'], ['updates', 'Updates'], ['meet', 'Where lines meet'], ['/water-metro/', 'Water Metro'], ['/maps/', 'Route maps']]} />
   <PressBanner />
   <main id="main" class="hubmain" style={bundleStyle}>
     <div class="bundle" aria-hidden="true">
@@ -216,103 +177,7 @@ const schema = [
     </div>
 
     <!-- 1. The front: the network map as a stage, with one slip per line -->
-    <section id="map" class="stage page" aria-label="The network map" data-stage data-lines={stageData} data-bounds={JSON.stringify(drawing.bounds)}>
-      <span class="stop stop--front" aria-hidden="true"></span>
-      <div class="stage__frame">
-        <ul class="stage__key" role="list">
-          {stageKeys.map((s) => (
-            <li><span class={`stroke stroke--${s.id}`} aria-hidden="true"></span>{s.short}</li>
-          ))}
-          <li class="stage__ctx">
-            <b>Context</b>
-            <span><span class="ctxk ctxk--rail" aria-hidden="true"></span>Rail</span>
-            <span><span class="ctxk ctxk--ring" aria-hidden="true"></span>Station</span>
-            <span><span class="ctxk ctxk--hsr" aria-hidden="true"></span>Bullet train</span>
-            <span><span class="ctxk ctxk--air" aria-hidden="true"></span>Airport</span>
-            <span><span class="ctxk ctxk--walk" aria-hidden="true"></span>Walkway</span>
-            <a class="stage__water" href="/water-metro/"><span class="ctxk ctxk--water" aria-hidden="true"></span>Water Metro (proposed)</a>
-          </li>
-        </ul>
-        <svg class="stage__ghost" viewBox={`0 0 ${drawing.width} ${drawing.height}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Drawing of the ${drawnIds.size} metro lines with a published route in the Mumbai region, by stage.`}>
-          {[...drawnIds].map((id) => {
-            const l = network.find((x) => x.id === id)!;
-            return (
-              <g style={l.colour ? `--c:var(--${l.colour})` : undefined}>
-                {drawing.paths.filter((p) => p.line === id).map((p) => <path d={p.d} class={`nl__path nl__path--${p.stage}`} vector-effect="non-scaling-stroke" />)}
-              </g>
-            );
-          })}
-        </svg>
-        <div class="stage__live" data-live></div>
-        <div class="stage__sheet" data-station-sheet hidden></div>
-        <script type="application/json" data-stage-stations set:html={stageStations} />
-
-        <div class="dock">
-        <div class="dock__top">
-          <p class="dock__hint" aria-hidden="true">
-            <span class="dock__hint-touch">Swipe for the next line</span>
-            <span class="dock__hint-scroll">Scroll for the next line</span>
-            <span class="dock__hint-keys">Arrow keys for the next line</span>
-            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
-          </p>
-          <p class="dock__count" aria-live="polite"><b data-slip-at>1</b> of {slips.length + 2}</p>
-        </div>
-        <ol class="rail" role="list" aria-label="The lines, one slip each" tabindex="0" data-rail>
-          <li class="slip slip--all is-on" data-card="">
-            <h2 class="slip__name">The network</h2>
-            <p class="slip__route">{network.length} metro lines, Mumbai region</p>
-            <dl class="slip__facts">
-              {slipGroups.map((g) => (
-                <div><dt>{stageShort(g.id)}</dt><dd>{g.lines.length}</dd></div>
-              ))}
-            </dl>
-          </li>
-          {slips.map((l) => {
-            const target = slipTarget(l);
-            const stage = workStage(l);
-            return (
-              <li class="slip" data-card={l.id} style={colourStyle(l)}>
-                <div class="slip__head">
-                  <span class:list={['lmark', !l.colour && 'lmark--none']} aria-hidden="true">{mark(l)}</span>
-                  <h3 class="slip__name">{slipTitle(l)}</h3>
-                  <span class="slip__stage"><span class={`stroke stroke--${stage}`} aria-hidden="true"></span>{stageShort(stage)}{partlyOpen(l) && ', partly open'}</span>
-                </div>
-                <p class="slip__route">{slipRoute(l) ?? l.ends.join(' to ')}</p>
-                {!drawnIds.has(l.id) && <p class="slip__undrawn">No route has been made public yet, so it is not on the map.</p>}
-                <dl class="slip__facts">
-                  {target && <div><dt>Target</dt><dd>{target}</dd></div>}
-                  {km(l.length.value) && <div><dt>Length</dt><dd>{km(l.length.value)}</dd></div>}
-                  {l.stations.value !== null && <div><dt>Stations</dt><dd>{l.stations.value}</dd></div>}
-                </dl>
-                <a class="slip__open" href={l.trackedId ? lineBase(l.trackedId as LineId) : `#${l.id}`}>
-                  {l.trackedId ? `Open the ${slipTitle(l)} tracker` : 'Read its record'}
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
-                </a>
-              </li>
-            );
-          })}
-          <li class="slip" data-card="water" style="--c:var(--water);--on-c:var(--on-water)">
-            <div class="slip__head">
-              <span class="lmark" aria-hidden="true">WM</span>
-              <h3 class="slip__name">Water Metro</h3>
-              <span class="slip__stage"><span class="stroke stroke--proposed" aria-hidden="true"></span>{stageShort('proposed')}</span>
-            </div>
-            <p class="slip__route">{water.routes} boat routes across the creeks and the harbour</p>
-            <dl class="slip__facts">
-              <div><dt>Phase 1</dt><dd>{water.target}</dd></div>
-              <div><dt>Routes</dt><dd>{water.routes}</dd></div>
-              <div><dt>Terminals</dt><dd>{water.terminals}</dd></div>
-            </dl>
-            <a class="slip__open" href="/water-metro/">
-              Open the Water Metro page
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
-            </a>
-          </li>
-        </ol>
-        </div>
-      </div>
-      <p class="stage__note">The moving lights are for show. The moving lights do not act as trains. The boats on the proposed <a href="/water-metro/">Water Metro</a> only trace the routes, because no service runs yet.</p>
-    </section>
+    <NetworkStage tour={tour} />
 
     <!-- 2. The register: every line's record -->
     <section id="lines" class="section page" aria-labelledby="lines-title">
@@ -388,7 +253,7 @@ const schema = [
       ))}
       <p class="lines__foot">
         We last walked through the network on {formatDate(networkReviewed)}. The routes come from MMRDA's alignment files, the Thane ring project's map, MMRDA's master plan (Navi Mumbai Line 2) and OpenStreetMap (Line 3,
-        Navi Mumbai Line 1). If a line has no published route, we still list that line. We do not draw the route. Every stage shows our reading of the sources, so check the grade next to that line.
+        Navi Mumbai Line 1). Where only station names are known, we join the stations with straight lines (Lines 8 and 14, Thane-Diva). A line with neither stays in the list, but not on the map. Every stage shows our reading of the sources, so check the grade next to that line.
       </p>
     </section>
 
@@ -473,7 +338,3 @@ const schema = [
   </main>
   <Colophon disclaimer={DISCLAIMER} />
 </Base>
-
-<script>
-  import '../scripts/network-stage';
-</script>

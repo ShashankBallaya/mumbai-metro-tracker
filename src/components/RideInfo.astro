@@ -1,0 +1,57 @@
+---
+/**
+ * What the ride's "More info" panel says about one stop: the newest photo, the latest update, where the work stands,
+ * and the ways into the line's own pages. In a <template>, so nothing loads until the reader opens it.
+ */
+import { getLine, lineBase, formatDate, type LineId, type StationPhoto } from '../lib/data';
+import { hasStatusPage } from '../lib/answers';
+import { lineMaps } from '../lib/route-map';
+import { stageShort } from '../lib/network-slips';
+import type { NetworkLine } from '../lib/network';
+import Grade from './Grade.astro';
+import PhotoCredit from './PhotoCredit.astro';
+
+interface Props { l: NetworkLine; name: string; route: string; style?: string; mark: string }
+const { l, name, route, style, mark } = Astro.props;
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+const line = l.trackedId ? getLine(l.trackedId as LineId) : null;
+const base = l.trackedId ? lineBase(l.trackedId as LineId) : null;
+const newest = line
+  ? Object.entries(line.stationPhotos).flatMap(([station, ps]) => ps.map((p) => ({ station, p: p as StationPhoto }))).sort((a, b) => (a.p.date < b.p.date ? 1 : -1))[0]
+  : undefined;
+const latest = line?.timeline.filter((e) => e.date && e.date <= today && e.kind !== 'related').sort((a, b) => (a.date! < b.date! ? 1 : -1))[0];
+const map = lineMaps.some((x) => x.id === l.id);
+const links: [string, string][] = line
+  ? [
+      ...(hasStatusPage(line) ? ([[`${base}status/`, `Is ${name} open?`]] as [string, string][]) : []),
+      [`${base}stations/`, `All ${name} stations`],
+      [`${base}#updates`, 'Latest updates'],
+      ...(line.tenders.length ? ([[`${base}#tenders`, 'Tenders and contracts']] as [string, string][]) : []),
+      ...(map ? ([[`/maps/${l.id}/`, `${name} route map to download`]] as [string, string][]) : []),
+    ]
+  : map ? [[`/maps/${l.id}/`, `${name} route map to download`]] : [];
+const stationName = newest && [...line!.stations, ...line!.spurStations].find((s) => s.id === newest.station)?.name;
+---
+
+<div style={style}>
+  <div class="rinfo__head">
+    <span class:list={['lmark', !l.colour && 'lmark--none']} aria-hidden="true">{mark}</span>
+    <h2>{name}</h2>
+    <p>{route}</p>
+  </div>
+  {newest && (
+    <figure>
+      <a href={`${base}stations/${newest.station}/`}><img src={newest.p.src} alt={newest.p.alt} width={newest.p.width} height={newest.p.height} decoding="async" /></a>
+      <figcaption>{stationName}. <PhotoCredit photo={newest.p} /></figcaption>
+    </figure>
+  )}
+  {latest && <><h3>Latest update</h3><p><b>{formatDate(latest.date!)}.</b> {latest.title}. <Grade status={latest.status} source={latest.source_url} markLink /></p></>}
+  <h3>Where it stands</h3>
+  <ul role="list">
+    {l.parts.map((p) => (
+      <li><span class={`stroke stroke--${p.stage}`} aria-hidden="true"></span><span><b>{stageShort(p.stage)}.</b> {p.name}{p.opened && `, open since ${formatDate(p.opened)}`}.{!line && p.note && ` ${p.note}`} <Grade status={p.status} source={p.source} markLink /></span></li>
+    ))}
+  </ul>
+  <a class="tbtn" href={base ?? `/#${l.id}`}>{base ? `Open the ${name} page` : `Read the ${name} record`}</a>
+  {links.length > 0 && <><h3>Explore {name}</h3><ul class="rinfo__links" role="list">{links.map(([href, text]) => <li><a href={href}>{text}</a></li>)}</ul></>}
+</div>

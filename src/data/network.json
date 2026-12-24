@@ -253,6 +253,19 @@
       ]
     },
     {
+      "id": "thane-diva",
+      "number": "TD",
+      "system": "Maha Metro study",
+      "name": "Thane-Diva Metro, Thane to Sonarpada",
+      "agency": { "value": "Not decided yet; Maha Metro prepares the project report", "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027", "last_verified": "2026-12-24" },
+      "ends": ["Thane", "Sonarpada"],
+      "length_km": { "value": 9.6, "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027", "last_verified": "2026-12-24", "note": "As reported. It fits Thane to the bullet train station at Mhatardi, not the whole way to Sonarpada." },
+      "stations": { "value": 6, "status": "conflicting", "alternatives": [{ "value": 7, "note": "Maha Metro's tentative map, Thane Junction to the bullet train station (posted on X, Nov 2026)." }], "source_url": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027", "last_verified": "2026-12-24" },
+      "parts": [
+        { "name": "Whole line", "stage": "proposed", "note": "Deputy Chief Minister Eknath Shinde approved it in principle in August 2026. RITES has invited bids for soil tests, and the feasibility report is expected in the first half of 2027 (reported). It would meet the bullet train at Mhatardi in Diva and Line 12 at Sonarpada. The 9.6 km fits Thane to the bullet train station; Sonarpada is farther. The route on the map is indicative: straight lines between the six possible stations", "status": "reported", "source_url": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027", "last_verified": "2026-12-24" }
+      ]
+    },
+    {
       "id": "virar-alibaug",
       "number": "VA",
       "system": "MSRDC",

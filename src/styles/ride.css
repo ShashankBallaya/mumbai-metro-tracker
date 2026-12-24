@@ -1,0 +1,195 @@
+/* The ride along the network (src/pages/ride.astro, src/scripts/ride.ts), in the newspaper world: ink slips, heavy rules, no shadows. */
+.tbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: 4px; background: var(--signal); color: var(--on-signal); font: 700 0.95rem/1.1 var(--font-body, inherit); white-space: nowrap; cursor: pointer; pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; transition: scale 0.16s var(--ease-out); }
+/* The press answers in 60 ms; the release takes its time. */
+.tbtn:active:not(:disabled) { scale: 0.96; transition-duration: 0.06s; }
+.tbtn:disabled { opacity: 0.4; cursor: default; scale: 1; }
+.tbtn:focus-visible { outline: 3px solid var(--signal-line); outline-offset: 2px; }
+.tbtn svg { width: 1.1em; height: 1.1em; flex: none; }
+.tbtn--quiet { background: var(--paper); color: var(--ink); outline: 1px solid var(--rule); outline-offset: -1px; }
+.tbtn[hidden], .tend[hidden] { display: none; }
+
+/* The ride: the map takes the window */
+html.is-riding { overflow: hidden; }
+.stage.is-riding .stage__frame { position: fixed; inset: 0; z-index: 200; height: 100dvh; margin: 0; border-top: 0; overflow: clip; }
+.stage.is-riding .stage__key, .stage.is-riding .dock__count, .stage.is-riding .dock__hint { display: none; }
+.stage.is-riding .stage__frame::before { height: 6.5rem; }
+.stage.is-riding .maplibregl-ctrl-top-right { top: 4.5rem; }
+.hud { position: absolute; z-index: 7; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-3) var(--s-3) 0; }
+.hud__track { grid-column: 1 / -1; display: flex; gap: 3px; }
+.hud__track i { flex: 1; height: 6px; background: var(--rule); transition: background-color 0.2s ease; }
+.hud__track i.is-past { background: var(--c, var(--ink)); }
+.hud__track i.is-at { outline: 2px solid var(--ink); outline-offset: 1px; }
+.hud__at { margin: 0; font: 700 1rem/1 var(--font-display); font-variant-numeric: tabular-nums lining-nums; text-transform: uppercase; }
+.ridenav { display: flex; align-items: center; gap: var(--s-2); }
+.ridenav__swipe { padding: 0.35rem 0.75rem; background: var(--ink); color: var(--paper); font: 700 0.82rem/1.2 var(--font-display); text-transform: uppercase; }
+.stage.is-riding .slip:not(.is-on) { opacity: 0.5; }
+.tend { position: absolute; z-index: 8; inset: auto 0 var(--band, 0px); padding: var(--s-6) var(--s-4) var(--s-5); background: var(--ink); color: var(--paper); border-top: 5px solid var(--signal); }
+.tend h2 { font: 800 2.2rem/0.95 var(--font-display); font-stretch: 75%; text-transform: uppercase; color: inherit; }
+.tend p { margin: var(--s-2) 0 var(--s-4); }
+.tend div { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+@media (pointer: coarse), (max-width: 47.99rem) { .ridenav [data-prev], .ridenav [data-next] { display: none; } }
+@media (pointer: fine) and (min-width: 48rem) { .ridenav__swipe { display: none; } }
+
+/* The rake: a strip of the night city along the foot of the ride */
+.stage.has-train { --band: clamp(150px, 25svh, 270px); }
+.rideband { position: absolute; z-index: 4; inset: auto 0 0; height: var(--band); background: #0a1020; background: light-dark(#cfe0e2, #0a1020); border-top: 4px solid var(--ink); overflow: hidden; }
+.stage.is-riding :is(.rideband, .dock) { touch-action: none; }
+/* The ride moves the slips itself, straight from the finger. */
+.stage.is-riding .rail { overflow: hidden; scroll-snap-type: none; user-select: none; -webkit-user-drag: none; }
+.stage.is-riding .rail a { -webkit-user-drag: none; }
+.rideband canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s ease; }
+.rideband.is-in canvas { opacity: 1; }
+.stage.has-train .dock { bottom: var(--band); }
+.hud__btns { display: flex; gap: var(--s-2); }
+.tbtn--icon { width: 44px; padding: 0; }
+.ttoast__sound { display: flex; align-items: center; gap: 0.6em; min-height: 44px; margin-bottom: var(--s-2); cursor: pointer; }
+.ttoast__sound input { width: 1.25rem; height: 1.25rem; accent-color: var(--signal); }
+@media (max-width: 40rem) { .hud__more { display: none; } }
+@media (min-width: 64rem) { .stage.has-train .slip:not(.is-on) { visibility: hidden; } }
+@media (max-height: 30rem) { .rideband { display: none; } .stage.has-train { --band: 0px; } }
+
+/* The map in full screen moves freely; one press brings the line back */
+[data-recentre] { display: none; }
+.stage.is-roaming .ridenav [data-recentre] { display: inline-flex; }
+.stage.is-roaming .ridenav__swipe { display: none; }
+.zoomer { position: absolute; z-index: 5; right: var(--s-3); top: 7.4rem; display: grid; gap: 2px; }
+.zoomer .tbtn { width: 44px; padding: 0; }
+@media (pointer: coarse), (max-width: 47.99rem) { .ridenav .tbtn[data-recentre] { min-height: 40px; } .stage:not(.is-roaming) .ridenav [data-recentre] { display: none; } }
+
+/* Line colours on trial here (owner, 2026-12-24): turquoise for the Thane Ring is the site's choice, and also on MMRDA's
+   master plan; purple and magenta are MMRDA's 2020 names. No source gives values, so these are the site's own. */
+html:root { --thane-ring: #25cdb0; --on-thane-ring: #0c1422; --line-13: #8156bd; --on-line-13: #ffffff; --line-14: #c321a4; --on-line-14: #ffffff; }
+
+/* What the ride brings with it comes from the edge where it rests. */
+.hud, .ridenav, .zoomer, .tend, .ridestart { transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out); }
+@starting-style {
+  .hud { opacity: 0; translate: 0 -10px; }
+  .ridenav { opacity: 0; translate: 0 10px; }
+  .zoomer { opacity: 0; }
+  .tend:not([hidden]) { opacity: 0; translate: 0 14px; }
+  .ridestart:not([hidden]) { opacity: 0; }
+}
+
+/* The page of its own (src/pages/ride.astro): the map, the standing train and the way in */
+[data-tour='ride'].stage { margin-top: 0; }
+[data-tour='ride']:not(.is-riding) .stage__frame { height: clamp(34rem, 100svh - 9rem, 56rem); }
+[data-tour='ride'].is-set:not(.is-riding) .dock { visibility: hidden; }
+.ridestart { position: absolute; z-index: 6; inset: auto var(--s-3) calc(var(--band, 0px) + var(--s-3)) 0; padding: var(--s-4); background: var(--ink); color: var(--paper); border-top: 5px solid var(--signal); }
+.ridestart[hidden] { display: none; }
+.ridestart h1 { margin: 0; color: inherit; font: 800 clamp(2.4rem, 11vw, 4.4rem)/0.88 var(--font-display); font-stretch: 75%; text-transform: uppercase; text-wrap: balance; }
+.ridestart p { margin: var(--s-3) 0 var(--s-4); max-width: 36ch; text-wrap: balance; }
+.ridestart div { display: none; flex-wrap: wrap; gap: var(--s-2); }
+.is-set .ridestart div { display: flex; }
+/* A phone keeps the map, the way in and the train on one screen; the key comes back with the hub. */
+@media (max-width: 63.99rem) {
+  [data-tour='ride']:not(.is-riding) .stage__frame { height: clamp(32rem, 100svh - 20rem, 48rem); }
+  [data-tour='ride'].is-set .stage__key { display: none; }
+}
+[data-tour='ride']:not(.is-set) .ridestart { position: static; }
+.rideat { list-style: none; margin: var(--s-5) 0 0; padding: 0; columns: 19rem; column-gap: var(--s-6); }
+.rideat li { break-inside: avoid; border-top: 1px solid var(--rule); }
+.rideat a { display: grid; grid-template-columns: 2.8rem 1fr; align-items: center; gap: var(--s-3); min-height: 3.5rem; padding: var(--s-2) 0; color: var(--ink); text-decoration: none; }
+.rideat .lmark { justify-self: start; }
+.rideat b { display: block; font: 800 1.2rem/1.05 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.rideat small { font-size: 0.92rem; color: var(--ink-2); }
+.rideat a:active { opacity: 0.6; }
+.rideat a:focus-visible { outline: 3px solid var(--signal-line); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rideat a:hover b { text-decoration: underline; text-underline-offset: 0.15em; } }
+.ridetrue { max-width: 68ch; }
+.ridetrue p { margin: 0 0 var(--s-3); }
+@media (min-width: 64rem) {
+  .ridestart { inset: auto auto calc(var(--band, 0px) + var(--s-5)) 0; width: 30rem; padding: var(--s-5); }
+  .tend { left: auto; width: 34rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud, .ridenav, .zoomer, .tend, .ridestart { transition: opacity 0.2s ease; translate: 0 0; }
+  .tbtn:active:not(:disabled) { scale: 1; }
+}
+
+/* ---------- The floating panel: more info about the line, or the controls ---------- */
+.rpanel { position: absolute; z-index: 9; inset: auto 0 0; display: flex; flex-direction: column; max-height: 74dvh; background: var(--paper); color: var(--ink); border-top: 5px solid var(--ink); visibility: hidden; translate: 0 100%; transition: translate 0.18s var(--ease-out), visibility 0s 0.18s; outline: 0; }
+.rpanel[data-kind] { visibility: visible; translate: 0 0; transition: translate 0.28s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s; }
+.rpanel.is-instant { transition: none; }
+.rpanel__bar { position: relative; flex: none; display: flex; justify-content: flex-end; padding: var(--s-2) var(--s-3) 0; touch-action: none; }
+.rpanel__bar::before { content: ''; position: absolute; left: 50%; top: var(--s-3); width: 2.75rem; height: 4px; translate: -50% 0; background: var(--rule); }
+.rpanel__body { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--s-4) var(--s-5); line-height: 1.45; }
+.rpanel__body h3 { margin: var(--s-4) 0 var(--s-1); font: 800 1.15rem/1.05 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.rpanel__body p { margin: 0; }
+.rpanel__body ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.rpanel__body ul:not(.rinfo__links) li { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s-2); }
+.rpanel__body .stroke { width: 1.5rem; margin-top: 0.7em; }
+.rpanel__body .tbtn { margin-top: var(--s-4); }
+.rpanel__body figure { margin: var(--s-3) 0 0; }
+.rpanel__body img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-2); }
+.rpanel__body figcaption { margin-top: var(--s-1); font-size: 0.88rem; color: var(--ink-2); }
+.rinfo__head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 var(--s-3); }
+.rinfo__head h2 { margin: 0; font: 800 1.9rem/1 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.rinfo__head p { grid-column: 1 / -1; color: var(--ink-2); }
+.rpanel__body .rinfo__links { gap: 0; }
+.rinfo__links a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); color: var(--ink); }
+.rinfo__links a:active { opacity: 0.6; }
+
+/* ---------- The controls, on the page and in the panel ---------- */
+.rkeys { display: grid; gap: var(--s-5) var(--s-7); margin-top: var(--s-5); }
+.rkeys h3 { margin: 0 0 var(--s-2); font: 800 1.4rem/1 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.rkeys dl { margin: 0; }
+.rkeys dl div { display: grid; grid-template-columns: minmax(8.5rem, 1fr) 1.2fr; align-items: center; gap: var(--s-3); min-height: 2.9rem; padding: var(--s-1) 0; border-top: 1px solid var(--rule); }
+.rkeys dt { display: flex; gap: 4px; font-weight: 700; }
+.rkeys dd { margin: 0; }
+kbd { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 0.4rem; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 4px; background: var(--paper); color: var(--ink); font: 700 0.88rem/1 var(--font-body, inherit); }
+kbd svg { width: 1em; height: 1em; }
+.rkeys--only { margin-top: 0; }
+.rkeys--only h3 { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) { .rkeys--only .rkeys__touch { display: none; } }
+/* A phone reads only what a finger can do: no keys, no wheel, no full screen button. */
+@media not all and (hover: hover) and (pointer: fine) and (min-width: 48rem) { .rkeys--only .rkeys__desk, .hud [data-full] { display: none; } }
+@media (max-width: 47.99rem) { .rkeys .rkeys__desk { display: none; } }
+
+/* The keys in sight, on a screen with room for them */
+.ridekeys { display: none; align-items: center; gap: var(--s-3); margin: 0; padding: 0 var(--s-3); background: var(--paper); color: var(--ink); outline: 1px solid var(--rule); outline-offset: -1px; font-size: 0.88rem; white-space: nowrap; }
+.ridekeys span { display: flex; align-items: center; gap: 4px; }
+.ridekeys kbd { min-width: 1.6rem; height: 1.6rem; font-size: 0.8rem; }
+
+/* ---------- The tips ---------- */
+.ridetip { position: absolute; z-index: 6; left: var(--s-3); right: 4.4rem; top: 6.4rem; padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--paper); border-top: 5px solid var(--signal); transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out); }
+@starting-style { .ridetip { opacity: 0; translate: 0 -10px; } }
+.ridetip.is-out { opacity: 0; translate: 0 -6px; transition-duration: 0.14s; }
+.ridetip__n { float: right; margin-left: var(--s-3); font: 700 0.85rem/1.4 var(--font-display); font-variant-numeric: tabular-nums lining-nums; }
+.ridetip b { display: block; font: 800 1.35rem/1.05 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.ridetip p { margin: var(--s-1) 0 var(--s-2); text-wrap: pretty; }
+.ridetip.is-done { border-top-color: var(--line-4); }
+.ridetip div { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+.ridetip .tbtn { padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.ridepics { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
+.ridepics figure { margin: 0; }
+.ridepics img { display: block; width: 100%; height: auto; min-height: 7rem; object-fit: cover; object-position: 62% 50%; border-top: 4px solid var(--ink); }
+.ridepics figcaption { margin-top: var(--s-1); font-size: 0.92rem; color: var(--ink-2); }
+
+/* A phone: the tip leaves the map in sight, and stands aside for the panel. */
+@media (max-width: 63.99rem) {
+  .ridetip { padding: var(--s-2) var(--s-3) 0; }
+  .ridetip b { font-size: 1.2rem; }
+  .ridetip p { margin-bottom: 0; line-height: 1.35; }
+  .stage.has-panel .ridetip { visibility: hidden; }
+  .rkeys:not(.rkeys--only) .rkeys__touch { order: -1; }
+}
+@media (min-width: 48rem) { .rkeys:not(.rkeys--only) { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) {
+  /* The buttons stand in the slip's row, so the map keeps its height and the panel floats over them. */
+  .stage.is-riding .dock__top { position: absolute; z-index: 1; right: 0; bottom: var(--s-4); }
+  .rpanel { inset: 7.2rem var(--s-3) calc(var(--band, 0px) + 5rem) auto; width: 24rem; max-height: none; outline: 1px solid var(--rule); translate: calc(100% + 1rem) 0; }
+  .rpanel__bar { position: absolute; z-index: 1; right: 0; top: 0; }
+  .rpanel__bar::before { display: none; }
+  .rpanel__body { padding-top: var(--s-3); }
+  .rpanel__body .rinfo__head { min-height: 44px; padding-right: 5.5rem; }
+  .rpanel__body img { aspect-ratio: 16 / 9; }
+  .stage .zoomer { transition: translate 0.24s var(--ease-out); }
+  .stage.has-panel .zoomer { translate: -25rem 0; }
+  .ridetip { right: auto; top: 4.6rem; width: 23rem; }
+}
+@media (min-width: 80rem) and (hover: hover) and (pointer: fine) { .stage:not(.is-roaming) .ridekeys { display: flex; } }
+@media (prefers-reduced-motion: reduce) {
+  .rpanel, .rpanel[data-kind], .stage .zoomer { transition: none; }
+  .ridetip { transition: opacity 0.2s ease; translate: 0 0; }
+}

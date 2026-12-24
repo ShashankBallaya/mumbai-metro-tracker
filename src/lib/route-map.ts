@@ -29,7 +29,7 @@ export const FRAMES: Record<Frame, { w: number; h: number; label: string }> = {
 };
 /** The month the maps show. Change it when the maps are captured again. */
 export const AS_OF = 'Dec 2026';
-export const AS_OF_ISO = '2026-12-10';
+export const AS_OF_ISO = '2026-12-24';
 const SITE = 'mumbaimetrotracker.com';
 
 /* Colours: the tokens.css values, written out so the SVG stands alone as a file. */

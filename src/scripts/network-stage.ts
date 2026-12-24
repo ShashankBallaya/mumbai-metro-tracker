@@ -349,7 +349,7 @@ function boot(el: HTMLElement) {
 
   // The room the front slip takes (slips differ in height), with the buttons over the rail.
   const frontHeight = () => dock.offsetHeight - rail.offsetHeight + (el.querySelector<HTMLElement>('.slip.is-on')?.offsetHeight ?? rail.offsetHeight) + 28;
-  const padding = (tilted = false) => ({ top: tilted ? 84 : 56, bottom: frontHeight() + 12, left: 28, right: 28 });
+  const padding = (tilted = false) => ({ top: tilted ? 84 : 56, bottom: Number(el.dataset.foot ?? frontHeight()) + 12, left: 28 + Number(el.dataset.side ?? 0), right: 28 + Number(el.dataset.right ?? 0) });
   const map = new maplibregl.Map({
     container: live,
     style: style(),
@@ -375,9 +375,15 @@ function boot(el: HTMLElement) {
   if (import.meta.env.DEV) (window as unknown as { __map: maplibregl.Map }).__map = map;
 
   const markers = new Map<string, HTMLElement>();
+  /** A tour chapter shows several lines at once (stage:group); null when one line or the whole network is chosen. */
+  let group: string[] | null = null;
+  /** Full screen has no page to scroll, so one finger moves the map, the wheel zooms it, and nothing turns it by accident.
+   *  The map builds other graphics programs when a paint value starts to depend on the line. That costs a quarter of a second,
+   *  so in full screen the values always depend on it: the cost is paid before the first step, not on it. */
+  let free = false;
   const paintSelection = () => {
-    const isSel: ExpressionSpecification = ['==', ['get', 'line'], selected ?? ''];
-    const pickOr = (on: number, off: number): ExpressionSpecification | number => (selected ? ['case', isSel, on, off] : on);
+    const isSel: ExpressionSpecification = group ? ['in', ['get', 'line'], ['literal', group]] : ['==', ['get', 'line'], selected ?? ''];
+    const pickOr = (on: number, off: number): ExpressionSpecification | number => (selected || group ? ['case', isSel, on, off] : free ? ['case', isSel, on, on] : on);
     for (const [layer, [a, b]] of Object.entries(WIDTHS)) {
       if (!map.getLayer(layer)) continue;
       map.setPaintProperty(layer, 'line-opacity', pickOr(1, 0.14));
@@ -385,7 +391,7 @@ function boot(el: HTMLElement) {
     }
     if (map.getLayer('stations')) map.setPaintProperty('stations', 'circle-opacity', pickOr(1, 0.3));
     if (map.getLayer('stations')) map.setPaintProperty('stations', 'circle-stroke-opacity', pickOr(1, 0.3));
-    if (map.getLayer('glow')) map.setPaintProperty('glow', 'line-opacity', selected ? ['case', isSel, 0.7, 0.03] : 0.4);
+    if (map.getLayer('glow')) map.setPaintProperty('glow', 'line-opacity', selected || group ? ['case', isSel, 0.7, 0.03] : free ? ['case', isSel, 0.4, 0.4] : 0.4);
     // The lights come up once the lines are drawn.
     const lit = revealed ? 1 : 0;
     if (map.getLayer('light')) map.setPaintProperty('light', 'circle-opacity', pickOr(lit, 0.15 * lit));
@@ -393,18 +399,20 @@ function boot(el: HTMLElement) {
     if (map.getLayer('light-glow')) map.setPaintProperty('light-glow', 'circle-opacity', pickOr(0.75 * lit, 0.05 * lit));
     // A chosen metro line puts the Water Metro back, like the other lines; the Water Metro slip brings it forward.
     const onWater = selected === WATER_CARD;
-    const wmDim = selected && !onWater ? 0.15 : 1;
+    const wmDim = (selected || group) && !onWater ? 0.15 : 1;
     if (map.getLayer('wm-route')) map.setPaintProperty('wm-route', 'line-opacity', 0.95 * wmDim);
     if (map.getLayer('wm-glow')) map.setPaintProperty('wm-glow', 'line-opacity', onWater ? (isDark() ? 0.7 : 0.5) : (isDark() ? 0.45 : 0.3) * wmDim);
     for (const l of ['wm-terminal', 'wm-boat']) if (map.getLayer(l)) { map.setPaintProperty(l, 'circle-opacity', wmDim); map.setPaintProperty(l, 'circle-stroke-opacity', wmDim); }
     if (map.getLayer('wm-name')) map.setPaintProperty('wm-name', 'text-opacity', wmDim);
     for (const [id, m] of markers) {
-      m.classList.toggle('is-dim', Boolean(selected) && id !== selected);
+      m.classList.toggle('is-dim', group ? !group.includes(id) : Boolean(selected) && id !== selected);
       m.classList.toggle('is-on', id === selected);
     }
   };
 
   const select = (id: string | null, instant = false) => {
+    group = null;
+    el.classList.remove('is-roaming');
     // A line with no published route has nothing to frame: the whole network stays in view.
     const onWater = id === WATER_CARD;
     selected = onWater || (id && piecesOf(id).length) ? id : null;
@@ -417,7 +425,7 @@ function boot(el: HTMLElement) {
     if (!cam) return;
     // The frame is measured flat; a tilted view has room to come closer.
     const zoom = Math.min(14.5, (cam.zoom ?? 10) + (tilt ? 0.45 : 0));
-    map.easeTo({ ...cam, zoom, bearing, pitch: tilt ? 55 : 0, duration: reduced || instant ? 0 : 1200, easing: glide });
+    map.easeTo({ ...cam, zoom, bearing, pitch: tilt ? 55 : 0, duration: reduced || instant ? 0 : free ? 900 : 1200, easing: glide });
   };
 
   // ----- The rail drives the map -----
@@ -435,6 +443,7 @@ function boot(el: HTMLElement) {
     // Another line: a station card left open would belong to the last one.
     closeSheet();
     select(id, instant);
+    el.dispatchEvent(new CustomEvent('stage:line', { detail: { id, index: place } }));
     history.replaceState(null, '', id ? `${location.pathname}?line=${encodeURIComponent(id)}` : location.pathname);
   };
   /** `jump`: the rail moves at once (keyboard); the camera still travels, so the reader keeps their place on the map. */
@@ -447,6 +456,8 @@ function boot(el: HTMLElement) {
   let settle = 0;
   let steering = false; // true while goTo's own smooth scroll runs, so the slips it passes are not chosen
   const settled = () => {
+    // The ride moves the rail itself, under the reader's finger, and says which slip it is.
+    if (free) return;
     steering = false;
     setActive(nearest());
   };
@@ -473,7 +484,8 @@ function boot(el: HTMLElement) {
     pageY.y = window.scrollY;
     gsap.to(pageY, { y, duration: 0.5, ease: 'expo.out', onUpdate: () => window.scrollTo(0, pageY.y) });
   };
-  gsap.matchMedia().add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
+  // A tour prototype (data-tour) leaves the page's scroll alone: the reader steps through the lines only by choice.
+  if (!el.dataset.tour) gsap.matchMedia().add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
     el.classList.add('is-pinned');
     const last = cards.length - 1;
     const trigger = ScrollTrigger.create({
@@ -502,6 +514,48 @@ function boot(el: HTMLElement) {
     steering = !jump;
     goTo(id, false, jump);
   };
+  // ----- The invitation to the ride (/ride/): once the lines are drawn and the map is on screen, until the reader says no -----
+  const ask = el.querySelector<HTMLElement>('[data-ride-ask]');
+  const askKey = 'ride-ask';
+  const wasAsked = () => { try { return localStorage.getItem(askKey); } catch { return null; } };
+  if (ask && !wasAsked()) {
+    const answered = () => { try { localStorage.setItem(askKey, 'no'); } catch { /* a private window keeps nothing */ } };
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || !el.classList.contains('is-live')) return;
+      seen.disconnect();
+      window.setTimeout(() => { ask.hidden = false; }, reduced ? 0 : 2600);
+    }, { threshold: 0.5 });
+    const ready = new MutationObserver(() => { if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(pinned); } });
+    ready.observe(el, { attributes: true, attributeFilter: ['class'] });
+    if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(pinned); }
+    ask.querySelector('[data-ride-no]')!.addEventListener('click', () => {
+      answered();
+      ask.classList.add('is-out');
+      window.setTimeout(() => {
+        ask.remove();
+        el.querySelector<HTMLElement>('.dock__ride')?.focus({ preventScroll: true });
+      }, 160);
+    });
+    ask.querySelector('a')!.addEventListener('click', answered);
+  }
+  // ----- What a tour may ask of the stage -----
+  el.addEventListener('stage:go', (event) => {
+    const { id, jump, rail: moveRail = true } = (event as CustomEvent<{ id: string | null; jump?: boolean; rail?: boolean }>).detail;
+    if ((active.dataset.card || null) === id) select(id);
+    else if (!moveRail) setActive(cards.find((c) => (c.dataset.card || null) === id) ?? active);
+    else steer(id, jump);
+  });
+  el.addEventListener('stage:step', (event) => step((event as CustomEvent<number>).detail));
+  el.addEventListener('stage:fit', () => {
+    map.resize();
+    select(active.dataset.card || null, true);
+  });
+  el.addEventListener('stage:group', (event) => {
+    selected = null;
+    select(null);
+    group = (event as CustomEvent<string[]>).detail;
+    paintSelection();
+  });
   rail.addEventListener('click', (event) => {
     const card = (event.target as Element).closest<HTMLElement>('[data-card]');
     if (!card || card === active) return;
@@ -514,6 +568,18 @@ function boot(el: HTMLElement) {
     const to = cards[cards.indexOf(active) + by];
     if (to) steer(to.dataset.card || null, jump);
   };
+  el.addEventListener('stage:free', (event) => {
+    free = (event as CustomEvent<boolean>).detail;
+    map.cooperativeGestures[free ? 'disable' : 'enable']();
+    map.touchZoomRotate[free ? 'disableRotation' : 'enableRotation']();
+    map.touchPitch[free ? 'disable' : 'enable']();
+  });
+  el.addEventListener('stage:zoom', (event) => map.easeTo({ zoom: map.getZoom() + (event as CustomEvent<number>).detail, duration: reduced ? 0 : 260, easing: glide }));
+  map.on('movestart', (event) => {
+    if (!free || !(event as { originalEvent?: Event }).originalEvent || el.classList.contains('is-roaming')) return;
+    el.classList.add('is-roaming');
+    el.dispatchEvent(new CustomEvent('stage:roam'));
+  });
   // A sideways swipe on the map itself also moves one line (one finger; two fingers still move the map).
   let from: { x: number; y: number; t: number } | null = null;
   live.addEventListener('touchstart', (event) => {
@@ -521,7 +587,7 @@ function boot(el: HTMLElement) {
     from = event.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: event.timeStamp } : null;
   }, { passive: true });
   live.addEventListener('touchend', (event) => {
-    if (!from) return;
+    if (!from || free) return;
     const t = event.changedTouches[0];
     const [dx, dy] = [t.clientX - from.x, t.clientY - from.y];
     if (event.timeStamp - from.t < 700 && Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
@@ -710,6 +776,13 @@ function boot(el: HTMLElement) {
     closeSheet();
     const c = connAt(e.point, touchFirst ? 12 : 7);
     if (c) return void connPop.setLngLat(connMid(c.geometry)).setHTML(connCard(c)).addTo(map);
+    // A drawn line is a few pixels wide: a near miss still chooses it (tour prototype only, until it is approved).
+    if (el.dataset.tour) {
+      const r = touchFirst ? 16 : 8;
+      const hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: Object.keys(WIDTHS).filter((l) => map.getLayer(l)) })[0];
+      const line = (hit?.properties as { line?: string } | undefined)?.line;
+      if (line && line !== selected) return void steer(line);
+    }
     const w = waterAt(e.point, touchFirst ? 14 : 8);
     if (w) connPop.setLngLat(w.geometry.type === 'Point' ? (w.geometry.coordinates as [number, number]) : e.lngLat).setHTML(waterCard(w)).addTo(map);
   });

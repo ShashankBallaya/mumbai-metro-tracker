@@ -766,6 +766,70 @@
           "position": "indicative: OpenStreetMap node 341081525 (Kharvai village)"
         }
       ]
+    },
+    "thane-diva": {
+      "sources": {
+        "list": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027",
+        "list_label": "Free Press Journal",
+        "list_status": "reported",
+        "positions_status": "unverified",
+        "also": {
+          "text": "gives 9.75 km and 7 stations from Thane Junction to the bullet train station. The stretch from there to Sonarpada is extra.",
+          "label": "Maha Metro's tentative map, posted on X,",
+          "url": "https://x.com/bodkeitis/status/2122342723760095740"
+        }
+      },
+      "last_verified": "2026-12-24",
+      "stations": [
+        {
+          "name": "Thane",
+          "lat": 19.186813,
+          "lng": 72.976712,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: the Thane Integral Ring Metro's Thane Junction point (project route map)"
+        },
+        {
+          "name": "Kalwa",
+          "lat": 19.195224,
+          "lng": 72.996333,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 619119023 (Kalva railway station)"
+        },
+        {
+          "name": "Mumbra",
+          "lat": 19.189943,
+          "lng": 73.023075,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 1369351423 (Mumbra railway station)"
+        },
+        {
+          "name": "Diva",
+          "lat": 19.188756,
+          "lng": 73.041417,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 630743879 (Diva Junction railway station)"
+        },
+        {
+          "name": "Mhatardi",
+          "lat": 19.195519,
+          "lng": 73.060103,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: OpenStreetMap node 7116591940 (Thane bullet train station, being built at Mhatardi)"
+        },
+        {
+          "name": "Sonarpada",
+          "lat": 19.188393,
+          "lng": 73.093042,
+          "part": "main",
+          "stage": "proposed",
+          "position": "indicative: Line 12's Sonarpada station point (MMRDA)"
+        }
+      ]
     }
   }
 }

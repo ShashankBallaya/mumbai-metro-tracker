@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "note": "Thane-Diva metro, indicative: straight lines between reported station places. No agency has published a route. Built by scripts/build-thane-diva.py.",
+  "last_verified": "2026-12-24"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "part": "main",
+    "name": "Thane to Sonarpada",
+    "status": "unverified",
+    "indicative": true,
+    "source_url": "https://www.freepressjournal.in/mumbai/thane-diva-metro-line-proposed-96-km-corridor-to-connect-bullet-train-station-remote-suburbs-feasibility-report-likely-by-2027",
+    "length_m": 12725
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      72.976712,
+      19.186813
+     ],
+     [
+      72.996333,
+      19.195224
+     ],
+     [
+      73.023075,
+      19.189943
+     ],
+     [
+      73.041417,
+      19.188756
+     ],
+     [
+      73.060103,
+      19.195519
+     ],
+     [
+      73.093042,
+      19.188393
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -37,6 +37,7 @@ export const GET: APIRoute = ({ site }) => {
       ];
     }),
     { loc: url('/water-metro/'), lastmod: water._meta.last_verified, priority: '0.8' },
+    { loc: url('/ride/'), lastmod: '2026-12-24', priority: '0.8' },
     { loc: url('/mumbai-metro-2026/'), lastmod: year._meta.as_of, priority: '0.9', image: url('/og/mumbai-metro-2026.png') },
     // The route maps, each with its picture, so image search finds the map with its page.
     { loc: url('/maps/'), lastmod: AS_OF_ISO, priority: '0.9', image: url(files('network').post) },
