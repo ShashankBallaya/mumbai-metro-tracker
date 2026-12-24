@@ -209,6 +209,17 @@
       ]
     },
     {
+      "id": "depot-tender",
+      "date": "2026-12-24",
+      "date_precision": "day",
+      "kind": "tender",
+      "title": "Tender for the Kasarvadavali depot",
+      "summary": "MahaMetro invites bids to build the depot and workshop at Kasarvadavali: about Rs 299 crore with GST, to be done in 24 months. Bids are due by 25 Feb 2027 and open the next day.",
+      "status": "verified",
+      "source_url": "https://thanemetrorail.com/Tenders",
+      "last_verified": "2026-12-25"
+    },
+    {
       "id": "target",
       "date": "2029-09",
       "date_precision": "month",

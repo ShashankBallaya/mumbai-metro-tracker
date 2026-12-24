@@ -91,8 +91,8 @@
     "area_ha": null,
     "status": "verified",
     "source_url": "https://thanemetrorail.com/Tenders",
-    "last_verified": "2026-11-03",
-    "context": "MahaMetro's tender T1-022/ELE-02/2025 names the 'Kasarwadavali Depot' near Waghbil station; the project's map file draws the depot tracks there, with a link of about 2 km that leaves the ring between Waghbil and Waterfront.",
+    "last_verified": "2026-12-25",
+    "context": "MahaMetro's tender T1-022/ELE-02/2025 names the 'Kasarwadavali Depot' near Waghbil station; the project's map file draws the depot tracks there, with a link of about 2 km that leaves the ring between Waghbil and Waterfront. On 24 Dec 2026 MahaMetro invited bids to build the depot and workshop: about Rs 299 crore with GST, 24 months, bids due 25 Feb 2027 (T1-042/C-06/2026).",
     "history": []
   },
   "interchanges": {
@@ -166,7 +166,7 @@
           {
             "name": "Tenders and design",
             "state": "now",
-            "note": "Viaduct awarded, {event:c-01}; station designs and contracts still out to tender"
+            "note": "Viaduct awarded, {event:c-01}; station designs and contracts still out to tender; depot tender floated, {event:depot-tender}"
           },
           {
             "name": "Civil construction",

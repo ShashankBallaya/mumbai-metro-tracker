@@ -356,7 +356,7 @@
           {
             "name": "Opening",
             "state": "next",
-            "note": "Reported target: end of December 2026. No date announced"
+            "note": "Reported target: January 2027. No date announced"
           }
         ],
         "service": {
@@ -523,6 +523,7 @@
     "source_url": "https://x.com/amar_shaila/status/2133036201234051290",
     "last_verified": "2026-12-16",
     "also_see": [
+      "https://metrorailnews.in/mumbai-metro-line-4-opening-early-2027/",
       "https://www.freepressjournal.in/mumbai/thane-metro-line-4-construction-gains-momentum-services-likely-to-begin-by-december",
       "https://www.freepressjournal.in/mumbai/thane-metro-line-4-and-4a-to-begin-operations-by-december-bringing-major-relief-for-ghodbunder-road-commuters",
       "https://swarajyamag.com/news-brief/thanes-metro-4-gaimukh-cadbury-metro-stretch-inches-towards-launch-with-rolling-stock-safety-clearance",
@@ -550,7 +551,7 @@
         "source_url": "https://indianinfrastructure.com/2018/05/13/rinfra-astaldi-to-construct-mumbai-metro-line-4/"
       }
     ],
-    "notes": "MMRDA has announced no date. Lokmat (Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila) reports that the CMRS final safety inspection began on 12 Dec 2026 and the stretch is expected to open next month, subject to the safety certificate. Three of its ten stations are not finished. Before that, Free Press Journal (Oct and Dec 2026) gave end of December 2026. The site counts down to 31 Jan 2027, labelled as a reported target (owner's decision, 2026-12-16).",
+    "notes": "MMRDA has announced no date. Lokmat (Mumbai edition, 16 Dec 2026, page 4, shared on X by Amar Shaila) reports that the CMRS final safety inspection began on 12 Dec 2026 and the stretch is expected to open next month, subject to the safety certificate. Three of its ten stations are not finished. Before that, Free Press Journal (Oct and Dec 2026) gave end of December 2026. The site counts down to 31 Jan 2027, labelled as a reported target (owner's decision, 2026-12-16). Metro Rail News (13 Dec 2026), citing Free Press Journal, also gives early 2027. It says staircases are not finished at any of the ten stations, and that lifts, escalators and tiling also appear unfinished; Lokmat, three days later, counts three stations with work left.",
     "station_targets": [
       {
         "stations": [

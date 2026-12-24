@@ -37,6 +37,22 @@
       "notes": "One bid, from BBG Infrastructure, as reported (Construction World, Metro Rail News); no award found. Bids were due 1 Apr 2026 on MahaMetro's list."
     },
     {
+      "id": "c-06-depot",
+      "package": "T1-042/C-06/2026",
+      "scope": "Construction of the depot and workshop at Kasarvadavali",
+      "floated": "2026-12-24",
+      "estimated_value_crore": 299,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": 24,
+      "tender_status": "floated",
+      "status": "verified",
+      "source_url": "https://thanemetrorail.com/Tenders",
+      "last_verified": "2026-12-25",
+      "notes": "Estimate includes GST. Documents on sale 14 Jan to 25 Feb 2027; pre-bid meeting 27 Jan 2027; bids due 25 Feb and opened 26 Feb 2027 (MahaMetro's tender notice of 24 Dec 2026)."
+    },
+    {
       "id": "ddc-01",
       "package": "DDC-01",
       "scope": "Detailed design of six elevated stations: Dr. Kashinath Ghanekar Natyagruha, Manpada, Dongripada, Vijay Nagari, Waghbil and Waterfront",

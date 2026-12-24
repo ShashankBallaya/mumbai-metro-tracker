@@ -301,7 +301,7 @@ function line4(line: Line): Answer[] {
     {
       id: 'opening',
       q: 'When will Mumbai Metro Line 4 open?',
-      a: `The first stretch, ${ph1.value}, is expected to open in January 2027, as reported. The safety commissioner (CMRS) began its final inspection of it on 12 Dec 2026, Lokmat reported on 16 Dec 2026, and the stretch opens once the safety certificate comes. MMRDA has announced no date. Three of its ten stations are not finished. The site counts down to 31 Jan 2027 as a reported target. The CMRS cleared the trains in August 2026. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026, around Diwali 2026 and the end of December 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
+      a: `The first stretch, ${ph1.value}, is expected to open in January 2027, as reported. The safety commissioner (CMRS) began its final inspection of it on 12 Dec 2026, Lokmat reported on 16 Dec 2026, and the stretch opens once the safety certificate comes. MMRDA has announced no date. Three of its ten stations are not finished, Lokmat says; Metro Rail News (13 Dec 2026) says staircases were not finished at any of the ten. The site counts down to 31 Jan 2027 as a reported target. The CMRS cleared the trains in August 2026. Trial runs on this stretch began in September 2025. Earlier targets of December 2025, April 2026, around Diwali 2026 and the end of December 2026 have passed. For the rest of the line, the reported targets are ${t.rest_of_line.value}; the first of these has passed.`,
       grades: [
         { status: t.status, source: t.source_url },
         { status: cur.status, source: cur.source_url },
@@ -1097,7 +1097,7 @@ function thaneRing(line: Line): Answer[] {
     {
       id: 'depot',
       q: 'Where is the Thane Ring Metro depot?',
-      a: `At ${x.depot.value}. A link of about 2 km leaves the ring between Waghbil and Waterfront (MahaMetro's map and tenders).`,
+      a: `At ${x.depot.value}. A link of about 2 km leaves the ring between Waghbil and Waterfront (MahaMetro's map and tenders). MahaMetro invited bids to build it on 24 Dec 2026: about Rs 299 crore with GST, in 24 months. Bids are due by 25 Feb 2027.`,
       grades: [{ status: x.depot.status, source: x.depot.source_url }],
     },
   ];
