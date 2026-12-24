@@ -1279,15 +1279,38 @@
         "d-n-nagar",
         "esic-nagar"
       ],
-      "note": "The last 185 m of track, where Line 2B joins Line 2A, curve over two old buildings at Juhu Circle. MMRDA got the plot in a land swap completed in September 2026, but could finish the stretch only after the buildings were vacated and demolished. The last resident moved out on 16 Nov 2026 and demolition began on 17 Nov (Free Press Journal). All 12 girders here were in place by 19 Nov 2026 (MMRDA). On 11 Dec 2026 Suyog Vyawahare's photos showed the building gone and the ground open. On 22 Dec 2026 a reader photo showed side walls going up on the deck. Track, overhead wire and trial runs from Andheri West wait for this gap; no report yet says it is closed.",
+      "note": "The last 185 m of track, where Line 2B joins Line 2A, curve over two old buildings at Juhu Circle. MMRDA got the plot in a land swap completed in September 2026, but could finish the stretch only after the buildings were vacated and demolished. The last resident moved out on 16 Nov 2026 and demolition began on 17 Nov (Free Press Journal). All 12 girders here were in place by 19 Nov 2026 (MMRDA). On 11 Dec 2026 Suyog Vyawahare's photos showed the building gone and the ground open. On 22 Dec 2026 a reader photo showed side walls going up on the deck. On 24 Dec 2026 Malhar reported on X that the building is fully demolished and that almost everything is done here except the track on the curve. Overhead wire and trial runs from Andheri West wait for that track.",
       "sources": [
         "https://indianexpress.com/article/cities/mumbai/mumbai-metro-line-2b-andheri-khar-185-metre-gap-juhu-circle-gulmohar-society-10963441/",
         "https://x.com/manthanmTOI/status/2121848935535018243",
         "https://x.com/MMRDAOfficial/status/2123432690884223353",
         "https://www.freepressjournal.in/mumbai/who-is-ben-muthanna-man-who-held-up-mumbai-metro-line-2b-leaves-juhu-home-after-45-years",
-        "https://x.com/suyogvyawahare/status/2131244314194030671"
+        "https://x.com/suyogvyawahare/status/2131244314194030671",
+        "https://x.com/BackchodGPT/status/2136005011704574336"
       ],
       "photos": [
+        {
+          "src": "/photos/juhu-circle-2026-12-24-a.jpg",
+          "alt": "The Line 2B viaduct curving over Juhu Circle on tall piers, with two workers in the basket of a red boom lift beside it, and steel brackets along the far part of the deck",
+          "caption": "The curve over Juhu Circle, with workers up in a boom lift",
+          "date": "2026-12-24",
+          "credit": "Malhar",
+          "handle": "BackchodGPT",
+          "source_url": "https://x.com/BackchodGPT/status/2136005011704574336",
+          "width": 1600,
+          "height": 1051
+        },
+        {
+          "src": "/photos/juhu-circle-2026-12-24-b.jpg",
+          "alt": "An open, cleared plot covered in broken stone at Juhu Circle, with a yellow crane and three workers in orange vests, and green netting on the right",
+          "caption": "The old building is fully down and its plot is clear, Malhar reports",
+          "date": "2026-12-24",
+          "credit": "Malhar",
+          "handle": "BackchodGPT",
+          "source_url": "https://x.com/BackchodGPT/status/2136005011704574336",
+          "width": 1600,
+          "height": 1067
+        },
         {
           "src": "/photos/juhu-circle-2026-12-22-a.jpg",
           "alt": "Looking up at the Line 2B viaduct at Juhu Circle: concrete girders on tall piers, curved side walls fitted along part of the deck, and steel brackets along the edge where the walls are still to come",
