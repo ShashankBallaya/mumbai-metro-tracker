@@ -142,7 +142,7 @@
       "tracked": "line-9",
       "parts": [
         { "name": "Phase I, Dahisar (East) to Kashigaon", "stage": "operational", "opened": "2026-04-07", "length_km": 4.7, "stations": 4, "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview", "last_verified": "2026-11-10" },
-        { "name": "Kashigaon to Netaji Subhash Chandra Bose Stadium", "stage": "under_construction", "note": "Reported for December 2026; power on since 29 Jul 2026.", "from_tracked": "current_phase" }
+        { "name": "Kashigaon to Netaji Subhash Chandra Bose Stadium", "stage": "under_construction", "note": "Three stations reported for January 2027, the last one four to six months after 23 Dec 2026; power on since 29 Jul 2026.", "from_tracked": "current_phase" }
       ]
     },
     {

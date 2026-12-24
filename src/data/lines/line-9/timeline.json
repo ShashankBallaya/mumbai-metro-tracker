@@ -159,15 +159,37 @@
       "last_verified": "2026-12-19"
     },
     {
+      "id": "phase-2-minister-visit",
+      "title": "Target moves to January 2027",
+      "summary": "Transport Minister Pratap Sarnaik inspects the route and says the 3.7 km from Kashigaon to Shahid Bhagat Singh Garden is to open in January 2027. Work at Netaji Subhash Chandra Bose Stadium was slowed by earlier hurdles, now resolved; it is to follow within four to six months.",
+      "date": "2026-12-23",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+      "last_verified": "2026-12-24"
+    },
+    {
       "id": "phase-2-target",
-      "date": "2026-12",
+      "date": "2027-01",
       "date_precision": "month",
       "kind": "future",
-      "title": "Rest of the line, reported target",
-      "summary": "Kashigaon to Subhash Chandra Bose Stadium is expected to be completed in December, after the safety commissioner's inspection (MMRDA, as reported).",
+      "title": "Three more stations, reported target",
+      "summary": "Kashigaon to Shahid Bhagat Singh Garden is to open in January 2027 (Transport Minister, as reported). The earlier target was December 2026.",
       "status": "reported",
-      "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
-      "last_verified": "2026-11-10"
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+      "last_verified": "2026-12-24"
+    },
+    {
+      "id": "bose-stadium-target",
+      "date": "2027-06",
+      "date_precision": "month",
+      "kind": "future",
+      "title": "Last station, reported target",
+      "summary": "Netaji Subhash Chandra Bose Stadium is expected within four to six months of the visit of 23 Dec 2026, so by about June 2027 (Transport Minister, as reported).",
+      "status": "reported",
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+      "last_verified": "2026-12-24"
     }
   ]
 }

@@ -656,7 +656,7 @@ function line2b(line: Line): Answer[] {
   ];
 }
 
-/** Line 9: Dahisar (E) to Kashigaon open; the rest reported for December 2026. Facts shared with 7A are labelled so. */
+/** Line 9: Dahisar (E) to Kashigaon open; the next three stations reported for January 2027. Facts shared with 7A are labelled so. */
 function line9(line: Line): Answer[] {
   const { project: p, stations, timeline, tenders } = line;
   const base = lineBase(line.id);
@@ -702,7 +702,7 @@ function line9(line: Line): Answer[] {
     {
       id: 'rest',
       q: 'When will Line 9 reach Bhayandar?',
-      a: `The rest of the line, ${x.target_completion.scope} (${list(restStations.map((s) => s.name))}), is reported for ${x.target_completion.value}. The Commissioner of Metro Rail Safety began inspecting it on ${formatDate(event('phase-2-cmrs-inspection').date)} and, as reported on ${formatDate(event('phase-2-cmrs-three-stations').date)}, finished with three of the four new stations; Subhash Chandra Bose Stadium is to open later. Trains can carry riders once the safety certificate comes. Power was switched on along it from ${formatDate(event('phase-2-power').date)}. No day has been announced; the site counts down to the end of December. An earlier report, of August 2026, expected it within two to three months.`,
+      a: `The next stretch, ${x.target_completion.scope} (${list(restStations.slice(0, -1).map((s) => s.name))}), is reported for ${x.target_completion.value}: the Transport Minister gave the month after a visit on ${formatDate(event('phase-2-minister-visit').date)}. ${restStations.at(-1)!.name} is to follow within four to six months of that visit. The Commissioner of Metro Rail Safety began inspecting it on ${formatDate(event('phase-2-cmrs-inspection').date)} and, as reported on ${formatDate(event('phase-2-cmrs-three-stations').date)}, finished with three of the four new stations. Trains can carry riders once the safety certificate comes. Power was switched on along it from ${formatDate(event('phase-2-power').date)}. No day has been announced; the site counts down to the end of January. The earlier target was December 2026.`,
       grades: [
         { status: x.target_completion.status, source: x.target_completion.source_url },
         { status: event('phase-2-cmrs-inspection').status, source: event('phase-2-cmrs-inspection').source_url },

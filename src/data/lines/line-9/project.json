@@ -161,10 +161,10 @@
     "last_verified": "2026-11-10"
   },
   "current_phase": {
-    "value": "Dahisar (E) to Kashigaon open since 7 Apr 2026 (four stations). Kashigaon to Subhash Chandra Bose Stadium under construction: U-girder erection 98%, station T-girder erection 97% (MMRDA, 31 Aug 2026); power on since 29 Jul 2026. The safety commissioner began inspecting it on 12 Dec 2026 and, as reported on 19 Dec, finished with three of the four new stations; Subhash Chandra Bose Stadium opens later. Reported for December 2026.",
+    "value": "Dahisar (E) to Kashigaon open since 7 Apr 2026 (four stations). Kashigaon to Subhash Chandra Bose Stadium under construction: U-girder erection 98%, station T-girder erection 97% (MMRDA, 31 Aug 2026); power on since 29 Jul 2026. The safety commissioner began inspecting it on 12 Dec 2026 and, as reported on 19 Dec, finished with three of the four new stations; The Transport Minister expects these three to open in January 2027, and Subhash Chandra Bose Stadium four to six months after the visit of 23 Dec 2026 (reported).",
     "status": "verified",
     "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview",
-    "last_verified": "2026-12-21"
+    "last_verified": "2026-12-24"
   },
   "stages": {
     "notes": "Each section of the line from planning to opening. 'sections' has one entry per part of the line that opens on its own. state: done, now (the current stage), started, next (not started). A note may contain {progress_as_of} or {event:<timeline id>}, which the page fills with that date. 'phases' lists the station phases (stations.json 'phase') a section covers. 'service' is opening mode: how the section runs once it opens; each part is null until a source gives it.",
@@ -274,7 +274,7 @@
           {
             "name": "Opening",
             "state": "next",
-            "note": "Reported target: December 2026; Subhash Chandra Bose Stadium later (reported)"
+            "note": "Reported target: January 2027 for three stations; Subhash Chandra Bose Stadium about April to June 2027 (reported)"
           }
         ],
         "service": {
@@ -333,14 +333,19 @@
     "notes": "MMRDA's Line 9 tables: elevated viaduct (14 items, all 100% except U-girder casting 99% and erection 98%), elevated stations (20 items, 95% to 100%) and a flyover (13 items; I-girder erection 98%, deck slab 95%). The page heads its tables 'Updates as on 31st August 2026' above the 7A table; the Line 9 tables carry no date of their own. Construction World (23 Oct 2026, citing MMRDA) and Swarajya (21 Oct 2026) put the rest of the line at 96%."
   },
   "target_completion": {
-    "value": "December 2026",
-    "countdown_date": "2026-12-31",
+    "value": "January 2027",
+    "countdown_date": "2027-01-31",
     "precision": "month",
-    "scope": "Kashigaon to Subhash Chandra Bose Stadium",
+    "scope": "Kashigaon to Shahid Bhagat Singh Garden",
     "status": "reported",
-    "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
-    "last_verified": "2026-12-21",
+    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+    "last_verified": "2026-12-24",
     "history": [
+      {
+        "value": "December 2026",
+        "context": "Construction World, 23 Oct 2026, citing MMRDA; moved to January 2027 by the Transport Minister in December",
+        "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222"
+      },
       {
         "value": "December 2025 for Phase I; December 2026 for the rest",
         "context": "Free Press Journal, June 2025; Phase I opened in April 2026",
@@ -352,32 +357,42 @@
         "source_url": "https://www.freepressjournal.in/business/mmrda-energises-final-metro-line-9-stretch-full-dahisar-eastmira-bhayandar-corridor-nears-completion"
       }
     ],
-    "notes": "Construction World (23 Oct 2026) says MMRDA expects the stretch to be completed in December; Swarajya (21 Oct 2026, citing the Times of India) says the same. The safety commissioner's team began its inspection on 12 Dec 2026 (Free Press Journal, 17 Dec 2026), and Sahil P reported on X on 19 Dec that it was done for three stations, with Subhash Chandra Bose Stadium to open later. No day announced; the site counts to the end of December.",
+    "notes": "Transport Minister Pratap Sarnaik inspected the route on Wednesday 23 Dec 2026 and said the stretch from Kashigaon to Shahid Bhagat Singh Garden (3.7 km) is to open in January 2027, and Subhash Chandra Bose Stadium within four to six months (Free Press Journal, 24 Dec 2026). The site reads that as about April to June 2027. The release from the minister's office puts civil work at about 85%; MMRDA's own table (31 Aug 2026) shows most items at 95% to 100%. The safety commissioner's team began its inspection on 12 Dec 2026, and Sahil P reported on X on 19 Dec that it was done for three stations. No day announced; the site counts to the end of January.",
     "station_targets": [
       {
         "stations": [
           "sai-baba-nagar",
           "meditiya-nagar",
-          "shahid-bhagat-singh-garden",
+          "shahid-bhagat-singh-garden"
+        ],
+        "when": "Jan 2027",
+        "of": "The reported target for Kashigaon to Shahid Bhagat Singh Garden",
+        "text": "For the stretch from Kashigaon to Shahid Bhagat Singh Garden, the reported target is January 2027.",
+        "status": "reported",
+        "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+        "last_verified": "2026-12-24"
+      },
+      {
+        "stations": [
           "subhash-chandra-bose-stadium"
         ],
-        "when": "Dec 2026",
-        "of": "The reported target for Kashigaon to Subhash Chandra Bose Stadium",
-        "text": "For the stretch from Kashigaon to Subhash Chandra Bose Stadium, the reported target is December 2026.",
+        "when": "Apr to Jun 2027",
+        "of": "The Transport Minister expects this station four to six months after the visit of 23 Dec 2026",
+        "text": "Subhash Chandra Bose Stadium opens after the other three: within four to six months of 23 Dec 2026, as the Transport Minister expects.",
         "status": "reported",
-        "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
-        "last_verified": "2026-12-21"
+        "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+        "last_verified": "2026-12-24"
       }
     ],
     "rest_of_line": {
-      "value": "December 2026",
-      "context": "Reported in October 2026; no day",
+      "value": "January 2027 for three stations",
+      "context": "Transport Minister, reported on 24 Dec 2026; no day. The last station is to follow",
       "status": "reported",
-      "source_url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-ii-set-to-reach-mira-bhayandar-by-december/99222",
-      "last_verified": "2026-11-10"
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+      "last_verified": "2026-12-24"
     },
     "countdown": true,
-    "countdown_label": "Rest of the line, reported target: December 2026"
+    "countdown_label": "Next three stations, reported target: January 2027"
   },
   "technical": {
     "value": "Elevated",

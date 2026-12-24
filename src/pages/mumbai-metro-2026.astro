@@ -33,7 +33,7 @@ const title = 'Mumbai Metro 2026: new stations, delays and 2027 openings';
 const description = `${stations} new Mumbai Metro stations opened in 2026, on Lines 9 and 2B. Lines 4 and 5 moved to January 2027. See every date on one page, each with its source.`;
 const site = Astro.site!.toString();
 const url = new URL(Astro.url.pathname, site).toString();
-const card = { src: '/og/mumbai-metro-2026.png', width: 1200, height: 630, alt: `Mumbai Metro in 2026: ${stations} stations opened, five openings slipped` };
+const card = { src: '/og/mumbai-metro-2026.png', width: 1200, height: 630, alt: `Mumbai Metro in 2026: ${stations} stations opened, six openings slipped` };
 const schema = [
   {
     '@type': 'BreadcrumbList',
@@ -117,7 +117,7 @@ const schema = [
 
     <section class="inner__block" aria-labelledby="yr-slipped">
       <h2 id="yr-slipped">Openings that slipped</h2>
-      <p class="yr__intro">Five stretches had a 2026 date and will miss it. The open ring is the date that was given. The solid mark is the date now.</p>
+      <p class="yr__intro">Six stretches had a 2026 date and will miss it. The open ring is the date that was given. The solid mark is the date now.</p>
       <div class="slip">
         <div class="slip__axis" aria-hidden="true">
           <div class="slip__ruler">{years.map((y) => <span style={`left:${at(y.m)}`}>{y.y}</span>)}</div>
