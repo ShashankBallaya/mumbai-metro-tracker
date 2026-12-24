@@ -10,8 +10,11 @@ interface Props {
   view: string;
   alt: string;
   caption: string;
+  /** Further down a page (src/pages/ride.astro): its own heading, the PDF first, and the picture loads when it comes near. */
+  title?: string;
+  below?: boolean;
 }
-const { view, alt, caption } = Astro.props;
+const { view, alt, caption, title, below = false } = Astro.props;
 const f = files(view);
 // The heading names the map: the whole network, or one line by its label.
 const mapName = view === 'network' ? 'Mumbai Metro' : (lineById(view)?.label ?? 'Mumbai Metro');
@@ -21,19 +24,20 @@ const items = [
   { href: f.wall, what: 'Phone wallpaper', spec: 'PNG, 1080 × 1920, with space at the top for the clock' },
   { href: f.pdf, what: 'A4 to print', spec: 'PDF, one page' },
 ];
+if (below) items.unshift(items.pop()!);
 ---
 
 <div class="mapdl-wrap">
   <figure class="mapdl">
     <a class="mapdl__pic" href={f.post} aria-label={`Open the full-size map: ${alt}`}>
-      <img src={f.post} width={FRAMES.post.w} height={FRAMES.post.h} alt={alt} fetchpriority="high" decoding="async" />
+      <img src={f.post} width={FRAMES.post.w} height={FRAMES.post.h} alt={alt} fetchpriority={below ? undefined : 'high'} loading={below ? 'lazy' : undefined} decoding="async" />
     </a>
     <figcaption>{caption} As of {AS_OF}.</figcaption>
   </figure>
 
   <div class="mapdl__side">
     <section class="mapdl__get" aria-labelledby={`get-${view}`}>
-      <h2 id={`get-${view}`}>Download the {mapName} route map</h2>
+      <h2 id={`get-${view}`}>{title ?? `Download the ${mapName} route map`}</h2>
       <ul>
         {
           items.map((i) => (

@@ -66,6 +66,7 @@ export class RideTrain {
   private mode: 'dwell' | 'close' | 'run' | 'brake' = 'dwell';
   private t = 0; private brakeFrom = 0; private brakeV = 0; private D = 30; private brakeD = 30; private vmax = 24;
   private next: Stop | null = null;
+  private missed: Stop | null = null;
   private raf = 0; private last = 0; private clack = 0; private spark = 0;
   private ro = new ResizeObserver(() => this.size());
   private onHide = () => { this.sound.pause(document.hidden); if (!document.hidden) this.wake(); };
@@ -80,6 +81,8 @@ export class RideTrain {
     this.pics = set; this.coats.clear(); this.wake();
   };
   onArrive: () => void = () => {};
+  /** How much of the edition in view has come, 0 to 1, the ferry too: for the loader. A picture that fails counts as done, so the loader always ends. */
+  onLoad: (share: number) => void = () => {};
   get moving() { return this.mode !== 'dwell'; }
 
   constructor(private host: HTMLElement, private still: boolean) {
@@ -97,10 +100,16 @@ export class RideTrain {
       const pics = new Map<Name, ImageBitmap>();
       const get = async (n: Name) => {
         // Unpacked here, away from the main thread: a picture that is unpacked when first drawn stops the ride for a moment.
-        const res = await fetch(`/ride/${day && !NIGHT_ONLY.test(n) ? 'day/' : ''}${n}.webp`);
-        if (!res.ok) throw new Error(`${n}: ${res.status}`);
-        pics.set(n, await createImageBitmap(await res.blob()));
+        try {
+          const res = await fetch(`/ride/${day && !NIGHT_ONLY.test(n) ? 'day/' : ''}${n}.webp`);
+          if (!res.ok) throw new Error(`${n}: ${res.status}`);
+          pics.set(n, await createImageBitmap(await res.blob()));
+        } finally {
+          came++;
+          if (day === this.day) this.onLoad(came / names.length);
+        }
       };
+      let came = 0;
       const names = Object.keys(META) as Name[], late = (n: Name) => SEA_NAMES.includes(n);
       set = Promise.all(names.filter((n) => !late(n)).map(get)).then(() => {
         void Promise.all(names.filter(late).map(get)).then(() => { this.fresh = true; this.wake(); }, () => {});
@@ -118,16 +127,28 @@ export class RideTrain {
     this.pics = set;
     this.ro.observe(this.host);
     this.size();
+    if (!this.w) { this.missed = first; return; }
     this.stations = [this.place(0, first)];
     this.coat = this.coatNext = first.livery;
     this.doors = 1;
     this.wake();
   }
 
+  /** At a stop at once, without the way there. */
+  private stand(stop: Stop) {
+    this.zones = stop.sea ? [{ from: -1e9, to: Infinity, sea: true }] : [];
+    this.stations = [this.place(this.s, stop)];
+    this.coat = this.coatNext = stop.livery; this.wipe = 1;
+    this.mode = 'dwell'; this.v = 0; this.doors = 1; this.next = null;
+    this.wake();
+  }
+
   /** Leave for the next stop. Safe at any moment: a train that is already moving just runs on to the new one. */
   go(stop: Stop) {
-    if (!this.pics.size || !this.w) return;
-    if (this.still) { this.zones = stop.sea ? [{ from: -1e9, to: Infinity, sea: true }] : []; this.stations = [this.place(this.s, stop)]; this.coat = this.coatNext = stop.livery; this.wipe = 1; this.wake(); this.onArrive(); return; }
+    if (!this.pics.size) return;
+    // A phone on its side has no room for the train: it waits at the stop, and stands there when the phone is turned back.
+    if (!this.w || !this.host.clientHeight) { this.missed = stop; this.onArrive(); return; }
+    if (this.still) { this.stand(stop); this.onArrive(); return; }
     this.next = stop;
     if (this.mode === 'dwell') { this.mode = 'close'; if (this.onSea()) this.sound.horn(); else { this.sound.chime(false); this.sound.doors(); } }
     else if (this.mode === 'brake') this.mode = 'run';
@@ -209,6 +230,7 @@ export class RideTrain {
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.rake.getContext('2d')!.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.D = w / this.k + 12;
+    if (this.missed) { const stop = this.missed; this.missed = null; this.stand(stop); }
     this.vmax = this.D / 1.15;
     if (this.mode === 'dwell' && this.stations.length) this.stations = [this.place(this.s, this.stations[this.stations.length - 1].stop)];
     // The window changed as the train came in (full screen): the platform ahead must fill the new width.
@@ -217,7 +239,7 @@ export class RideTrain {
   }
 
   private wake() {
-    if (this.raf || !this.pics.size) return;
+    if (this.raf || !this.pics.size || !this.w) return;
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.frame);
   }

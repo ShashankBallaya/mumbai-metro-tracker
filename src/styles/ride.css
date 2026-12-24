@@ -80,6 +80,18 @@ html:root { --thane-ring: #25cdb0; --on-thane-ring: #0c1422; --line-13: #8156bd;
 .ridestart p { margin: var(--s-3) 0 var(--s-4); max-width: 36ch; text-wrap: balance; }
 .ridestart div { display: none; flex-wrap: wrap; gap: var(--s-2); }
 .is-set .ridestart div { display: flex; }
+/* The loader stands where the buttons will be, so nothing moves when it goes. */
+.ridestart .is-loading { position: relative; min-height: 44px; }
+.ridestart .is-loading:has([data-load-skip]:not([hidden])) { min-height: 74px; }
+.is-loading > button { visibility: hidden; }
+.rideload { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 0.45rem var(--s-3); font: 700 0.95rem/1.2 var(--font-body); }
+.rideload b { font-variant-numeric: tabular-nums lining-nums; }
+.rideload [data-load-bar] { grid-column: 1 / -1; height: 6px; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.rideload [data-load-bar] i { display: block; height: 100%; background: var(--signal); transform: scaleX(var(--share, 0)); transform-origin: 0 50%; transition: transform 0.24s var(--ease-out); }
+.rideload button { justify-self: start; min-height: 44px; margin-top: -0.5rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.rideload button[hidden] { display: none; }
+.is-set .ridestart div:not(.is-loading) > button { transition: opacity 0.2s var(--ease-out), scale 0.16s var(--ease-out); }
+@starting-style { .is-set .ridestart div:not(.is-loading) > button { opacity: 0; } }
 /* A phone keeps the map, the way in and the train on one screen; the key comes back with the hub. */
 @media (max-width: 63.99rem) {
   [data-tour='ride']:not(.is-riding) .stage__frame { height: clamp(32rem, 100svh - 20rem, 48rem); }
@@ -193,3 +205,39 @@ kbd svg { width: 1em; height: 1em; }
   .rpanel, .rpanel[data-kind], .stage .zoomer { transition: none; }
   .ridetip { transition: opacity 0.2s ease; translate: 0 0; }
 }
+
+/* On a phone the map comes first: the slip in the ride is one strip, and the rest is behind "More info" */
+.slip__more { display: none; }
+@media (min-width: 64rem) { .rpanel :is(.slip__facts, .slip__undrawn) { display: none; } }
+@media (max-width: 63.99rem) {
+  .stage.is-riding .rail { --slip-w: min(100% - 2.25rem, 26rem); padding: var(--s-2) var(--s-3) var(--s-3); }
+  .stage.is-riding .slip { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: var(--s-2); min-height: 4rem; padding: 0.4rem 0.4rem 0.4rem var(--s-3); }
+  .stage.is-riding .slip > * { grid-column: 1; }
+  .stage.is-riding .slip > .slip__more { display: inline-flex; grid-column: 2; grid-row: 1 / span 4; padding: 0 var(--s-3); }
+  /* Only the slip in front can be used, so the buttons of the others stay out of sight and out of the tab order. */
+  .stage.is-riding .slip:not(.is-on) > .slip__more { visibility: hidden; }
+  .stage.is-riding .slip__head { gap: 0.2rem var(--s-2); }
+  .stage.is-riding .slip__name { font-size: 1.15rem; }
+  .stage.is-riding .slip__stage { margin-left: 0; }
+  .stage.is-riding .slip :is(.slip__route, .slip__open), .stage.is-riding .slip:has(.slip__undrawn) .slip__facts, .stage.is-riding .slip:not(.slip--all) .slip__facts > :not(:first-child) { display: none; }
+  .stage.is-riding .slip__undrawn { margin-top: 0.2rem; font-size: 0.78rem; line-height: 1.25; }
+  .stage.is-riding .slip__facts { justify-content: flex-start; gap: 0 0.7rem; margin-top: 0.2rem; }
+  .stage.is-riding .slip__facts > div { display: flex; align-items: baseline; gap: 0.3rem; }
+  .stage.is-riding .slip__facts dt { font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+  .stage.is-riding .slip__facts dd { font-size: 0.95rem; }
+  .stage.is-riding .ridenav :is(.ridenav__swipe, [data-more]) { display: none; }
+  .rpanel .slip__facts { gap: var(--s-2) var(--s-4); }
+  /* "Close" stands beside the heading; the row above it is still the handle to pull the panel down. */
+  .rpanel__bar { position: relative; z-index: 1; }
+  .rpanel__body { margin-top: -44px; padding-top: 1.1rem; }
+  .rpanel__body .rinfo__head { min-height: 44px; padding-right: 5.5rem; }
+  .hud__at { white-space: nowrap; }
+  .stage.is-riding .slip--all .slip__facts { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 var(--s-4); }
+  .rpanel .slip__facts dd { font-size: 1.3rem; }
+}
+@media (max-width: 63.99rem) and (min-height: 30.01rem) { .stage.has-train { --band: clamp(136px, 21svh, 200px); } }
+@media (max-width: 63.99rem) and (max-height: 30rem) { .ridetip { max-width: 22rem; } .rpanel__body img { aspect-ratio: auto; height: 60vh; } }
+
+/* The map to print: smaller here than on /maps/, because the ride is this page's own map */
+.ridemap .mapdl-wrap { --mapw: min(24rem, 100%); margin: 0; }
+@media (min-width: 60rem) { .ridemap .mapdl-wrap { grid-template-columns: minmax(0, 24rem) minmax(16rem, 30rem); } }

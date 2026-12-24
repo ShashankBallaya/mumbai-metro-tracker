@@ -13,6 +13,9 @@ import '../styles/hub.css';
 import RideInfo from '../components/RideInfo.astro';
 import RideControls from '../components/RideControls.astro';
 import NetworkStage from '../components/NetworkStage.astro';
+import MapDownload from '../components/MapDownload.astro';
+import { AS_OF, files } from '../lib/route-map';
+import '../styles/maps.css';
 import '../styles/ride.css';
 
 // The stops, in the order of the slips.
@@ -29,8 +32,8 @@ const stops = ORDER.filter((s) => s !== 'future').flatMap((s) => rideNetwork.fil
   };
 });
 const count = stops.length + 2; // with the network at the start and the Water Metro at the end
-const title = 'Mumbai Metro interactive map: ride every line';
-const description = `Explore the Mumbai Metro on an interactive map. Ride ${stops.length} lines by train, and a ferry at the end, and see the route, stations and latest news of each line.`;
+const title = 'Mumbai Metro interactive map: ride every line, free';
+const description = `Explore the Mumbai Metro on an interactive map. Ride ${stops.length} lines by train, see the route, stations and latest news of each, then print the map for free.`;
 // "8 being built, 5 approved, ..." in the order of the ride.
 const WORDS: Record<string, string> = { under_construction: 'being built', planned: 'approved', proposed: 'proposed', operational: 'running' };
 const tally = ORDER.filter((s) => s !== 'future').map((s) => `${stops.filter((x) => workStage(x.l) === s).length} ${WORDS[s] ?? stageShort(s).toLowerCase()}`);
@@ -69,9 +72,11 @@ const DISCLAIMER =
   <main id="main">
     <NetworkStage tour="ride">
       <div class="ridestart" slot="front" data-ride-start>
+        <script is:inline>document.currentScript.closest('[data-stage]').classList.add('is-set', 'has-train', 'has-moved');</script>
         <h1>Ride the Mumbai Metro</h1>
         <p>An interactive map of the metro lines of the Mumbai region, seen from a train, with a boat at the end. {count} stops, one line at a time.</p>
-        <div>
+        <div class="is-loading" data-ride-buttons>
+          <span class="rideload" data-ride-load><span data-load-word>Loading the ride</span> <b data-load-share>0%</b><i role="progressbar" aria-label="Loading the ride" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-load-bar><i></i></i><button type="button" data-load-skip hidden>Start without waiting</button></span>
           <button type="button" class="tbtn" data-go>Start the ride <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button>
           <button type="button" class="tbtn tbtn--quiet" data-sound aria-pressed="true">Train sounds</button>
         </div>
@@ -97,6 +102,12 @@ const DISCLAIMER =
       </ul>
     </section>
 
+    <section class="section page ridemap" id="print" aria-labelledby="get-network">
+      <MapDownload below view="network" title="Print the Mumbai Metro map" alt={`Mumbai Metro route map as of ${AS_OF}, with every line in its colour and the places to change lines`} caption="Solid lines are open, dashes are being built, dots are approved or proposed.">
+        <p class="mapdl__terms">Free to use and share. We also have <a href="/maps/#by-line">a map to print for each metro line</a>, with every station named.</p>
+      </MapDownload>
+    </section>
+
     <section class="section page" aria-labelledby="controls">
       <header class="section-head">
         <h2 id="controls">How to use the interactive map</h2>
@@ -112,7 +123,7 @@ const DISCLAIMER =
         <p>The train is for show. We drew it ourselves, and it is not the real train of any line. It takes the colour we use for the line you are on. Lines without a colour yet get a plain train.</p>
         <p>The train goes underground on lines that have an underground part, but the stations and the city outside are not real places.</p>
         <p>The <a href="/water-metro/">Water Metro</a> is only proposed, so there is no Mumbai boat to draw yet. Ours takes after the boats of the Kochi Water Metro.</p>
-        <p>Do you want a map to keep? Get the <a href="/maps/">Mumbai Metro route maps</a> as a picture, a phone wallpaper or a PDF. To see what opened this year, read <a href="/mumbai-metro-2026/">the Mumbai Metro in 2026</a>.</p>
+        <p>To see what opened this year, read <a href="/mumbai-metro-2026/">the Mumbai Metro in 2026</a>.</p>
       </div>
       <div class="ridepics">
         <figure><img src="/ride/mumbai-metro-train-at-station.webp" alt="Our drawing of a metro train with an orange band at a Mumbai Metro Line 5 platform, with platform doors and people waiting" width="1440" height="225" loading="lazy" decoding="async" /><figcaption>The train at the Line 5 stop</figcaption></figure>
@@ -128,6 +139,7 @@ const DISCLAIMER =
         <ul class="rinfo__links" role="list">
           <li><a href="/#updates">Latest updates</a></li>
           <li><a href="/maps/">Route maps to download</a></li>
+          <li><a href={files('network').pdf}>Print the Mumbai Metro map (A4, PDF)</a></li>
           <li><a href="/mumbai-metro-2026/">The Mumbai Metro in 2026</a></li>
           <li><a href="/#meet">Where the lines meet</a></li>
         </ul>

@@ -57,7 +57,9 @@ function start(el: HTMLElement) {
     return { sea, under, note: sea ? 'Proposed' : note, livery: m.classList.contains('lmark--none') ? '#d9d4c8' : css.backgroundColor, mark: m.textContent!.trim(), colour: css.backgroundColor, ink: css.color, name: nameOf(c), route: routeOf(c) };
   };
   const fit = () => {
-    el.dataset.foot = String(band.offsetHeight + (wide.matches ? 8 : riding ? dock.offsetHeight : panel.offsetHeight));
+    // On a phone the slips differ in height: the map keeps clear of the one in front, not of the tallest.
+    const front = () => dock.offsetHeight - rail.offsetHeight + (cards[at]?.offsetHeight ?? 0) + 24;
+    el.dataset.foot = String(band.offsetHeight + (wide.matches ? 8 : riding ? front() : panel.offsetHeight));
     el.dataset.side = String(wide.matches ? (riding ? 330 : panel.offsetWidth) : 0);
     el.dataset.right = String(wide.matches && sheet?.dataset.kind ? sheet.offsetWidth : 0);
   };
@@ -107,7 +109,7 @@ function start(el: HTMLElement) {
   const paint = () => {
     if (!hud || !nav) return;
     hud.querySelectorAll('i').forEach((t, i) => { t.classList.toggle('is-past', i <= at); t.classList.toggle('is-at', i === at); });
-    hud.querySelector('.hud__at')!.textContent = `${train.moving ? 'Next stop' : 'Stop'} ${at + 1} of ${cards.length}`;
+    hud.querySelector('.hud__at')!.textContent = `${train.moving && wide.matches ? 'Next stop' : 'Stop'} ${at + 1} of ${cards.length}`;
     nav.querySelector('[data-recentre]')!.textContent = `Back to ${shortOf(at)}`;
     nav.querySelector<HTMLButtonElement>('[data-prev]')!.disabled = at === 0;
     if (sheet?.dataset.kind === 'info' && sheet.dataset.at !== String(at)) fill('info');
@@ -124,6 +126,7 @@ function start(el: HTMLElement) {
     if (by) {
       at = i;
       did('move');
+      if (!wide.matches) fit();
       send('stage:go', { id: cards[i].dataset.card || null, rail: false });
       train.go(stopOf(cards[i]));
       paint();
@@ -163,6 +166,11 @@ function start(el: HTMLElement) {
       body.insertAdjacentHTML('afterbegin', '<div class="rinfo__head"><h2>Controls</h2></div>');
       body.insertAdjacentHTML('beforeend', '<button type="button" class="tbtn tbtn--quiet" data-tips>Show the tips again</button>');
       body.querySelector('[data-tips]')!.addEventListener('click', () => { shut(); teach(true); });
+    }
+    else {
+      // The strip on a phone leaves out the figures, so the panel has them there.
+      const more = [...cards[at].querySelectorAll('.slip__undrawn, .slip__facts')].map((n) => n.cloneNode(true));
+      body.querySelector('.rinfo__head')?.after(...more);
     }
     body.scrollTop = 0;
     sheet!.dataset.at = String(at);
@@ -311,6 +319,22 @@ function start(el: HTMLElement) {
   });
   const corners = (yes: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${yes ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
 
+  // ----- Night or morning: the site's own switch (theme.ts) does the work, this button shows it in the ride -----
+  const paper = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  const isNight = () => (document.documentElement.dataset.theme ?? (scheme.matches ? 'dark' : 'light')) === 'dark';
+  /** A press wipes the other edition in from the button; a key changes it at once (theme.ts reads `detail`). */
+  const turn = (e?: MouseEvent) => paper?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: e?.detail ?? 0, clientX: e?.clientX ?? 0, clientY: e?.clientY ?? 0 }));
+  const sky = () => {
+    const b = hud?.querySelector('[data-sky]');
+    if (!b) return;
+    const night = isNight();
+    b.setAttribute('aria-label', night ? 'Change to day' : 'Change to night');
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${night ? '<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.5v3.4M12 19.1v3.4M1.5 12h3.4M19.1 12h3.4M4.6 4.6 7 7M17 17l2.4 2.4M19.4 4.6 17 7M7 17l-2.4 2.4" fill="none" stroke="currentColor" stroke-width="2.4"/>' : '<path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/>'}</svg>`;
+  };
+  new MutationObserver(sky).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  scheme.addEventListener('change', sky);
+
   // ----- A swipe on the slips or on the train -----
   let drag: { id: number; x: number; left: number; moved: boolean; far: number; log: [number, number][] } | null = null;
   let dragged = false;
@@ -419,7 +443,7 @@ function start(el: HTMLElement) {
     hud = make(`<div class="hud">
       <div class="hud__track" aria-hidden="true">${cards.map((c) => `<i style="${c.getAttribute('style') ?? ''}"></i>`).join('')}</div>
       <p class="hud__at" aria-live="polite"></p>
-      <span class="hud__btns"><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-help aria-expanded="false" aria-label="Controls">${help}</button>${canFill ? `<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-full aria-pressed="${filled()}" aria-label="Full screen">${corners(filled())}</button>` : ''}<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sound></button><button type="button" class="tbtn tbtn--quiet" data-exit><span>Leave<span class="hud__more"> the ride</span></span></button></span></div>`);
+      <span class="hud__btns"><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-help aria-expanded="false" aria-label="Controls">${help}</button>${canFill ? `<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-full aria-pressed="${filled()}" aria-label="Full screen">${corners(filled())}</button>` : ''}<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sky></button><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sound></button><button type="button" class="tbtn tbtn--quiet" data-exit><span>Leave<span class="hud__more"> the ride</span></span></button></span></div>`);
     nav = make(`<div class="ridenav"><span class="ridenav__swipe">Swipe here for the next line</span><button type="button" class="tbtn tbtn--quiet" data-recentre></button><button type="button" class="tbtn tbtn--quiet" data-more aria-expanded="false">More info</button><button type="button" class="tbtn tbtn--quiet" data-prev>${arrow(true)} Back</button><button type="button" class="tbtn" data-next>Next line ${arrow()}</button></div>`, el.querySelector('.dock__top')!);
     end = make(`<div class="tend" hidden><h2>That is the whole network</h2><p>You saw every line that is running, being built or planned.</p><div><a class="tbtn" href="/#lines">Read every line's record</a><button type="button" class="tbtn tbtn--quiet" data-again>Ride again</button></div></div>`);
     const icon = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
@@ -427,6 +451,9 @@ function start(el: HTMLElement) {
     const strip = make(`<p class="ridekeys" aria-hidden="true"><span><kbd>${arrow(true)}</kbd><kbd>${arrow()}</kbd> Lines</span><span><kbd>I</kbd> Info</span>${canFill ? '<span><kbd>F</kbd> Full screen</span>' : ''}<span><kbd>M</kbd> Sound</span><span><kbd>?</kbd> Controls</span></p>`, el.querySelector('.dock__top')!);
     strip.parentElement!.insertBefore(strip, nav);
     sheet = makeSheet();
+    // On a phone the slip is one strip; its button opens the panel with the rest.
+    const mores = cards.map((c) => make('<button type="button" class="tbtn tbtn--quiet slip__more" data-more aria-expanded="false">More info</button>', c));
+    for (const b of mores) b.addEventListener('click', () => show('info'));
     const press = (root: HTMLElement, name: string, fn: () => void) => root.querySelector(`[data-${name}]`)!.addEventListener('click', fn);
     frame.setAttribute('role', 'dialog');
     frame.setAttribute('aria-modal', 'true');
@@ -436,7 +463,7 @@ function start(el: HTMLElement) {
       if (e.key === 'Escape' && !el.classList.contains('has-station')) return sheet?.dataset.kind ? shut(true) : leave();
       const plain = !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat;
       const act: Record<string, () => void> = {
-        i: () => show('info', true), '?': () => show('keys', true), m: () => hear(!sound), f: toggleScreen,
+        i: () => show('info', true), '?': () => show('keys', true), m: () => hear(!sound), n: () => turn(), f: toggleScreen,
         '+': () => send('stage:zoom', 1), '=': () => send('stage:zoom', 1), '-': () => send('stage:zoom', -1),
         '0': () => send('stage:go', { id: cards[at].dataset.card || null }),
       };
@@ -464,7 +491,7 @@ function start(el: HTMLElement) {
       el.style.minHeight = '';
       send('stage:free', false);
       train.sound.set(false);
-      for (const part of [hud, nav, end, zoomer, strip, sheet]) part?.remove();
+      for (const part of [hud, nav, end, zoomer, strip, sheet, ...mores]) part?.remove();
       hud = nav = end = sheet = null;
       panel.hidden = false;
       label();
@@ -476,6 +503,8 @@ function start(el: HTMLElement) {
     document.addEventListener('keydown', keys, true);
     press(hud, 'exit', leave);
     press(hud, 'sound', () => hear(!sound));
+    hud.querySelector<HTMLElement>('[data-sky]')!.addEventListener('click', turn);
+    sky();
     press(hud, 'help', () => show('keys'));
     if (canFill) press(hud, 'full', toggleScreen);
     press(nav, 'more', () => show('info'));
@@ -508,10 +537,55 @@ function start(el: HTMLElement) {
     e.preventDefault();
     board(cards.findIndex((c) => c.dataset.card === a.dataset.stop));
   });
+
+  // ----- The loader: the pictures, the map and the sound are ready before the start button shows -----
+  const row = panel.querySelector<HTMLElement>('[data-ride-buttons]')!;
+  const loader = panel.querySelector<HTMLElement>('[data-ride-load]')!;
+  const bar = loader.querySelector<HTMLElement>('[data-load-bar]')!;
+  const skip = loader.querySelector<HTMLButtonElement>('[data-load-skip]')!;
+  /** How much of each part has come, 0 to 1, and its part of the line on the panel. */
+  const parts = { train: 0, map: 0, sound: 0 };
+  const WEIGHT = { train: 0.6, map: 0.35, sound: 0.05 };
+  let loaded = false;
+  const ready = () => {
+    if (loaded) return;
+    loaded = true;
+    clearTimeout(slow);
+    clearTimeout(cap);
+    mapWatch.disconnect();
+    const held = loader.contains(document.activeElement);
+    row.classList.remove('is-loading');
+    loader.remove();
+    if (held) go.focus({ preventScroll: true });
+  };
+  const load = (part: keyof typeof parts, share: number) => {
+    parts[part] = Math.max(parts[part], share);
+    if (loaded) return;
+    const all = Math.round(100 * (Object.keys(parts) as (keyof typeof parts)[]).reduce((sum, k) => sum + parts[k] * WEIGHT[k], 0));
+    loader.querySelector('[data-load-share]')!.textContent = `${all}%`;
+    loader.querySelector('[data-load-word]')!.textContent = parts.train < 1 ? 'Getting the train ready' : parts.map < 1 ? 'Drawing the map' : 'Switching on the sound';
+    bar.setAttribute('aria-valuenow', String(all));
+    bar.style.setProperty('--share', String(all / 100));
+    if (all >= 100) window.setTimeout(ready, reduced ? 0 : 260);
+    else if (parts.train === 1 && parts.map === 1 && share === 1 && part !== 'sound') {
+      // The sound engine holds the page for a moment, so it is built while the reader still waits.
+      window.setTimeout(() => { try { train.sound.ready(); } catch { /* a ride without sound */ } load('sound', 1); }, 60);
+    }
+  };
+  const mapUp = () => { if (el.classList.contains('is-live')) load('map', 1); };
+  const mapWatch = new MutationObserver(mapUp);
+  mapWatch.observe(el, { attributes: true, attributeFilter: ['class'] });
+  // A slow line, or a map that never comes: nobody has to wait for all of it.
+  const slow = window.setTimeout(() => { skip.hidden = false; }, 6000);
+  const cap = window.setTimeout(ready, 15000);
+  skip.addEventListener('click', () => { ready(); board(at); });
+  train.onLoad = (share) => load('train', share);
+  mapUp();
   // Without the pictures the ride still works, only without its train.
+  const first = at;
   train.load(stopOf(cards[at])).then(() => {
     band.classList.add('is-in');
-    const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 1500));
-    idle(() => train.sound.ready(), { timeout: 4000 });
-  }, () => { band.remove(); el.classList.remove('has-train'); fit(); });
+    // The reader may be some stops along already.
+    if (at !== first) train.go(stopOf(cards[at]));
+  }, () => { band.remove(); el.classList.remove('has-train'); fit(); load('train', 1); });
 }

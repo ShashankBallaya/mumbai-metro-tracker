@@ -108,6 +108,7 @@ import plannedStations from '../../data/planned-stations.json';
 
     <MapDownload view={l.id} alt={alt} caption={`${l.label} in its colour, the rest of the network in grey. Larger rings mark where you can change lines.`}>
       <p class="mapdl__terms">Free to use and share. When you post it, name {SITE_NAME}. <a href="/maps/#use">Terms</a></p>
+      <p class="mapdl__terms">Want to look closer? <a href={`/ride/?line=${l.id}`}>Ride {l.label} on the interactive map</a>.</p>
     </MapDownload>
 
     <section class="inner__block" aria-labelledby="stations">

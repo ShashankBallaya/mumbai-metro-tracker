@@ -5,7 +5,7 @@
  */
 import { getLine, lineBase, formatDate, type LineId, type StationPhoto } from '../lib/data';
 import { hasStatusPage } from '../lib/answers';
-import { lineMaps } from '../lib/route-map';
+import { files, lineMaps } from '../lib/route-map';
 import { stageShort } from '../lib/network-slips';
 import type { NetworkLine } from '../lib/network';
 import Grade from './Grade.astro';
@@ -21,15 +21,16 @@ const newest = line
   : undefined;
 const latest = line?.timeline.filter((e) => e.date && e.date <= today && e.kind !== 'related').sort((a, b) => (a.date! < b.date! ? 1 : -1))[0];
 const map = lineMaps.some((x) => x.id === l.id);
+const prints: [string, string][] = map ? [[`/maps/${l.id}/`, `${name} route map to download`], [files(l.id).pdf, `Print the ${name} map (A4, PDF)`]] : [];
 const links: [string, string][] = line
   ? [
       ...(hasStatusPage(line) ? ([[`${base}status/`, `Is ${name} open?`]] as [string, string][]) : []),
       [`${base}stations/`, `All ${name} stations`],
       [`${base}#updates`, 'Latest updates'],
       ...(line.tenders.length ? ([[`${base}#tenders`, 'Tenders and contracts']] as [string, string][]) : []),
-      ...(map ? ([[`/maps/${l.id}/`, `${name} route map to download`]] as [string, string][]) : []),
+      ...prints,
     ]
-  : map ? [[`/maps/${l.id}/`, `${name} route map to download`]] : [];
+  : prints;
 const stationName = newest && [...line!.stations, ...line!.spurStations].find((s) => s.id === newest.station)?.name;
 ---
 
