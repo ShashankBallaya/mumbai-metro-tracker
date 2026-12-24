@@ -420,9 +420,8 @@
     animation: nudge 1.4s var(--ease-out) 3.2s 6;
   }
 }
-/* The hint names the input: a swipe on a phone, the page's scroll when the stage is pinned, else the arrow keys. */
-.dock__hint-scroll,
-.dock__hint-keys {
+/* A phone gets a hint to swipe; a computer gets buttons. */
+.dock__steps {
   display: none;
 }
 .dock__count {
@@ -440,25 +439,20 @@
   .dock__top {
     margin-right: var(--s-4);
   }
+  /* One row of controls: the count is as tall as the buttons beside it. */
   .dock__count {
     display: flex;
+    min-width: 5.6rem;
+    min-height: 44px;
+    justify-content: center;
+    border-radius: 4px;
   }
-  .dock__hint-touch {
+  .dock__hint {
     display: none;
   }
-  .dock__hint-keys {
-    display: inline;
-  }
-  .stage.is-pinned .dock__hint-keys {
-    display: none;
-  }
-  .stage.is-pinned .dock__hint-scroll {
-    display: inline;
-  }
-  /* Pinned: the page's scroll moves the rail, so it does not scroll or snap by itself. */
-  .stage.is-pinned .rail {
-    overflow-x: hidden;
-    scroll-snap-type: none;
+  .dock__steps {
+    display: flex;
+    gap: 4px;
   }
 }
 
@@ -947,6 +941,7 @@
 }
 .dock__ride {
   align-self: flex-end;
+  transition: scale 0.16s var(--ease-out), opacity 0.2s var(--ease-out), visibility 0.2s;
 }
 .rideask button {
   background: var(--paper);
@@ -967,8 +962,50 @@
   outline-offset: 2px;
 }
 .dock__hint,
+.dock__steps,
 .dock__count {
   align-self: flex-end;
+}
+.dock__steps button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  outline: var(--rule-w) solid var(--rule);
+  outline-offset: calc(-1 * var(--rule-w));
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: scale 0.16s var(--ease-out), color 0.16s ease, outline-color 0.16s ease;
+}
+.dock__steps svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.dock__steps button[aria-disabled='true'] {
+  color: var(--ink-3);
+  cursor: default;
+}
+.dock__steps button:not([aria-disabled='true']):active {
+  scale: 0.96;
+  transition-duration: 0.06s;
+}
+.dock__steps button:focus-visible {
+  outline: 3px solid var(--signal-line);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dock__steps button:not([aria-disabled='true']):hover {
+    outline-color: var(--ink);
+  }
+  .dock__steps button:not([aria-disabled='true']):focus-visible {
+    outline-color: var(--signal-line);
+  }
 }
 .rideask {
   position: absolute;
@@ -981,8 +1018,14 @@
   transition: opacity 0.24s var(--ease-out), translate 0.24s var(--ease-out);
 }
 /* One invitation at a time: the button by the slips comes when the first one has gone. */
-.rideask:not([hidden]) ~ .dock .dock__top {
+.rideask:not([hidden], .is-out) ~ .dock .dock__ride {
   visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 63.99rem) {
+  .rideask:not([hidden], .is-out) ~ .dock .dock__top {
+    visibility: hidden;
+  }
 }
 .dock__hint {
   white-space: nowrap;
@@ -1029,13 +1072,14 @@
 }
 @media (min-width: 64rem) {
   .rideask {
-    inset: auto var(--s-4) 13rem auto;
+    inset: auto var(--s-4) 17.4rem auto; /* clear of the buttons over the slips */
     width: 26rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .rideask,
   .dock__ride,
+  .dock__steps button,
   .rideask__go,
   .rideask button {
     transition: none;

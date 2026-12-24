@@ -3,7 +3,7 @@
  *   - The lines draw themselves in by stage: running, being built, approved, proposed.
  *   - The rail of slips drives the map: the slip at the front is the chosen line. The map flies down
  *     that line's route, tilted, and the other lines step back.
- *   - Wide screens (motion allowed): the stage pins and the page's scroll moves the rail, one line per step.
+ *   - Wide screens: two buttons and the arrow keys move the rail; the page's scroll stays free (owner, 2026-12-24).
  *   - Each line has its mark on the map as a tap target.
  *   - Lights move on running stretches only (not live train positions). On the night edition the lines glow.
  *   - Station dots (from street level 11): hover shows the name as a platform sign; a click or tap opens the
@@ -24,8 +24,6 @@
  *     frames the boat routes, flat and north up.
  * The choice lives in the address (?line=). With reduced motion, nothing draws in, flies or moves.
  */
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as maplibregl from 'maplibre-gl';
 import type { ExpressionSpecification, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import mapCssUrl from 'maplibre-gl/dist/maplibre-gl.css?url';
@@ -39,7 +37,6 @@ import { WATER, WATER_ROUTES, WATER_NAMES, boatsAt, waterLayers, waterwayLayer }
 import type { StationCard } from '../lib/station-cards';
 
 maplibregl.setWorkerUrl(workerUrl);
-gsap.registerPlugin(ScrollTrigger);
 
 interface LineInfo {
   id: string;
@@ -161,8 +158,9 @@ function boot(el: HTMLElement) {
   const rail = el.querySelector<HTMLElement>('[data-rail]')!;
   const cards = [...rail.querySelectorAll<HTMLElement>('[data-card]')];
   const dock = rail.parentElement!;
-  const pinned = el.querySelector<HTMLElement>('.stage__frame')!;
+  const box = el.querySelector<HTMLElement>('.stage__frame')!;
   const count = el.querySelector<HTMLElement>('[data-slip-at]')!;
+  const steps = [...el.querySelectorAll<HTMLButtonElement>('[data-step]')];
   const lines: LineInfo[] = JSON.parse(el.dataset.lines!);
   const all = JSON.parse(el.dataset.bounds!) as [[number, number], [number, number]];
   const asked = new URLSearchParams(location.search).get('line');
@@ -363,7 +361,7 @@ function boot(el: HTMLElement) {
   map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
   // Ctrl + scroll anywhere on the stage zooms the map, never the page: over the slips, the key or the
   // station sheet the browser would otherwise zoom the whole page. The map's own canvas handles it itself.
-  pinned.addEventListener('wheel', (event) => {
+  box.addEventListener('wheel', (event) => {
     if (!event.ctrlKey || live.querySelector('canvas')?.contains(event.target as Node)) return;
     event.preventDefault();
     const box = live.getBoundingClientRect();
@@ -439,6 +437,7 @@ function boot(el: HTMLElement) {
     for (const c of cards) c.classList.toggle('is-on', c === card);
     const place = cards.indexOf(card);
     count.textContent = String(place + 1);
+    for (const b of steps) b.setAttribute('aria-disabled', String(!cards[place + Number(b.dataset.step)]));
     const id = card.dataset.card || null;
     // Another line: a station card left open would belong to the last one.
     closeSheet();
@@ -455,9 +454,16 @@ function boot(el: HTMLElement) {
   };
   let settle = 0;
   let steering = false; // true while goTo's own smooth scroll runs, so the slips it passes are not chosen
+  let until = 0; // the latest moment that scroll may still be on its way
   const settled = () => {
     // The ride moves the rail itself, under the reader's finger, and says which slip it is.
     if (free) return;
+    // Quick presses: the rail may stop for a moment between two of them. It keeps its target until it is there.
+    if (steering && performance.now() < until && Math.abs(restOf(active) - rail.scrollLeft) > 2) {
+      clearTimeout(settle);
+      settle = window.setTimeout(settled, 220);
+      return;
+    }
     steering = false;
     setActive(nearest());
   };
@@ -470,48 +476,14 @@ function boot(el: HTMLElement) {
     clearTimeout(settle);
     settled();
   });
-  // ----- Wide screens: the stage pins, and the page's own scroll moves the rail one line per step -----
-  /** Page scroll that one line takes, px. */
-  const STEP_PX = 170;
-  let pin: ScrollTrigger | null = null;
-  const pageY = { y: 0 };
-  /** Bring the page to the scroll position of slip i; the pin's own update then moves the rail and the map. */
-  const scrollPageTo = (i: number, jump = false) => {
-    if (!pin) return;
-    const y = pin.start + (i / (cards.length - 1)) * (pin.end - pin.start) + 1;
-    gsap.killTweensOf(pageY);
-    if (jump) return window.scrollTo(0, y);
-    pageY.y = window.scrollY;
-    gsap.to(pageY, { y, duration: 0.5, ease: 'expo.out', onUpdate: () => window.scrollTo(0, pageY.y) });
-  };
-  // A tour prototype (data-tour) leaves the page's scroll alone: the reader steps through the lines only by choice.
-  if (!el.dataset.tour) gsap.matchMedia().add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
-    el.classList.add('is-pinned');
-    const last = cards.length - 1;
-    const trigger = ScrollTrigger.create({
-      trigger: pinned,
-      start: 'center center',
-      end: () => `+=${last * STEP_PX}`,
-      pin: true,
-      anticipatePin: 1,
-      onUpdate: (self) => {
-        const card = cards[Math.round(self.progress * last)];
-        if (card === active) return;
-        steering = true;
-        goTo(card.dataset.card || null);
-      },
-    });
-    pin = trigger;
-    return () => {
-      trigger.kill();
-      pin = null;
-      el.classList.remove('is-pinned');
-    };
-  });
-
+  // The reader's own hand on the rail comes first.
+  const grab = () => { steering = false; };
+  rail.addEventListener('pointerdown', grab, { passive: true });
+  rail.addEventListener('touchstart', grab, { passive: true });
+  rail.addEventListener('wheel', (event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) grab(); }, { passive: true });
   const steer = (id: string | null, jump = false) => {
-    if (pin) return scrollPageTo(cards.findIndex((c) => (c.dataset.card || null) === id), jump);
     steering = !jump;
+    until = performance.now() + 1500;
     goTo(id, false, jump);
   };
   // ----- The invitation to the ride (/ride/): once the lines are drawn and the map is on screen, until the reader says no -----
@@ -525,9 +497,9 @@ function boot(el: HTMLElement) {
       seen.disconnect();
       window.setTimeout(() => { ask.hidden = false; }, reduced ? 0 : 2600);
     }, { threshold: 0.5 });
-    const ready = new MutationObserver(() => { if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(pinned); } });
+    const ready = new MutationObserver(() => { if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(box); } });
     ready.observe(el, { attributes: true, attributeFilter: ['class'] });
-    if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(pinned); }
+    if (el.classList.contains('is-live')) { ready.disconnect(); seen.observe(box); }
     ask.querySelector('[data-ride-no]')!.addEventListener('click', () => {
       answered();
       ask.classList.add('is-out');
@@ -568,6 +540,9 @@ function boot(el: HTMLElement) {
     const to = cards[cards.indexOf(active) + by];
     if (to) steer(to.dataset.card || null, jump);
   };
+  // The buttons over the slips (wide screens): the reader goes line by line only by choice; the page's scroll stays free.
+  // A press from the keyboard (detail 0) moves the rail at once, as the arrow keys do.
+  for (const b of steps) b.addEventListener('click', (event) => step(Number(b.dataset.step), event.detail === 0));
   el.addEventListener('stage:free', (event) => {
     free = (event as CustomEvent<boolean>).detail;
     map.cooperativeGestures[free ? 'disable' : 'enable']();
@@ -839,8 +814,6 @@ function boot(el: HTMLElement) {
     if (revealed) {
       if (asked) {
         goTo(asked, true);
-        // Pinned: the page takes the place of that slip, so the next scroll step starts from it.
-        scrollPageTo(cards.indexOf(active), true);
       }
       run();
       return;

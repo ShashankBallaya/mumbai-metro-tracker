@@ -2,8 +2,8 @@
 /**
  * The hub: the front page of Mumbai Metro Tracker, printed in the line pages' newspaper world.
  *   1. The front: every MMR metro line on the real map, by stage, as a stage (src/scripts/network-stage.ts).
- *      A rail of slips, one per line, drives the map: a phone swipes it, a wide screen pins the stage and
- *      scrolls through it. A slip names the line's stage, target and size, and links to its tracker or record.
+ *      A rail of slips, one per line, drives the map: a phone swipes it, a wide screen has
+ *      two buttons and the arrow keys. The page's scroll stays free. A slip names the line's stage, target and size, and links to its tracker or record.
  *   2. The register: every line's record, grouped by stage.
  *   3. The latest updates across the tracked lines, and where the tracked lines meet.
  * Without JavaScript the map is a drawing of the real geometry and each slip links to its tracker or record.
@@ -23,7 +23,7 @@ import '../styles/hub.css';
 import NetworkStage from '../components/NetworkStage.astro';
 import { lineMaps } from '../lib/route-map';
 
-/** Set only by the tour prototypes (src/pages/lab/tour-[v].astro, local): the stage then does not pin. */
+/** Set only by the tour prototypes (src/pages/lab/tour-[v].astro, local): the stage then has no invitation to the ride. */
 const { tour } = Astro.props as { tour?: string };
 const network = tour ? rideNetwork : everyLine;
 

@@ -89,12 +89,16 @@ const slipTarget = (l: NetworkLine) => {
     <div class="dock">
     <div class="dock__top">
       <p class="dock__hint" aria-hidden="true">
-        <span class="dock__hint-touch">Swipe for the next line</span>
-        <span class="dock__hint-scroll">Scroll for the next line</span>
-        <span class="dock__hint-keys">Arrow keys for the next line</span>
+        <span>Swipe for the next line</span>
         <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" /></svg>
       </p>
       {!tour && <a class="dock__ride" href="/ride/"><span>Ride<span class="dock__ride-long"> the Mumbai Metro</span></span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></a>}
+      {!tour && (
+        <span class="dock__steps">
+          <button type="button" data-step="-1" aria-label="The line before" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button>
+          <button type="button" data-step="1" aria-label="The next line" aria-disabled="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button>
+        </span>
+      )}
       <p class="dock__count" aria-live="polite"><b data-slip-at>1</b> of {slips.length + 2}</p>
     </div>
     <ol class="rail" role="list" aria-label="The lines, one slip each" tabindex="0" data-rail>
