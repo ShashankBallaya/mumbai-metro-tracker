@@ -70,6 +70,7 @@ export class RideTrain {
   private raf = 0; private last = 0; private clack = 0; private spark = 0;
   private ro = new ResizeObserver(() => this.size());
   private onHide = () => { this.sound.pause(document.hidden); if (!document.hidden) this.wake(); };
+  private onTouch = () => this.sound.wake();
   private theme = new MutationObserver(() => void this.edition());
   private scheme = matchMedia('(prefers-color-scheme: dark)');
   private edition = async () => {
@@ -89,6 +90,7 @@ export class RideTrain {
     this.canvas.setAttribute('aria-hidden', 'true');
     host.appendChild(this.canvas);
     document.addEventListener('visibilitychange', this.onHide);
+    for (const e of WAKES) document.addEventListener(e, this.onTouch, { capture: true, passive: true });
     this.theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     this.scheme.addEventListener('change', this.edition);
   }
@@ -164,6 +166,7 @@ export class RideTrain {
     this.theme.disconnect();
     this.scheme.removeEventListener('change', this.edition);
     document.removeEventListener('visibilitychange', this.onHide);
+    for (const e of WAKES) document.removeEventListener(e, this.onTouch, { capture: true });
     this.sound.close();
     this.canvas.remove();
   }
@@ -656,13 +659,35 @@ export class RideTrain {
   }
 }
 
+/** The moments in which a browser lets a page start its sound. */
+const WAKES = ['touchend', 'click', 'keydown'] as const;
+
 /** Motors, wheels, brakes and doors, from noise and oscillators. Silent until turned on by the reader. */
 class RideSound {
   private a: AudioContext | null = null;
   private out!: GainNode; private rumble!: GainNode; private low!: BiquadFilterNode; private wind!: GainNode;
   private hum!: GainNode; private echo!: GainNode; private osc: OscillatorNode[] = []; private noise!: AudioBuffer;
+  private ear!: AnalyserNode; private dead = false; private check = 0;
   on = false;
 
+  /** A phone may stop a page's sound at any time (a call, another app, a page opened and closed) and gives it back only
+   *  on a touch. So every touch in the ride asks for it again, and an engine that no longer runs is built anew. */
+  wake() {
+    const a = this.a;
+    if (!a || !this.on) return;
+    // One bad number in a filter silences it for good.
+    const now = new Float32Array(32);
+    this.ear.getFloatTimeDomainData(now);
+    if (this.dead || a.state === 'closed' || now.some((x) => !Number.isFinite(x))) {
+      this.close();
+      this.set(true);
+      return;
+    }
+    if (a.state !== 'running') void a.resume().catch(() => {});
+    const t = a.currentTime;
+    clearTimeout(this.check);
+    this.check = window.setTimeout(() => { if (this.a === a && this.on && !document.hidden) this.dead = a.currentTime === t; }, 600);
+  }
   /** Built ahead of the first press: it takes a third of a second, and it stays silent until set(true). */
   ready() { if (!this.a) { this.build(); void this.a!.suspend(); } }
   set(on: boolean) {
@@ -673,13 +698,15 @@ class RideSound {
     this.out.gain.setTargetAtTime(on ? 0.55 : 0, this.a.currentTime, 0.05);
   }
   pause(hidden: boolean) { if (this.a) void (hidden || !this.on ? this.a.suspend() : this.a.resume()); }
-  close() { void this.a?.close(); this.a = null; }
+  close() { if (this.a && this.a.state !== 'closed') void this.a.close(); this.a = null; this.dead = false; }
 
   private build() {
     const a = (this.a = new AudioContext());
+    this.osc = [];
     this.out = a.createGain(); this.out.gain.value = 0;
     const press = a.createDynamicsCompressor();
     this.out.connect(press).connect(a.destination);
+    this.ear = a.createAnalyser(); this.ear.fftSize = 32; this.out.connect(this.ear);
     // A tunnel answers back: a short, dull echo that is silent in the open.
     const late = a.createDelay(0.5), dull = a.createBiquadFilter();
     late.delayTime.value = 0.11; dull.type = 'lowpass'; dull.frequency.value = 900;

@@ -631,8 +631,9 @@ function boot(el: HTMLElement) {
     map.on('click', layer, (e) => {
       // A click on a station or a walkway opens its card instead.
       if (dotAt(e.point, touchFirst ? 16 : 10) || connAt(e.point, touchFirst ? 12 : 7)) return;
-      const id = (e.features?.[0]?.properties as { line?: string } | undefined)?.line;
-      if (id) steer(id);
+      // Where lines run side by side, a tap beside the lit line means the lit line, whichever is drawn on top.
+      const id = lineAt(e.point, touchFirst ? 16 : 6);
+      if (id && id !== selected) steer(id);
     });
   }
 
@@ -648,7 +649,14 @@ function boot(el: HTMLElement) {
     return f ? CONN_BY_ID.get((f.properties as { id: string }).id) ?? null : null;
   }
   const connPop = new maplibregl.Popup({ closeButton: true, maxWidth: '300px', className: 'conn-pop' });
-  /** The dot nearest the pointer within r px: the dots are small. */
+  /** The line within r px of the pointer: the lit one if it is there, else the one right under the pointer, else the nearest drawn. */
+  function lineAt(point: maplibregl.Point, r: number): string | null {
+    const layers = Object.keys(WIDTHS).filter((l) => map.getLayer(l));
+    const ids = (at: maplibregl.PointLike | [maplibregl.PointLike, maplibregl.PointLike]) => map.queryRenderedFeatures(at, { layers }).map((f) => (f.properties as { line: string }).line);
+    const near = ids([[point.x - r, point.y - r], [point.x + r, point.y + r]]);
+    if (selected && near.includes(selected)) return selected;
+    return ids(point)[0] ?? near[0] ?? null;
+  }
   /** The Water Metro terminal under the pointer, else its route. */
   function waterAt(point: maplibregl.Point, r: number): GeoJSON.Feature | null {
     const box: [maplibregl.PointLike, maplibregl.PointLike] = [[point.x - r, point.y - r], [point.x + r, point.y + r]];
@@ -656,12 +664,13 @@ function boot(el: HTMLElement) {
     const hits = map.queryRenderedFeatures(box, { layers: live });
     return hits.find((h) => h.layer.id === 'wm-terminal') ?? hits[0] ?? null;
   }
+  /** The dot nearest the pointer within r px: the dots are small. A dot on the lit line comes before another line's. */
   function dotAt(point: maplibregl.Point, r: number) {
     if (!map.getLayer('stations')) return null;
     const found = map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers: ['stations'] });
     const dist = (f: maplibregl.MapGeoJSONFeature) => {
       const p = map.project((f.geometry as GeoJSON.Point).coordinates as [number, number]);
-      return Math.hypot(p.x - point.x, p.y - point.y);
+      return Math.hypot(p.x - point.x, p.y - point.y) + (selected && (f.properties as { line: string }).line !== selected ? 100 : 0);
     };
     return found.sort((a, b) => dist(a) - dist(b))[0] ?? null;
   }
@@ -786,9 +795,7 @@ function boot(el: HTMLElement) {
     if (c) return void connPop.setLngLat(connMid(c.geometry)).setHTML(connCard(c)).addTo(map);
     // A drawn line is a few pixels wide: a near miss still chooses it (tour prototype only, until it is approved).
     if (el.dataset.tour) {
-      const r = touchFirst ? 16 : 8;
-      const hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: Object.keys(WIDTHS).filter((l) => map.getLayer(l)) })[0];
-      const line = (hit?.properties as { line?: string } | undefined)?.line;
+      const line = lineAt(e.point, touchFirst ? 16 : 8);
       if (line && line !== selected) return void steer(line);
     }
     const w = waterAt(e.point, touchFirst ? 14 : 8);

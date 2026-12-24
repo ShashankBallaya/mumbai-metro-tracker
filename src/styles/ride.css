@@ -255,6 +255,9 @@ kbd svg { width: 1em; height: 1em; }
   .stage.is-riding .stage__sheet { inset: auto auto calc(var(--band, 0px) + var(--s-4)) var(--s-4); max-width: 26rem; }
   .stage.is-riding.has-station .dock { opacity: 1; visibility: visible; }
   .stage.is-riding.has-station .rail { visibility: hidden; }
+  /* Only the slip itself takes the mouse: the row beside it is empty, and the dots under it stay in reach. */
+  .stage.is-riding :is(.dock, .rail) { pointer-events: none; }
+  .stage.is-riding .slip.is-on { pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .stage.is-riding .scard { transition: none; } }
 /* Before the ride starts the card also stands clear of the train. */
