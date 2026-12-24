@@ -40,14 +40,26 @@
     ],
     "vijay-nagari": [
       {
-        "src": "/photos/vijay-nagari-2026-12-24-a.jpg",
-        "alt": "A tall pier inside blue steel formwork, with work platforms, yellow stairs and green safety nets round it",
-        "caption": "The ring's first pier, 9.7 m high, cast between Vijay Nagari and Waghbil. Cut from MahaMetro's poster",
+        "src": "/photos/vijay-nagari-2026-12-24-b.jpg",
+        "alt": "A tall pier inside blue steel formwork, with work platforms, yellow stairs and green safety nets round it, and residential towers behind",
+        "caption": "The ring's first pier, 9.7 m high, in its formwork between Vijay Nagari and Waghbil",
         "date": "2026-12-24",
-        "credit": "MahaMetro",
-        "source_url": "https://x.com/MetroRailThane/status/2135982657054069003",
-        "width": 900,
-        "height": 1199
+        "credit": "Swarup Bodke",
+        "handle": "bodkeitis",
+        "source_url": "https://x.com/bodkeitis/status/2136045122936807766",
+        "width": 761,
+        "height": 808
+      },
+      {
+        "src": "/photos/vijay-nagari-2026-12-24-c.jpg",
+        "alt": "The pier formwork at night, wrapped in green safety nets, with a banner that reads First Pier Casting, Thane Ring Metro Project",
+        "caption": "The same pier at night, with the banner for the first pier casting",
+        "date": "2026-12-24",
+        "credit": "Swarup Bodke",
+        "handle": "bodkeitis",
+        "source_url": "https://x.com/bodkeitis/status/2136045122936807766",
+        "width": 937,
+        "height": 1304
       }
     ]
   }
