@@ -717,6 +717,14 @@ function boot(el: HTMLElement) {
     el.classList.add('has-station');
     card.querySelector('[data-close]')!.addEventListener('click', () => closeSheet());
     dragToDismiss(card);
+    if (el.dataset.tour) keepInView(s, sheet.getBoundingClientRect());
+  };
+  /** The dot the reader chose stays in sight: when the card would cover it, the map moves up by just that much. */
+  const keepInView = (s: StationCard, card: DOMRect) => {
+    const box = live.getBoundingClientRect();
+    const p = map.project([s.lng, s.lat]);
+    const over = p.y + box.top - (card.top - 48);
+    if (over > 0 && p.x + box.left < card.right + 24) map.panBy([0, over], { duration: reduced ? 0 : 280 });
   };
   /** A downward flick or drag puts the sheet away: past 64 px, or fast (velocity over 0.11 px/ms) from any distance.
    *  Upward, it gives a little and comes back. */

@@ -241,3 +241,21 @@ kbd svg { width: 1em; height: 1em; }
 /* The map to print: smaller here than on /maps/, because the ride is this page's own map */
 .ridemap .mapdl-wrap { --mapw: min(24rem, 100%); margin: 0; }
 @media (min-width: 60rem) { .ridemap .mapdl-wrap { grid-template-columns: minmax(0, 24rem) minmax(16rem, 30rem); } }
+
+/* A station's card in the ride. On a phone it rises over the train, like "More info", so the map keeps its room. */
+@media (max-width: 63.99rem) {
+  .stage.is-riding .stage__sheet { inset: auto 0 0; z-index: 8; max-width: none; }
+  .stage.is-riding .scard { padding: 1.2rem var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom)); border-radius: 0; box-shadow: inset 0 5px 0 var(--c, var(--concrete)); transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1); }
+  @starting-style { .stage.is-riding .scard { opacity: 1; transform: translateY(100%); } }
+  .stage.is-riding .scard.is-leaving { opacity: 1; transform: translateY(100%); transition: transform 0.16s var(--ease-out); }
+  .stage.is-riding .scard:is(.is-instant:not(.is-leaving), .is-dragging) { transition: none; }
+}
+/* On a wide screen it takes the slip's place above the train, and the buttons for the next line stay. */
+@media (min-width: 64rem) {
+  .stage.is-riding .stage__sheet { inset: auto auto calc(var(--band, 0px) + var(--s-4)) var(--s-4); max-width: 26rem; }
+  .stage.is-riding.has-station .dock { opacity: 1; visibility: visible; }
+  .stage.is-riding.has-station .rail { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .stage.is-riding .scard { transition: none; } }
+/* Before the ride starts the card also stands clear of the train. */
+.stage.has-train:not(.is-riding) .stage__sheet { bottom: calc(var(--band, 0px) + var(--s-3)); z-index: 7; }
