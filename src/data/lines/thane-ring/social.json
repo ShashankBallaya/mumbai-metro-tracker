@@ -1,9 +1,19 @@
 {
   "_meta": {
     "description": "Hand-curated X (Twitter) posts, newest first. Each post is printed as a ruled row (date, author, text); X's script loads only when a reader asks for one full post with its photos. 'status' grades the post's claims, not the account: posts by enthusiasts are 'reported' at best; posts by MahaMetro's Thane Metro account (@MetroRailThane) count as verified. Picked by the owner, 2026-11-03.",
-    "last_reviewed": "2026-11-03"
+    "last_reviewed": "2026-12-24"
   },
   "posts": [
+    {
+      "url": "https://x.com/MetroRailThane/status/2135982657054069003",
+      "author": "Thane Integral Ring Metro Rail Project",
+      "handle": "MetroRailThane",
+      "date": "2026-12-24",
+      "text": "The first pier, 9.7 m high, is cast on the Vijaynagari to Waghbil stretch. Package 1 so far: 108 pile foundations, 19 pile caps and soil tests at 358 locations. Anti-smog guns are in use to control dust.",
+      "status": "verified",
+      "source_url": "https://x.com/MetroRailThane/status/2135982657054069003",
+      "last_verified": "2026-12-24"
+    },
     {
       "url": "https://x.com/Sunny29223375/status/2117214187919450176",
       "author": "Sunny",

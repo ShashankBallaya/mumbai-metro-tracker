@@ -146,10 +146,10 @@
     "notes": "No travel-time figure was read from MahaMetro or the Cabinet release."
   },
   "current_phase": {
-    "value": "Under construction: viaduct contract awarded Dec 2025, test pile May 2026, piling begun Nov 2026, first 100 piles by 2 Dec 2026 (reported); station contracts not yet awarded",
-    "status": "reported",
-    "source_url": "https://x.com/Sunny29223375/status/2117214187919450176",
-    "last_verified": "2026-12-21",
+    "value": "Under construction: viaduct contract awarded Dec 2025, test pile May 2026, piling begun Nov 2026, first pier cast by 24 Dec 2026; station contracts not yet awarded",
+    "status": "verified",
+    "source_url": "https://x.com/MetroRailThane/status/2135982657054069003",
+    "last_verified": "2026-12-24",
     "notes": "MahaMetro's own photos show the first test pile on 1 May 2026. Free Press Journal reported that construction began in the Ghodbunder area on 15 Apr 2026."
   },
   "stages": {
@@ -171,7 +171,7 @@
           {
             "name": "Civil construction",
             "state": "started",
-            "note": "Test pile, {event:test-pile}; piling began, {event:piling}; first 100 piles, {event:piles-100} (reported)"
+            "note": "Test pile, {event:test-pile}; piling began, {event:piling}; first 100 piles, {event:piles-100} (reported); first pier cast, {event:first-pier}"
           },
           {
             "name": "Systems and trains",

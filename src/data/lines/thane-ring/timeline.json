@@ -184,6 +184,17 @@
       "last_verified": "2026-12-19"
     },
     {
+      "id": "first-pier",
+      "date": "2026-12-24",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "First pier cast",
+      "summary": "MahaMetro says it has cast the ring's first pier, 9.7 m high, on the stretch between Vijay Nagari and Waghbil. Package 1 now has 108 foundation piles and 19 pile caps done, soil tests at 358 locations and 4.95 km of barricades. The date is the day of its post.",
+      "status": "verified",
+      "source_url": "https://x.com/MetroRailThane/status/2135982657054069003",
+      "last_verified": "2026-12-24"
+    },
+    {
       "id": "target",
       "date": "2029-09",
       "date_precision": "month",
