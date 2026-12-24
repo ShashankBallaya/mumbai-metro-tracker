@@ -11,7 +11,8 @@ const desk: [string[], string][] = [
   [['0'], 'Back to the whole line'],
   [['I'], 'More info about the line'],
   [['F'], 'Full screen, on and off'],
-  [['M'], 'Train sounds, on and off'],
+  [['M'], 'All sound, on and off'],
+  [['A'], 'Announcements, on and off'],
   [['N'], 'Night or day'],
   [['?'], 'This list'],
   [['Esc'], 'Close what is open, then leave the ride'],
@@ -29,6 +30,8 @@ const touch: [string, string][] = [
   ['Tap a station dot', 'Open the card of the station'],
   ['Tap "More info"', 'Read more about the line'],
   ['Tap the sun or the moon', 'Day or night'],
+  ['Tap the megaphone', 'Announcements, on and off'],
+  ['Tap the speaker', 'All sound, on and off'],
 ];
 const names: Record<string, string> = { '←': 'Left arrow', '→': 'Right arrow', '+': 'Plus', '-': 'Minus', '?': 'Question mark' };
 ---

@@ -6,7 +6,7 @@
  * The morning edition has its own pictures, in sunlight. The sound is made here with Web Audio: no files, no recordings.
  */
 /** `under`: 'full' arrives in a cavern after a bored tunnel; 'part' passes through a tunnel and arrives in the open. */
-export interface Stop { mark: string; colour: string; ink: string; name: string; route: string; livery: string; under?: 'full' | 'part'; note?: string; sea?: boolean }
+export interface Stop { id: string; mark: string; colour: string; ink: string; name: string; route: string; livery: string; under?: 'full' | 'part'; note?: string; sea?: boolean }
 interface Platform { from: number; to: number; at: number; stop: Stop; deep: boolean }
 interface Zone { from: number; to: number; sea: boolean }
 type Meta = [x0: number, top: number, ppm: number];
@@ -150,6 +150,7 @@ export class RideTrain {
     if (!this.pics.size) return;
     // A phone on its side has no room for the train: it waits at the stop, and stands there when the phone is turned back.
     if (!this.w || !this.host.clientHeight) { this.missed = stop; this.onArrive(); return; }
+    this.sound.say(stop.id);
     if (this.still) { this.stand(stop); this.onArrive(); return; }
     this.next = stop;
     if (this.mode === 'dwell') { this.mode = 'close'; if (this.onSea()) this.sound.horn(); else { this.sound.chime(false); this.sound.doors(); } }
@@ -189,8 +190,11 @@ export class RideTrain {
     }
     const past = Math.max(ahead, here ? here.to : 0, ...this.zones.map((z) => z.to)) + 9;
     if (ends) this.zones.push({ from: past, to: Infinity, sea });
-    else if (under === 'part' && !open && !deep && !this.tunnels.some((t) => t.to > ahead)) this.zones.push({ from: past, to: past + this.w / this.k + 26, sea: false });
+    else if (under === 'part' && !open && !deep && !this.tunnels.some((t) => t.to > ahead)) this.zones.push({ from: past, to: past + this.w / this.k + 26 + this.vmax * 1.6, sea: false });
   }
+
+  /** Seconds at speed before the brakes: longer under the ground and on the water, so there is time to look at them. */
+  private way = () => (this.next?.sea ? 4.6 : this.next?.under ? 5.4 : 3.7);
 
   /** The rake's parts in one livery: the neutral paint multiplied by the line's colour, at the size they are drawn. */
   private painted(colour: string) {
@@ -278,7 +282,7 @@ export class RideTrain {
       if (this.t > 0.15 && !this.next!.sea && this.coatNext !== this.next!.livery) { if (this.wipe >= 1) this.coat = this.coatNext; this.coatNext = this.next!.livery; this.wipe = 0; }
       const start = this.s + this.D - this.ox / this.k - 4;
       const clear = this.zones.every((z) => (z.to === Infinity ? z.from < start : z.to < start - 3));
-      if (this.v === top && this.t > 1.3 && this.wipe >= 1 && clear) {
+      if (this.v === top && this.t > this.way() && this.wipe >= 1 && clear) {
         this.mode = 'brake'; this.t = 0; this.brakeFrom = this.s; this.brakeV = this.v; this.brakeD = this.D;
         this.stations.push(this.place(this.s + this.D, this.next!));
         for (const z of this.zones) if (z.to === Infinity && !z.sea) z.to = start;
@@ -667,8 +671,43 @@ class RideSound {
   private a: AudioContext | null = null;
   private out!: GainNode; private rumble!: GainNode; private low!: BiquadFilterNode; private wind!: GainNode;
   private hum!: GainNode; private echo!: GainNode; private osc: OscillatorNode[] = []; private noise!: AudioBuffer;
-  private ear!: AnalyserNode; private dead = false; private check = 0;
-  on = false;
+  private press!: DynamicsCompressorNode; private ear!: AnalyserNode; private dead = false; private check = 0;
+  private voice: AudioBufferSourceNode | null = null; private call = 0; private turn = 0;
+  on = false; speaks = true;
+
+  /** The announcement for the next stop, Marathi and then English. It waits for the doors, so a reader who passes many
+   *  lines quickly hears (and loads) only the last one. */
+  say(id: string) {
+    this.quiet();
+    if (!id || !this.a || !this.on || !this.speaks) return;
+    const turn = this.turn;
+    this.call = window.setTimeout(async () => {
+      try {
+        const asked = performance.now();
+        const res = await fetch(`/ride/voice/${id}.mp3`);
+        if (!res.ok || !this.a) return;
+        const a = this.a, buffer = await a.decodeAudioData(await res.arrayBuffer());
+        // On a slow connection the train is nearly there: better silent than late.
+        if (turn !== this.turn || a !== this.a || !this.on || performance.now() - asked > 3000) return;
+        const s = a.createBufferSource(), g = a.createGain();
+        s.buffer = buffer; g.gain.value = 0.9;
+        s.connect(g).connect(this.press); s.start();
+        this.voice = s;
+        this.level();
+        s.onended = () => { if (this.voice === s) { this.voice = null; this.level(); } };
+      } catch { /* a ride without the announcement */ }
+    }, 900);
+  }
+  speak(yes: boolean) { this.speaks = yes; if (!yes) this.quiet(); }
+  private quiet() {
+    this.turn++;
+    clearTimeout(this.call);
+    const s = this.voice;
+    this.voice = null;
+    if (s) { s.stop(); this.level(); }
+  }
+  /** The train steps back while the voice speaks. */
+  private level() { if (this.a) this.out.gain.setTargetAtTime(!this.on ? 0 : this.voice ? 0.2 : 0.55, this.a.currentTime, this.voice ? 0.12 : 0.05); }
 
   /** A phone may stop a page's sound at any time (a call, another app, a page opened and closed) and gives it back only
    *  on a touch. So every touch in the ride asks for it again, and an engine that no longer runs is built anew. */
@@ -692,19 +731,20 @@ class RideSound {
   ready() { if (!this.a) { this.build(); void this.a!.suspend(); } }
   set(on: boolean) {
     this.on = on;
+    if (!on) this.quiet();
     if (on && !this.a) this.build();
     if (!this.a) return;
     if (on) void this.a.resume();
-    this.out.gain.setTargetAtTime(on ? 0.55 : 0, this.a.currentTime, 0.05);
+    this.level();
   }
   pause(hidden: boolean) { if (this.a) void (hidden || !this.on ? this.a.suspend() : this.a.resume()); }
-  close() { if (this.a && this.a.state !== 'closed') void this.a.close(); this.a = null; this.dead = false; }
+  close() { this.quiet(); if (this.a && this.a.state !== 'closed') void this.a.close(); this.a = null; this.dead = false; }
 
   private build() {
     const a = (this.a = new AudioContext());
     this.osc = [];
     this.out = a.createGain(); this.out.gain.value = 0;
-    const press = a.createDynamicsCompressor();
+    const press = (this.press = a.createDynamicsCompressor());
     this.out.connect(press).connect(a.destination);
     this.ear = a.createAnalyser(); this.ear.fftSize = 32; this.out.connect(this.ear);
     // A tunnel answers back: a short, dull echo that is silent in the open.

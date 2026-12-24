@@ -40,21 +40,25 @@ function start(el: HTMLElement) {
   const arrow = (back = false) => `<svg viewBox="0 0 24 24" aria-hidden="true"${back ? ' style="scale:-1 1"' : ''}><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
   const speaker = (yes: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="${yes ? 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' : 'M16 9l6 6M22 9l-6 6'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
+  const horn = (yes: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3l1.6 5h2.8L9 14.5h1.5L18 19V5l-7.5 4.5z" fill="currentColor"/><path d="${yes ? 'M20.5 9.5a3.5 3.5 0 0 1 0 5' : 'M3 3l18 18'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+
   let at = Math.max(0, cards.findIndex((c) => c.classList.contains('is-on')));
   let riding = false;
   let sound = true;
+  let voice = store('ride-voice') !== 'off';
   let sheet: HTMLElement | null = null;
 
   // ----- The train: it stands along the foot of the map before the ride starts -----
   const band = make('<div class="rideband"></div>');
   const train = new RideTrain(band, reduced);
+  train.sound.speak(voice);
   const stopOf = (c: HTMLElement): Stop => {
     const m = c.querySelector<HTMLElement>('.lmark');
-    if (!m) return { livery: '#f5b90a', mark: '', colour: '#ff6a13', ink: '#fff', name: 'The network', route: routeOf(c) };
+    if (!m) return { id: '', livery: '#f5b90a', mark: '', colour: '#ff6a13', ink: '#fff', name: 'The network', route: routeOf(c) };
     const css = getComputedStyle(m);
     const [under, note] = UNDER[c.dataset.card!] ?? [];
     const sea = c.dataset.card === 'water';
-    return { sea, under, note: sea ? 'Proposed' : note, livery: m.classList.contains('lmark--none') ? '#d9d4c8' : css.backgroundColor, mark: m.textContent!.trim(), colour: css.backgroundColor, ink: css.color, name: nameOf(c), route: routeOf(c) };
+    return { id: c.dataset.card ?? '', sea, under, note: sea ? 'Proposed' : note, livery: m.classList.contains('lmark--none') ? '#d9d4c8' : css.backgroundColor, mark: m.textContent!.trim(), colour: css.backgroundColor, ink: css.color, name: nameOf(c), route: routeOf(c) };
   };
   const fit = () => {
     // On a phone the slips differ in height: the map keeps clear of the one in front, not of the tallest.
@@ -243,7 +247,7 @@ function start(el: HTMLElement) {
         ['roam', 'Look around', 'Drag the map. Turn the mouse wheel on it to zoom.'],
         ['station', 'Meet a station', 'Every dot on a line is a station. Click one for its card.'],
         ['info', 'Read about the line', 'Press I, or click "More info", for photos and the latest news.'],
-        ['keys', 'See every control', 'Press the question mark key. F is for full screen, M is for sound.'],
+        ['keys', 'See every control', 'Press the question mark key. F is for full screen, M is for sound, A is for the announcements.'],
       ]
     : [
         ['move', 'Go to the next line', 'Swipe the card or the train to the left.'],
@@ -428,6 +432,17 @@ function start(el: HTMLElement) {
       b.setAttribute('aria-pressed', String(yes));
       b.innerHTML = `${speaker(yes)}<span class="${b.closest('.hud') ? 'visually-hidden' : ''}">Train sounds</span>`;
     }
+    const b = hud?.querySelector<HTMLElement>('[data-voice]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(yes && voice));
+    b.innerHTML = `${horn(yes && voice)}<span class="visually-hidden">Announcements</span>`;
+  };
+  /** The announcements have a button of their own; they are part of the sound, so without sound they are off too. */
+  const announce = (yes: boolean) => {
+    voice = yes;
+    store('ride-voice', yes ? 'on' : 'off');
+    train.sound.speak(yes);
+    hear(yes || sound);
   };
   const board = (i: number) => {
     if (riding) return;
@@ -443,12 +458,12 @@ function start(el: HTMLElement) {
     hud = make(`<div class="hud">
       <div class="hud__track" aria-hidden="true">${cards.map((c) => `<i style="${c.getAttribute('style') ?? ''}"></i>`).join('')}</div>
       <p class="hud__at" aria-live="polite"></p>
-      <span class="hud__btns"><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-help aria-expanded="false" aria-label="Controls">${help}</button>${canFill ? `<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-full aria-pressed="${filled()}" aria-label="Full screen">${corners(filled())}</button>` : ''}<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sky></button><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sound></button><button type="button" class="tbtn tbtn--quiet" data-exit><span>Leave<span class="hud__more"> the ride</span></span></button></span></div>`);
+      <span class="hud__btns"><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-help aria-expanded="false" aria-label="Controls">${help}</button>${canFill ? `<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-full aria-pressed="${filled()}" aria-label="Full screen">${corners(filled())}</button>` : ''}<button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sky></button><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-voice title="Announcements"></button><button type="button" class="tbtn tbtn--quiet tbtn--icon" data-sound></button><button type="button" class="tbtn tbtn--quiet" data-exit><span>Leave<span class="hud__more"> the ride</span></span></button></span></div>`);
     nav = make(`<div class="ridenav"><span class="ridenav__swipe">Swipe here for the next line</span><button type="button" class="tbtn tbtn--quiet" data-recentre></button><button type="button" class="tbtn tbtn--quiet" data-more aria-expanded="false">More info</button><button type="button" class="tbtn tbtn--quiet" data-prev>${arrow(true)} Back</button><button type="button" class="tbtn" data-next>Next line ${arrow()}</button></div>`, el.querySelector('.dock__top')!);
     end = make(`<div class="tend" hidden><h2>That is the whole network</h2><p>You saw every line that is running, being built or planned.</p><div><a class="tbtn" href="/#lines">Read every line's record</a><button type="button" class="tbtn tbtn--quiet" data-again>Ride again</button></div></div>`);
     const icon = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
     const zoomer = make(`<div class="zoomer" role="group" aria-label="Zoom"><button type="button" class="tbtn tbtn--quiet" data-in aria-label="Zoom in">${icon('M12 5v14M5 12h14')}</button><button type="button" class="tbtn tbtn--quiet" data-out aria-label="Zoom out">${icon('M5 12h14')}</button></div>`);
-    const strip = make(`<p class="ridekeys" aria-hidden="true"><span><kbd>${arrow(true)}</kbd><kbd>${arrow()}</kbd> Lines</span><span><kbd>I</kbd> Info</span>${canFill ? '<span><kbd>F</kbd> Full screen</span>' : ''}<span><kbd>M</kbd> Sound</span><span><kbd>?</kbd> Controls</span></p>`, el.querySelector('.dock__top')!);
+    const strip = make(`<p class="ridekeys" aria-hidden="true"><span><kbd>${arrow(true)}</kbd><kbd>${arrow()}</kbd> Lines</span><span><kbd>I</kbd> Info</span>${canFill ? '<span><kbd>F</kbd> Full screen</span>' : ''}<span><kbd>M</kbd> Sound</span><span><kbd>A</kbd> Voice</span><span><kbd>?</kbd> Controls</span></p>`, el.querySelector('.dock__top')!);
     strip.parentElement!.insertBefore(strip, nav);
     sheet = makeSheet();
     // On a phone the slip is one strip; its button opens the panel with the rest.
@@ -463,7 +478,7 @@ function start(el: HTMLElement) {
       if (e.key === 'Escape' && !el.classList.contains('has-station')) return sheet?.dataset.kind ? shut(true) : leave();
       const plain = !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat;
       const act: Record<string, () => void> = {
-        i: () => show('info', true), '?': () => show('keys', true), m: () => hear(!sound), n: () => turn(), f: toggleScreen,
+        i: () => show('info', true), '?': () => show('keys', true), m: () => hear(!sound), a: () => announce(!(sound && voice)), n: () => turn(), f: toggleScreen,
         '+': () => send('stage:zoom', 1), '=': () => send('stage:zoom', 1), '-': () => send('stage:zoom', -1),
         '0': () => send('stage:go', { id: cards[at].dataset.card || null }),
       };
@@ -503,6 +518,7 @@ function start(el: HTMLElement) {
     document.addEventListener('keydown', keys, true);
     press(hud, 'exit', leave);
     press(hud, 'sound', () => hear(!sound));
+    press(hud, 'voice', () => announce(!(sound && voice)));
     hud.querySelector<HTMLElement>('[data-sky]')!.addEventListener('click', turn);
     sky();
     press(hud, 'help', () => show('keys'));

@@ -42,6 +42,8 @@ html.is-riding { overflow: hidden; }
 .stage.has-train .dock { bottom: var(--band); }
 .hud__btns { display: flex; gap: var(--s-2); }
 .tbtn--icon { width: 44px; padding: 0; }
+/* Five buttons on a small phone: they stand closer, and the stop's number takes two lines. */
+@media (max-width: 27rem) { .hud { column-gap: var(--s-2); } .hud__btns { gap: 4px; } .hud__btns [data-exit] { padding: 0 0.7rem; } .stage.is-riding .hud__at { white-space: normal; max-width: 5em; text-wrap: balance; } }
 .ttoast__sound { display: flex; align-items: center; gap: 0.6em; min-height: 44px; margin-bottom: var(--s-2); cursor: pointer; }
 .ttoast__sound input { width: 1.25rem; height: 1.25rem; accent-color: var(--signal); }
 @media (max-width: 40rem) { .hud__more { display: none; } }
