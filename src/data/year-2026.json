@@ -2,7 +2,7 @@
   "_meta": {
     "description": "Facts for /mumbai-metro-2026/. Every fact carries status and source_url. Never cite Wikipedia. Never name a contractor at a stuck spot. When a line opens or a target moves, change this file and as_of together.",
     "published": "2026-12-22",
-    "as_of": "2026-12-24"
+    "as_of": "2026-12-25"
   },
   "opened": [
     { "date": "2026-04-07", "line": "line-9", "title": "Line 9: Dahisar (East) to Kashigaon", "stations": 4, "km": 4.7, "station_ids": ["dahisar-east", "pandurang-wadi", "miragaon", "kashigaon"], "text": "Mira Road got its first metro. Trains run straight through from Gundavali on Line 7.", "status": "verified", "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-9/overview", "last_verified": "2026-12-21" },
@@ -48,6 +48,7 @@
     { "date": "2026-11-02", "text": "The Aqua Line goes up to 337 trains on a weekday, from 291.", "status": "reported", "source_url": "https://www.mumbailive.com/en/civic/mumbai-metro-aqua-line-adds-46-new-services-weekday-train-trips-increase-to-337-94923", "last_verified": "2026-12-22" },
     { "date": "2026-11-02", "line": "thane-ring", "text": "Piling begins for the Thane Ring Metro. A month later the first 100 piles are in.", "status": "reported", "source_url": "https://metrorailnews.in/thane-ring-metro-100-foundation-piles/", "last_verified": "2026-12-21" },
     { "date": "2026-11-19", "line": "line-2b", "text": "All 12 girders are up at Juhu Circle on Line 2B.", "status": "verified", "source_url": "https://x.com/MMRDAOfficial/status/2123432690884223353", "last_verified": "2026-11-19" },
-    { "date": "2026-12-12", "line": "line-4", "text": "The safety commissioner's team comes to Mumbai and starts the final checks on Lines 4, 5 and 9.", "also": "https://www.freepressjournal.in/mumbai/mumbai-metro-lines-5-and-9-undergo-final-safety-inspections-bringing-thane-bhiwandi-and-mira-bhayandar-closer-to-metro-connectivity", "status": "reported", "source_url": "https://x.com/amar_shaila/status/2133036201234051290", "last_verified": "2026-12-16" }
+    { "date": "2026-12-12", "line": "line-4", "text": "The safety commissioner's team comes to Mumbai and starts the final checks on Lines 4, 5 and 9.", "also": "https://www.freepressjournal.in/mumbai/mumbai-metro-lines-5-and-9-undergo-final-safety-inspections-bringing-thane-bhiwandi-and-mira-bhayandar-closer-to-metro-connectivity", "status": "reported", "source_url": "https://x.com/amar_shaila/status/2133036201234051290", "last_verified": "2026-12-16" },
+    { "date": "2026-12-25", "line": "line-4", "text": "The first driverless train for Lines 4 and 4A leaves the factory for Mumbai.", "status": "reported", "source_url": "https://x.com/singhvarun/status/2136360397401891019", "last_verified": "2026-12-25" }
   ]
 }

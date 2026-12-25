@@ -625,11 +625,12 @@
     "cars_per_train": 6,
     "model": "Alstom Metropolis, driverless",
     "scope": "Trains, CBTC signalling and train control, telecom, platform screen doors and depot machinery for Mogharpada, with maintenance",
-    "first_train": "Unveiled at Alstom's Sri City factory on 14 Oct 2026, built in 14 months; delivery to Mumbai expected in the first half of December 2026; no report of its arrival found by 21 Dec 2026",
+    "first_train": "Dispatched from Alstom's Sri City factory to Mumbai, as reported on 25 Dec 2026; expected by the end of December. Unveiled there on 14 Oct 2026, built in 14 months",
     "status": "reported",
     "source_url": "https://www.railwaygazette.com/india/2026/10/19/mumbai-metro-line-4-4a-train-rolled-out-in-record-time/",
-    "last_verified": "2026-10-19",
+    "last_verified": "2026-12-25",
     "also_see": [
+      "https://x.com/singhvarun/status/2136360397401891019",
       "https://metrorailnews.in/alstom-rolls-out-first-driverless-metropolis-trainset-for-mumbai-metro-lines-4-and-4a/",
       "https://themetrorailguy.com/2025/02/15/lt-alstom-win-mumbai-metro-line-4s-rolling-stock-signaling-contract-ca-234/"
     ],
