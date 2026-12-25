@@ -1,0 +1,153 @@
+/* How to change lines: the answer, the sign, the 3D view and the steps (src/components/InterchangeView.astro). */
+.ix { --stage: 25rem; }
+.ix__intro { max-width: var(--measure); font-size: var(--step-1); line-height: 1.4; color: var(--ink-2); }
+.ix__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0 var(--s-5); margin: var(--s-5) 0; border-top: var(--rule-heavy) solid var(--rule-strong); }
+.ix__facts div { padding-block: var(--s-3); border-bottom: 1px solid var(--rule); }
+.ix__facts dt { font-size: var(--step--1); line-height: 1.3; color: var(--ink-3); }
+.ix__facts dd { margin: 0; }
+.ix__facts b { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-1); line-height: 1.15; }
+.ix__facts b.is-unknown { color: var(--ink-2); text-decoration: underline dashed 2px; text-underline-offset: 0.2em; }
+.ix__facts dd > span { display: block; font-size: var(--step--1); line-height: 1.35; color: var(--ink-2); }
+
+.ix button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; transition: transform 0.16s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out); }
+.ix button:active { transform: scale(0.97); }
+.ix [hidden] { display: none; }
+.ix__ways { display: inline-grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--s-4); overflow: hidden; border: 1px solid var(--ink); border-radius: 4px; }
+.ix__ways button { min-height: 44px; padding: 0 var(--s-4); border: 0; background: none; font-weight: 700; }
+.ix__ways button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.ix__ways button:focus-visible { outline-offset: -4px; }
+
+/* ---------- the station sign: dark in both editions, like the real ones ---------- */
+.ix__sign { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-3); min-height: 5.75rem; padding: var(--s-3) var(--s-3) calc(var(--s-3) + 0.5rem); background: #0c1422; color: #ece5d8; }
+.ix__sign::after { content: ''; position: absolute; inset: auto 0 0; height: 0.5rem; background: linear-gradient(90deg, var(--from) 50%, var(--to) 50%); }
+.ix__sign p { padding-top: 0.1em; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-3); line-height: 0.95; text-transform: uppercase; text-wrap: balance; }
+.ix .ix__arrow { width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 3.4; }
+.ix__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- the view ---------- */
+.ix__stage { position: relative; overflow: hidden; height: var(--stage); background: var(--paper-2); color: var(--ink); }
+/* The view has its own day and night, whatever the edition of the page. The values are the two editions in tokens.css. */
+.ix__stage[data-light='day'] { --paper: #efe9de; --paper-2: #e5ddcf; --paper-3: #d9d0c0; --ink: #111a28; --ink-2: #4a453e; --ink-3: #5f584f; --rule: #bdb3a2; --rule-strong: #111a28; --signal-line: #c24a08; --focus: #c24a08; --haze: #dfe7e4; --sky: linear-gradient(#86b8dc, #bcd9e6 38%, var(--haze) 62%); }
+.ix__stage[data-light='night'] { --paper: #0c1422; --paper-2: #121d31; --paper-3: #1a2740; --ink: #ece5d8; --ink-2: #bfb7a9; --ink-3: #978f82; --rule: #2d3a55; --rule-strong: #ece5d8; --signal-line: #f5813c; --focus: #f5813c; --haze: #26355a; --sky: linear-gradient(#070d1c, #14213f 40%, var(--haze) 64%); }
+.ix.is-walk.is-3d .ix__stage { background: var(--sky); }
+.ix.is-walk.is-3d .ix__stage[data-under] { background: var(--paper-2); }
+.ix.is-3d:not(.is-walk) .ix__stage { background: var(--paper); border-bottom: var(--rule-heavy) solid var(--rule-strong); }
+.ix__poster { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-3) var(--s-3) 2.75rem; background: var(--paper-2); }
+.ix__canvas, .ix__labels { position: absolute; inset: 0; visibility: hidden; }
+.is-3d .ix__canvas, .is-3d .ix__labels { visibility: visible; }
+.ix__canvas { touch-action: pan-y; cursor: grab; }
+.ix__canvas:active { cursor: grabbing; }
+.ix__canvas canvas { width: 100%; height: 100%; }
+.ix__labels { pointer-events: none; }
+.ix__labels > * { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.1; }
+.ix__labels .is-off { visibility: hidden; }
+.ix .ix-tag { display: flex; padding: 0; border: 0; background: var(--paper); color: var(--ink); outline: 2px solid var(--ink); font-size: 0.95rem; font-weight: 700; pointer-events: auto; transition: none; }
+.ix .ix-tag:active { transform: none; }
+.ix-tag b { padding: 0.35rem 0.55rem 0.2rem; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-stretch: 75%; font-weight: 800; }
+.ix-tag span { padding: 0.4rem 0.6rem 0.3rem; }
+.ix-tag svg { display: none; align-self: center; width: 1.9rem; height: 1.2rem; padding-inline: 0.35rem; fill: none; stroke: currentColor; stroke-width: 3; }
+.ix-line { display: grid; padding: 0.35rem 0.6rem 0.25rem; background: var(--paper); color: var(--ink-2); font-size: 0.85rem; }
+.ix-line b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 1.25rem; line-height: 1; text-transform: uppercase; color: var(--ink); }
+.ix-line small { font-size: inherit; }
+.ix__hud { position: absolute; top: var(--s-3); right: var(--s-3); display: flex; }
+.ix__hud button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ink); color: var(--paper); }
+.ix__hud button:first-child { border-radius: 4px 0 0 4px; }
+.ix__hud button:last-child { border-radius: 0 4px 4px 0; }
+.ix__hud button:focus-visible { z-index: 1; }
+.ix__hud svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.ix__sun, .ix__moon { transform-origin: 50% 50%; transition: transform 0.28s var(--ease-out), opacity 0.2s var(--ease-out); }
+.ix__moon { opacity: 0; transform: rotate(-50deg) scale(0.7); }
+[aria-pressed='true'] > svg .ix__moon { opacity: 1; transform: none; }
+[aria-pressed='true'] > svg .ix__sun { opacity: 0; transform: rotate(50deg) scale(0.7); }
+.ix__waves { display: none; }
+[aria-pressed='true'] > svg .ix__waves { display: inline; }
+[aria-pressed='true'] > svg .ix__mute { display: none; }
+/* Hints and small finds. The toast leaves by the way it came, and faster. */
+.ix__toast { position: absolute; top: var(--s-3); left: var(--s-3); max-width: min(24rem, calc(100% - 3 * var(--s-3) - 88px)); min-height: 44px; display: flex; align-items: center; padding: 0.55rem 0.85rem 0.45rem; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; line-height: 1.3; pointer-events: none; opacity: 0; transform: translateY(calc(-100% - var(--s-3))); transition: opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out); }
+.ix__toast.is-on { opacity: 1; transform: none; transition-duration: 0.24s, 0.32s; }
+.ix__check { position: absolute; left: 0; bottom: 0; display: flex; gap: 0; background: var(--paper); color: var(--ink); font-size: var(--step--1); font-weight: 700; line-height: 1.3; pointer-events: none; }
+.ix__check span { display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.7rem 0.3rem; }
+.ix__check svg { width: 0.95em; height: 0.95em; color: var(--signal-line); }
+.ix__check .ix__not { background: var(--ink); color: var(--paper); }
+
+/* One bar for each step. It fills while the walker walks. */
+.ix__line { display: flex; gap: 3px; height: 0.5rem; margin-top: 3px; }
+.ix__line i { flex: 1; overflow: hidden; background: var(--paper-3); }
+.ix__line i::after { content: ''; display: block; height: 100%; background: var(--signal); transform: scaleX(var(--done, 0)); transform-origin: 0 50%; }
+.ix:not(.is-walk) .ix__line { visibility: hidden; }
+.ix__nav { display: flex; gap: var(--s-2); margin-top: var(--s-2); }
+.ix__nav button { flex: 1 1 0; min-height: 52px; padding: 0 var(--s-2); border: 1px solid var(--ink); border-radius: 4px; background: none; font-weight: 700; white-space: nowrap; }
+.ix__nav .ix__pace { flex: 0 0 3.7rem; font-variant-numeric: tabular-nums; }
+.ix__nav .ix__next { flex-grow: 1.7; background: var(--ink); color: var(--paper); }
+.ix__nav .ix__play { display: flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.ix__nav .ix__play[hidden] { display: none; }
+.ix__play svg { flex: none; width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.ix__stop, .ix.is-playing .ix__go { display: none; }
+.ix.is-playing .ix__stop { display: inline; }
+.ix__more summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: var(--step--1); font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.3em; list-style: none; }
+.ix__more summary::-webkit-details-marker { display: none; }
+.ix__tools { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ix__tools button { min-height: 44px; padding: 0 var(--s-3); border: 1px solid var(--rule); border-radius: 4px; background: none; font-size: var(--step--1); font-weight: 600; }
+.ix__steps button svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.6; }
+.ix__now { margin-top: var(--s-3); line-height: 1.45; }
+.ix__now .ix__unknown { font-size: var(--step--1); color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .ix__tools button:hover, .ix__back:hover, .ix__play:hover, .ix__pace:hover { border-color: var(--ink); background: var(--paper-2); }
+  .ix__more summary:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .ix__steps button:hover .ix__title { text-decoration: underline; text-decoration-color: var(--signal-graphic); text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+}
+
+/* ---------- the steps ---------- */
+/* The sign already shows the direction, so this heading is only for readers without JavaScript and for screen readers. */
+.ix.is-ready .ix__route { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ix .ix__route { margin: 0 0 var(--s-3); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1; text-transform: uppercase; }
+.ix__later { display: inline-block; margin-left: 0.4em; padding: 0.25em 0.5em 0.12em; border: 2px dashed var(--ink-3); font-size: 0.6em; vertical-align: middle; }
+.ix__steps { margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--rule-strong); }
+.ix__steps li { padding-bottom: var(--s-3); border-bottom: 1px solid var(--rule); transition: background-color 0.2s var(--ease-out); }
+.ix__steps button { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: var(--s-3); width: 100%; min-height: 48px; padding: var(--s-2) var(--s-2) 0 0; border: 0; background: none; text-align: left; }
+.ix__steps button:active { transform: scale(0.99); }
+.ix__num { display: grid; place-items: center; width: 2rem; height: 2rem; padding-top: 0.12em; border: 2px solid var(--ink); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 1.2rem; line-height: 1; }
+.ix__title { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-1); line-height: 1.05; text-transform: uppercase; }
+.ix__steps p { margin: 0 var(--s-2) 0 2.75rem; line-height: 1.45; }
+.ix__steps .ix__unknown { margin-top: var(--s-1); font-size: var(--step--1); color: var(--ink-2); }
+.ix__steps li.is-on { background: var(--paper-2); }
+.ix__steps li.is-on .ix__num { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.ix__src { margin-top: var(--s-3); font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); }
+
+/* ---------- the flat drawing ---------- */
+.ixf { width: 100%; height: 100%; max-width: 38rem; }
+.ixf text { fill: var(--ink); font-family: var(--font-body); }
+.ixf .ixf__line { font: 800 25px/1 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.ixf .ixf__sub { font-size: 15.5px; fill: var(--ink-2); }
+.ixf .ixf__k { font: 800 19px/1 var(--font-display); font-stretch: 75%; text-anchor: middle; }
+.ixf__floor { fill: var(--paper-3); }
+.ixf__floor--not { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 7 5; }
+.ixf__path { fill: none; stroke: var(--ink); stroke-width: 9; }
+.ixf__head { fill: var(--ink); }
+.ixf--open .ixf__path { stroke-width: 6; stroke-dasharray: 14 8; }
+.ixf__dot { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.is-on > .ixf__dot { fill: var(--signal); }
+.is-on > .ixf__k { fill: var(--on-signal); }
+
+@media (max-width: 40rem) {
+  /* Small screens: the arrow says it, so the labels leave the drawing free. */
+  .ix .ix-tag { font-size: 0.85rem; }
+  .ix-tag svg { display: block; }
+  .ix-tag:has(svg) span, .ix-line small { display: none; }
+  .ix-line b { font-size: 1.05rem; }
+}
+/* The smallest phones: the word is enough, so all four buttons fit. */
+@media (max-width: 21.5rem) { .ix .ix__play svg { display: none; } }
+@media (min-width: 40rem) { .ix { --stage: 32rem; } .ix__sign { gap: var(--s-4); padding-inline: var(--s-4); } }
+@media (min-width: 64rem) {
+  .ix { --stage: min(60vh, 36rem); }
+  .ix__body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr); gap: var(--s-6); align-items: start; }
+  .ix__view { position: sticky; top: var(--s-4); }
+  .ix .ix__now { display: none; }
+}
+@media (max-width: 63.99rem) { .ix__text { margin-top: var(--s-6); } }
+@media (prefers-reduced-motion: reduce) { .ix button, .ix__steps li { transition: none; }
+  .ix__toast, .ix__toast.is-on { transform: none; }
+  .ix__sun, .ix__moon { transition: none; }
+  }
+@media print { .ix__nav, .ix__more, .ix__line, .ix__hud, .ix__ways { display: none; } }

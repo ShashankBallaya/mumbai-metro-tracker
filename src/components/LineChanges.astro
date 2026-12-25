@@ -1,0 +1,45 @@
+---
+/** "Changes on this line": the places with a 3D view, each with its state, on the line page. */
+import type { Line } from '../lib/data';
+import { interchangesOn } from '../lib/interchanges';
+interface Props { line: Line }
+const { line } = Astro.props;
+const list = interchangesOn(line.id).map((x) => ({ x, href: `/${line.id}/stations/${x.stations.find((s) => s.line === line.id)!.id}/#change` }));
+---
+{list.length > 0 && (
+  <section class="section page changes" aria-labelledby="changes-title">
+    <header class="section-head">
+      <h2 id="changes-title">Changes on this line</h2>
+      <p>Where you can change to another line, or will change when both lines open.</p>
+    </header>
+    <ul role="list">
+      {list.map(({ x, href }) => (
+        <li>
+          <a href={href}>
+            <span class="changes__lines" aria-hidden="true">{x.lines.map((l) => <i class:list={[l.state !== 'open' && 'is-not']} style={`--c:var(--${l.colour})`} />)}</span>
+            <span class="changes__place">{x.place}</span>
+            <span class="changes__what">{x.ways[0].label}</span>
+            <span class:list={['changes__state', !x.open && 'is-not']}>{x.open ? 'Open. See how to change' : 'Not open yet. See the plan'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .changes ul { margin: var(--s-5) 0 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--rule-strong); }
+  .changes li { border-bottom: 1px solid var(--rule); }
+  .changes a { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0 var(--s-3); padding: var(--s-3) 0; min-height: 44px; color: inherit; text-decoration: none; }
+  .changes a:active { transform: scale(0.99); }
+  .changes__lines { grid-row: 1 / 4; display: grid; gap: 4px; }
+  .changes__lines i { border: 2px solid var(--c); background: var(--c); }
+  .changes__lines i.is-not { background: none; border-style: dashed; }
+  .changes__place { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-2); line-height: 1.05; }
+  .changes__what { color: var(--ink-2); }
+  .changes__state { font-weight: 700; text-decoration: underline; text-decoration-color: var(--signal-graphic); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  @media (min-width: 60rem) {
+    .changes a { grid-template-columns: 1.6rem minmax(0, 1.2fr) minmax(0, 1.4fr) auto; align-items: center; column-gap: var(--s-5); }
+    .changes__lines { grid-row: auto; min-height: 2.4rem; }
+  }
+  @media (hover: hover) and (pointer: fine) { .changes a:hover .changes__state { text-decoration-thickness: 4px; } }
+</style>

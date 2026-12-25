@@ -8,6 +8,7 @@
 //   - project.json stages: a known state, and every {event:<id>} names an event in that line's timeline.json
 //   - stations.json plan_2017: each entry names a current or dropped station, or has a note
 //   - project.json stages: every section has a service block (opening mode), each fact null or in its shape
+//   - interchanges-3d.json: known connector, levels and stations; every fact has its three parts; no "Board" step where the link is not open
 //   - photos.json watch_points: kind, open or cleared, two stations of the line, photo files that exist
 // Run: npm run validate
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -146,6 +147,65 @@ for (const line of lines) {
 }
 for (const dir of readdirSync(join(DIR, 'lines'))) {
   if (!ids.has(dir)) errors.push(`lines/${dir}: folder not listed in lines.json`);
+}
+
+// ---------- How to change lines (the 3D views) ----------
+{
+  const read = (n) => JSON.parse(readFileSync(join(DIR, n), 'utf8'));
+  const connectors = new Map(read('connectors.json').connectors.map((c) => [c.id, c]));
+  const LAYOUTS = new Set(['one-station', 'stacked', 'two-stations', 'footbridge', 'elevated-underground']);
+  const LINKS = new Set(['stairs', 'escalator', 'lift', 'concourse', 'footbridge', 'subway', 'street']);
+  const GO = new Set(['off', 'down', 'across', 'up', 'board']);
+  const used = new Set();
+  const css = readFileSync(fileURLToPath(new URL('../src/styles/tokens.css', import.meta.url)), 'utf8');
+  const link = (u) => /^https:\/\//.test(u ?? '') && !/wikipedia\.org/i.test(u);
+  for (const x of read('interchanges-3d.json').interchanges) {
+    const at = `interchanges-3d.json ${x.id}`;
+    const bad = (m) => errors.push(`${at}: ${m}`);
+    if (used.has(x.id)) bad('id used twice');
+    used.add(x.id);
+    const c = connectors.get(x.connector);
+    if (!c) { bad(`connector "${x.connector}" is not in connectors.json`); continue; }
+    if (!LAYOUTS.has(x.layout)) bad(`layout "${x.layout}" is not known`);
+    if (typeof x.layout_checked !== 'boolean') bad('layout_checked must be true or false');
+    if (!x.place || !x.intro || !x.layout_note) bad('needs place, intro and layout_note');
+    for (const s of x.stations) {
+      if (!ids.has(s.line) || !read(`lines/${s.line}/stations.json`).stations.some((k) => k.id === s.id)) bad(`no station ${s.line}/${s.id}`);
+    }
+    if (x.lines.length !== 2) bad('needs two lines');
+    for (const l of x.lines) {
+      if (!['open', 'building', 'planned'].includes(l.state)) bad(`line state "${l.state}" is not known`);
+      for (const v of [`--${l.colour}:`, `--on-${l.colour}:`]) if (!css.includes(v)) bad(`${v} is not in tokens.css`);
+    }
+    const fact = (n, v) => {
+      if (!v || !['value', 'status', 'source_url'].every((k) => k in v)) return bad(`${n} needs value, status and source_url (null when not known)`);
+      if (v.value === null ? v.status !== null || v.source_url !== null : !GRADES.has(v.status) || !link(v.source_url)) bad(`${n}: a value needs a grade and a source (never Wikipedia); a null value has neither`);
+    };
+    for (const k of ['new_ticket', 'floors', 'step_free', 'paid_area']) fact(`facts.${k}`, x.facts[k]);
+    x.links.forEach((l, i) => { if (!LINKS.has(l.type)) bad(`links[${i}]: type "${l.type}" is not known`); fact(`links[${i}].length_m`, l.length_m); });
+    const levels = new Set(x.levels.map((l) => l.id));
+    if (levels.size !== x.levels.length || x.levels.some((l) => typeof l.y !== 'number' || !Number.isInteger(l.sheet))) bad('levels need their own id, y and sheet');
+    if (x.ways.length !== 2) bad('needs both directions');
+    for (const w of x.ways) {
+      w.steps.forEach((s, i) => {
+        const n = `${w.id} step ${i + 1}`;
+        if (!GO.has(s.go) || !s.title || !s.tag || !s.text) bad(`${n}: needs go, title, tag and text`);
+        if (!link(s.source_url)) bad(`${n}: needs a source that is not Wikipedia`);
+        if (c.work_status !== 'open' && (s.go === 'board' || /\bboard\b/i.test(s.title))) bad(`${n}: "Board" on a link that is not open (${c.work_status})`);
+        if (s.path.length < 2 || s.path.some((p) => !levels.has(p[2]))) bad(`${n}: the path needs two points or more, on known levels`);
+        const last = w.steps[i - 1]?.path.at(-1);
+        if (last && String(last) !== String(s.path[0])) bad(`${n}: the path does not start where the last step ends`);
+      });
+    }
+    // `built` is a fact, not a look: the view says "Not open yet" and leaves out the passengers from it.
+    for (const b of x.scene.buildings) {
+      if (!x.lines[b.line]) { bad('a building names no line'); continue; }
+      if (b.built !== (x.lines[b.line].state === 'open')) bad(`the ${x.lines[b.line].name} building says built: ${b.built}, but the line is ${x.lines[b.line].state}`);
+      for (const p of [...b.platforms, ...b.tracks, ...b.floors, ...b.gates, ...b.roofs, ...b.numbers, ...b.signs]) if (!levels.has(p.level)) bad(`scene: level "${p.level}" is not known`);
+      for (const p of b.stairs) if (!levels.has(p.from) || !levels.has(p.to)) bad('scene: stairs between levels that do not exist');
+    }
+    for (const l of x.scene.links) if (l.built !== (c.work_status === 'open')) bad(`a link says built: ${l.built}, but connectors.json says ${c.work_status}`);
+  }
 }
 
 if (errors.length) {

@@ -9,8 +9,9 @@ import * as THREE from 'three';
 
 export type Palette = Record<'paper' | 'paper2' | 'paper3' | 'ink' | 'ink3' | 'signal' | 'onSignal' | 'concrete', THREE.Color>;
 
-export function readPalette(): Palette {
-  const css = getComputedStyle(document.documentElement);
+/** `from`: an element with its own edition (a 3D view can show night on a morning page). */
+export function readPalette(from: Element = document.documentElement): Palette {
+  const css = getComputedStyle(from);
   const c = (name: string) => new THREE.Color(css.getPropertyValue(name).trim() || '#888');
   return {
     paper: c('--paper'),

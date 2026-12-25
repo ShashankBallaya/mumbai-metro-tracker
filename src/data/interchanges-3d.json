@@ -1,0 +1,1511 @@
+{
+ "_meta": {
+  "about": "How to change lines, for the 3D views and the flat drawings. Facts that connectors.json holds (state, type, agency) are not repeated: \"connector\" names the entry. A null value prints \"Not known yet\".",
+  "scene": "Metres. x along the first line, z across, y up from the street. It is a drawing for the reader, not a survey. Kit: src/scripts/three/interchange.ts.",
+  "last_updated": "2026-12-25"
+ },
+ "interchanges": [
+  {
+   "id": "dahisar-east",
+   "connector": "dahisar-transfer",
+   "place": "Dahisar (E)",
+   "layout": "one-station",
+   "layout_checked": false,
+   "intro": "Down one floor, across, and up one floor. You stay inside the gates and keep the same ticket. Lines 7 and 9 are one train, so there is no change between them.",
+   "layout_note": "The two stations stand side by side in our drone photo. The place of the stairs and the lengths are our drawing, not a survey.",
+   "layout_source": "/photos/dahisar-east-aerial-2026-01-24-a.jpg",
+   "stations": [
+    { "line": "line-9", "id": "dahisar-east" }
+   ],
+   "lines": [
+    { "name": "Red Line", "sub": "Lines 7 and 9", "colour": "net-red", "state": "open" },
+    { "name": "Yellow Line", "sub": "Line 2A", "colour": "line-2b", "state": "open" }
+   ],
+   "levels": [
+    { "id": "street", "name": "Street", "y": 0, "sheet": 0 },
+    { "id": "concourse", "name": "Concourse", "y": 8, "sheet": 0 },
+    { "id": "platform", "name": "Platform", "y": 15, "sheet": 1 }
+   ],
+   "links": [
+    {
+     "type": "concourse",
+     "from": 0,
+     "to": 1,
+     "length_m": { "value": null, "status": null, "source_url": null }
+    }
+   ],
+   "facts": {
+    "new_ticket": { "value": "No", "status": "verified", "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q", "last_verified": "2026-12-25" },
+    "floors": { "value": "Down 1, up 1", "status": "verified", "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q", "last_verified": "2026-12-25" },
+    "step_free": { "value": null, "status": null, "source_url": null, "note": "The guide video shows a few steps on the walk." },
+    "paid_area": { "value": "Yes, all the way", "status": "verified", "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q", "last_verified": "2026-12-25" }
+   },
+   "ways": [
+    {
+     "id": "red-yellow",
+     "label": "Red to Yellow",
+     "from": 0,
+     "to": 1,
+     "steps": [
+      {
+       "go": "off",
+       "title": "Get off the Red Line",
+       "tag": "Get off",
+       "text": "Leave the train at Dahisar (E). The signs on this platform show 2 and 3.",
+       "unknown": "which trains use 2 and which use 3",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-17.7, 10.8, "platform"],
+        [-17.7, 14.95, "platform"]
+       ]
+      },
+      {
+       "go": "down",
+       "title": "Down 1 floor",
+       "tag": "Down 1 floor",
+       "text": "Take the stairs or the escalator to the concourse.",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-17.7, 14.95, "platform"],
+        [0, 14.95, "platform"],
+        [13, 14.95, "concourse"]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "Walk across",
+       "tag": "Walk across",
+       "text": "Follow the signs “To Yellow Line”. Stay inside the gates: no new ticket, no second security check.",
+       "unknown": "how many metres it is",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [13, 14.95, "concourse"],
+        [28, 14.95, "concourse"],
+        [28, -12.95, "concourse"],
+        [24, -12.95, "concourse"]
+       ]
+      },
+      {
+       "go": "up",
+       "title": "Up 1 floor",
+       "tag": "Up 1 floor",
+       "text": "Take the escalator to platform 2.",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [24, -12.95, "concourse"],
+        [11, -12.95, "platform"]
+       ]
+      },
+      {
+       "go": "board",
+       "title": "Board at platform 2",
+       "tag": "Board",
+       "text": "Yellow Line trains from here go towards Andheri (W).",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [11, -12.95, "platform"],
+        [-1.5, -12.95, "platform"],
+        [-1.5, -14.4, "platform"]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yellow-red",
+     "label": "Yellow to Red",
+     "from": 1,
+     "to": 0,
+     "steps": [
+      {
+       "go": "off",
+       "title": "Get off the Yellow Line",
+       "tag": "Get off",
+       "text": "Dahisar (E) is the last stop of Line 2A.",
+       "unknown": "the platform number",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-1.5, -14.4, "platform"],
+        [-1.5, -11.1, "platform"],
+        [11, -11.1, "platform"]
+       ]
+      },
+      {
+       "go": "down",
+       "title": "Down 1 floor",
+       "tag": "Down 1 floor",
+       "text": "Go down to the concourse.",
+       "status": "reported",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [11, -11.1, "platform"],
+        [24, -11.1, "concourse"]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "Walk across",
+       "tag": "Walk across",
+       "text": "Follow the signs for the Red Line. Stay inside the gates: no new ticket, no second security check.",
+       "unknown": "how many metres it is",
+       "status": "reported",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [24, -11.1, "concourse"],
+        [28, -11.1, "concourse"],
+        [28, 13.1, "concourse"],
+        [13, 13.1, "concourse"]
+       ]
+      },
+      {
+       "go": "up",
+       "title": "Up 1 floor",
+       "tag": "Up 1 floor",
+       "text": "Go up to the Red Line platforms.",
+       "status": "reported",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [13, 13.1, "concourse"],
+        [0, 13.1, "platform"],
+        [-17.7, 13.1, "platform"]
+       ]
+      },
+      {
+       "go": "board",
+       "title": "Read the sign, then board",
+       "tag": "Board",
+       "text": "Trains go to Gundavali one way and to Kashigaon the other way.",
+       "unknown": "which platform is for which",
+       "status": "verified",
+       "source_url": "https://www.youtube.com/watch?v=M_iiWf0XN0Q",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-17.7, 13.1, "platform"],
+        [-17.7, 10.8, "platform"]
+       ]
+      }
+     ]
+    }
+   ],
+   "scene": {
+    "gap": 8,
+    "buildings": [
+     {
+      "line": 0,
+      "built": true,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       { "level": "platform", "x": [-42, 16], "z": [10, 18], "hole": [0, 13, 12.1, 15.9] },
+       { "level": "platform", "x": [-42, 16], "z": [23, 27] }
+      ],
+      "tracks": [
+       { "level": "platform", "x": [-42, 16], "z": 8.35, "train": -42, "open": -17.7, "side": 1 },
+       { "level": "platform", "x": [-42, 16], "z": 19.65 }
+      ],
+      "floors": [
+       { "level": "concourse", "x": [-22, 35], "z": [8, 25] }
+      ],
+      "stairs": [
+       { "from": "concourse", "to": "platform", "at": [13, 13.1], "dir": -1, "kind": "stairs" },
+       { "from": "concourse", "to": "platform", "at": [13, 14.95], "dir": -1, "kind": "escalator", "run": -1 }
+      ],
+      "gates": [
+       { "level": "concourse", "x": -6, "z": [9, 24] }
+      ],
+      "roofs": [
+       { "level": "platform", "x": [-42, -31], "z": [4.5, 28] }
+      ],
+      "numbers": [
+       { "n": "2", "level": "platform", "at": [-24, 17.2] },
+       { "n": "3", "level": "platform", "at": [-29, 10.8] }
+      ],
+      "pillars": [
+       [-16, 16, "concourse"],
+       [6, 16, "concourse"],
+       [29, 16, "concourse"],
+       [-38, 16, "platform"]
+      ],
+      "signs": []
+     },
+     {
+      "line": 1,
+      "built": true,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       {
+        "level": "platform",
+        "x": [-42, 26],
+        "z": [-15, -9],
+        "hole": [11, 24, -13.9, -10.1],
+        "doors": { "z": -14.8, "first": -39.3, "count": 12, "open": -1.5 }
+       },
+       { "level": "platform", "x": [-42, 26], "z": [-28, -24] }
+      ],
+      "tracks": [
+       { "level": "platform", "x": [-42, 26], "z": -16.65, "train": -42, "open": -1.5, "side": 1 },
+       { "level": "platform", "x": [-42, 26], "z": -22.35 }
+      ],
+      "floors": [
+       { "level": "concourse", "x": [-22, 35], "z": [-26, -8] },
+       { "level": "concourse", "x": [22, 35], "z": [-8, 8] }
+      ],
+      "stairs": [
+       { "from": "concourse", "to": "platform", "at": [24, -12.95], "dir": -1, "kind": "escalator", "run": 1 },
+       { "from": "concourse", "to": "platform", "at": [24, -11.1], "dir": -1, "kind": "escalator", "run": -1 }
+      ],
+      "gates": [
+       { "level": "concourse", "x": -6, "z": [-25, -9] }
+      ],
+      "roofs": [
+       { "level": "platform", "x": [-42, -31], "z": [-29, -8] }
+      ],
+      "numbers": [
+       { "n": "2", "level": "platform", "at": [-20, -10] }
+      ],
+      "pillars": [
+       [-16, -17, "concourse"],
+       [6, -17, "concourse"],
+       [29, -17, "concourse"],
+       [-38, -17, "platform"]
+      ],
+      "signs": [
+       { "text": "To Yellow Line", "level": "concourse", "at": [28, 5], "way": "red-yellow" }
+      ]
+     }
+    ],
+    "links": [],
+    "roads": [
+     { "x": [-60, 60], "z": [-6.5, 6.5] }
+    ]
+   }
+  },
+  {
+   "id": "kanjurmarg-gandhi-nagar",
+   "connector": "kanjur-gandhi",
+   "place": "Kanjurmarg (W) and Gandhi Nagar",
+   "layout": "two-stations",
+   "layout_checked": false,
+   "intro": "Lines 6 and 4 will meet at this corner. The plan is one shared concourse between the two stations. Both stations are still being built.",
+   "layout_note": "We know that Line 6 passes above Line 4, and that the stations stand at a corner, about 160 m apart. The heights, the floors and the place of the link are our drawing.",
+   "layout_source": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+   "stations": [
+    { "line": "line-6", "id": "kanjur-marg-west" },
+    { "line": "line-4", "id": "gandhi-nagar" }
+   ],
+   "lines": [
+    { "name": "Line 6", "sub": "Kanjurmarg (W)", "colour": "line-6", "state": "building" },
+    { "name": "Line 4", "sub": "Gandhi Nagar", "colour": "line-4", "state": "building" }
+   ],
+   "levels": [
+    { "id": "street", "name": "Street", "y": 0, "sheet": 0 },
+    { "id": "link", "name": "Shared concourse", "y": 8, "sheet": 0 },
+    { "id": "p4", "name": "Line 4 platform", "y": 15, "sheet": 1 },
+    { "id": "p6", "name": "Line 6 platform", "y": 22, "sheet": 2 }
+   ],
+   "links": [
+    {
+     "type": "concourse",
+     "from": 0,
+     "to": 1,
+     "length_m": { "value": null, "status": null, "source_url": null }
+    }
+   ],
+   "facts": {
+    "new_ticket": { "value": null, "status": null, "source_url": null },
+    "floors": { "value": null, "status": null, "source_url": null },
+    "step_free": { "value": null, "status": null, "source_url": null },
+    "paid_area": { "value": null, "status": null, "source_url": null }
+   },
+   "ways": [
+    {
+     "id": "l6-l4",
+     "label": "Line 6 to Line 4",
+     "from": 0,
+     "to": 1,
+     "steps": [
+      {
+       "go": "across",
+       "title": "Kanjurmarg (W)",
+       "tag": "Line 6 station",
+       "text": "The Line 6 station. It is being built.",
+       "unknown": "the platform numbers, stairs and lifts",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         -14,
+         -5,
+         "link"
+        ],
+        [
+         28,
+         -3,
+         "link"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned link",
+       "tag": "Planned link",
+       "text": "One shared concourse at the corner of the two stations. It was in MMRDA’s design tender of June 2020. We found no later tender.",
+       "unknown": "the length, the opening date and which end of each station it joins",
+       "status": "reported",
+       "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         28,
+         -3,
+         "link"
+        ],
+        [
+         46.5,
+         -3,
+         "link"
+        ],
+        [
+         46.5,
+         -22,
+         "link"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "Gandhi Nagar",
+       "tag": "Line 4 station",
+       "text": "The Line 4 station. It is being built. Line 6 passes above Line 4 here.",
+       "unknown": "the platform numbers, stairs and lifts",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         46.5,
+         -22,
+         "link"
+        ],
+        [
+         46.5,
+         -58,
+         "link"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l4-l6",
+     "label": "Line 4 to Line 6",
+     "from": 1,
+     "to": 0,
+     "steps": [
+      {
+       "go": "across",
+       "title": "Gandhi Nagar",
+       "tag": "Line 4 station",
+       "text": "The Line 4 station. It is being built. Line 6 passes above Line 4 here.",
+       "unknown": "the platform numbers, stairs and lifts",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-4/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         46.5,
+         -58,
+         "link"
+        ],
+        [
+         46.5,
+         -22,
+         "link"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned link",
+       "tag": "Planned link",
+       "text": "One shared concourse at the corner of the two stations. It was in MMRDA’s design tender of June 2020. We found no later tender.",
+       "unknown": "the length, the opening date and which end of each station it joins",
+       "status": "reported",
+       "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         46.5,
+         -22,
+         "link"
+        ],
+        [
+         46.5,
+         -3,
+         "link"
+        ],
+        [
+         28,
+         -3,
+         "link"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "Kanjurmarg (W)",
+       "tag": "Line 6 station",
+       "text": "The Line 6 station. It is being built.",
+       "unknown": "the platform numbers, stairs and lifts",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         28,
+         -3,
+         "link"
+        ],
+        [
+         -14,
+         -5,
+         "link"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "scene": {
+    "gap": 7,
+    "buildings": [
+     {
+      "line": 0,
+      "built": false,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       { "level": "p6", "x": [-34, 30], "z": [4.5, 9] },
+       { "level": "p6", "x": [-34, 30], "z": [-9, -4.5] }
+      ],
+      "tracks": [
+       { "level": "p6", "x": [-44, 72], "z": 2.95 },
+       { "level": "p6", "x": [-44, 72], "z": -2.95 }
+      ],
+      "floors": [
+       { "level": "link", "x": [-34, 30], "z": [-9, 9] }
+      ],
+      "stairs": [],
+      "gates": [],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [
+       [-26, 0, "p6"],
+       [0, 0, "p6"],
+       [24, 0, "p6"],
+       [68, 0, "p6"]
+      ],
+      "signs": []
+     },
+     {
+      "line": 1,
+      "built": false,
+      "at": [50, -54],
+      "turn": 90,
+      "platforms": [
+       { "level": "p4", "x": [-32, 30], "z": [4.5, 9] },
+       { "level": "p4", "x": [-32, 30], "z": [-9, -4.5] }
+      ],
+      "tracks": [
+       { "level": "p4", "x": [-72, 40], "z": 2.95 },
+       { "level": "p4", "x": [-72, 40], "z": -2.95 }
+      ],
+      "floors": [
+       { "level": "link", "x": [-32, 30], "z": [-9, 9] }
+      ],
+      "stairs": [],
+      "gates": [],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [
+       [-24, 0, "p4"],
+       [2, 0, "p4"],
+       [26, 0, "p4"],
+       [-66, 0, "p4"]
+      ],
+      "signs": []
+     }
+    ],
+    "links": [
+     { "kind": "concourse", "built": false, "width": 9, "points": [ [30, 0, "link"], [50, 0, "link"], [50, -22, "link"] ] }
+    ],
+    "roads": [
+     { "x": [-60, 90], "z": [11, 20] },
+     { "x": [61, 70], "z": [-100, 20] }
+    ]
+   }
+  },
+  {
+   "id": "jvlr-jogeshwari-east",
+   "connector": "jvlr",
+   "place": "JVLR and Jogeshwari (E)",
+   "layout": "footbridge",
+   "layout_checked": false,
+   "intro": "A long footbridge is planned from the Line 6 station to Jogeshwari (E) on Line 7. It is in the tender for the last works on Line 6. We found no report that work on it has started.",
+   "layout_note": "The heights and the L shape come from the 2020 and 2024 tender drawings. The bridge is drawn much shorter than it will be.",
+   "layout_source": "https://x.com/RahulChels/status/1822192840597803149",
+   "stations": [
+    { "line": "line-6", "id": "jvlr" }
+   ],
+   "lines": [
+    { "name": "Line 6", "sub": "JVLR", "colour": "line-6", "state": "building" },
+    { "name": "Red Line", "sub": "Line 7, Jogeshwari (E)", "colour": "net-red", "state": "open" }
+   ],
+   "levels": [
+    { "id": "street", "name": "Street", "y": 0, "sheet": 0 },
+    { "id": "c7", "name": "Line 7 concourse", "y": 9.4, "sheet": 0 },
+    { "id": "c1", "name": "Line 6 concourse 1", "y": 10.9, "sheet": 0 },
+    { "id": "p7", "name": "Line 7 platform", "y": 15.8, "sheet": 1 },
+    { "id": "c2", "name": "Line 6 concourse 2", "y": 18.9, "sheet": 1 },
+    { "id": "p6", "name": "Line 6 platform", "y": 25.5, "sheet": 2 }
+   ],
+   "links": [
+    {
+     "type": "footbridge",
+     "from": 0,
+     "to": 1,
+     "length_m": {
+      "value": 300,
+      "status": "reported",
+      "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+      "last_verified": "2026-12-25"
+     }
+    }
+   ],
+   "facts": {
+    "new_ticket": {
+     "value": "No, as planned",
+     "status": "reported",
+     "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+     "last_verified": "2026-12-25"
+    },
+    "floors": {
+     "value": "Almost level",
+     "status": "reported",
+     "source_url": "https://x.com/RahulChels/status/1822192840597803149",
+     "last_verified": "2026-12-25",
+     "note": "The 2024 drawing shows two gentle ramps, 1.5 m down in all."
+    },
+    "step_free": { "value": null, "status": null, "source_url": null, "note": "The 2024 drawing shows two lifts at Line 6." },
+    "paid_area": {
+     "value": "Yes, as planned",
+     "status": "reported",
+     "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+     "last_verified": "2026-12-25"
+    }
+   },
+   "ways": [
+    {
+     "id": "l6-l7",
+     "label": "Line 6 to Line 7",
+     "from": 0,
+     "to": 1,
+     "steps": [
+      {
+       "go": "across",
+       "title": "JVLR",
+       "tag": "Line 6 concourse",
+       "text": "The Line 6 station. It is being built. The 2024 drawing shows two concourse floors under the platforms.",
+       "unknown": "which of the two floors the bridge joins. The 2020 and 2024 drawings disagree",
+       "status": "reported",
+       "source_url": "https://x.com/RahulChels/status/1822192840597803149",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         -16,
+         -5,
+         "c1"
+        ],
+        [
+         28,
+         -5,
+         "c1"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned footbridge",
+       "tag": "Footbridge, about 300 m",
+       "text": "About 300 m long and L-shaped, from concourse to concourse. The 2020 drawing calls it a paid connection, so no new ticket is planned.",
+       "unknown": "the opening date",
+       "status": "reported",
+       "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         28,
+         -5,
+         "c1"
+        ],
+        [
+         28,
+         0,
+         "c1"
+        ],
+        [
+         43,
+         0,
+         "c1"
+        ],
+        [
+         43,
+         -46,
+         "c7"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "Jogeshwari (E)",
+       "tag": "Line 7 concourse",
+       "text": "The Line 7 station. It is open today.",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-7/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         43,
+         -46,
+         "c7"
+        ],
+        [
+         43,
+         -74,
+         "c7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l7-l6",
+     "label": "Line 7 to Line 6",
+     "from": 1,
+     "to": 0,
+     "steps": [
+      {
+       "go": "across",
+       "title": "Jogeshwari (E)",
+       "tag": "Line 7 concourse",
+       "text": "The Line 7 station. It is open today.",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-7/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         43,
+         -74,
+         "c7"
+        ],
+        [
+         43,
+         -46,
+         "c7"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned footbridge",
+       "tag": "Footbridge, about 300 m",
+       "text": "About 300 m long and L-shaped, from concourse to concourse. The 2020 drawing calls it a paid connection, so no new ticket is planned.",
+       "unknown": "the opening date",
+       "status": "reported",
+       "source_url": "https://themetrorailguy.com/2020/06/30/mmrda-invites-ddc-bids-for-13-mumbai-metro-interchange-facilities/",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         43,
+         -46,
+         "c7"
+        ],
+        [
+         43,
+         0,
+         "c1"
+        ],
+        [
+         28,
+         0,
+         "c1"
+        ],
+        [
+         28,
+         -5,
+         "c1"
+        ]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "JVLR",
+       "tag": "Line 6 concourse",
+       "text": "The Line 6 station. It is being built. The 2024 drawing shows two concourse floors under the platforms.",
+       "unknown": "which of the two floors the bridge joins. The 2020 and 2024 drawings disagree",
+       "status": "reported",
+       "source_url": "https://x.com/RahulChels/status/1822192840597803149",
+       "last_verified": "2026-12-25",
+       "path": [
+        [
+         28,
+         -5,
+         "c1"
+        ],
+        [
+         -16,
+         -5,
+         "c1"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "scene": {
+    "gap": 7,
+    "buildings": [
+     {
+      "line": 0,
+      "built": false,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       { "level": "p6", "x": [-34, 30], "z": [4.5, 9] },
+       { "level": "p6", "x": [-34, 30], "z": [-9, -4.5] }
+      ],
+      "tracks": [
+       { "level": "p6", "x": [-44, 72], "z": 2.95 },
+       { "level": "p6", "x": [-44, 72], "z": -2.95 }
+      ],
+      "floors": [
+       { "level": "c2", "x": [-34, 30], "z": [-9, 9] },
+       { "level": "c1", "x": [-34, 30], "z": [-9, 9] }
+      ],
+      "stairs": [],
+      "gates": [],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [
+       [-26, 0, "p6"],
+       [0, 0, "p6"],
+       [24, 0, "p6"],
+       [68, 0, "p6"]
+      ],
+      "signs": []
+     },
+     {
+      "line": 1,
+      "built": true,
+      "at": [50, -70],
+      "turn": 90,
+      "platforms": [
+       { "level": "p7", "x": [-22, 30], "z": [4.5, 9] },
+       { "level": "p7", "x": [-22, 30], "z": [-9, -4.5] }
+      ],
+      "tracks": [
+       { "level": "p7", "x": [-26, 40], "z": 2.95, "train": -14 },
+       { "level": "p7", "x": [-26, 40], "z": -2.95 }
+      ],
+      "floors": [
+       { "level": "c7", "x": [-24, 30], "z": [-9, 9] }
+      ],
+      "stairs": [],
+      "gates": [],
+      "roofs": [
+       { "level": "p7", "x": [20, 30], "z": [-9.5, 9.5] }
+      ],
+      "numbers": [],
+      "pillars": [
+       [-18, 0, "c7"],
+       [4, 0, "c7"],
+       [26, 0, "c7"]
+      ],
+      "signs": []
+     }
+    ],
+    "links": [
+     { "kind": "footbridge", "built": false, "width": 5, "points": [ [30, 0, "c1"], [43, 0, "c1"], [43, -46, "c7"] ] }
+    ],
+    "roads": [
+     { "x": [-60, 90], "z": [11, 20] },
+     { "x": [62, 72], "z": [-110, 20] }
+    ]
+   }
+  },
+  {
+   "id": "marol-naka",
+   "connector": "marol",
+   "place": "Marol Naka",
+   "layout": "elevated-underground",
+   "layout_checked": false,
+   "intro": "Line 1 runs above the road. Line 3 is under it. You come out to the street between them: the two entrances are side by side.",
+   "layout_note": "We know the floors of Line 3, its platform numbers and its lifts from the operator. The place of the stairs, the walk and the shape of Line 1 are our drawing.",
+   "layout_source": "https://mmrcl.com/station/MNK",
+   "stations": [],
+   "lines": [
+    { "name": "Blue Line", "sub": "Line 1", "colour": "net-blue", "state": "open" },
+    { "name": "Aqua Line", "sub": "Line 3", "colour": "net-aqua", "state": "open" }
+   ],
+   "levels": [
+    { "id": "p3", "name": "Line 3 platform", "y": -14, "sheet": 0 },
+    { "id": "c3", "name": "Line 3 concourse", "y": -7, "sheet": 1 },
+    { "id": "street", "name": "Street", "y": 0, "sheet": 2 },
+    { "id": "c1", "name": "Line 1 concourse", "y": 7, "sheet": 3 },
+    { "id": "p1", "name": "Line 1 platform", "y": 14, "sheet": 4 }
+   ],
+   "links": [
+    {
+     "type": "stairs",
+     "from": 0,
+     "to": 1,
+     "length_m": { "value": null, "status": null, "source_url": null, "note": "One property site says 3 to 5 minutes. We could not check it." }
+    }
+   ],
+   "facts": {
+    "new_ticket": { "value": null, "status": null, "source_url": null, "note": "No official answer found." },
+    "floors": { "value": "Line 1 is above, Line 3 is below", "status": "verified", "source_url": "https://mmrcl.com/station/MNK", "last_verified": "2026-12-25" },
+    "step_free": { "value": null, "status": null, "source_url": null, "note": "Line 3 has lifts from the street to its platforms, but entrance A1 has a few steps at its door. For Line 1 we do not know yet." },
+    "paid_area": {
+     "value": "No, you go out to the street",
+     "status": "reported",
+     "source_url": "https://x.com/ShivamVahia/status/1983402473433022792",
+     "last_verified": "2026-12-25",
+     "note": "A photo of October 2025 shows the Line 1 entrance and Line 3 entrance A1 on the same pavement. Some route guides still say you stay inside."
+    }
+   },
+   "ways": [
+    {
+     "id": "l1-l3",
+     "label": "Line 1 to Line 3",
+     "from": 0,
+     "to": 1,
+     "steps": [
+      {
+       "go": "off",
+       "title": "Get off Line 1",
+       "tag": "Get off",
+       "text": "Leave the train at Marol Naka.",
+       "unknown": "the platform number",
+       "status": "verified",
+       "source_url": "https://mmrcl.com/station/MNK",
+       "last_verified": "2026-12-25",
+       "path": [
+        [30.5, 5.3, "p1"],
+        [30.5, 7.5, "p1"]
+       ]
+      },
+      {
+       "go": "down",
+       "title": "Go down",
+       "tag": "Go down",
+       "text": "Go down from the platform and follow the signs for Line 3.",
+       "unknown": "the name of the nearest exit",
+       "status": "unverified",
+       "source_url": "https://www.team-bhp.com/news/travelling-mumbai-metro-3-aqua-line-pros-cons-who-should-use-it",
+       "last_verified": "2026-12-25",
+       "path": [
+        [30.5, 7.5, "p1"],
+        [20, 7.5, "p1"],
+        [7, 7.5, "c1"]
+       ]
+      },
+      {
+       "go": "down",
+       "title": "Out, then down to Line 3",
+       "tag": "Down to Line 3",
+       "text": "Go out to the street. Line 3 entrance A1 is beside the Line 1 entrance. Go up its few steps, then down to the concourse.",
+       "unknown": "if you need a new ticket",
+       "status": "reported",
+       "source_url": "https://x.com/ShivamVahia/status/1983402473433022792",
+       "last_verified": "2026-12-25",
+       "path": [
+        [7, 7.5, "c1"],
+        [6, 7.5, "c1"],
+        [6, 12.5, "c1"],
+        [5, 12.5, "c1"],
+        [-8, 12.5, "street"],
+        [-14, 12.5, "street"],
+        [-27, 12.5, "c3"]
+       ]
+      },
+      {
+       "go": "down",
+       "title": "Down to the platform",
+       "tag": "Down to platform",
+       "text": "Go down from the Line 3 concourse. Lifts go down too.",
+       "status": "verified",
+       "source_url": "https://mmrcl.com/station/MNK",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-27, 12.5, "c3"],
+        [-44.1, 12.5, "c3"],
+        [-44.1, 22, "c3"],
+        [-44.1, 35, "p3"]
+       ]
+      },
+      {
+       "go": "board",
+       "title": "Board Line 3",
+       "tag": "Board",
+       "text": "Platform 1 is for Cuffe Parade. Platform 2 is for Aarey JVLR.",
+       "status": "verified",
+       "source_url": "https://mmrcl.com/station/MNK",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-44.1, 35, "p3"],
+        [-44.1, 44, "p3"],
+        [-45, 46, "p3"]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l3-l1",
+     "label": "Line 3 to Line 1",
+     "from": 1,
+     "to": 0,
+     "steps": [
+      {
+       "go": "off",
+       "title": "Get off Line 3",
+       "tag": "Get off",
+       "text": "Trains from Aarey JVLR stop at platform 1. Trains from Cuffe Parade stop at platform 2.",
+       "status": "verified",
+       "source_url": "https://mmrcl.com/station/MNK",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-45, 46, "p3"],
+        [-45.9, 44, "p3"],
+        [-45.9, 35, "p3"]
+       ]
+      },
+      {
+       "go": "up",
+       "title": "Up to the concourse",
+       "tag": "Up to concourse",
+       "text": "Go up from the platform. Lifts go up too.",
+       "status": "verified",
+       "source_url": "https://mmrcl.com/station/MNK",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-45.9, 35, "p3"],
+        [-45.9, 22, "c3"],
+        [-45.9, 12.5, "c3"],
+        [-27, 12.5, "c3"]
+       ]
+      },
+      {
+       "go": "up",
+       "title": "Out, then up to Line 1",
+       "tag": "Up to Line 1",
+       "text": "Leave by A1 and come out to the street. The Line 1 entrance is beside it, under the blue roof.",
+       "unknown": "if you need a new ticket",
+       "status": "reported",
+       "source_url": "https://x.com/ShivamVahia/status/1983402473433022792",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-27, 12.5, "c3"],
+        [-14, 12.5, "street"],
+        [-8, 12.5, "street"],
+        [5, 12.5, "c1"],
+        [6, 12.5, "c1"],
+        [6, 7.5, "c1"],
+        [7, 7.5, "c1"]
+       ]
+      },
+      {
+       "go": "up",
+       "title": "Up to the platforms",
+       "tag": "Up to platforms",
+       "text": "Go up to the Line 1 platforms.",
+       "unknown": "where the lift is",
+       "status": "unverified",
+       "source_url": "https://www.team-bhp.com/news/travelling-mumbai-metro-3-aqua-line-pros-cons-who-should-use-it",
+       "last_verified": "2026-12-25",
+       "path": [
+        [7, 7.5, "c1"],
+        [20, 7.5, "p1"],
+        [30.5, 7.5, "p1"]
+       ]
+      },
+      {
+       "go": "board",
+       "title": "Read the sign, then board",
+       "tag": "Board",
+       "text": "Trains go to Versova one way and to Ghatkopar the other way.",
+       "unknown": "which platform is for which",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-1/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [30.5, 7.5, "p1"],
+        [30.5, 5.3, "p1"]
+       ]
+      }
+     ]
+    }
+   ],
+   "scene": {
+    "gap": 4,
+    "buildings": [
+     {
+      "line": 0,
+      "built": true,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       { "level": "p1", "x": [-12, 42], "z": [5, 10], "hole": [7, 20, 6.55, 8.45] },
+       { "level": "p1", "x": [-12, 42], "z": [-10, -5] }
+      ],
+      "tracks": [
+       { "level": "p1", "x": [-12, 42], "z": 3.4, "train": -10, "open": 30.5, "side": 1 },
+       { "level": "p1", "x": [-12, 42], "z": -3.4 }
+      ],
+      "floors": [
+       { "level": "c1", "x": [5, 40], "z": [-9, 14.5] }
+      ],
+      "stairs": [
+       { "from": "c1", "to": "p1", "at": [7, 7.5], "dir": 1, "kind": "stairs" },
+       { "from": "street", "to": "c1", "at": [-8, 12.5], "dir": 1, "kind": "stairs" }
+      ],
+      "gates": [
+       { "level": "c1", "x": 12, "z": [9.6, 14] }
+      ],
+      "roofs": [
+       { "level": "p1", "x": [-12, -3], "z": [-11, 11] }
+      ],
+      "numbers": [],
+      "pillars": [
+       [-8, 0, "p1"],
+       [14, -3, "c1"],
+       [34, 0, "c1"]
+      ],
+      "signs": []
+     },
+     {
+      "line": 1,
+      "built": true,
+      "at": [-45, 30],
+      "turn": -90,
+      "platforms": [
+       { "level": "p3", "x": [-12, 42], "z": [-5, 5] }
+      ],
+      "tracks": [
+       { "level": "p3", "x": [-12, 42], "z": -6.6, "train": -12 },
+       { "level": "p3", "x": [-12, 42], "z": 6.6 }
+      ],
+      "floors": [
+       { "level": "c3", "x": [-22, -8], "z": [-18.5, 9] }
+      ],
+      "stairs": [
+       { "from": "p3", "to": "c3", "at": [5, -0.9], "dir": -1, "kind": "escalator", "run": -1 },
+       { "from": "p3", "to": "c3", "at": [5, 0.9], "dir": -1, "kind": "escalator", "run": 1 }
+      ],
+      "gates": [
+       { "level": "c3", "x": -15, "z": [-8, -4] }
+      ],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [],
+      "signs": [
+       { "text": "1  Cuffe Parade", "level": "p3", "at": [19, 0], "face": true },
+       { "text": "2  Aarey JVLR", "level": "p3", "at": [19, 0], "face": true, "drop": 1.4 }
+      ]
+     },
+     {
+      "line": 1,
+      "built": true,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [],
+      "tracks": [],
+      "floors": [],
+      "stairs": [
+       { "from": "c3", "to": "street", "at": [-27, 12.5], "dir": 1, "kind": "stairs" }
+      ],
+      "gates": [],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [],
+      "signs": [
+       { "text": "A1  B1", "level": "street", "at": [-15, 10.2] }
+      ]
+     }
+    ],
+    "links": [],
+    "roads": [],
+    "ground": [
+     { "level": "street", "x": [-14, 42], "z": [-12, 20] }
+    ]
+   }
+  },
+  {
+   "id": "seepz-aarey-jvlr",
+   "connector": "seepz-aarey",
+   "place": "SEEPZ Village and Aarey JVLR",
+   "layout": "footbridge",
+   "layout_checked": false,
+   "intro": "A footbridge is planned from the Line 6 station to Aarey JVLR on Line 3. MMRDA asked for bids in April 2025. We found no report that work on it has started.",
+   "layout_note": "The bends of the bridge and its height come from the 2025 tender drawings. The bridge is drawn shorter than it will be, and the two stations are our drawing.",
+   "layout_source": "https://x.com/RahulChels/status/1907646609095008288",
+   "stations": [
+    {
+     "line": "line-6",
+     "id": "seepz-village"
+    }
+   ],
+   "lines": [
+    {
+     "name": "Line 6",
+     "sub": "SEEPZ Village",
+     "colour": "line-6",
+     "state": "building"
+    },
+    {
+     "name": "Aqua Line",
+     "sub": "Line 3, Aarey JVLR",
+     "colour": "net-aqua",
+     "state": "open"
+    }
+   ],
+   "levels": [
+    {
+     "id": "street",
+     "name": "Street",
+     "y": 0,
+     "sheet": 0
+    },
+    {
+     "id": "p3",
+     "name": "Line 3 platform",
+     "y": 1.1,
+     "sheet": 0
+    },
+    {
+     "id": "b",
+     "name": "Bridge floor",
+     "y": 10.4,
+     "sheet": 0
+    },
+    {
+     "id": "p6",
+     "name": "Line 6 platform",
+     "y": 19,
+     "sheet": 1
+    }
+   ],
+   "links": [
+    {
+     "type": "footbridge",
+     "from": 0,
+     "to": 1,
+     "length_m": {
+      "value": 250,
+      "status": "reported",
+      "source_url": "https://www.freepressjournal.in/mumbai/mmrda-to-build-4341-crore-fob-linking-mumbai-metro-lines-6-3-for-seamless-connectivity",
+      "last_verified": "2026-12-25"
+     }
+    }
+   ],
+   "facts": {
+    "new_ticket": {
+     "value": null,
+     "status": null,
+     "source_url": null,
+     "note": "No source says if you need a new ticket."
+    },
+    "floors": {
+     "value": "Down to the ground at Line 3",
+     "status": "reported",
+     "source_url": "https://www.freepressjournal.in/mumbai/mmrda-to-build-4341-crore-fob-linking-mumbai-metro-lines-6-3-for-seamless-connectivity",
+     "last_verified": "2026-12-25"
+    },
+    "step_free": {
+     "value": null,
+     "status": null,
+     "source_url": null,
+     "note": "The 2025 drawing shows two lifts: one at Aarey JVLR and one across the road."
+    },
+    "paid_area": {
+     "value": null,
+     "status": null,
+     "source_url": null,
+     "note": "No source says if the bridge is inside the ticket gates."
+    }
+   },
+   "ways": [
+    {
+     "id": "l6-l3",
+     "label": "Line 6 to Line 3",
+     "from": 0,
+     "to": 1,
+     "steps": [
+      {
+       "go": "across",
+       "title": "SEEPZ Village",
+       "tag": "Line 6 station",
+       "text": "The Line 6 station. It stands over the Jogeshwari Vikhroli Link Road (JVLR) and is being built.",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [-16, -5, "b"],
+        [28, -5, "b"],
+        [28, -16, "b"]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned footbridge",
+       "tag": "Footbridge, about 250 m",
+       "text": "About 250 m long, some 10 m above the road. It runs along JVLR, turns, and goes to the side of Aarey JVLR. An arm crosses JVLR to the other pavement.",
+       "unknown": "the opening date",
+       "status": "reported",
+       "source_url": "https://x.com/RahulChels/status/1907646609095008288",
+       "last_verified": "2026-12-25",
+       "path": [
+        [28, -16, "b"],
+        [62, -16, "b"],
+        [72, -26, "b"],
+        [72, -60, "b"],
+        [66, -72, "b"],
+        [69, -86, "b"]
+       ]
+      },
+      {
+       "title": "Aarey JVLR",
+       "tag": "Line 3 station",
+       "status": "reported",
+       "source_url": "https://www.freepressjournal.in/mumbai/mmrda-to-build-4341-crore-fob-linking-mumbai-metro-lines-6-3-for-seamless-connectivity",
+       "last_verified": "2026-12-25",
+       "go": "down",
+       "text": "The Line 3 station. It is at ground level, so you go down from the bridge. The station is open today.",
+       "unknown": "the entrance you use, and the platform",
+       "path": [
+        [69, -86, "b"],
+        [69, -100, "street"],
+        [80, -100, "street"]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l3-l6",
+     "label": "Line 3 to Line 6",
+     "from": 1,
+     "to": 0,
+     "steps": [
+      {
+       "title": "Aarey JVLR",
+       "tag": "Line 3 station",
+       "status": "reported",
+       "source_url": "https://www.freepressjournal.in/mumbai/mmrda-to-build-4341-crore-fob-linking-mumbai-metro-lines-6-3-for-seamless-connectivity",
+       "last_verified": "2026-12-25",
+       "go": "up",
+       "text": "The Line 3 station. It is open today, and it is at ground level, so you go up to the bridge.",
+       "unknown": "where you go up from the platform",
+       "path": [
+        [80, -100, "street"],
+        [69, -100, "street"],
+        [69, -86, "b"]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "The planned footbridge",
+       "tag": "Footbridge, about 250 m",
+       "text": "About 250 m long, some 10 m above the road. It runs along JVLR, turns, and goes to the side of Aarey JVLR. An arm crosses JVLR to the other pavement.",
+       "unknown": "the opening date",
+       "status": "reported",
+       "source_url": "https://x.com/RahulChels/status/1907646609095008288",
+       "last_verified": "2026-12-25",
+       "path": [
+        [69, -86, "b"],
+        [66, -72, "b"],
+        [72, -60, "b"],
+        [72, -26, "b"],
+        [62, -16, "b"],
+        [28, -16, "b"]
+       ]
+      },
+      {
+       "go": "across",
+       "title": "SEEPZ Village",
+       "tag": "Line 6 station",
+       "text": "The Line 6 station. It stands over the Jogeshwari Vikhroli Link Road (JVLR) and is being built.",
+       "status": "verified",
+       "source_url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-6/overview",
+       "last_verified": "2026-12-25",
+       "path": [
+        [28, -16, "b"],
+        [28, -5, "b"],
+        [-16, -5, "b"]
+       ]
+      }
+     ]
+    }
+   ],
+   "scene": {
+    "gap": 7,
+    "buildings": [
+     {
+      "line": 0,
+      "built": false,
+      "at": [0, 0],
+      "turn": 0,
+      "platforms": [
+       {
+        "level": "p6",
+        "x": [-34, 32],
+        "z": [4.5, 9]
+       },
+       {
+        "level": "p6",
+        "x": [-34, 32],
+        "z": [-9, -4.5]
+       }
+      ],
+      "tracks": [
+       {
+        "level": "p6",
+        "x": [-44, 104],
+        "z": 2.95
+       },
+       {
+        "level": "p6",
+        "x": [-44, 104],
+        "z": -2.95
+       }
+      ],
+      "floors": [
+       {
+        "level": "b",
+        "x": [-34, 32],
+        "z": [-9, 9]
+       }
+      ],
+      "stairs": [],
+      "gates": [],
+      "roofs": [],
+      "numbers": [],
+      "pillars": [
+       [-26, 0, "p6"],
+       [0, 0, "p6"],
+       [26, 0, "p6"],
+       [48, 0, "p6"],
+       [76, 0, "p6"],
+       [100, 0, "p6"]
+      ],
+      "signs": []
+     },
+     {
+      "line": 1,
+      "built": true,
+      "at": [83, -112],
+      "turn": 90,
+      "platforms": [
+       {
+        "level": "p3",
+        "x": [-26, 26],
+        "z": [-5, 5]
+       }
+      ],
+      "tracks": [
+       {
+        "level": "p3",
+        "x": [-30, 30],
+        "z": 6.6,
+        "train": -14
+       },
+       {
+        "level": "p3",
+        "x": [-30, 30],
+        "z": -6.6
+       }
+      ],
+      "floors": [],
+      "stairs": [],
+      "gates": [],
+      "roofs": [
+       {
+        "level": "p3",
+        "x": [-26, -14],
+        "z": [-9, 9]
+       }
+      ],
+      "numbers": [],
+      "pillars": [],
+      "signs": []
+     }
+    ],
+    "links": [
+     {
+      "kind": "footbridge",
+      "built": false,
+      "width": 5,
+      "points": [
+       [28, -9, "b"],
+       [28, -16, "b"],
+       [62, -16, "b"],
+       [72, -26, "b"],
+       [72, -60, "b"],
+       [66, -72, "b"],
+       [69, -86, "b"]
+      ]
+     },
+     {
+      "kind": "footbridge",
+      "built": false,
+      "width": 5,
+      "points": [
+       [62, -13.4, "b"],
+       [62, 17, "b"]
+      ]
+     },
+     {
+      "kind": "footbridge",
+      "built": false,
+      "width": 4,
+      "points": [
+       [69, -86, "b"],
+       [69, -100, "street"]
+      ]
+     }
+    ],
+    "roads": [
+     {
+      "x": [-60, 120],
+      "z": [-13, 13]
+     }
+    ]
+   }
+  }
+ ]
+}

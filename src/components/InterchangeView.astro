@@ -1,0 +1,126 @@
+---
+/**
+ * How to change lines at one place: the answer first, then the 3D view and the steps.
+ * The opening view shows the floors pulled apart; "Step by step" walks through them (src/scripts/three/interchange.ts).
+ * All words and shapes come from src/data/interchanges-3d.json. Unknown facts print "Not known yet".
+ */
+import type { Interchange, Fact } from '../lib/interchanges';
+import Grade from './Grade.astro';
+import InterchangeFlat from './InterchangeFlat.astro';
+import '../styles/interchange.css';
+
+interface Props {
+  x: Interchange;
+  /** The line of this page: its direction shows first. */
+  line?: string;
+}
+const { x } = Astro.props;
+const ARROW: Record<string, string> = { off: 'M4 12h14M12 5l7 7-7 7', down: 'M12 4v14M5 12l7 7 7-7', across: 'M4 12h14M12 5l7 7-7 7', up: 'M12 20V6M5 12l7-7 7 7', board: 'M4 12h14M12 5l7 7-7 7' };
+const lineNo = (Astro.props.line ?? '').replace('line-', '');
+const start = Math.max(0, x.ways.findIndex((w) => new RegExp(`\\b${lineNo}\\b`).test(`${x.lines[w.from].name} ${x.lines[w.from].sub}`)));
+const facts: [string, Fact][] = [
+  ['New ticket?', x.facts.new_ticket],
+  [x.open ? 'Stay inside the gates?' : 'Inside the gates?', x.facts.paid_area],
+  ['Up or down?', x.facts.floors],
+  ['Without stairs?', x.facts.step_free],
+];
+const length = x.links[0]?.length_m;
+const data = {
+  place: x.place, open: x.open,
+  lines: x.lines, levels: x.levels, scene: x.scene, start, arrows: ARROW,
+  ways: x.ways.map((w) => ({
+    id: w.id, label: w.label, checked: x.open && w.steps.every((s) => s.status === 'verified'),
+    colours: [x.lines[w.from].colour, x.lines[w.to].colour],
+    steps: w.steps.map(({ go, title, tag, path, text, unknown }) => ({ go, title, tag, path, text, unknown: unknown ?? null })),
+  })),
+};
+const dot = (t: string) => t.replace(/\.?$/, '.');
+const id = `ix-${x.id}`;
+---
+<div class="ix" data-ix={x.id}>
+  <p class="ix__intro">{x.intro}</p>
+  <dl class="ix__facts">
+    <div><dt>Can I do it today?</dt><dd><b>{x.stateWord.split('. ')[0]}</b><span>{x.stateWord.split('. ')[1] && `${dot(x.stateWord.split('. ')[1])} `}<Grade status={x.link.status} source={x.link.source_url} markLink /></span></dd></div>
+    {facts.map(([q, f]) => (
+      <div><dt>{q}</dt><dd>{f.value !== null ? <b>{f.value}</b> : <b class="is-unknown">Not known yet</b>}<span>{f.note && `${f.note} `}{f.value !== null && <Grade status={f.status!} source={f.source_url} markLink />}</span></dd></div>
+    ))}
+    {length?.value != null && <div><dt>How far?</dt><dd><b>About {length.value} m</b><span><Grade status={length.status!} source={length.source_url} markLink /></span></dd></div>}
+  </dl>
+
+  <div class="ix__ways" role="group" aria-label="Direction">
+    {x.ways.map((w, i) => <button type="button" data-way={i} aria-pressed={i === start ? 'true' : 'false'}>{w.label}</button>)}
+  </div>
+
+  <div class="ix__body">
+    <div class="ix__view">
+      <div class="ix__sign" data-sign aria-hidden="true" style={`--from:var(--${x.lines[x.ways[start].from].colour});--to:var(--${x.lines[x.ways[start].to].colour})`}>
+        <svg viewBox="0 0 24 24" class="ix__arrow"><path data-sign-arrow d={ARROW.across} /></svg>
+        <p data-sign-title>{x.ways[start].label}</p>
+        <span class="ix__count" data-sign-count>{x.ways[start].steps.length} steps</span>
+      </div>
+      <div class="ix__stage" data-stage>
+        {x.ways.map((w, i) => <div class="ix__poster" data-flat={i} hidden={i !== start}><InterchangeFlat x={x} way={w} /></div>)}
+        <div class="ix__canvas" data-canvas aria-hidden="true"></div>
+        <div class="ix__labels" data-labels aria-hidden="true"></div>
+        <div class="ix__hud" data-three hidden>
+          <button type="button" data-do="light" aria-pressed="false" aria-label="Night view"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ix__sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.500v2.600M12 18.900v2.600M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800" /></g><path class="ix__moon" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z" /></svg></button>
+          <button type="button" data-do="sound" aria-pressed="false" aria-label="Station sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4z" /><path class="ix__waves" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11" /><path class="ix__mute" d="M17 9.500l5 5M22 9.500l-5 5" /></svg></button>
+        </div>
+        <p class="ix__toast" data-toast aria-hidden="true"></p>
+        <p class="ix__check">
+          {!x.open && <span class="ix__not">Not open yet</span>}
+          {!x.layout_checked && <span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.2" /></svg>Layout not checked</span>}
+        </p>
+      </div>
+      <div class="ix__line" data-line aria-hidden="true"></div>
+      <div class="ix__nav" data-nav hidden>
+        <button type="button" class="ix__back" data-go="-1">Back</button>
+        <button type="button" class="ix__next" data-go="1">Step by step</button>
+        <button type="button" class="ix__play" data-do="play" data-three hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ix__go" d="M7 4.500v15l12-7.500z" /><path class="ix__stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg><span data-play-word>Watch</span></button>
+        <button type="button" class="ix__pace" data-do="pace" data-three hidden aria-label="Pace: normal pace">1.25x</button>
+      </div>
+      <div class="ix__now" data-now aria-hidden="true" hidden><p data-now-text></p><p class="ix__unknown" data-now-unknown></p></div>
+      <details class="ix__more" data-tools hidden>
+        <summary>View options</summary>
+        <div class="ix__tools">
+          <button type="button" data-three hidden data-do="left">Turn left</button>
+          <button type="button" data-three hidden data-do="right">Turn right</button>
+          <button type="button" data-three hidden data-do="in">Closer</button>
+          <button type="button" data-three hidden data-do="out">Further</button>
+          <button type="button" data-three hidden data-do="reset">Straight ahead</button>
+          <button type="button" data-do="flat">See it in 3D</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="ix__text">
+      {x.ways.map((w, wi) => (
+        <div data-steps={wi} hidden={wi !== start}>
+          <h3 class="ix__route" id={`${id}-${w.id}`}>{w.label}{!x.open && <span class="ix__later"> Not open yet</span>}</h3>
+          <ol class="ix__steps" aria-labelledby={`${id}-${w.id}`}>
+            {w.steps.map((s, i) => (
+              <li>
+                <button type="button" data-step={i} aria-pressed="false">
+                  <span class="ix__num">{i + 1}</span>
+                  <span class="ix__title">{s.title}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ARROW[s.go]} /></svg>
+                </button>
+                <p>{s.text} <Grade status={s.status} source={s.source_url} markLink /></p>
+                {s.unknown && <p class="ix__unknown"><b>Not known yet:</b> {dot(s.unknown)}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <p class="ix__src">{x.layout_note} {!x.open && 'What is not built yet is drawn as it is planned. '}The passengers, furniture, traffic, city blocks, posters and sounds are decoration. <a href={x.layout_source} rel="noopener" target={x.layout_source.startsWith('/') ? undefined : '_blank'}>{x.layout_source.startsWith('/') ? 'See the photo' : 'See the source'}</a></p>
+      <p class="ix__src"><a href={`/correct/?page=${encodeURIComponent(Astro.url.pathname)}`}>Do you change here? Tell us what is wrong or missing</a></p>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" data-say></p>
+  <script is:inline type="application/json" data-ix-json set:html={JSON.stringify(data)} />
+</div>
+<noscript><style is:inline>.ix [data-steps][hidden] { display: block; } .ix__ways { display: none; }</style></noscript>
+
+<script>
+  import '../scripts/interchange';
+</script>

@@ -1,0 +1,69 @@
+---
+/**
+ * One change as a flat drawing, made from the same data as the 3D view. It is in the HTML from the start:
+ * for readers without WebGL or with reduced motion, for search engines, and for print.
+ * Two columns are the two lines, rows are the floors, and the path runs through the numbered steps.
+ */
+import type { Interchange, Way } from '../lib/interchanges';
+interface Props { x: Interchange; way: Way }
+const { x, way } = Astro.props;
+const id = `ixf-${x.id}-${way.id}`;
+const steps = way.steps.map((s) => ({ ...s, from: s.path[0][2], to: s.path.at(-1)![2] }));
+// Floors the path uses, plus every platform, highest first. Floors that share a height share a row.
+const level = new Map(x.levels.map((l) => [l.id, l]));
+const own = (b: number) => [...new Set(x.scene.buildings.filter((k) => k.line === b).flatMap((k) => [...k.platforms, ...k.floors].map((p) => p.level)))];
+const used = [...new Set([...steps.flatMap((s) => [s.from, s.to]), ...x.scene.buildings.flatMap((k) => k.platforms.map((p) => p.level)), ...(x.scene.ground ?? []).map((g) => g.level)])].map((k) => level.get(k)!).sort((a, b) => b.y - a.y);
+const rows: (typeof used)[] = [];
+for (const l of used) { const r = rows.at(-1); if (r && r[0].y - l.y < 3) r.push(l); else rows.push([l]); }
+const TOP = 104, GAP = Math.max(66, 130 - rows.length * 14), H = 40;
+const rowY = (l: string) => TOP + rows.findIndex((r) => r.some((k) => k.id === l)) * GAP + H / 2;
+const COL = [170, 310];
+const onLine = (l: string, b: number) => own(b).includes(l);
+const built = (b: number) => x.lines[b].state === 'open';
+// The path crosses from one column to the other on the first "across" step, or on the step that joins the two lines.
+const a = way.from, b = way.to, dir = b > a ? 1 : -1;
+const cross = (() => { const k = steps.findIndex((s) => s.go === 'across' && x.links.length > 0 && steps.length === 5); return k >= 0 ? k : steps.length === 3 ? 1 : 2; })();
+const pts: [number, number][] = [];
+const dots: [number, number][] = [];
+steps.forEach((s, i) => {
+  const y0 = rowY(s.from), y1 = rowY(s.to), c0 = COL[i <= cross ? a : b], c1 = COL[i < cross ? a : b];
+  if (s.go === 'off') { pts.push([c0 - dir * 86, y0], [c0, y0]); dots.push([c0 - dir * 56, y0]); }
+  else if (s.go === 'board') { pts.push([c1, y1], [c1 + dir * 92, y1]); dots.push([c1 + dir * 56, y1]); }
+  else if (steps.length === 3) {
+    const xs = i === 0 ? [c0 - dir * 86, c0 + dir * 20] : i === 1 ? [COL[a] + dir * 20, COL[b] - dir * 20] : [COL[b] - dir * 20, COL[b] + dir * 72];
+    pts.push([xs[0], y0], [xs[1], y1]); dots.push([(xs[0] + xs[1]) / 2, (y0 + y1) / 2]);
+  } else {
+    if (!pts.length) pts.push([c0, y0]);
+    if (c0 !== c1 && y0 !== y1) { const m = 240; pts.push([m, y0], [m, y1], [c1, y1]); dots.push([m, (y0 + y1) / 2]); }
+    else { pts.push([c1, y1]); dots.push([(c0 + c1) / 2, (y0 + y1) / 2]); }
+  }
+});
+const end = pts.at(-1)!;
+const height = TOP + (rows.length - 1) * GAP + H + 20;
+const solid = x.open && way.steps.every((s) => s.status === 'verified');
+---
+<svg class:list={['ixf', !solid && 'ixf--open']} viewBox={`0 0 480 ${height}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
+  <title id={`${id}-t`}>{`${x.place}: ${way.label}`}</title>
+  <desc id={`${id}-d`}>{`${x.open ? '' : 'Not open yet. '}${way.steps.map((s, i) => `${i + 1}. ${s.title}.`).join(' ')}`}</desc>
+  {x.lines.map((l, i) => (
+    <g>
+      <rect x={i ? 256 : 16} y="12" width="208" height="10" fill={built(i) ? `var(--${l.colour})` : 'none'} stroke={`var(--${l.colour})`} stroke-width="2" stroke-dasharray={built(i) ? undefined : '6 4'} />
+      <text x={i ? 256 : 16} y="50" class="ixf__line">{l.name}</text>
+      <text x={i ? 256 : 16} y="70" class="ixf__sub">{l.sub}</text>
+    </g>
+  ))}
+  {rows.map((r, k) => {
+    const y = TOP + k * GAP, both = r.some((l) => onLine(l.id, 0)) && r.some((l) => onLine(l.id, 1)), street = r.some((l) => l.id === 'street');
+    const box = (i: number) => ({ x: i ? 256 : 16, y, width: 208, height: H, class: built(i) ? 'ixf__floor' : 'ixf__floor ixf__floor--not' });
+    if (street) return <g><rect x="16" y={y + H / 2 - 2} width="448" height="4" fill="var(--rule-strong)" /><text x="464" y={y + H / 2 - 10} text-anchor="end" class="ixf__sub">Street</text></g>;
+    return (
+      <g>
+        {both && x.open ? <rect x="16" y={y} width="448" height={H} class="ixf__floor" /> : [0, 1].map((i) => r.some((l) => onLine(l.id, i)) && <rect {...box(i)} />)}
+        {(both && r.length === 1 ? [r[0]] : r).map((l) => { const i = onLine(l.id, 0) ? 0 : 1; const t = both && r.length === 1; return <text x={t ? 240 : i ? 464 : 16} y={y + H + 17} text-anchor={t ? 'middle' : i ? 'end' : 'start'} class="ixf__sub">{l.name}</text>; })}
+      </g>
+    );
+  })}
+  <path d={`M${pts.map((p) => p.map((v) => +v.toFixed(1)).join(' ')).join('L')}`} class="ixf__path" />
+  <path d={`M${end[0]} ${end[1] - 15}L${end[0] + dir * 22} ${end[1]}L${end[0]} ${end[1] + 15}Z`} class="ixf__head" />
+  {dots.map(([cx, cy], i) => <g data-flat-step={i}><circle cx={cx} cy={cy} r="15" class="ixf__dot" /><text x={cx} y={cy + 6.500} class="ixf__k">{i + 1}</text></g>)}
+</svg>

@@ -16,6 +16,8 @@ import { aboutLine, changesFor, feed, isOpen, getLine, dprLabel, inSentence, isR
 import { hasStatusPage } from '../../../lib/answers';
 import RouteMapCard from '../../../components/RouteMapCard.astro';
 import { stationCards, shortStatus } from '../../../lib/station-cards';
+import InterchangeView from '../../../components/InterchangeView.astro';
+import { interchangeAt } from '../../../lib/interchanges';
 import { stationCardImage } from '../../../lib/station-share';
 import '../../../styles/inner.css';
 
@@ -55,6 +57,8 @@ const ring = !spur && isRing(line);
 const prev: Station | undefined = list[i - 1] ?? (spur ? spurFrom : ring ? list.at(-1) : undefined);
 const next: Station | undefined = list[i + 1] ?? (ring ? list[0] : undefined);
 const total = list.length;
+/** The 3D view of this station's change of lines, when we have one (src/data/interchanges-3d.json). */
+const change = interchangeAt(line.id, s.id);
 const on = spur ? `the Line ${s.phase} spur of ${about.name}` : inSentence(line, about.name);
 const [endA, endB] = spur ? [spurFrom!.name, list.at(-1)!.name] : copy.ends;
 // A line built as one says its state (Line 12: under construction); a line in parts names the part.
@@ -255,7 +259,7 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
             {opened && fares && (
               <div><dt>Fare</dt><dd><b>{rupees(fares)}</b><span>{service?.fares ? `A single fare on ${sectionName(line, own!)}.` : `On ${firstOpen!.label}, when it opened. We found no fare to ${s.name} itself.`} <Grade status={fares.status} source={fares.source_url} compact /></span></dd></div>
             )}
-            <div><dt>Change for</dt><dd>{changes.length ? <span class="answers__changes">{changes.map((c) => <span><LineMark text={c} />{c}</span>)}</span> : <span>{plannedInterchanges(s) ? `Planned: ${plannedInterchanges(s)!.value.join(', ')}` : 'No interchange announced'}</span>}</dd></div>
+            <div><dt>Change for</dt><dd>{changes.length ? <span class="answers__changes">{changes.map((c) => <span><LineMark text={c} />{c}</span>)}</span> : <span>{plannedInterchanges(s) ? `Planned: ${plannedInterchanges(s)!.value.join(', ')}` : 'No interchange announced'}</span>}{change && <span><a href="#change">{change.open ? 'See how to change' : 'See the plan'}</a></span>}</dd></div>
             {nearestOpen && <div><dt>{opened ? 'Next nearest open metro' : 'Nearest open metro'}</dt><dd><b>{distanceText(nearestOpen.m)}</b><span>{nearestOpen.name}, {nearestOpen.label}, in a straight line</span></dd></div>}
           </dl>
           <p class="stp-acts"><a class="stp-share" href={share} rel="noopener" target="_blank">Share on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a><a class="stp-quiet" href={sendHref}>{ask}</a></p>
@@ -288,6 +292,13 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
       ) : (
         <a class="ask" href={sendHref}><b>Be the first to photograph {s.name}</b><span>{notStarted ? 'Work has not started here. A picture of the road today will be the "before" photo.' : 'A picture from the street shows how far the work has come.'} We print it with the date and your name.</span></a>
       )}
+    </section>
+    )}
+
+    {change && (
+    <section id="change" aria-labelledby="sec-change">
+      <h2 id="sec-change">{change.open ? `How to change lines at ${s.name}` : `Changing lines at ${s.name}: the plan`}</h2>
+      <InterchangeView x={change} line={line.id} />
     </section>
     )}
 
