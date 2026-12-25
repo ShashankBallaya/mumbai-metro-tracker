@@ -170,6 +170,17 @@
       "last_verified": "2026-12-24"
     },
     {
+      "id": "phase-2-station-work",
+      "title": "Panels going up at Shahid Bhagat Singh Garden",
+      "summary": "Work goes on at Shahid Bhagat Singh Garden, where the outer panels are going up. It will be the last stop on Line 9 until Netaji Subhash Chandra Bose Stadium opens, which should take another four to six months. Roofing and signalling work is going on there. Photos and notes by Jayadev Menon on X.",
+      "date": "2026-12-25",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/jayadevrmenon/status/2136443608081531056",
+      "last_verified": "2026-12-25"
+    },
+    {
       "id": "phase-2-target",
       "date": "2027-01",
       "date_precision": "month",
