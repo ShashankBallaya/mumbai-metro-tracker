@@ -100,6 +100,33 @@
     ],
     "jvlr": [
       {
+        "src": "/photos/jvlr-2026-12-25-a.jpg",
+        "alt": "JVLR station on Line 6 from the road: a long, bare concrete station building with steel roof brackets along the top, green netting at the near end, a steel viaduct joining from the left, and blue MMRDA barricades in front",
+        "caption": "The station from the road, with the steel viaduct joining it on the left",
+        "date": "2026-12-25",
+        "credit": "Rupak Dhakate",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/photos/jvlr-2026-12-25-b.jpg",
+        "alt": "The side wall of JVLR station from below, in bare concrete and blockwork with window openings, and a row of curved steel roof brackets along the top edge",
+        "caption": "The walls are up, and the brackets for the roof edge are in place",
+        "date": "2026-12-25",
+        "credit": "Rupak Dhakate",
+        "width": 1600,
+        "height": 790
+      },
+      {
+        "src": "/photos/jvlr-2026-12-25-c.jpg",
+        "alt": "Two viaducts seen from below: a narrow steel one on tall piers curving away on the right, and a wider, lower one on the left with steel bars along its edge",
+        "caption": "The steel metro viaduct on tall piers, with a road flyover going up below it",
+        "date": "2026-12-25",
+        "credit": "Rupak Dhakate",
+        "width": 1600,
+        "height": 880
+      },
+      {
         "src": "/photos/jvlr-2026-12-23-a.jpg",
         "alt": "Wide view of the JVLR station on Line 6: a long, bare concrete station building with the grey steel frame of its roof along the top, the viaduct running in from the left, and the pylon of a road flyover going up in front",
         "caption": "The roof frame is up on the station, with the pylon of a new road flyover in front",
@@ -508,6 +535,50 @@
     ]
   },
   "watch_points": [
+    {
+      "id": "jogeshwari-rail-crossing",
+      "title": "Steel spans over the railway, Jogeshwari",
+      "kind": "crossing",
+      "status": "open",
+      "added": "2026-12-25",
+      "lat": 19.13946,
+      "lng": 72.8494,
+      "between": [
+        "jogeshwari-west",
+        "jvlr"
+      ],
+      "note": "Line 6 crosses the Western and Harbour line tracks beside Jogeshwari railway station. On 25 Dec 2026 the steel span was in place over the tracks. On the west side it stopped at the first pier, and the next piers beside the road flyover had no spans yet.",
+      "sources": [],
+      "photos": [
+        {
+          "src": "/photos/jogeshwari-rail-crossing-2026-12-25-a.jpg",
+          "alt": "A steel girder viaduct of Line 6 passing over several railway tracks beside the arched roof of a platform at Jogeshwari railway station, with more piers and viaduct beyond",
+          "caption": "The steel span over the tracks, beside the Harbour line platform at Jogeshwari",
+          "date": "2026-12-25",
+          "credit": "Rupak Dhakate",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/jogeshwari-rail-crossing-2026-12-25-b.jpg",
+          "alt": "The end of the steel span resting on a square concrete pier beside a housing block, with the arched platform roof of Jogeshwari railway station on the right",
+          "caption": "The span stops here, on the west side of the tracks",
+          "date": "2026-12-25",
+          "credit": "Rupak Dhakate",
+          "width": 1410,
+          "height": 880
+        },
+        {
+          "src": "/photos/jogeshwari-rail-crossing-2026-12-25-c.jpg",
+          "alt": "A row of round concrete piers with green netting on their caps and no spans on them, between a road flyover and a tall housing block",
+          "caption": "The next piers, beside the road flyover, still wait for their spans",
+          "date": "2026-12-25",
+          "credit": "Rupak Dhakate",
+          "width": 1600,
+          "height": 690
+        }
+      ]
+    },
     {
       "id": "kanjurmarg-rob",
       "title": "Kanjurmarg ROB",
