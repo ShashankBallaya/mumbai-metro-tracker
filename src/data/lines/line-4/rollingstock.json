@@ -33,18 +33,19 @@
   "notes": "Railway Gazette (19 Oct 2026) confirms MMRDA awarded L&T the integrated systems contract. MMRDA re-tendered the trains in February 2024 at an estimate of Rs 4,297.49 crore (The Metro Rail Guy; NBM gives Rs 4,279.49 crore). An earlier order for 234 cars, won by Bombardier in January 2021, was cancelled by Alstom in March 2022."
  },
  "first_train": {
-  "value": "The first train has left Alstom's factory at Sri City for Mumbai, as reported on 25 Dec 2026, and is expected here by the end of December. It was unveiled there on 14 Oct 2026, built in 14 months",
+  "value": "The first train has left Alstom's factory at Sri City for Mumbai, MMRDA said on 25 Dec 2026. It is reported to arrive by the end of December. It was unveiled there on 14 Oct 2026, built in 14 months",
   "date": "2026-10-14",
-  "status": "reported",
-  "source_url": "https://x.com/singhvarun/status/2136360397401891019",
+  "status": "verified",
+  "source_url": "https://x.com/MMRDAOfficial/status/2136455579313012906",
   "also_see": [
+   "https://x.com/singhvarun/status/2136360397401891019",
    "https://www.railwaygazette.com/india/2026/10/19/mumbai-metro-line-4-4a-train-rolled-out-in-record-time/",
    "https://www.alstom.com/press-releases-news/2026/10/alstom-unveils-its-first-trainset-mumbai-metro-line-4-4a",
    "https://metrorailnews.in/alstom-rolls-out-first-driverless-metropolis-trainset-for-mumbai-metro-lines-4-and-4a/",
    "https://psuwatch.com/newsupdates/alstom-to-deliver-first-metro-line-4-train-in-mumbai-by-december-official"
   ],
   "last_verified": "2026-12-25",
-  "notes": "Varun Singh's post on X (25 Dec 2026) carries Alstom's video, which says the first trainset was dispatched from the Sri City plant; the post gives the end of December for its arrival. The day it left is not given. Railway Gazette describes a green and blue livery. Champak Panda, Alstom India's head of rolling stock, gave PTI the shipping and arrival dates (PSU Watch, 14 Oct 2026)."
+  "notes": "MMRDA's post on X (25 Dec 2026) says the train has begun its journey from Sri City; it gives no arrival date. Varun Singh's post on X (25 Dec 2026) carries Alstom's video, which says the first trainset was dispatched from the Sri City plant; the post gives the end of December for its arrival. The day it left is not given. Railway Gazette describes a green and blue livery. Champak Panda, Alstom India's head of rolling stock, gave PTI the shipping and arrival dates (PSU Watch, 14 Oct 2026)."
  },
  "specs": {
   "label": "Design values from the 2016 project report, with the train count from the contract.",

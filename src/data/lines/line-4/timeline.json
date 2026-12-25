@@ -293,13 +293,16 @@
     {
       "id": "first-alstom-train-dispatched",
       "title": "First driverless train leaves for Mumbai",
-      "summary": "The first of 39 six-car Alstom trains for Lines 4 and 4A has left the factory at Sri City. It is expected in Mumbai by the end of December. Alstom's video, shared on X by Varun Singh, 25 Dec 2026.",
+      "summary": "MMRDA says the first of 39 six-car Alstom trains for Lines 4 and 4A has begun its journey from Sri City, Andhra Pradesh. It is reported to arrive in Mumbai by the end of December. Varun Singh shared Alstom's video of it on X.",
       "date": "2026-12-25",
       "date_precision": "day",
       "kind": "construction",
-      "status": "reported",
-      "source_url": "https://x.com/singhvarun/status/2136360397401891019",
-      "last_verified": "2026-12-25"
+      "status": "verified",
+      "source_url": "https://x.com/MMRDAOfficial/status/2136455579313012906",
+      "last_verified": "2026-12-25",
+      "also_see": [
+        "https://x.com/singhvarun/status/2136360397401891019"
+      ]
     }
   ]
 }

@@ -407,7 +407,7 @@ function line4(line: Line): Answer[] {
     {
       id: 'trains',
       q: 'Which trains will run on Line 4?',
-      a: `Alstom is building ${rs.trains} driverless ${rs.cars_per_train}-car Metropolis trains for Lines 4 and 4A, through L&T's systems contract (package CA-234), which also covers the signalling and platform screen doors. The first was unveiled at Alstom's factory at Sri City on ${formatDate(event('first-alstom-train').date)}, built in 14 months. It has now left for Mumbai, as reported on ${formatDate(event('first-alstom-train-dispatched').date)}, and is expected by the end of December. The first trial runs used two trains borrowed from Line 2A. An earlier order, for 234 cars from Bombardier, was cancelled in 2022.`,
+      a: `Alstom is building ${rs.trains} driverless ${rs.cars_per_train}-car Metropolis trains for Lines 4 and 4A, through L&T's systems contract (package CA-234), which also covers the signalling and platform screen doors. The first was unveiled at Alstom's factory at Sri City on ${formatDate(event('first-alstom-train').date)}, built in 14 months. It has now left for Mumbai, MMRDA said on ${formatDate(event('first-alstom-train-dispatched').date)}, and is reported to arrive by the end of December. The first trial runs used two trains borrowed from Line 2A. An earlier order, for 234 cars from Bombardier, was cancelled in 2022.`,
       grades: [
         { status: rs.status, source: rs.source_url },
         { status: event('first-alstom-train-dispatched').status, source: event('first-alstom-train-dispatched').source_url },

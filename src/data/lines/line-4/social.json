@@ -1,9 +1,19 @@
 {
  "_meta": {
   "description": "Hand-curated X (Twitter) posts, newest first. Each post is printed as a ruled row (date, author, text); X's script loads only when a reader asks for one full post with its photos. 'status' grades the post's claims, not the account: posts by enthusiasts are 'reported' at best. Dates come from the post ID.",
-  "last_reviewed": "2026-12-05"
+  "last_reviewed": "2026-12-25"
  },
  "posts": [
+  {
+   "url": "https://x.com/MMRDAOfficial/status/2136455579313012906",
+   "author": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "date": "2026-12-25",
+   "text": "Thane’s first Metro train is on its way! MMRDA crosses another milestone as the first of 39 six-car driverless Metro trainsets for Lines 4 & 4A begins its journey from Sri City, Andhra Pradesh, to Mumbai.",
+   "status": "verified",
+   "source_url": "https://x.com/MMRDAOfficial/status/2136455579313012906",
+   "last_verified": "2026-12-25"
+  },
   {
    "url": "https://x.com/MMRDAOfficial/status/2129104116307915245",
    "author": "MMRDA",
