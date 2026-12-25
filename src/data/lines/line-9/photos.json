@@ -78,6 +78,39 @@
         "video_t": 158,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/sai-baba-nagar-2026-03-14-a.jpg",
+        "alt": "Sai Baba Nagar station at dusk in March 2026, with its roof on, seen from the flyover that runs beneath the viaduct",
+        "caption": "The station near Silver Park in March 2026, with the roof on",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032882131207336338",
+        "width": 1600,
+        "height": 785
+      },
+      {
+        "src": "/photos/sai-baba-nagar-2026-03-14-b.jpg",
+        "alt": "A concrete staircase and lift tower under construction beside Sai Baba Nagar station, joined to it by a short footbridge",
+        "caption": "Lift and staircase work beside the station, March 2026",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032882131207336338",
+        "width": 1350,
+        "height": 695
+      },
+      {
+        "src": "/photos/sai-baba-nagar-2026-03-14-c.jpg",
+        "alt": "The Line 9 viaduct on white piers with red dots, running above a road flyover",
+        "caption": "The viaduct above the flyover over the Kanakia road junction, March 2026",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032881117616058615",
+        "width": 1600,
+        "height": 1060
       }
     ],
     "meditiya-nagar": [
@@ -103,6 +136,39 @@
         "handle": "DSuraiya22520",
         "width": 720,
         "height": 650
+      },
+      {
+        "src": "/photos/meditiya-nagar-2026-03-14-a.jpg",
+        "alt": "The painted Line 9 viaduct rising from left to right above trees and housing",
+        "caption": "The viaduct near the railway crossing in March 2026. The spans were complete, the overhead wires still to come",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032879322923676152",
+        "width": 1600,
+        "height": 985
+      },
+      {
+        "src": "/photos/meditiya-nagar-2026-03-14-b.jpg",
+        "alt": "The Line 9 viaduct curving away on tall white piers, with a steel span in the curve and a power line tower behind",
+        "caption": "The viaduct curves on its way over the railway, March 2026",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032879322923676152",
+        "width": 1600,
+        "height": 940
+      },
+      {
+        "src": "/photos/meditiya-nagar-2026-03-14-c.jpg",
+        "alt": "Medetiya Nagar station seen from below in March 2026, with steel roof frames standing along its edge and a road flyover running beside it",
+        "caption": "The station at Golden Nest in March 2026, with the roof frame up, beside the flyover",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032881117616058615",
+        "width": 1600,
+        "height": 1200
       }
     ],
     "shahid-bhagat-singh-garden": [
@@ -151,6 +217,17 @@
         "video_t": 320,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/shahid-bhagat-singh-garden-2026-03-14-a.jpg",
+        "alt": "Shahid Bhagat Singh Garden station in March 2026, with block walls, green safety nets, no roof, and a bridge to an entrance building under scaffolding",
+        "caption": "The station in March 2026, near Maxus Mall, with the roof still to come",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032879322923676152",
+        "width": 1600,
+        "height": 900
       }
     ],
     "subhash-chandra-bose-stadium": [
@@ -177,6 +254,28 @@
         "video_t": 349,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/subhash-chandra-bose-stadium-2026-03-14-a.jpg",
+        "alt": "The bare concrete shell of Netaji Subhash Chandra Bose Stadium station in March 2026, two open decks on tall piers with no roof and few walls",
+        "caption": "The station in March 2026, still a bare concrete shell",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032878530367992210",
+        "width": 1600,
+        "height": 980
+      },
+      {
+        "src": "/photos/subhash-chandra-bose-stadium-2026-03-14-b.jpg",
+        "alt": "Four finished piers with steel bars standing up from their caps and no girders between them, beside the end of the viaduct and residential towers",
+        "caption": "Piers near the terminal still waiting for girders in March 2026",
+        "date": "2026-03-14",
+        "credit": "Yash Mhadgut",
+        "handle": "Explorer_Yash",
+        "source_url": "https://x.com/Explorer_Yash/status/2032878530367992210",
+        "width": 1600,
+        "height": 775
       }
     ]
   }
