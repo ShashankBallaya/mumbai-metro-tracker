@@ -14,7 +14,7 @@ interface Props {
   x: Interchange;
   /** The line of this page: its direction shows first. */
   line?: string;
-  /** A page of its own: the close-up walk, with the answers below it. */
+  /** A page of its own: the answers stand below the view. */
   own?: boolean;
 }
 const { x, own = false } = Astro.props;
@@ -33,7 +33,7 @@ const data = {
 const dot = (t: string) => t.replace(/\.?$/, '.');
 const id = `ix-${x.id}`;
 ---
-<div class="ix" data-ix={x.id} data-close={own || undefined}>
+<div class="ix" data-ix={x.id} data-close>
   <p class="ix__intro">{x.intro}</p>
   {!own && <InterchangeFacts x={x} />}
 

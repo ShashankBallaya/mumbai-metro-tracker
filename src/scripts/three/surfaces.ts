@@ -102,7 +102,10 @@ ${NOISE}${polished ? SCAN_HEAD : ''}`)
       plain(2.0, vec2(vAt.x, abs(vN.y) > 0.5 ? vAt.z : vAt.y) / 2.0, t, n); float l = dot(t, vec3(0.6, 0.3, 0.1)); c = base * clamp(l / 0.1, 0.55, 1.25); gRough = 0.35 + 0.3 * n.b; deep = 1.3;
     } else if (k > 4.5 && k < 5.5) {
       scan(3.0, q / 3.0, t, n); c = base * t / 0.115; gRough = 0.8;
-    } else if (k > 8.5 && k < 9.5) { scan(3.0, q / 5.0, t, n); c *= t / 0.075; gRough = 0.95; }
+    } else if (k > 8.5 && k < 9.5) { // earth: the grain of the scan without its cracks, and soil that changes from place to place
+      scan(3.0, q / 5.0, t, n); float l = clamp(dot(t, vec3(0.333)) / 0.075, 0.82, 1.2);
+      c *= l * (0.78 + 0.3 * vn(q * 2.6) + 0.22 * fine * (vn(q * 31.0) - 0.5) + 0.2 * fbm(q * 0.6)); gRough = 0.95; deep = 0.3;
+    }
     else if (k > 5.5 && k < 6.5) { // the yellow tactile tile: 30 cm, six by six domes, worn pale on top, dirt between them
       vec2 u = q / 0.05, f = fract(u) - 0.5; float r = length(f) * 0.05, h = 1.0 - smoothstep(0.0095, 0.0155, r), slope = smoothstep(0.0085, 0.012, r) * (1.0 - smoothstep(0.013, 0.0165, r));
       vec2 e = abs(fract(q / 0.3) - 0.5); float seam = smoothstep(0.488, 0.497, max(e.x, e.y)) * mid; id = floor(q / 0.3);

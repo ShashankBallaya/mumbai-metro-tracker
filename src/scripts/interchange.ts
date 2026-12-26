@@ -39,6 +39,7 @@ function setUp(root: HTMLElement) {
     root.classList.toggle('is-walk', step >= 0);
     const going = playing && !held;
     root.classList.toggle('is-playing', going);
+    root.classList.toggle('is-there', arrived && !playing && step < n - 1); // the next press is on the reader
     $('[data-play-word]').textContent = going ? 'Pause' : playing ? 'Go on' : 'Watch';
     const line = $('[data-line]');
     if (line.children.length !== n) line.replaceChildren(...W.steps.map(() => document.createElement('i')));
@@ -53,7 +54,12 @@ function setUp(root: HTMLElement) {
     // Behind the windows of the loader: the city, or a tunnel where the change starts under the ground.
     $('[data-loader]').toggleAttribute('data-tunnel', (data.levels.find((l) => l.id === W.steps[0].path[0][2])?.y ?? 0) < 0);
     for (const k of ['--from', '--to']) $('[data-loader]').style.setProperty(k, `var(--${W.colours[k === '--from' ? 0 : 1]})`);
-    $('[data-sign-title]').textContent = s ? s.title : W.label;
+    const title = $('[data-sign-title]'), said = s ? s.title : W.label;
+    if (title.textContent !== said) {
+      title.textContent = said;
+      // The new words come up from the line's stripe, so the eye sees that the sign has changed.
+      if (!reduced && !root.classList.contains('is-loading')) for (const e of [title, title.previousElementSibling!]) e.animate([{ opacity: 0, transform: 'translateY(35%)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    }
     $('[data-sign-arrow]').setAttribute('d', data.arrows[s?.go ?? 'across']);
     $('[data-sign-count]').textContent = s ? `${step + 1} of ${n}` : `${n} steps`;
     // Under the buttons on small screens, where the list of steps is far below.
@@ -66,7 +72,7 @@ function setUp(root: HTMLElement) {
   function light(on: boolean) {
     night = on;
     $('[data-stage]').dataset.light = on ? 'night' : 'day';
-    $('[data-stage]').toggleAttribute('data-eye', root.hasAttribute('data-close') || new URLSearchParams(location.search).has('eye'));
+    $('[data-stage]').toggleAttribute('data-eye', root.hasAttribute('data-close'));
     $('[data-do="light"]').setAttribute('aria-pressed', String(on));
   }
   function relight(on: boolean) {

@@ -241,8 +241,8 @@ function chevrons(ink: string, paper: string, hollow: boolean): THREE.CanvasText
 export async function mount(host: HTMLElement, labels: HTMLElement, data: IxData, reduced: boolean, onTap: (i: number) => void, onEgg: (e: Egg) => void, onArrive: () => void, onAct: (a: Act) => void = () => {}): Promise<IxApi> {
   // Colours come from the view, not from the page: the view has its own day and night.
   const cssColour = (n: string) => new THREE.Color(getComputedStyle(host).getPropertyValue(n).trim() || '#888'), palette = () => readPalette(host);
-  /** The close-up walk: the reader looks over the shoulder of the walker. For a page of its own (`own`), or with ?eye. */
-  const eye = !!host.closest('[data-close]') || new URLSearchParams(location.search).has('eye');
+  /** The close-up walk: the reader looks over the shoulder of the walker. `data-close` turns it on (InterchangeView.astro). */
+  const eye = !!host.closest('[data-close]');
   const [kit, front] = await Promise.all([loadKit(eye), loadFront(), document.fonts.load('800 100px "Anek Latin Variable"').catch(() => null)]);
   const shared = new Set(Object.values(kit).flat().map((p) => p.g));
   const stage = createStage(host, { animate: !reduced, shadows: true });
@@ -1092,7 +1092,7 @@ export async function mount(host: HTMLElement, labels: HTMLElement, data: IxData
       const p = at(w, s), f = at(w, s + 0.06).sub(at(w, s - 0.06)).setY(0).normalize();
       // On a stair the band is narrower and lies over the edges of the steps.
       const z = w.zones.find((q) => s > q.from - 0.4 && s < q.to + 0.4), k = z ? Math.min(THREE.MathUtils.smoothstep(s, z.from - 0.4, z.from + 0.6), 1 - THREE.MathUtils.smoothstep(s, z.to - 0.6, z.to + 0.4)) : 0;
-      p.y += 0.022 + 0.2 * k;
+      p.y += (eye ? 0.034 : 0.022) + 0.2 * k;
       return { p, f, side: new THREE.Vector3(-f.z, 0, f.x), half: (eye ? BAND_EYE : BAND) * (1 - 0.42 * k) };
     };
     for (const s of spots) {
@@ -1418,11 +1418,13 @@ export async function mount(host: HTMLElement, labels: HTMLElement, data: IxData
         const over = Math.min(1, Math.abs(aside) / 0.8); // at the scanner the camera looks over the machine
         // An escalator is narrow: there the camera stays between the handrails, and higher.
         const ride = Math.max(0, ...w.zones.filter((z) => z.belt).map((z) => Math.min(1, (cur.s - z.from + 1.6) / 1.6, (z.to + 4.6 - cur.s) / 1.6)));
+        // On a steep stair down it looks further down, so the steps and the way stay in the picture.
+        const run1 = Math.hypot(to.x - p.x, to.z - p.z), steep = THREE.MathUtils.smoothstep((p.y - to.y) / Math.max(1, run1), 0.56, 0.72) * (1 - ride);
         flat2.multiplyScalar(1 + 0.3 * over); flat2.applyAxisAngle(UP, spinBy); fwd.applyAxisAngle(UP, spinBy);
-        const right = new THREE.Vector3(-fwd.z, 0, fwd.x), wantP = p.clone().add(flat2).addScaledVector(right, 0.62 - 0.46 * ride).setY(THREE.MathUtils.lerp(low2, p.y, 1 - Math.max(0, Math.cos(spinBy))) + 1.78 + 1.15 * over + 0.42 * ride);
-        const wantL = p.clone().addScaledVector(fwd, look).addScaledVector(right, 0.25).setY(THREE.MathUtils.lerp(p.y, to.y, 0.7 * Math.max(0, Math.cos(spinBy))) + 1.3 - 1.5 * over - 0.9 * ride);
+        const right = new THREE.Vector3(-fwd.z, 0, fwd.x), wantP = p.clone().add(flat2).addScaledVector(right, 0.62 - 0.46 * ride).setY(THREE.MathUtils.lerp(low2, p.y, 1 - Math.max(0, Math.cos(spinBy))) + 1.78 + 1.15 * over + 0.42 * ride + 0.5 * steep);
+        const wantL = p.clone().addScaledVector(fwd, look).addScaledVector(right, 0.25).setY(THREE.MathUtils.lerp(p.y, to.y, 0.7 * Math.max(0, Math.cos(spinBy))) + 1.3 - 1.5 * over - 0.9 * ride - 1.6 * steep);
         // On the way down it looks ahead, not at the ground.
-        { const d = Math.hypot(wantL.x - wantP.x, wantL.z - wantP.z); wantL.y = Math.max(wantL.y, wantP.y - d * (0.3 + 0.35 * over + 0.12 * ride)); }
+        { const d = Math.hypot(wantL.x - wantP.x, wantL.z - wantP.z); wantL.y = Math.max(wantL.y, wantP.y - d * (0.3 + 0.35 * over + 0.12 * ride + 0.32 * steep)); }
         // The walker stays in the picture, also where the way turns.
         { const vx = wantL.x - wantP.x, vz = wantL.z - wantP.z, wx = p.x - wantP.x, wz = p.z - wantP.z, off = Math.atan2(vx * wz - vz * wx, vx * wx + vz * wz), most = W < H ? 0.15 : 0.3, more = Math.sign(off) * Math.max(0, Math.abs(off) - most); if (more) wantL.sub(wantP).applyAxisAngle(UP, -more).add(wantP); }
         if (!camOn || wantP.distanceTo(camP) > 5 || still1) { camP.copy(wantP); camL.copy(wantL); camPv.set(0, 0, 0); camLv.set(0, 0, 0); camOn = true; }

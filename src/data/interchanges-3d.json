@@ -1365,7 +1365,7 @@
        "path": [
         [69, -86, "b"],
         [69, -100, "street"],
-        [80, -100, "street"]
+        [69, -109, "street"]
        ]
       }
      ]
@@ -1386,7 +1386,7 @@
        "text": "The Line 3 station. It is open today, and it is at ground level, so you go up to the bridge.",
        "unknown": "where you go up from the platform",
        "path": [
-        [80, -100, "street"],
+        [69, -109, "street"],
         [69, -100, "street"],
         [69, -86, "b"]
        ]
