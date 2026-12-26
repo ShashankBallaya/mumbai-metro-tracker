@@ -1,19 +1,28 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-25T18:53:44.776Z",
+    "updated_at": "2026-12-26T13:30:53.440Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
-      "line-5": "2026-12-17T13:32:20.876Z",
+      "line-5": "2026-12-26T13:30:53.440Z",
       "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-12-25T18:53:44.776Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
-      "thane-ring": "2026-12-18T05:40:29.184Z"
+      "thane-ring": "2026-12-26T13:30:53.440Z"
     }
   },
   "news": [
+    {
+      "title": "Thane Ring Metro Crosses Milestone With First Pillar Completed",
+      "outlet": "Re-Mumbai",
+      "date": "2026-12-26",
+      "url": "https://remumbai.in/2026/12/26/thane-ring-metro-crosses-milestone-with-first-pillar-completed/",
+      "lines": [
+        "thane-ring"
+      ]
+    },
     {
       "title": "Mumbai Metro Line 9 Phase 2 Set for January 2027 Opening",
       "outlet": "Urban Acres",
@@ -202,6 +211,15 @@
       "url": "https://urbanacres.in/juhu-relocation-clears-185-metre-block-on-mumbai-metro-2b-ua0553ede021bb895c/",
       "lines": [
         "line-2b"
+      ]
+    },
+    {
+      "title": "Mumbai Metro Line-5 marks a major milestone as the first train arrives at MMRDA’s Kasheli Depot",
+      "outlet": "Rail Analysis India",
+      "date": "2026-11-20",
+      "url": "https://railanalysis.in/metro/mumbai-metro-line-5-marks-a-major-milestone-as-the-first-train-arrives-at-mmrdas-kasheli-depot/",
+      "lines": [
+        "line-5"
       ]
     },
     {
