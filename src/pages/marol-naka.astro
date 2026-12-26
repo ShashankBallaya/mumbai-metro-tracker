@@ -1,0 +1,54 @@
+---
+/**
+ * /marol-naka/: the change between Line 1 and Line 3 at Marol Naka as a 3D walk, on a page of its own to share.
+ * Neither line has pages here, so no station page carries this view. All words and shapes: src/data/interchanges-3d.json.
+ */
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Colophon from '../components/Colophon.astro';
+import InterchangeView from '../components/InterchangeView.astro';
+import { interchanges } from '../lib/interchanges';
+import '../styles/inner.css';
+
+const x = interchanges.find((i) => i.id === 'marol-naka')!;
+const title = 'Marol Naka metro: change from Line 1 to Line 3, in 3D';
+const description = 'Walk from the Blue Line to the Aqua Line at Marol Naka in 3D, step by step: out to the street, in at entrance A1, security, gates and platforms.';
+const card = { src: '/og/marol-naka-3d.jpg', width: 1200, height: 630, alt: 'A 3D view of the street at Marol Naka: a passenger walks to Line 3 entrance A1' };
+const site = Astro.site!.toString();
+const here = new URL(Astro.url.pathname, site).toString();
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Marol Naka in 3D', item: here },
+    ],
+  },
+  {
+    '@type': 'HowTo',
+    name: 'How to change from Line 1 to Line 3 at Marol Naka',
+    image: new URL(card.src, site).toString(),
+    step: x.ways[0].steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema} card={card}>
+  <Masthead home={false} />
+  <main id="main" class="page inner own3d">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All lines</a></li>
+        <li aria-current="page">Marol Naka in 3D</li>
+      </ol>
+    </nav>
+    <h1 class="inner__title">Change lines at Marol Naka</h1>
+    <InterchangeView x={x} own />
+  </main>
+  <Colophon />
+</Base>
+
+<style>
+  .own3d .inner__title { margin-block: var(--s-3); }
+  .own3d :global(.ix__intro) { margin-bottom: var(--s-5); }
+</style>

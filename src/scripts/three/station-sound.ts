@@ -71,6 +71,11 @@ export class StationSound {
   doors() { [659, 880].forEach((f, i) => { this.tone(f, 0.14, 0.75, i * 0.2); this.tone(f * 2.01, 0.035, 0.6, i * 0.2); }); this.burst(500, 1300, 0.24, 0.55, 0.35); this.burst(300, 80, 0.5, 0.12, 0.95, 'lowpass'); }
   horn() { for (const f of [330, 415]) this.tone(f, 0.11, 0.7, 0, 'triangle'); }
   meow() { this.tone(520, 0.12, 0.22, 0, 'sawtooth', 820); this.tone(820, 0.13, 0.4, 0.2, 'triangle', 430); }
+  beep() { this.tone(1320, 0.05, 0.13); this.tone(1760, 0.05, 0.16, 0.12); }
+  /** The bag lands on the belt, the metal detector lets you pass, the fans of the gate fold away. */
+  thud() { this.burst(260, 90, 0.3, 0.13, 0, 'lowpass'); this.burst(1800, 900, 0.05, 0.09); }
+  pass() { this.tone(988, 0.03, 0.2); }
+  fans() { this.burst(700, 1900, 0.09, 0.22); }
   clink() { [2100, 2790, 3480].forEach((f, i) => this.tone(f, 0.05, 0.35, i * 0.06)); }
   rustle() { for (const d of [0, 0.12, 0.2]) this.burst(3200, 5200, 0.11, 0.1, d, 'highpass'); }
   giggle() { [880, 990, 1110, 990].forEach((f, i) => this.tone(f, 0.07, 0.12, i * 0.11, 'triangle', f * 1.12)); }

@@ -1,0 +1,23 @@
+---
+/** The short answers about one interchange, above the 3D view (station pages) or below it (a page of its own). */
+import type { Interchange, Fact } from '../lib/interchanges';
+import Grade from './Grade.astro';
+
+const { x } = Astro.props as { x: Interchange };
+const dot = (t: string) => t.replace(/\.?$/, '.');
+const facts: [string, Fact][] = [
+  ['New ticket?', x.facts.new_ticket],
+  [x.open ? 'Stay inside the gates?' : 'Inside the gates?', x.facts.paid_area],
+  ['Up or down?', x.facts.floors],
+  ['Without stairs?', x.facts.step_free],
+];
+const length = x.links[0]?.length_m;
+---
+
+<dl class="ix__facts">
+  <div><dt>Can I do it today?</dt><dd><b>{x.stateWord.split('. ')[0]}</b><span>{x.stateWord.split('. ')[1] && `${dot(x.stateWord.split('. ')[1])} `}<Grade status={x.link.status} source={x.link.source_url} markLink /></span></dd></div>
+  {facts.map(([q, f]) => (
+    <div><dt>{q}</dt><dd>{f.value !== null ? <b>{f.value}</b> : <b class="is-unknown">Not known yet</b>}<span>{f.note && `${f.note} `}{f.value !== null && <Grade status={f.status!} source={f.source_url} markLink />}</span></dd></div>
+  ))}
+  {length?.value != null && <div><dt>How far?</dt><dd><b>About {length.value} m</b><span><Grade status={length.status!} source={length.source_url} markLink /></span></dd></div>}
+</dl>

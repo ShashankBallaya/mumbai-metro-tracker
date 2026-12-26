@@ -201,7 +201,9 @@ for (const dir of readdirSync(join(DIR, 'lines'))) {
     for (const b of x.scene.buildings) {
       if (!x.lines[b.line]) { bad('a building names no line'); continue; }
       if (b.built !== (x.lines[b.line].state === 'open')) bad(`the ${x.lines[b.line].name} building says built: ${b.built}, but the line is ${x.lines[b.line].state}`);
-      for (const p of [...b.platforms, ...b.tracks, ...b.floors, ...b.gates, ...b.roofs, ...b.numbers, ...b.signs]) if (!levels.has(p.level)) bad(`scene: level "${p.level}" is not known`);
+      for (const p of [...b.platforms, ...b.tracks, ...b.floors, ...b.gates, ...b.roofs, ...b.numbers, ...b.signs, ...(b.checks ?? []), ...(b.rails ?? []), ...(b.checks ?? []).flatMap((k) => (k.tail ?? []).map((p) => ({ level: p[2] })))]) if (!levels.has(p.level)) bad(`scene: level "${p.level}" is not known`);
+      for (const k of b.gates) if (Array.isArray(k.x) === Array.isArray(k.z)) bad('scene: a gate line runs along x or along z, so one of the two is a range');
+      for (const k of b.checks ?? []) if (!b.built || Math.abs(k.side) !== 1 || Math.hypot(...k.dir) !== 1 || !(k.gate > 4.8)) bad('scene: a security check needs an open station, a dir of length 1, a side of 1 or -1, and its gate more than 4.8 m on');
       for (const p of b.stairs) if (!levels.has(p.from) || !levels.has(p.to)) bad('scene: stairs between levels that do not exist');
     }
     for (const l of x.scene.links) if (l.built !== (c.work_status === 'open')) bad(`a link says built: ${l.built}, but connectors.json says ${c.work_status}`);

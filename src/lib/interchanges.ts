@@ -11,23 +11,44 @@ export interface Way { id: string; label: string; from: number; to: number; step
 export interface IxLine { name: string; sub: string; colour: string; state: 'open' | 'building' | 'planned' }
 export interface Level { id: string; name: string; y: number; sheet: number }
 type Span = [number, number];
+export interface CheckSpot { level: string; at: Span; dir: Span; side: 1 | -1; gate: number; busy?: boolean; tail?: PathPoint[] }
 export interface Building {
   line: number; built: boolean; at: Span; turn: number;
   platforms: { level: string; x: Span; z: Span; hole?: [number, number, number, number]; doors?: { z: number; first: number; count: number; open: number } }[];
   tracks: { level: string; x: Span; z: number; train?: number; open?: number; side?: number }[];
   floors: { level: string; x: Span; z: Span }[];
   stairs: { from: string; to: string; at: Span; dir: number; kind: string; run?: number }[];
-  gates: { level: string; x: number; z: Span }[];
+  /** A line of ticket gates: across x at one x, or across z at one z. */
+  gates: { level: string; x: number | Span; z: number | Span }[];
+  /** Security checks. `at` is where the walk meets the start of the belt, `side` is the scanner's side, `gate` the metres to the ticket gates.
+   *  A busy one has its own passengers, who go on along `tail`. */
+  checks?: CheckSpot[];
+  /** Glass railings that part the paid area from the hall. */
+  rails?: { level: string; from: Span; to: Span }[];
   roofs: { level: string; x: Span; z: Span }[];
   numbers: { n: string; level: string; at: Span }[];
   pillars: PathPoint[];
   signs: { text: string; level: string; at: Span; way?: string; drop?: number }[];
 }
+/** The street between two entrances, drawn after a photo. */
+export interface Street {
+  level: string; source_url: string;
+  /** The foot of the stairs under the arched roof, and the head of the stairs under the flat roof. */
+  arch: Span; pavilion: { at: Span; label: string; name: string; name_hi: string }; sign: Span;
+  shops: { x: Span; z: Span; h: number }[];
+  /** Street lamps beside the way: place, and the side the arm points to. They are decoration, like the trees. */
+  lamps?: [number, number, number, number][];
+  /** The yellow guide strips. */
+  strips: Span[][];
+  wires: [[number, number, number], [number, number, number]][];
+}
 export interface SceneData {
   gap: number; az?: number; buildings: Building[];
   links: { kind: string; built: boolean; width: number; points: PathPoint[] }[];
   roads: { x: Span; z: Span }[];
-  ground?: { level: string; x: Span; z: Span }[];
+  /** `hole` is where a stair goes down through it: x from, x to, z from, z to. */
+  ground?: { level: string; x: Span; z: Span; hole?: [number, number, number, number] }[];
+  street?: Street;
 }
 export interface Interchange {
   id: string; connector: string; place: string; layout: string; layout_checked: boolean; intro: string; layout_note: string; layout_source: string;

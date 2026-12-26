@@ -45,6 +45,8 @@ export interface Stage {
   onFrame(fn: (t: number, dt: number) => void): void;
   /** Render one frame now (for still, reduced-motion states). */
   renderOnce(): void;
+  /** Draws the picture in another way than one plain drawing of the scene. */
+  drawWith(fn: ((camera: THREE.Camera) => void) | null): void;
   setCamera(camera: THREE.Camera, fit: (w: number, h: number) => void): void;
   dispose(): void;
 }
@@ -63,7 +65,7 @@ export function createStage(host: HTMLElement, { shadows = false, animate = true
   host.appendChild(canvas);
 
   const scene = new THREE.Scene();
-  let camera: THREE.Camera | null = null;
+  let camera: THREE.Camera | null = null, own: ((camera: THREE.Camera) => void) | null = null;
   let fit: (w: number, h: number) => void = () => {};
   const frames: ((t: number, dt: number) => void)[] = [];
 
@@ -86,7 +88,7 @@ export function createStage(host: HTMLElement, { shadows = false, animate = true
 
   const draw = (dt: number) => {
     frames.forEach((f) => f(t, dt));
-    if (camera) renderer.render(scene, camera);
+    if (camera && own) own(camera); else if (camera) renderer.render(scene, camera);
   };
   const loop = () => {
     timer.update();
@@ -106,8 +108,8 @@ export function createStage(host: HTMLElement, { shadows = false, animate = true
       cancelAnimationFrame(raf);
     }
   };
-  const io = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  const io = new IntersectionObserver((en) => {
+    visible = en.at(-1)!.isIntersecting; // several changes can come at once: the last one counts
     update();
   });
   io.observe(host);
@@ -119,6 +121,7 @@ export function createStage(host: HTMLElement, { shadows = false, animate = true
     canvas,
     onFrame: (fn) => frames.push(fn),
     renderOnce: () => draw(0),
+    drawWith: (fn) => { own = fn; },
     setCamera(cam, fitFn) {
       camera = cam;
       fit = fitFn;

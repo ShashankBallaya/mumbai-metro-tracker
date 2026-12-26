@@ -4,8 +4,9 @@
  * The opening view shows the floors pulled apart; "Step by step" walks through them (src/scripts/three/interchange.ts).
  * All words and shapes come from src/data/interchanges-3d.json. Unknown facts print "Not known yet".
  */
-import type { Interchange, Fact } from '../lib/interchanges';
+import type { Interchange } from '../lib/interchanges';
 import Grade from './Grade.astro';
+import InterchangeFacts from './InterchangeFacts.astro';
 import InterchangeFlat from './InterchangeFlat.astro';
 import '../styles/interchange.css';
 
@@ -13,18 +14,13 @@ interface Props {
   x: Interchange;
   /** The line of this page: its direction shows first. */
   line?: string;
+  /** A page of its own: the close-up walk, with the answers below it. */
+  own?: boolean;
 }
-const { x } = Astro.props;
+const { x, own = false } = Astro.props;
 const ARROW: Record<string, string> = { off: 'M4 12h14M12 5l7 7-7 7', down: 'M12 4v14M5 12l7 7 7-7', across: 'M4 12h14M12 5l7 7-7 7', up: 'M12 20V6M5 12l7-7 7 7', board: 'M4 12h14M12 5l7 7-7 7' };
 const lineNo = (Astro.props.line ?? '').replace('line-', '');
 const start = Math.max(0, x.ways.findIndex((w) => new RegExp(`\\b${lineNo}\\b`).test(`${x.lines[w.from].name} ${x.lines[w.from].sub}`)));
-const facts: [string, Fact][] = [
-  ['New ticket?', x.facts.new_ticket],
-  [x.open ? 'Stay inside the gates?' : 'Inside the gates?', x.facts.paid_area],
-  ['Up or down?', x.facts.floors],
-  ['Without stairs?', x.facts.step_free],
-];
-const length = x.links[0]?.length_m;
 const data = {
   place: x.place, open: x.open,
   lines: x.lines, levels: x.levels, scene: x.scene, start, arrows: ARROW,
@@ -37,15 +33,9 @@ const data = {
 const dot = (t: string) => t.replace(/\.?$/, '.');
 const id = `ix-${x.id}`;
 ---
-<div class="ix" data-ix={x.id}>
+<div class="ix" data-ix={x.id} data-close={own || undefined}>
   <p class="ix__intro">{x.intro}</p>
-  <dl class="ix__facts">
-    <div><dt>Can I do it today?</dt><dd><b>{x.stateWord.split('. ')[0]}</b><span>{x.stateWord.split('. ')[1] && `${dot(x.stateWord.split('. ')[1])} `}<Grade status={x.link.status} source={x.link.source_url} markLink /></span></dd></div>
-    {facts.map(([q, f]) => (
-      <div><dt>{q}</dt><dd>{f.value !== null ? <b>{f.value}</b> : <b class="is-unknown">Not known yet</b>}<span>{f.note && `${f.note} `}{f.value !== null && <Grade status={f.status!} source={f.source_url} markLink />}</span></dd></div>
-    ))}
-    {length?.value != null && <div><dt>How far?</dt><dd><b>About {length.value} m</b><span><Grade status={length.status!} source={length.source_url} markLink /></span></dd></div>}
-  </dl>
+  {!own && <InterchangeFacts x={x} />}
 
   <div class="ix__ways" role="group" aria-label="Direction">
     {x.ways.map((w, i) => <button type="button" data-way={i} aria-pressed={i === start ? 'true' : 'false'}>{w.label}</button>)}
@@ -65,6 +55,14 @@ const id = `ix-${x.id}`;
         <div class="ix__hud" data-three hidden>
           <button type="button" data-do="light" aria-pressed="false" aria-label="Night view"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ix__sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.500v2.600M12 18.900v2.600M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800" /></g><path class="ix__moon" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z" /></svg></button>
           <button type="button" data-do="sound" aria-pressed="false" aria-label="Station sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4z" /><path class="ix__waves" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11" /><path class="ix__mute" d="M17 9.500l5 5M22 9.500l-5 5" /></svg></button>
+        </div>
+        <div class="ix__loader" data-loader aria-hidden="true">
+          {[0, 1].map(() => <div class="ix__leaf"><u></u><s></s><div class="ix__pane"><i></i><b></b></div></div>)}
+          <div class="ix__over">
+            <p class="ix__loader-place">{x.place}</p>
+            <div class="ix__strip"><ol data-strip></ol><div class="ix__lit"><ol data-strip></ol></div></div>
+            <p class="ix__loader-word" data-loader-word>Making the station ready</p>
+          </div>
         </div>
         <p class="ix__toast" data-toast aria-hidden="true"></p>
         <p class="ix__check">
@@ -116,6 +114,7 @@ const id = `ix-${x.id}`;
       <p class="ix__src"><a href={`/correct/?page=${encodeURIComponent(Astro.url.pathname)}`}>Do you change here? Tell us what is wrong or missing</a></p>
     </div>
   </div>
+  {own && <InterchangeFacts x={x} />}
   <p class="visually-hidden" role="status" data-say></p>
   <script is:inline type="application/json" data-ix-json set:html={JSON.stringify(data)} />
 </div>

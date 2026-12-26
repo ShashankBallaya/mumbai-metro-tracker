@@ -30,7 +30,9 @@
 .ix__stage[data-light='day'] { --paper: #efe9de; --paper-2: #e5ddcf; --paper-3: #d9d0c0; --ink: #111a28; --ink-2: #4a453e; --ink-3: #5f584f; --rule: #bdb3a2; --rule-strong: #111a28; --signal-line: #c24a08; --focus: #c24a08; --haze: #dfe7e4; --sky: linear-gradient(#86b8dc, #bcd9e6 38%, var(--haze) 62%); }
 .ix__stage[data-light='night'] { --paper: #0c1422; --paper-2: #121d31; --paper-3: #1a2740; --ink: #ece5d8; --ink-2: #bfb7a9; --ink-3: #978f82; --rule: #2d3a55; --rule-strong: #ece5d8; --signal-line: #f5813c; --focus: #f5813c; --haze: #26355a; --sky: linear-gradient(#070d1c, #14213f 40%, var(--haze) 64%); }
 .ix.is-walk.is-3d .ix__stage { background: var(--sky); }
-.ix.is-walk.is-3d .ix__stage[data-under] { background: var(--paper-2); }
+.ix.is-walk.is-3d .ix__stage[data-under] { background: #55524c; }
+/* No paper grain (global.css) over the close-up walk. */
+body:has(.ix__stage[data-eye])::after { display: none; }
 .ix.is-3d:not(.is-walk) .ix__stage { background: var(--paper); border-bottom: var(--rule-heavy) solid var(--rule-strong); }
 .ix__poster { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-3) var(--s-3) 2.75rem; background: var(--paper-2); }
 .ix__canvas, .ix__labels { position: absolute; inset: 0; visibility: hidden; }
@@ -62,6 +64,73 @@
 .ix__waves { display: none; }
 [aria-pressed='true'] > svg .ix__waves { display: inline; }
 [aria-pressed='true'] > svg .ix__mute { display: none; }
+/* The loader: the reader stands inside the train, in front of its doors. Lamps go by behind the glass, and the strip
+   map over the doors lights up with the true progress. Then the doors open on the station. */
+.ix__loader { --over: clamp(6.5rem, 30%, 9.5rem); position: absolute; inset: 0; z-index: 3; overflow: hidden; color: var(--ink); visibility: hidden; pointer-events: none; transition: visibility 0s 0.9s; }
+.is-loading .ix__loader { visibility: visible; pointer-events: auto; transition: none; }
+/* Stainless steel: the ceiling lights make soft upright streaks across a grain that runs sideways. */
+.ix__leaf { position: absolute; top: var(--over); bottom: 0; left: 0; width: 50%; overflow: hidden; background:
+  linear-gradient(rgb(255 255 255 / 0.34), transparent 22%, transparent 62%, rgb(16 24 34 / 0.34)),
+  linear-gradient(90deg, #8e999f 0%, #a9b3b8 9%, #dfe5e7 19%, #eef2f2 23%, #b4bec3 33%, #98a3a9 47%, #a6b0b5 60%, #cfd6d9 70%, #bcc5c9 78%, #909ba1 91%, #7c878e 100%);
+  transform: translateX(-101%); transition: transform 0.85s cubic-bezier(0.65, 0, 0.2, 1); }
+.ix__leaf + .ix__leaf { left: 50%; transform: translateX(101%); background:
+  linear-gradient(rgb(255 255 255 / 0.34), transparent 22%, transparent 62%, rgb(16 24 34 / 0.34)),
+  linear-gradient(90deg, #7c878e 0%, #97a2a8 10%, #c3cbcf 22%, #d9dfe1 30%, #a7b1b6 41%, #939ea4 56%, #b0babf 67%, #e6ebec 77%, #f0f3f3 81%, #adb7bc 90%, #87929a 100%); }
+/* The stripe of the line, then the grain over steel and stripe. */
+.ix__leaf u { position: absolute; inset: auto 0 14%; height: 18px; background: var(--from); box-shadow: 0 -1px 0 rgb(255 255 255 / 0.45), 0 1px 0 rgb(12 20 34 / 0.4); }
+.ix__leaf::before { content: ''; position: absolute; z-index: 1; inset: 0; background: url('../assets/interchange/steel.webp'); mix-blend-mode: soft-light; opacity: 0.85; }
+/* The light of the world outside goes over the metal. */
+.ix__leaf s { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, transparent 25%, rgb(255 255 255 / 0.3) 46%, rgb(255 255 255 / 0.1) 56%, transparent 75%); transform: translateX(-100%); }
+.is-loading .ix__leaf s { animation: ix-glint 3.6s linear infinite; }
+.is-loading .ix__leaf + .ix__leaf s { animation-delay: -1.8s; }
+@keyframes ix-glint { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+.ix__stage[data-light='night'] .ix__leaf { background:
+  linear-gradient(rgb(200 220 255 / 0.12), transparent 24%, transparent 60%, rgb(4 8 16 / 0.5)),
+  linear-gradient(90deg, #39434e 0%, #4a5663 9%, #8593a1 19%, #a3b0bc 23%, #596673 33%, #414c58 47%, #4c5865 60%, #73808d 70%, #5b6874 78%, #3c4651 91%, #2f3842 100%); }
+.ix__stage[data-light='night'] .ix__leaf + .ix__leaf { background:
+  linear-gradient(rgb(200 220 255 / 0.12), transparent 24%, transparent 60%, rgb(4 8 16 / 0.5)),
+  linear-gradient(90deg, #2f3842 0%, #414c57 10%, #697682 22%, #7e8b97 30%, #4b5763 41%, #3e4954 56%, #536069 67%, #92a0ad 77%, #a9b6c1 81%, #505d69 90%, #37414b 100%); }
+.ix__stage[data-light='night'] .ix__leaf s { opacity: 0.55; }
+/* The rubber where the leaves meet. */
+.ix__leaf::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 7px; background: linear-gradient(90deg, #3a4148, #0b0e12 45%); z-index: 2; }
+.ix__leaf + .ix__leaf::after { inset: 0 auto 0 0; transform: scaleX(-1); }
+.ix__pane { position: absolute; top: 8%; bottom: 27%; right: 14%; width: min(72%, 13.5rem); z-index: 2; overflow: hidden; border-radius: 22px; background: #c4dbe4; }
+/* Black rubber around the glass, a pressed steel edge around the rubber, and a faint slope of light on the glass. */
+.ix__pane::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: linear-gradient(112deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.06) 34%, transparent 34.5%); box-shadow: inset 0 0 0 1px #59636b, inset 0 0 0 8px #14181d, inset 0 0 0 9px #3b444c, inset 0 12px 14px -4px rgb(0 0 0 / 0.5); }
+.ix__leaf + .ix__leaf .ix__pane { right: auto; left: 14%; }
+.is-loading .ix__leaf, .is-loading .ix__leaf + .ix__leaf { transform: none; transition: none; }
+/* Two rows of blocks go by at two speeds. Each row repeats after 480 units, so its loop has no seam. */
+.ix__pane i, .ix__pane b { position: absolute; bottom: 0; left: 0; --w: 34rem; width: calc(2 * var(--w)); height: 14.2rem; background: #9db8c4; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200'%3E%3Cpath fill-rule='evenodd' d='M0 200V108h60V200zM60 200V72h44V200zM104 200V120h70V200zM174 200V50h40V200zM214 200V96h64V200zM278 200V64h50V200zM328 200V112h82V200zM410 200V40h34V200zM444 200V90h36V200z'/%3E%3C/svg%3E") 0 100% / var(--w) auto repeat-x; }
+.ix__pane b { --w: 46rem; height: 19.2rem; background: #57707e; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200'%3E%3Cpath fill-rule='evenodd' d='M10 200V130h74V200zM17 142v8h6v-8zM30 142v8h6v-8zM43 142v8h6v-8zM56 142v8h6v-8zM69 142v8h6v-8zM17 160v8h6v-8zM30 160v8h6v-8zM43 160v8h6v-8zM56 160v8h6v-8zM69 160v8h6v-8zM17 178v8h6v-8zM30 178v8h6v-8zM43 178v8h6v-8zM56 178v8h6v-8zM69 178v8h6v-8zM112 200V88h52V200zM119 100v8h6v-8zM132 100v8h6v-8zM145 100v8h6v-8zM119 118v8h6v-8zM132 118v8h6v-8zM145 118v8h6v-8zM119 136v8h6v-8zM132 136v8h6v-8zM145 136v8h6v-8zM119 154v8h6v-8zM132 154v8h6v-8zM145 154v8h6v-8zM119 172v8h6v-8zM132 172v8h6v-8zM145 172v8h6v-8zM200 200V142h86V200zM207 154v8h6v-8zM220 154v8h6v-8zM233 154v8h6v-8zM246 154v8h6v-8zM259 154v8h6v-8zM272 154v8h6v-8zM207 172v8h6v-8zM220 172v8h6v-8zM233 172v8h6v-8zM246 172v8h6v-8zM259 172v8h6v-8zM272 172v8h6v-8zM322 200V104h60V200zM329 116v8h6v-8zM342 116v8h6v-8zM355 116v8h6v-8zM368 116v8h6v-8zM329 134v8h6v-8zM342 134v8h6v-8zM355 134v8h6v-8zM368 134v8h6v-8zM329 152v8h6v-8zM342 152v8h6v-8zM355 152v8h6v-8zM368 152v8h6v-8zM329 170v8h6v-8zM342 170v8h6v-8zM355 170v8h6v-8zM368 170v8h6v-8zM329 188v8h6v-8zM342 188v8h6v-8zM355 188v8h6v-8zM368 188v8h6v-8zM410 200V134h48V200zM417 146v8h6v-8zM430 146v8h6v-8zM443 146v8h6v-8zM417 164v8h6v-8zM430 164v8h6v-8zM443 164v8h6v-8zM417 182v8h6v-8zM430 182v8h6v-8zM443 182v8h6v-8z'/%3E%3C/svg%3E"); }
+.is-loading .ix__pane i { animation: ix-pass 9s linear infinite; }
+.is-loading .ix__pane b { animation: ix-pass 3.6s linear infinite; }
+.ix__leaf + .ix__leaf .ix__pane i, .ix__leaf + .ix__leaf .ix__pane b { margin-left: -15rem; }
+@keyframes ix-pass { to { transform: translateX(-50%); } }
+.ix__stage[data-light='night'] .ix__pane { background: linear-gradient(#0d1730, #24304f); }
+.ix__stage[data-light='night'] .ix__pane i { background: #18243f; }
+.ix__stage[data-light='night'] .ix__pane b { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200'%3E%3Cpath fill='%2328385a' d='M10 200V130h74V200zM112 200V88h52V200zM200 200V142h86V200zM322 200V104h60V200zM410 200V134h48V200z'/%3E%3Cpath fill='%23182440' d='M30 142v8h6v-8zM56 142v8h6v-8zM69 142v8h6v-8zM30 160v8h6v-8zM43 160v8h6v-8zM69 160v8h6v-8zM17 178v8h6v-8zM43 178v8h6v-8zM69 178v8h6v-8zM119 100v8h6v-8zM145 100v8h6v-8zM119 118v8h6v-8zM145 118v8h6v-8zM119 136v8h6v-8zM145 136v8h6v-8zM132 154v8h6v-8zM145 154v8h6v-8zM132 172v8h6v-8zM145 172v8h6v-8zM220 154v8h6v-8zM233 154v8h6v-8zM259 154v8h6v-8zM207 172v8h6v-8zM220 172v8h6v-8zM246 172v8h6v-8zM259 172v8h6v-8zM329 116v8h6v-8zM342 116v8h6v-8zM368 116v8h6v-8zM342 134v8h6v-8zM355 134v8h6v-8zM329 152v8h6v-8zM342 152v8h6v-8zM368 152v8h6v-8zM329 170v8h6v-8zM355 170v8h6v-8zM329 188v8h6v-8zM342 188v8h6v-8zM368 188v8h6v-8zM417 146v8h6v-8zM443 146v8h6v-8zM417 164v8h6v-8zM443 164v8h6v-8zM430 182v8h6v-8zM443 182v8h6v-8z'/%3E%3Cpath fill='%23f0cf8a' d='M17 142v8h6v-8zM43 142v8h6v-8zM17 160v8h6v-8zM56 160v8h6v-8zM30 178v8h6v-8zM56 178v8h6v-8zM132 100v8h6v-8zM132 118v8h6v-8zM132 136v8h6v-8zM119 154v8h6v-8zM119 172v8h6v-8zM207 154v8h6v-8zM246 154v8h6v-8zM272 154v8h6v-8zM233 172v8h6v-8zM272 172v8h6v-8zM355 116v8h6v-8zM329 134v8h6v-8zM368 134v8h6v-8zM355 152v8h6v-8zM342 170v8h6v-8zM368 170v8h6v-8zM355 188v8h6v-8zM430 146v8h6v-8zM430 164v8h6v-8zM417 182v8h6v-8z'/%3E%3C/svg%3E") 0 100% / var(--w) auto repeat-x; mask: none; }
+/* In a tunnel: one lamp after the other. */
+.ix__stage .ix__loader[data-tunnel] .ix__pane { background: #0a1120; }
+.ix__stage .ix__loader[data-tunnel] .ix__pane i { inset: 26% auto auto 0; width: 44%; height: 8px; border-radius: 4px; background: #f4ecd9; mask: none; margin: 0; animation-name: ix-lamp; animation-duration: 1.15s; }
+.ix__loader[data-tunnel] .ix__leaf + .ix__leaf .ix__pane i { animation-delay: -0.575s; }
+.ix__stage .ix__loader[data-tunnel] .ix__pane b { inset: 72% 0 auto; width: auto; height: 3px; background: #26355a; mask: none; margin: 0; animation: none; }
+@keyframes ix-lamp { from { transform: translateX(330%); } to { transform: translateX(-130%); } }
+.ix__over { position: absolute; inset: 0 0 auto; height: var(--over); display: grid; align-content: center; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--paper); border-bottom: var(--rule-heavy) solid var(--rule-strong); transform: translateY(-101%); transition: transform 0.6s cubic-bezier(0.65, 0, 0.2, 1) 0.12s; }
+.is-loading .ix__over { transform: none; transition: none; }
+.ix__over p { margin: 0; }
+.ix__loader-place { padding-top: 0.1em; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--step-3); line-height: 0.95; text-transform: uppercase; }
+.ix__loader-word { font-size: 1rem; line-height: 1.3; color: var(--ink-2); }
+.ix__strip { position: relative; --dot: 28px; }
+.ix__strip ol { position: relative; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.ix__strip ol::before { content: ''; position: absolute; top: calc(50% - 3px); left: 2px; right: 2px; height: 6px; background: var(--rule); }
+.ix__strip li { position: relative; display: grid; place-items: center; width: var(--dot); height: var(--dot); padding-top: 0.12em; box-sizing: border-box; border: 3px solid var(--ink-3); border-radius: 50%; background: var(--paper); color: var(--ink-2); font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 1.1rem; line-height: 1; }
+/* The lit copy lies on the dark one. Its window moves one way and its content the other, so it stays in place, also while the page is busy. */
+.ix__lit { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc((var(--at, 0) - 1) * 100%)); transition: transform var(--ms, 1s) cubic-bezier(0.3, 0.6, 0.3, 1); }
+.ix__lit ol { transform: translateX(calc((1 - var(--at, 0)) * 100%)); transition: inherit; }
+.ix__lit ol::before { background: linear-gradient(90deg, var(--from) 50%, var(--to) 50%); }
+.ix__lit li { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ix__check { z-index: 4; }
+
 /* Hints and small finds. The toast leaves by the way it came, and faster. */
 .ix__toast { position: absolute; top: var(--s-3); left: var(--s-3); max-width: min(24rem, calc(100% - 3 * var(--s-3) - 88px)); min-height: 44px; display: flex; align-items: center; padding: 0.55rem 0.85rem 0.45rem; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; line-height: 1.3; pointer-events: none; opacity: 0; transform: translateY(calc(-100% - var(--s-3))); transition: opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out); }
 .ix__toast.is-on { opacity: 1; transform: none; transition-duration: 0.24s, 0.32s; }
@@ -136,6 +205,10 @@
   .ix-tag:has(svg) span, .ix-line small { display: none; }
   .ix-line b { font-size: 1.05rem; }
 }
+/* A phone held upright: the picture fills what the sign and the buttons leave free. Turned on its side: the picture and the buttons fill the screen. */
+@media (max-width: 40rem) and (orientation: portrait) { .ix { --stage: clamp(22rem, calc(100svh - 11.5rem), 38rem); } }
+@media (max-height: 30rem) and (orientation: landscape) { .ix.ix { --stage: max(13rem, calc(100svh - 4.75rem)); } }
+@media (max-height: 30rem) and (orientation: landscape) { .ix__loader { --over: 6.25rem; } .ix__over { gap: var(--s-1); } .ix__loader-place { font-size: var(--step-2); } .ix__strip { --dot: 22px; } .ix__strip li { padding-top: 0.08em; border-width: 2px; font-size: 0.9rem; } }
 /* The smallest phones: the word is enough, so all four buttons fit. */
 @media (max-width: 21.5rem) { .ix .ix__play svg { display: none; } }
 @media (min-width: 40rem) { .ix { --stage: 32rem; } .ix__sign { gap: var(--s-4); padding-inline: var(--s-4); } }
@@ -148,6 +221,8 @@
 @media (max-width: 63.99rem) { .ix__text { margin-top: var(--s-6); } }
 @media (prefers-reduced-motion: reduce) { .ix button, .ix__steps li { transition: none; }
   .ix__toast, .ix__toast.is-on { transform: none; }
+  .is-loading .ix__leaf s, .is-loading .ix__pane i, .is-loading .ix__pane b { animation: none; }
+  .ix__leaf, .ix__leaf + .ix__leaf, .ix__over { transition: none; }
   .ix__sun, .ix__moon { transition: none; }
   }
 @media print { .ix__nav, .ix__more, .ix__line, .ix__hud, .ix__ways { display: none; } }

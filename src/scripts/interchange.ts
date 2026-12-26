@@ -49,6 +49,10 @@ function setUp(root: HTMLElement) {
     const sign = $('[data-sign]'), crossed = step >= Math.floor(n / 2);
     sign.style.setProperty('--from', `var(--${W.colours[step < 0 || !crossed ? 0 : 1]})`);
     sign.style.setProperty('--to', `var(--${W.colours[step < 0 || crossed ? 1 : 0]})`);
+    for (const o of $$('[data-strip]')) if (o.children.length !== n) o.replaceChildren(...W.steps.map((_, i) => { const li = document.createElement('li'); li.textContent = String(i + 1); return li; }));
+    // Behind the windows of the loader: the city, or a tunnel where the change starts under the ground.
+    $('[data-loader]').toggleAttribute('data-tunnel', (data.levels.find((l) => l.id === W.steps[0].path[0][2])?.y ?? 0) < 0);
+    for (const k of ['--from', '--to']) $('[data-loader]').style.setProperty(k, `var(--${W.colours[k === '--from' ? 0 : 1]})`);
     $('[data-sign-title]').textContent = s ? s.title : W.label;
     $('[data-sign-arrow]').setAttribute('d', data.arrows[s?.go ?? 'across']);
     $('[data-sign-count]').textContent = s ? `${step + 1} of ${n}` : `${n} steps`;
@@ -62,6 +66,7 @@ function setUp(root: HTMLElement) {
   function light(on: boolean) {
     night = on;
     $('[data-stage]').dataset.light = on ? 'night' : 'day';
+    $('[data-stage]').toggleAttribute('data-eye', root.hasAttribute('data-close') || new URLSearchParams(location.search).has('eye'));
     $('[data-do="light"]').setAttribute('aria-pressed', String(on));
   }
   function relight(on: boolean) {
@@ -107,8 +112,11 @@ function setUp(root: HTMLElement) {
       paint();
       toast(data.open ? 'That is the whole change.' : 'That is the plan. The link is not open yet.', 5200);
     } else if (playing) wait();
-    else hint('next', `${press} "Next step" to walk on.`);
+    else if (!hint('next', `${press} "Next step" to walk on.`) && upright.matches) hint('turn', 'Turn your phone for a wider view.');
   }
+  const upright = matchMedia('(max-width: 40rem) and (orientation: portrait) and (pointer: coarse)');
+  /** The phone is turned in the middle of the walk: the picture comes to the top once, so it fits with the buttons. */
+  upright.addEventListener('change', () => { const b = $('[data-stage]').getBoundingClientRect(); if (step >= 0 && !flat && b.bottom > 0 && b.top < innerHeight) requestAnimationFrame(() => (upright.matches ? $('[data-sign]') : $('[data-stage]')).scrollIntoView({ block: 'start', behavior: 'instant' })); });
   /** In the demo, each step stays long enough to read it. */
   function wait() {
     clearTimeout(next);
@@ -138,16 +146,50 @@ function setUp(root: HTMLElement) {
     step = i >= n || i < 0 ? -1 : i;
     paint();
     api?.go(step);
-    if (step >= 0 && api && !flat) { requestAnimationFrame(fill); hint('look', 'This is you. Drag to look around.'); }
+    if (step >= 0 && api && !flat && !root.classList.contains('is-loading')) { requestAnimationFrame(fill); let late = false; late = !api.ready(() => { if ((step < 0 || !hint('look', 'This is you. Drag to look around.')) && late) $('[data-toast]').classList.remove('is-on'); }); if (late) toast('The station is almost ready.', 9000); }
     const s = data.ways[way].steps[step];
     $('[data-say]').textContent = s ? `Step ${step + 1} of ${n}. ${s.title}.` : `${data.ways[way].label}, all ${n} steps.`;
   }
   /** A small surprise in the picture: one line of words, then it goes. */
   const egg = (e: Egg) => toast(`${e.text} ${e.found} of ${e.of} found.`, 3600);
-  const load = () => { busy = true; paint(); return (loading ??= import('./three/interchange')
-    .then((m) => m.mount($('[data-canvas]'), $('[data-labels]'), data, reduced, (i) => pick(i), egg, arrive))
-    .then((a) => { api = a; a.pace(PACES[pace].rate); flat = busy = false; if (way) a.way(way); if (step >= 0) a.go(step, true); paint(); if (step < 0) hint('watch', `${press} "Watch" to see the whole change.`); })
-    .catch((e) => { console.error('The 3D view did not load', e); loading = null; busy = false; flat = true; paint(); })); };
+  /** At the security check and the gate: what the walker does now, for as long as it takes. */
+  const ACTS = { drop: ['Put your bag on the belt.', 2600], frisk: ['Arms out for the guard.', 2900], pick: ['Take your bag back.', 2100], tap: ['Tap your ticket.', 1700] } as const;
+  const doing = (a: keyof typeof ACTS) => toast(ACTS[a][0], ACTS[a][1] / Math.max(0.75, PACES[pace].rate));
+  /** The loader covers the picture until the station can be drawn. `at` is how far it is, `ms` how long the train takes to get there. */
+  let slow = 0;
+  function loader(at: number, ms: number) {
+    const l = $('[data-loader]');
+    root.classList.add('is-loading');
+    l.style.setProperty('--at', String(at));
+    l.style.setProperty('--ms', `${ms}ms`);
+  }
+  /** The doors open. */
+  function lift() { clearTimeout(slow); root.classList.remove('is-loading'); }
+  /** The station opens at the first step. The walker sets off when the reader can see them. */
+  function open(a: IxApi) {
+    if (step < 0) step = 0;
+    a.go(step);
+    a.hold(true);
+    paint();
+    loader(0.94, 7000);
+    a.ready(() => {
+      loader(1, 180);
+      setTimeout(() => {
+        lift();
+        new IntersectionObserver((en, io) => {
+          if (!en.at(-1)!.isIntersecting) return;
+          io.disconnect();
+          if (!held) a.hold(false);
+          requestAnimationFrame(fill);
+          if (step >= 0) hint('look', 'This is you. Drag to look around.');
+        }, { threshold: 0.5 }).observe($('[data-stage]'));
+      }, 200);
+    });
+  }
+  const load = () => { busy = true; paint(); loader(0.3, 1200); slow = window.setTimeout(() => { $('[data-loader-word]').textContent = 'The first time takes a little longer'; }, 7000); return (loading ??= import('./three/interchange')
+    .then((m) => { loader(0.55, 1500); return m.mount($('[data-canvas]'), $('[data-labels]'), data, reduced, (i) => pick(i), egg, arrive, doing); })
+    .then((a) => { api = a; a.pace(PACES[pace].rate); flat = busy = false; if (way) a.way(way); open(a); })
+    .catch((e) => { console.error('The 3D view did not load', e); loading = null; busy = false; flat = true; lift(); paint(); toast('The 3D view did not load. Reload the page to try again.', 6000); })); };
 
   root.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('button');
@@ -159,7 +201,7 @@ function setUp(root: HTMLElement) {
       const top = $('[data-sign]').getBoundingClientRect().top;
       if (b.closest('ol') && (top < 0 || top > innerHeight / 2)) $('[data-sign]').scrollIntoView({ behavior: 'instant', block: 'start' });
     }
-    else if (w !== undefined) { if (+w === way) return; way = +w; step = -1; playing = held = arrived = false; clearTimeout(next); paint(); api?.way(way); api?.go(-1); }
+    else if (w !== undefined) { if (+w === way) return; way = +w; api?.way(way); if (flat) { step = -1; playing = held = arrived = false; paint(); } else pick(0); }
     else if (go) pick(step + +go);
     else if (act === 'play') play();
     else if (act === 'pace') {
@@ -189,8 +231,10 @@ function setUp(root: HTMLElement) {
   paint();
   if (!webgl()) return;
   $('[data-tools]').hidden = false;
-  // With reduced motion the flat drawing stays until the reader asks for the 3D view.
-  if (reduced) return;
+  // The flat drawing stays until the reader asks for the 3D view: with reduced motion, to save data, and on a phone with very little memory.
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  if (reduced || nav.connection?.saveData || (nav.deviceMemory ?? 8) <= 2) return;
+  loader(0.06, 0);
   const watch = () => {
     const io = new IntersectionObserver((en) => {
       if (!en.some((x) => x.isIntersecting)) return;

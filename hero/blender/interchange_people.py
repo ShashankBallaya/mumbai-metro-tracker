@@ -8,14 +8,16 @@ One mesh for each kind of passenger, facing +x, feet at z = 0. No textures. The 
   UV v     dye: 0 fixed, 0.25 top, 0.5 bottom, 0.75 skin, 1 bag (the scene gives each passenger its own colours)
 """
 import math
+import os
 import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 args = sys.argv[sys.argv.index("--") + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
+DETAIL = float(os.environ.get("DETAIL", "1"))  # more triangles for each part, for a camera that comes close
 SKIN, HAIR, SHOE, WHITE, DARK = (0.42, 0.23, 0.13), (0.018, 0.013, 0.012), (0.05, 0.045, 0.045), (0.82, 0.8, 0.76), (0.03, 0.032, 0.04)
 DYE = {"fixed": 0.0, "top": 0.25, "bottom": 0.5, "skin": 0.75, "bag": 1.0}
 
@@ -52,11 +54,25 @@ def block(c, s, turn=0.0, tilt=0.0):
     return bm
 
 
+def folds(co, no, dye):
+    """How far cloth lies off the smooth shape: long soft folds that hang, and short ones where a limb bends."""
+    x, y, z = co
+    hang = noise.noise(Vector((x * 11, y * 11, z * 2.6 + (3 if y > 0 else 9))))
+    ridge = 1 - 2 * abs(noise.noise(Vector((x * 8 + z * 5, y * 8 - z * 4, z * 15))))
+    if dye == "bottom":
+        near = max(math.exp(-((z - 0.49) / 0.09) ** 2), 1.2 * math.exp(-((z - 0.1) / 0.075) ** 2), 0.9 * math.exp(-((z - 0.86) / 0.08) ** 2))
+        return 0.0035 * hang + 0.0085 * near * ridge
+    arm = abs(y) > 0.2
+    near = math.exp(-((z - 1.13) / 0.08) ** 2) if arm else max(math.exp(-((z - 1.0) / 0.09) ** 2), 0.8 * math.exp(-((z - 1.32) / 0.07) ** 2) * min(1, abs(y) / 0.12))
+    return 0.0045 * hang + 0.0075 * near * ridge
+
+
 class Person:
     def __init__(self, name):
         self.name, self.bits = name, []
 
     def add(self, parts, colour, dye="fixed", limb=0.0, tris=300, voxel=0.011, melt=True, cut=None, smooth=6):
+        tris *= DETAIL
         me = bpy.data.meshes.new("t")
         whole = bmesh.new()
         for p in parts:
@@ -89,6 +105,10 @@ class Person:
             out = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
             o.modifiers.clear()
             o.data = out
+        if DETAIL > 1 and dye in ("top", "bottom"):
+            for v, d in [(v, folds(v.co, v.normal, dye)) for v in out.vertices]:
+                v.co += v.normal * (max(0.0, d) + (0.002 if dye == "top" else 0))  # outward only, so nothing below shows through
+            out.update()
         for p in out.polygons:
             p.use_smooth = melt
         col = out.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
@@ -150,19 +170,19 @@ def head(p, hair="short", grey=False, slim=1.0):
     return p
 
 
-def arm(p, side, sleeve="half", pose="down", dye="top", colour=(0.3, 0.36, 0.45)):
+def arm(p, side, sleeve="half", pose="down", dye="top", colour=(0.3, 0.36, 0.45), swing=False):
     """Shoulder at (0, 0.185, 1.385), elbow at 1.12. A held pose does not swing."""
     s = side
-    limb = 0.0 if pose != "down" else (0.6 if s > 0 else 0.8)
+    limb = 0.0 if pose != "down" and not swing else (0.6 if s > 0 else 0.8)
     sh, el = (-0.012, s * 0.178, 1.385), (-0.02, s * 0.232, 1.12)
-    wr = {"down": (0.045, s * 0.236, 0.885), "phone": (0.21, s * 0.12, 1.2), "paper": (0.26, s * 0.15, 1.17), "strap": (0.1, s * 0.13, 1.28)}[pose]
-    hd = {"down": (0.066, s * 0.232, 0.81), "phone": (0.27, s * 0.07, 1.245), "paper": (0.33, s * 0.16, 1.2), "strap": (0.115, s * 0.1, 1.335)}[pose]
+    wr = {"down": (0.045, s * 0.236, 0.885), "phone": (0.21, s * 0.12, 1.2), "paper": (0.26, s * 0.15, 1.17), "strap": (0.1, s * 0.13, 1.28), "wand": (0.21, s * 0.2, 1.1)}[pose]
+    hd = {"down": (0.066, s * 0.232, 0.81), "phone": (0.27, s * 0.07, 1.245), "paper": (0.33, s * 0.16, 1.2), "strap": (0.115, s * 0.1, 1.335), "wand": (0.285, s * 0.19, 1.12)}[pose]
     mid = tuple((a + b) / 2 for a, b in zip(el, wr))
     fore = [loft([(el, 0.036, 0.036), (mid, 0.034, 0.033), (wr, 0.024, 0.021)], 12), loft([(wr, 0.022, 0.02), (tuple(a + (b - a) * 0.5 for a, b in zip(wr, hd)), 0.036, 0.018), (hd, 0.03, 0.017), (tuple(a + (b - a) * 1.45 for a, b in zip(wr, hd)), 0.014, 0.012)], 12)]
     fore.append(ball((wr[0] + 0.03, wr[1] - s * 0.012, wr[2] - (0.045 if pose == "down" else -0.03)), (0.014, 0.012, 0.026)))
     full = sleeve == "full"
     p.add(([] if full else [loft([((-0.018, s * 0.222, 1.2), 0.036, 0.036), (el, 0.037, 0.037)], 12)]) + fore, SKIN, "skin", limb, 210, 0.008, smooth=3)
-    up = [ball((-0.012, s * 0.166, 1.383), (0.062, 0.052, 0.054)), loft([((-0.012, s * 0.16, 1.4), 0.05, 0.04), (sh, 0.06, 0.054), ((-0.016, s * 0.212, 1.27), 0.054, 0.049), ((-0.018, s * 0.226, 1.17), 0.053, 0.048)], 14)]
+    up = [ball((-0.012, s * 0.158, 1.374), (0.054, 0.046, 0.044)), loft([((-0.012, s * 0.14, 1.392), 0.046, 0.034), ((-0.012, s * 0.176, 1.365), 0.053, 0.044), ((-0.016, s * 0.206, 1.27), 0.049, 0.043), ((-0.018, s * 0.224, 1.17), 0.052, 0.046)], 14)]
     if full:
         up.append(loft([((-0.016, s * 0.215, 1.25), 0.05, 0.046), (el, 0.046, 0.044), (mid, 0.041, 0.039), (wr, 0.033, 0.03)], 12))
     p.add(up, colour, dye, limb, 260 if full else 170, 0.01, smooth=4)
@@ -171,7 +191,7 @@ def arm(p, side, sleeve="half", pose="down", dye="top", colour=(0.3, 0.36, 0.45)
 def shirt(p, colour=(0.3, 0.36, 0.45), dye="top", hem=0.87, slim=1.0, belly=0.0, flare=1.0):
     w = slim
     r = [((0.0, 0, hem), 0.118 * flare, 0.176 * flare), ((0.0, 0, 0.95), 0.116, 0.17), ((0.004 + belly / 2, 0, 1.05), 0.105 + belly, 0.152 * w + belly / 2), ((0.004 + belly / 3, 0, 1.15), 0.11 + belly / 1.5, 0.158 * w),
-         ((0.004, 0, 1.26), 0.12, 0.175 * w), ((-0.004, 0, 1.34), 0.112, 0.18 * w), ((-0.012, 0, 1.4), 0.085, 0.155 * w), ((-0.014, 0, 1.44), 0.066, 0.09), ((-0.01, 0, 1.462), 0.056, 0.06)]
+         ((0.004, 0, 1.26), 0.12, 0.175 * w), ((-0.004, 0, 1.33), 0.114, 0.188 * w), ((-0.01, 0, 1.385), 0.094, 0.18 * w), ((-0.012, 0, 1.415), 0.074, 0.138 * w), ((-0.014, 0, 1.44), 0.066, 0.09), ((-0.01, 0, 1.462), 0.056, 0.06)]
     if hem < 0.8:
         r[1:1] = [((0, 0, 0.78), 0.125 * (1 + flare) / 2, 0.18 * (1 + flare) / 2)]
     p.add([loft(r, 24)], colour, dye, 0.0, 460, 0.012, smooth=5)
@@ -194,7 +214,7 @@ def commuter():
     arm(p, 1)
     arm(p, -1)
     p.add([loft([((-0.19, 0, 0.98), 0.06, 0.12), ((-0.2, 0, 1.05), 0.085, 0.14), ((-0.2, 0, 1.25), 0.085, 0.14), ((-0.18, 0, 1.38), 0.055, 0.11)], 16), ball((-0.27, 0, 1.12), (0.045, 0.1, 0.1))], (0.05, 0.06, 0.09), "bag", tris=260, voxel=0.014)
-    p.add([loft([((-0.12, s * 0.1, 1.4), 0.012, 0.024), ((-0.02, s * 0.105, 1.446), 0.012, 0.024), ((0.085, s * 0.11, 1.36), 0.012, 0.024), ((0.128, s * 0.115, 1.24), 0.012, 0.022), ((0.07, s * 0.165, 1.1), 0.012, 0.02), ((-0.1, s * 0.15, 1.04), 0.012, 0.02)], 8) for s in (1, -1)], (0.05, 0.06, 0.09), tris=170, voxel=0.009, smooth=1)
+    p.add([loft([((-0.12, s * 0.1, 1.4), 0.012, 0.024), ((-0.02, s * 0.105, 1.446), 0.012, 0.024), ((0.085, s * 0.11, 1.36), 0.012, 0.024), ((0.128, s * 0.115, 1.24), 0.012, 0.022), ((0.07, s * 0.165, 1.1), 0.012, 0.02), ((-0.1, s * 0.15, 1.04), 0.012, 0.02)], 8) for s in (1, -1)], (0.05, 0.06, 0.09), "bag", tris=170, voxel=0.009, smooth=1)
     return p.done()
 
 
@@ -285,6 +305,22 @@ def dabbawala():
     return p.done(0.98)
 
 
+def guard():
+    """Checks bags and passengers at the way in. The right arm holds the metal detector, and the scene moves it."""
+    khaki = (0.33, 0.24, 0.12)
+    p = head(Person("guard"))
+    shirt(p, khaki, "fixed", hem=0.93)
+    legs(p, khaki, "fixed", foot=DARK)
+    arm(p, 1, colour=khaki, dye="fixed")
+    arm(p, -1, pose="wand", colour=khaki, dye="fixed", swing=True)
+    p.add([loft([((0, 0, 0.93), 0.122, 0.178), ((0, 0, 0.975), 0.121, 0.175)], 24)], (0.09, 0.035, 0.015), tris=120, voxel=0.012, smooth=1)
+    p.add([block((0.122, 0, 0.952), (0.012, 0.05, 0.045))], (0.6, 0.42, 0.1), melt=False)
+    p.add([block((-0.012, s * 0.15, 1.442), (0.05, 0.1, 0.012)) for s in (1, -1)] + [block((0.118, 0.07, 1.3), (0.012, 0.075, 0.018))], DARK, melt=False)
+    p.add([loft([((-0.012, 0, 1.645), 0.108, 0.088), ((-0.012, 0, 1.672), 0.11, 0.089), ((-0.012, -0.012, 1.7), 0.122, 0.106), ((-0.016, -0.02, 1.728), 0.1, 0.09), ((-0.016, -0.02, 1.738), 0.03, 0.03)], 20)], (0.02, 0.03, 0.075), tris=300, voxel=0.009, smooth=2)
+    p.add([loft([((0.27, -0.19, 1.12), 0.017, 0.017), ((0.36, -0.188, 1.13), 0.017, 0.017), ((0.39, -0.187, 1.133), 0.034, 0.012), ((0.66, -0.18, 1.16), 0.034, 0.012), ((0.68, -0.18, 1.162), 0.02, 0.008)], 10)], DARK, "fixed", 0.8, tris=130, voxel=0.007, smooth=1)
+    return p.done(1.03)
+
+
 def helmet():
     """For the reader's figure at a link that is not built yet."""
     p = Person("helmet")
@@ -303,7 +339,7 @@ def cat():
     return p.done()
 
 
-made = [f() for f in (commuter, office, student, kurta, saree, child, reader, dabbawala, cat, helmet)]
+made = [f() for f in (commuter, office, student, kurta, saree, child, reader, dabbawala, cat, helmet, guard)]
 for o in made:
     print(o.name, sum(len(p.vertices) - 2 for p in o.data.polygons), "tris")
 bpy.ops.object.select_all(action="SELECT")
