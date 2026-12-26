@@ -931,12 +931,35 @@
         "siddharth-colony",
         "garodia-nagar"
       ],
-      "note": "Line 4 turns off the Eastern Expressway at Amar Mahal Junction onto the 90 feet road towards Pant Nagar. On 7 Dec 2026 a long precast girder arrived here on a multi-axle trailer at night. On 9 Dec 2026 a portal pier girder was in place over the road.",
+      "note": "Line 4 turns off the Eastern Expressway at Amar Mahal Junction onto the 90 feet road towards Pant Nagar. On 7 Dec 2026 a long precast girder arrived here on a multi-axle trailer at night. On 9 Dec 2026 a portal pier girder was in place over the road. On 26 Dec 2026 a drive past on the flyover showed two piers beside it with bare steel bars at the top, and a third wrapped in green netting.",
       "sources": [
         "https://x.com/Crio96/status/2129987983680114780",
-        "https://x.com/Sahilinfra2/status/2130497169874677886"
+        "https://x.com/Sahilinfra2/status/2130497169874677886",
+        "https://x.com/MeMumbaikar15/status/2136826115671085186"
       ],
       "photos": [
+        {
+          "src": "/photos/amar-mahal-junction-2026-12-26-a.jpg",
+          "alt": "Two concrete piers with bundles of steel bars rising from their tops, behind the parapet of a flyover, with a tall grey power pole and two lattice power towers near them",
+          "caption": "Two piers beside the flyover with bare bars at the top, from a video",
+          "credit": "Me Mumbaikar",
+          "handle": "MeMumbaikar15",
+          "source_url": "https://x.com/MeMumbaikar15/status/2136826115671085186",
+          "date": "2026-12-26",
+          "width": 1200,
+          "height": 860
+        },
+        {
+          "src": "/photos/amar-mahal-junction-2026-12-26-b.jpg",
+          "alt": "A pier top wrapped in green netting beside a flyover, in front of an unfinished concrete building, with two more piers with bare steel bars further along",
+          "caption": "A third pier wrapped in green netting, from the same video",
+          "credit": "Me Mumbaikar",
+          "handle": "MeMumbaikar15",
+          "source_url": "https://x.com/MeMumbaikar15/status/2136826115671085186",
+          "date": "2026-12-26",
+          "width": 1200,
+          "height": 860
+        },
         {
           "src": "/photos/amar-mahal-junction-2026-12-09-a.jpg",
           "alt": "A concrete portal beam resting on two piers over a busy road at Amar Mahal Junction, with steel bars sticking up at the left end, a yellow lifting frame at the right, and buses, trucks and auto-rickshaws below",
