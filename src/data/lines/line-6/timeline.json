@@ -203,6 +203,17 @@
       "last_verified": "2026-12-21"
     },
     {
+      "id": "jvlr-jogeshwari-girders",
+      "title": "Girders going up from JVLR towards Jogeshwari",
+      "summary": "Girders are going up at a fast pace from JVLR station towards Jogeshwari. Photos and notes by Jayadev Menon on X.",
+      "date": "2026-12-27",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/jayadevrmenon/status/2137131274578067953",
+      "last_verified": "2026-12-27"
+    },
+    {
       "id": "target-2027",
       "date": "2027",
       "date_precision": "year",
