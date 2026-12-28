@@ -1,11 +1,11 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-26T13:30:53.440Z",
+    "updated_at": "2026-12-28T07:02:27.737Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
-      "line-5": "2026-12-26T13:30:53.440Z",
+      "line-5": "2026-12-28T07:02:27.737Z",
       "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-12-25T18:53:44.776Z",
@@ -14,6 +14,15 @@
     }
   },
   "news": [
+    {
+      "title": "Kalyan-Ambernath To Get 3.5-Km Integrated Flyover & Metro Corridor",
+      "outlet": "Re-Mumbai",
+      "date": "2026-12-28",
+      "url": "https://remumbai.in/2026/12/28/kalyan-ambernath-to-get-3-5-km-integrated-flyover-metro-corridor/",
+      "lines": [
+        "line-5"
+      ]
+    },
     {
       "title": "Thane Ring Metro Crosses Milestone With First Pillar Completed",
       "outlet": "Re-Mumbai",
