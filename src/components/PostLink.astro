@@ -1,12 +1,12 @@
 ---
-/** A link to the X post a photo came from, for its credit line. Shows nothing when the photo has no X post on record. */
+/** A link to the X or Instagram post a photo came from, for its credit line. Shows nothing when the photo has no post on record. */
 interface Props {
   url?: string;
   /** Whose post, for screen readers. */
   by: string;
 }
 const { url, by } = Astro.props;
-const isPost = !!url && /^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(url);
+const site = !url ? '' : /^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(url) ? 'X' : /^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+/.test(url) ? 'Instagram' : '';
 ---
 
-{isPost && <a href={url} rel="noopener" target="_blank">See the post<span class="visually-hidden"> by {by} on X (opens in a new tab)</span></a>}
+{site && <a href={url} rel="noopener" target="_blank">See the post<span class="visually-hidden"> by {by} on {site} (opens in a new tab)</span></a>}

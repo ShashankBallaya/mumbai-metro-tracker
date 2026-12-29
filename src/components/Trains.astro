@@ -38,7 +38,7 @@ const d = rollingstock.dpr_design_assumptions;
 const l5 = rollingstock.line5_contract;
 const img = rollingstock.image as { src: string | null; width?: number; height?: number; alt: string; caption: string; credit: string | null; status: string; source_url: string | null };
 /** Ground photos of the trains (Line 4: the first train on the road). They open in the page's photo viewer. */
-const photos = (rollingstock as { photos?: { src: string; alt: string; caption: string; date: string; credit: string; handle?: string; source_url?: string; width: number; height: number }[] }).photos ?? [];
+const photos = (rollingstock as { photos?: { src: string; alt: string; caption: string; date: string; credit: string; handle?: string; source_url?: string; kind?: string; width: number; height: number }[] }).photos ?? [];
 const tender = timeline.find((e) => e.id === 'systems-tender');
 // The generic drawing: one car per car in a train at opening (6 on Line 5, 3 on Line 12).
 const cars = ordered ? ordered.procurement.cars_per_train : 3;
@@ -150,11 +150,11 @@ const specs: [string, string][] = ordered ? ordered.specs.rows : [
       <ul class="trains__more" aria-label={`Photos of ${line.info.label} trains`} data-viewer>
         {photos.map((p) => (
           <li>
-            <a href={p.src} data-photo data-caption={p.caption} data-meta={`${formatDate(p.date)}. Photo by ${p.credit}.`}>
+            <a href={p.src} data-photo data-caption={p.caption} data-meta={`${formatDate(p.date)}. ${p.kind === 'video' ? 'Video still' : 'Photo'} by ${p.credit}.`}>
               <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </a>
             <span>
-              {p.caption}. {formatDate(p.date)}. Photo by {p.handle ? <a href={`https://x.com/${p.handle}`} rel="noopener" target="_blank">{p.credit}</a> : p.credit}. <PostLink url={p.source_url} by={p.credit} />
+              {p.caption}. {formatDate(p.date)}. {p.kind === 'video' ? 'Video still' : 'Photo'} by {p.handle ? <a href={`https://x.com/${p.handle}`} rel="noopener" target="_blank">{p.credit}</a> : p.credit}. <PostLink url={p.source_url} by={p.credit} />
             </span>
           </li>
         ))}
