@@ -82,6 +82,9 @@ ${linePages(line, url)}`;
 - [Full text for AI assistants](${url('/llms-full.txt')}): every status answer with its grade and source, and every station.
 - [Mumbai Water Metro](${url('/water-metro/')}): the proposed boat network (Maharashtra Maritime Board, KMRL's study): 10 routes and 21 terminals on a map, Phase 1 from MMB's tender, and news, each with its source.
 - [Mumbai Metro in 2026](${url('/mumbai-metro-2026/')}): the year on one page: the stations that opened, the openings that slipped with old and new dates, the lines approved, and what is due in 2027, each with its source.
+- [Mumbai Metro route maps](${url('/maps/')}): a map of the whole network and one of each line, free to download as an image and an A4 PDF.
+- [Change from Line 1 to Line 3 at Marol Naka](${url('/marol-naka/')}): the walk between the Blue Line and the Aqua Line in 3D, step by step.
+- [Ride every line](${url('/ride/')}): an interactive map with a train on each line, its stations and its latest news.
 
 ${howToCite(url)}
 
