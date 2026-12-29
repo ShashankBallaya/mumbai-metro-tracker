@@ -14,8 +14,20 @@ import '../../styles/inner.css';
 import '../../styles/experiments.css';
 
 const csmt = stations.find((s) => s.id === 'csmt')!;
+const title = 'Experiments: new Mumbai Metro tools you can try first';
+const description = 'Try our new Mumbai Metro tools before they reach the main pages, such as a map of the exits at Marol Naka and CSMT. Tell us what works and what is wrong.';
+const site = Astro.site!.toString();
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Experiments', item: `${site}experiments/` },
+    ],
+  },
+];
 ---
-<Base title="Experiments: new ideas for the Mumbai Metro Tracker" description="New ideas for the Mumbai Metro Tracker that you can try before they reach the main pages. Tell us what works and what is wrong." noindex>
+<Base title={title} description={description} schema={schema} noindex>
   <Masthead home={false} />
   <main id="main" class="page inner ex">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -23,7 +35,7 @@ const csmt = stations.find((s) => s.id === 'csmt')!;
     </nav>
     <header class="inner__head">
       <h1 class="inner__title">Experiments</h1>
-      <p class="inner__standfirst">New ideas start here. Try them, and tell us what is wrong. When an idea works and we have checked its facts, it moves to the main pages.</p>
+      <p class="inner__standfirst">New Mumbai Metro tools start here. Try them, and tell us what is wrong. When one works and we have checked its facts, it moves to the main pages.</p>
     </header>
 
     <ul class="exp__list" role="list">
@@ -40,6 +52,7 @@ const csmt = stations.find((s) => s.id === 'csmt')!;
       ))}
     </ul>
 
+    <p class="inner__note">Already on the main pages: <a href="/marol-naka/">the change at Marol Naka in 3D</a>, <a href="/ride/">a train ride on every line</a> and <a href="/maps/">the route maps</a>.</p>
     <p class="inner__note">Have an idea for the next one? Write to <a href="https://x.com/SBallaya" target="_blank" rel="noopener">@SBallaya on X<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
   </main>
   <Colophon />

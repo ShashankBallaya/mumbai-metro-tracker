@@ -17,8 +17,22 @@ import '../../styles/experiments.css';
 const ll = (s: string, e: string) => (streets as Record<string, { ll: Record<string, number[]> }>)[s].ll[e];
 const data = stations.map((s) => ({ ...s, exits: s.exits.map((e) => ({ ...e, ll: ll(s.id, e.id) ?? null })) }));
 const tellUs = correctionUrl('/experiments/exits/');
+const title = 'Marol Naka and CSMT metro exits: which one to take';
+const description = 'Choose where you want to go from Marol Naka or CSMT metro station on Line 3, and see which exit to take on a street map. An experiment: not walked yet.';
+const card = { src: '/og-exits.png', width: 1200, height: 630, alt: 'Street map of the exits at CSMT metro station, with exit A2 marked for CSMT railway station' };
+const site = Astro.site!.toString();
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All lines', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Experiments', item: `${site}experiments/` },
+      { '@type': 'ListItem', position: 3, name: 'Marol Naka and CSMT exits', item: `${site}experiments/exits/` },
+    ],
+  },
+];
 ---
-<Base title="Which exit do I take? Marol Naka and CSMT metro exits (experiment)" description="An experiment: choose where you want to go from Marol Naka or CSMT metro station on Line 3, and see the exit to take on a street map." noindex>
+<Base title={title} description={description} schema={schema} card={card} noindex>
   <Masthead home={false} />
   <main id="main" class="page inner ex">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -26,7 +40,7 @@ const tellUs = correctionUrl('/experiments/exits/');
     </nav>
     <header class="inner__head">
       <h1 class="inner__title">Which exit do I take?</h1>
-      <p class="inner__standfirst"><span class="on-touch">Tap</span><span class="on-mouse">Click</span> a number on the map, or choose a place.</p>
+      <p class="inner__standfirst">The exits at Marol Naka and CSMT metro stations on Line 3. <span class="on-touch">Tap</span><span class="on-mouse">Click</span> a number on the map, or choose a place.</p>
     </header>
     <p class="exp__flag"><b>Experiment</b><span>We have not walked these exits yet. In the station, follow the signs. <a href={tellUs}>Something wrong? Tell us</a></span></p>
 
@@ -40,7 +54,7 @@ const tellUs = correctionUrl('/experiments/exits/');
           <div class="exj__sign" data-join role="status"><p class="exj__to">Where do you want to go?</p><p>{s.rule}</p></div>
           <div class="exj__map"><ExitMap s={s} /></div>
           <div class="exj__ask">
-            <h2>I want to go to</h2>
+            <h2>{s.name} metro exits</h2>
             <ul role="list">
               {s.exits.map((e) => (
                 <li>
@@ -67,6 +81,14 @@ const tellUs = correctionUrl('/experiments/exits/');
         <li>On a train to Cuffe Parade, are the A exits near the front?</li>
       </ul>
       <a class="exp__btn" href={tellUs}>Tell us what you know</a>
+    </section>
+
+    <section class="inner__block exp__help" aria-labelledby="exp-more">
+      <h2 id="exp-more">More for your trip</h2>
+      <ul>
+        <li><a href="/marol-naka/">Walk from Line 1 to Line 3 at Marol Naka in 3D</a></li>
+        <li><a href="/maps/">See the route maps of the metro lines</a></li>
+      </ul>
     </section>
 
     <section class="inner__block" aria-labelledby="exp-how">

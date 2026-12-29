@@ -20,7 +20,7 @@ export interface Experiment {
 export const experiments: Experiment[] = [
   {
     slug: 'exits',
-    title: 'Which exit do I take?',
+    title: 'Marol Naka and CSMT exits: which one do I take?',
     what: 'Choose where you want to go, and the sign shows your exit. The map shows where it comes out on the street.',
     covers: 'Marol Naka and CSMT, Line 3',
     since: '2026-12-29',
