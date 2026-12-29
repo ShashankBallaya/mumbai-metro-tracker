@@ -1,11 +1,11 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-28T22:47:23.250Z",
+    "updated_at": "2026-12-29T20:12:36.011Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
-      "line-5": "2026-12-28T07:02:27.737Z",
+      "line-5": "2026-12-29T20:12:36.011Z",
       "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
       "line-9": "2026-12-25T18:53:44.776Z",
@@ -14,6 +14,15 @@
     }
   },
   "news": [
+    {
+      "title": "MMRDA Plans Rs 661-Crore Integrated Flyover & Metro Corridor In Kalyan-Ambernath",
+      "outlet": "Re-Mumbai",
+      "date": "2026-12-29",
+      "url": "https://remumbai.in/2026/12/29/mmrda-plans-rs-661-crore-integrated-flyover-metro-corridor-in-kalyan-ambernath/",
+      "lines": [
+        "line-5"
+      ]
+    },
     {
       "title": "Kalyan-Ambernath To Get 3.5-Km Integrated Flyover & Metro Corridor",
       "outlet": "Re-Mumbai",
