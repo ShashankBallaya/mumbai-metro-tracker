@@ -1,9 +1,19 @@
 {
  "_meta": {
   "description": "Hand-curated X (Twitter) posts, newest first. Each post is printed as a ruled row (date, author, text); X's script loads only when a reader asks for one full post with its photos. 'status' grades the post's claims, not the account: posts by enthusiasts are 'reported' at best. Dates come from the post ID.",
-  "last_reviewed": "2026-12-28"
+  "last_reviewed": "2026-12-29"
  },
  "posts": [
+  {
+   "url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+   "author": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "date": "2026-12-29",
+   "text": "Thane, your first Metro train has arrived! The first of 39 advanced, six-coach trainsets enabled with driverless technology for MMRDA’s Metro Lines 4 & 4A has arrived at Mandale Depot in Mumbai.",
+   "status": "verified",
+   "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+   "last_verified": "2026-12-29"
+  },
   {
    "url": "https://x.com/Maha7Arindam/status/2137404003218805223",
    "author": "Arindam Mahapatra",

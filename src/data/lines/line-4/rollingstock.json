@@ -1,7 +1,7 @@
 {
  "_meta": {
   "description": "Rolling stock for Lines 4 and 4A. The trains are ordered: L&T holds package CA-234 (trains, signalling, telecom, platform screen doors, depot machinery), with Alstom for the trains. 'specs' are the design values of the Line 4 project report (DMRC for MMRDA, May 2016) and the train count from the contract, shown as rows. The award date and value of CA-234 are not published (SOURCES.md, Line 4, leads to verify). 'facts' are further graded facts about the ordered trains, shown in order under the contract.",
-  "last_reviewed": "2026-12-28"
+  "last_reviewed": "2026-12-29"
  },
  "procurement": {
   "manufacturer": "Alstom",
@@ -33,11 +33,12 @@
   "notes": "Railway Gazette (19 Oct 2026) confirms MMRDA awarded L&T the integrated systems contract. MMRDA re-tendered the trains in February 2024 at an estimate of Rs 4,297.49 crore (The Metro Rail Guy; NBM gives Rs 4,279.49 crore). An earlier order for 234 cars, won by Bombardier in January 2021, was cancelled by Alstom in March 2022."
  },
  "first_train": {
-  "value": "The first train reached Roadpali in Navi Mumbai by road on 28 Dec 2026 and is on its way to the Mandale depot. MMRDA said on 25 Dec 2026 that it had left Alstom's factory at Sri City. It was unveiled there on 14 Oct 2026, built in 14 months",
+  "value": "The first train is at the Mandale depot in Mumbai, MMRDA said on 29 Dec 2026. It came by road from Alstom's factory at Sri City, where it was unveiled on 14 Oct 2026, built in 14 months",
   "date": "2026-10-14",
-  "status": "reported",
-  "source_url": "https://x.com/Maha7Arindam/status/2137404003218805223",
+  "status": "verified",
+  "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
   "also_see": [
+   "https://x.com/Maha7Arindam/status/2137404003218805223",
    "https://x.com/Abhijith_421/status/2137384712511672348",
    "https://x.com/MMRDAOfficial/status/2136455579313012906",
    "https://x.com/singhvarun/status/2136360397401891019",
@@ -46,8 +47,8 @@
    "https://metrorailnews.in/alstom-rolls-out-first-driverless-metropolis-trainset-for-mumbai-metro-lines-4-and-4a/",
    "https://psuwatch.com/newsupdates/alstom-to-deliver-first-metro-line-4-train-in-mumbai-by-december-official"
   ],
-  "last_verified": "2026-12-28",
-  "notes": "Arindam Mahapatra's post on X (28 Dec 2026) says the train has arrived at Roadpali and is headed for the Mandale depot; one photo is stamped Panvel, 28 December 2026. Abhijith Acharya reported it at Kalamboli the same morning. No MMRDA post on the arrival yet. MMRDA's post on X (25 Dec 2026) says the train has begun its journey from Sri City; it gives no arrival date. Varun Singh's post on X (25 Dec 2026) carries Alstom's video, which says the first trainset was dispatched from the Sri City plant; the post gives the end of December for its arrival. The day it left is not given. Railway Gazette describes a green and blue livery. Champak Panda, Alstom India's head of rolling stock, gave PTI the shipping and arrival dates (PSU Watch, 14 Oct 2026)."
+  "last_verified": "2026-12-29",
+  "notes": "MMRDA's post on X (29 Dec 2026), with a video, says the first of 39 six-coach trainsets for Lines 4 and 4A has arrived at the Mandale depot; it does not give the day. Arindam Mahapatra's post on X (28 Dec 2026) says the train has arrived at Roadpali and is headed for the Mandale depot; one photo is stamped Panvel, 28 December 2026. Abhijith Acharya reported it at Kalamboli the same morning. MMRDA's post on X (25 Dec 2026) says the train has begun its journey from Sri City; it gives no arrival date. Varun Singh's post on X (25 Dec 2026) carries Alstom's video, which says the first trainset was dispatched from the Sri City plant; the post gives the end of December for its arrival. The day it left is not given. Railway Gazette describes a green and blue livery. Champak Panda, Alstom India's head of rolling stock, gave PTI the shipping and arrival dates (PSU Watch, 14 Oct 2026)."
  },
  "specs": {
   "label": "Design values from the 2016 project report, with the train count from the contract.",
@@ -95,6 +96,42 @@
   "notes": "From Alstom's press release of 14 Oct 2026 (its 'Download the HD image' set). The maker's photo, shown with credit at the owner's request (2026-10-19), as the Titagarh render is for Line 5. Resized to 1600 by 1200 px (shown at up to 960 px wide) and its EXIF data (camera, date) removed."
  },
  "photos": [
+  {
+   "src": "/photos/line-4-first-train-2026-12-29-c.jpg",
+   "alt": "The front car of the first Line 4 train on a red trailer beside a yellow building: a glossy black face with a green stripe, blue side panels and part of the car still in white wrapping",
+   "caption": "The first train at the Mandale depot, with its cover off",
+   "date": "2026-12-29",
+   "kind": "video",
+   "credit": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "src": "/photos/line-4-first-train-2026-12-29-d.jpg",
+   "alt": "Close view of the black front of the first Line 4 train, with a green stripe, a windscreen wiper, a round headlight and the blue and green MMRDA logo",
+   "caption": "The front of the train up close, with the MMRDA logo",
+   "date": "2026-12-29",
+   "kind": "video",
+   "credit": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "src": "/photos/line-4-first-train-2026-12-29-e.jpg",
+   "alt": "Two workers in safety vests pull a bright green cover off a metro car on a trailer",
+   "caption": "Workers take the green cover off a car",
+   "date": "2026-12-29",
+   "kind": "video",
+   "credit": "MMRDA",
+   "handle": "MMRDAOfficial",
+   "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+   "width": 1080,
+   "height": 1080
+  },
   {
    "src": "/photos/line-4-first-train-2026-12-29-a.jpg",
    "alt": "A white Sandhu Logistics truck with its headlights on at a gate at night, pulling a trailer with a metro car under a bright green cover",
@@ -185,14 +222,14 @@
   },
   {
    "label": "Tests before service",
-   "value": "After it arrives, each train must pass RDSO and CMRS tests, including runs up to 90 km/h, braking, ride and oscillation trials. Alstom says its signalling work is done",
+   "value": "Each train must pass RDSO and CMRS tests, including runs up to 90 km/h, braking, ride and oscillation trials. Alstom says its signalling work is done",
    "status": "reported",
    "source_url": "https://psuwatch.com/newsupdates/alstom-to-deliver-first-metro-line-4-train-in-mumbai-by-december-official",
    "last_verified": "2026-10-19",
    "notes": "PTI interview with Champak Panda, Alstom India, as reported by PSU Watch (14 Oct 2026)."
   },
   {
-   "label": "Until they arrive",
+   "label": "Until they are tested",
    "value": "MMRDA uses BEML-built trains from the Lines 2A and 7 fleet for the trials, the CMRS safety checks and the opening of the first stretch, and replaces them once the Alstom trains are tested. Alstom's contract milestone for passenger service with its trains is August 2027",
    "status": "reported",
    "source_url": "https://psuwatch.com/newsupdates/alstom-to-deliver-first-metro-line-4-train-in-mumbai-by-december-official",

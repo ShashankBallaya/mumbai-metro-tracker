@@ -307,7 +307,7 @@
     {
       "id": "first-alstom-train-arrives",
       "title": "First driverless train reaches Navi Mumbai",
-      "summary": "The first Alstom train for Lines 4 and 4A has reached Roadpali, near Kalamboli in Navi Mumbai. The cars came by road on trailers, under green covers, and are on their way to the Mandale depot. Photos by Arindam Mahapatra on X; Abhijith Acharya also reported it.",
+      "summary": "The first Alstom train for Lines 4 and 4A has reached Roadpali, near Kalamboli in Navi Mumbai. The cars came by road on trailers, under green covers, bound for the Mandale depot. Photos by Arindam Mahapatra on X; Abhijith Acharya also reported it.",
       "date": "2026-12-28",
       "date_precision": "day",
       "kind": "construction",
@@ -318,6 +318,17 @@
         "https://x.com/Abhijith_421/status/2137384712511672348",
         "https://www.instagram.com/reel/DhgyeGFq2-t/"
       ]
+    },
+    {
+      "id": "first-alstom-train-at-mandale",
+      "title": "First driverless train is at the Mandale depot",
+      "summary": "MMRDA says the first of 39 six-coach driverless trains for Lines 4 and 4A has arrived at the Mandale depot in Mumbai. Its video shows the covers coming off a black front car with a green stripe. The train must pass its tests before it can carry passengers.",
+      "date": "2026-12-29",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "verified",
+      "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
+      "last_verified": "2026-12-29"
     }
   ]
 }
