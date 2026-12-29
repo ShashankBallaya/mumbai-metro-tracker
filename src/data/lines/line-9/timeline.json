@@ -181,6 +181,17 @@
       "last_verified": "2026-12-25"
     },
     {
+      "id": "phase-2-four-months-on",
+      "title": "Roofs complete at two more stations",
+      "summary": "A new drone video compares Phase 2 with four months ago. The roofing is now complete at Medetiya Nagar and Shahid Bhagat Singh Garden, and finishing and electrical work goes on. At Netaji Subhash Chandra Bose Stadium the track is laid and the roof frames are going up. Video by InfraUnfiltered.",
+      "date": "2026-12-28",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k",
+      "last_verified": "2026-12-29"
+    },
+    {
       "id": "phase-2-target",
       "date": "2027-01",
       "date_precision": "month",

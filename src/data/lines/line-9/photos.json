@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Dated ground photos, by the owner or by people who gave permission to use them. Entries with kind \"drone\" are stills from a drone video by a creator who gave permission (the main flight is in aerial.json; the Phase 1 stills come from the creator's January 2026 flight); video_t is the second in the video, and source_url opens the video there. 'pairs' are before/after pairs shown under the satellite comparison. 'stations' holds photos for each station page, keyed by the station id in stations.json. Put the image files in public/photos/ (location data removed) and add entries below. See UPDATING.md.",
-    "last_reviewed": "2026-11-10"
+    "last_reviewed": "2026-12-29"
   },
   "pairs": [],
   "stations": {
@@ -48,6 +48,19 @@
         "video_t": 210,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/miragaon-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view of Miragaon station with its dark red roof beside the Western Express Highway, with cars on both carriageways",
+        "caption": "The open station beside the Western Express Highway",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=126s",
+        "video_t": 126,
+        "width": 1600,
+        "height": 900
       }
     ],
     "kashigaon": [
@@ -63,6 +76,19 @@
         "video_t": 88,
         "width": 1600,
         "height": 900
+      },
+      {
+        "src": "/photos/kashigaon-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view of the long dark red roof of Kashigaon station above the road, with tracks running out of it at both ends and towers behind",
+        "caption": "Kashigaon, where Phase 2 begins. The tracks run on past the station towards Bhayandar",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=154s",
+        "video_t": 154,
+        "width": 1600,
+        "height": 900
       }
     ],
     "sai-baba-nagar": [
@@ -76,6 +102,19 @@
         "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
         "source_url": "https://www.youtube.com/watch?v=hSDByvtZwP8&t=158s",
         "video_t": 158,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/sai-baba-nagar-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view along the tracks into Sai Baba Nagar station: a red roof over the platforms and red-roofed stairways down to the road on both sides",
+        "caption": "The roof is on, and so are the covers over the stairways on both sides of the road",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=212s",
+        "video_t": 212,
         "width": 1600,
         "height": 900
       },
@@ -124,6 +163,32 @@
         "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
         "source_url": "https://www.youtube.com/watch?v=hSDByvtZwP8&t=238s",
         "video_t": 238,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/meditiya-nagar-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view along two tracks into Medetiya Nagar station, with overhead line masts on both sides and the dark steel roof frame above the platforms",
+        "caption": "Tracks and overhead line masts at the mouth of the station. The narrator says the roofing is now complete",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=303s",
+        "video_t": 303,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/meditiya-nagar-aerial-2026-12-28-b.jpg",
+        "alt": "High drone view of the Line 9 viaduct and the road flyover side by side, crossing the Western Railway tracks as a local train passes below",
+        "caption": "The metro viaduct and the road flyover cross the Western Railway side by side, between this station and Shahid Bhagat Singh Garden",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=333s",
+        "video_t": 333,
         "width": 1600,
         "height": 900
       },
@@ -208,6 +273,32 @@
         "height": 1113
       },
       {
+        "src": "/photos/shahid-bhagat-singh-garden-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view along the platforms of Shahid Bhagat Singh Garden station: pale floor tiles, platform signs 1 and 2 in red, lit screens, and red and white side panels",
+        "caption": "Inside the station: floor tiles down, platform signs up and screens lit, with finishing work still going on",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=447s",
+        "video_t": 447,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/shahid-bhagat-singh-garden-aerial-2026-12-28-b.jpg",
+        "alt": "Drone view of Shahid Bhagat Singh Garden station with its red roof on, a track crossover in front of it, a playground on the left and an unfinished entrance on the right",
+        "caption": "The roof is on. Four months earlier the roofing had not started. An entrance on the right is still being built",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=435s",
+        "video_t": 435,
+        "width": 1600,
+        "height": 900
+      },
+      {
         "src": "/photos/shahid-bhagat-singh-garden-2026-12-25-b.jpg",
         "alt": "The full length of Shahid Bhagat Singh Garden station at dusk, clad in grey and white fins with red bands, with a boom lift working at the far end",
         "caption": "The length of the station, with a lift at work on the panels",
@@ -265,6 +356,32 @@
         "source_url": "https://x.com/jayadevrmenon/status/2136443608081531056",
         "width": 1600,
         "height": 1182
+      },
+      {
+        "src": "/photos/subhash-chandra-bose-stadium-aerial-2026-12-28-a.jpg",
+        "alt": "Drone view of the end of Netaji Subhash Chandra Bose Stadium station: a bare concrete platform level with a row of steel roof frames above the tracks",
+        "caption": "The roof frames are going up over the platforms. The roofing itself comes next",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=61s",
+        "video_t": 61,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/photos/subhash-chandra-bose-stadium-aerial-2026-12-28-b.jpg",
+        "alt": "Drone view of the far end of Netaji Subhash Chandra Bose Stadium station, with three bare piers standing beyond the last platform",
+        "caption": "The end of the line, with three piers past the station still bare",
+        "date": "2026-12-28",
+        "kind": "drone",
+        "credit": "InfraUnfiltered",
+        "channel_url": "https://www.youtube.com/channel/UCo5qzCLWc46M9JOYMpUA4JQ",
+        "source_url": "https://www.youtube.com/watch?v=v160mzuNP5k&t=475s",
+        "video_t": 475,
+        "width": 1600,
+        "height": 900
       },
       {
         "src": "/photos/subhash-chandra-bose-stadium-aerial-2026-09-01-a.jpg",
