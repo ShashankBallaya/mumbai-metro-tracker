@@ -220,6 +220,17 @@
       "last_verified": "2026-12-25"
     },
     {
+      "id": "wagle-pier",
+      "date": "2026-12-27",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "A pier goes up at Wagle Estate",
+      "summary": "A pier has been cast on Road 22 in Wagle Estate, near Wagle Circle station. The date is the day of the post. Photo and note by Amey Kulkarni on X.",
+      "status": "reported",
+      "source_url": "https://x.com/AmeyKulkarni_21/status/2137017179161952667",
+      "last_verified": "2026-12-28"
+    },
+    {
       "id": "target",
       "date": "2029-09",
       "date_precision": "month",

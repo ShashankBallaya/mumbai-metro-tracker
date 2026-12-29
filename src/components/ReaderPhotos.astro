@@ -24,6 +24,8 @@ const all: Tile[] = [
       .map((p) => ({ ...p, place: stations.find((s) => s.id === id)?.name ?? id, href: stationHref(line.id, id) ?? `#station-${id}` })),
   ),
   ...line.watchPoints.flatMap((w) => w.photos.filter((p) => p.credit !== OWNER).map((p) => ({ ...p, place: w.title, href: `#watch-${w.id}` }))),
+  // Ground photos in the trains section (Line 4: the first train on the road).
+  ...((line.rollingstock as { photos?: Omit<Tile, 'place' | 'href'>[] } | undefined)?.photos ?? []).map((p) => ({ ...p, place: 'The first train', href: '#trains' })),
 ]
   .sort((a, b) => b.date.localeCompare(a.date));
 // One tile per sender, place and day, so one post of three photos takes one tile.
