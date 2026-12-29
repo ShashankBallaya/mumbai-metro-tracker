@@ -1,0 +1,96 @@
+/* /experiments/ and its first experiment, "Which exit do I take?" (/experiments/exits/). */
+
+/* The list of experiments */
+.exp__list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-heavy) solid var(--rule-strong); }
+.exp__list li { display: grid; gap: var(--s-4) var(--s-6); padding-block: var(--s-5); border-bottom: 1px solid var(--rule); }
+.exp__list h2 { font-size: var(--step-3); line-height: 0.95; text-transform: uppercase; text-wrap: balance; }
+.exp__list p { max-width: 56ch; margin-top: var(--s-3); line-height: 1.5; }
+.exp__list .exp__meta { font-size: var(--step--1); color: var(--ink-2); }
+.exp__art { max-width: 26rem; }
+.exp__btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--s-4); padding: 0.55rem var(--s-5) 0.4rem; border-radius: 4px; background: var(--signal); color: var(--on-signal); font: 800 var(--step-1) / 1.1 var(--font-display); font-stretch: 75%; text-transform: uppercase; text-decoration: none; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+.exp__btn:active { transform: scale(0.98); }
+
+/* On each experiment: what it is, before the reader trusts it */
+.exp__flag { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; max-width: 60rem; padding: var(--s-3); background: var(--paper-3); line-height: 1.45; }
+.exp__flag b { padding: 0.35em 0.5em 0.2em; border-radius: 3px; background: var(--signal); color: var(--on-signal); font: 800 1.05rem / 1.1 var(--font-display); font-stretch: 75%; text-transform: uppercase; }
+.exp__help ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-2); max-width: 60ch; line-height: 1.5; }
+
+/* The exit map */
+.ex { --aqua: var(--net-aqua); --plate: #f2c11d; --navy: #0c1422; }
+.ex [hidden] { display: none; }
+.ex__intro { margin-top: var(--s-3); max-width: 46ch; font-size: var(--step-1); line-height: 1.4; color: var(--ink-2); }
+.ex button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.ex__st { display: grid; grid-template-columns: 1fr 1fr; max-width: 26rem; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.ex__st { margin-block: var(--s-5) var(--s-4); }
+.ex__st button { min-height: 48px; padding: 0 var(--s-3); border: 0; background: none; font-weight: 700; transition: background-color 0.15s ease; }
+.ex__st button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.ex__st button:focus-visible { outline-offset: -5px; }
+.plate { display: grid; place-items: center; min-width: 2.75rem; height: 2.25rem; padding: 0.1em 0.4rem 0; border-radius: 3px; background: var(--plate); color: var(--navy); font: 800 1.35rem / 1 var(--font-display); font-stretch: 75%; }
+.plate--big { background: var(--signal); min-width: 4rem; height: 3.5rem; font-size: 2.2rem; }
+.ex__src { max-width: 70ch; margin-top: var(--s-4); font-size: var(--step--1); line-height: 1.5; color: var(--ink-3); }
+
+/* The map */
+.xm { position: relative; overflow: hidden; background: var(--paper-2); }
+.xm svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xm path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.xm .xb { fill: var(--rule); fill-opacity: 0.42; }
+.xm .xp { fill: #7fae78; fill-opacity: 0.32; }
+.xm .xt { fill: var(--ink-3); fill-opacity: 0.35; }
+.xr { stroke: var(--paper); }
+.xr--foot { stroke: var(--ink-3); stroke-opacity: 0.4; stroke-dasharray: 2 2.5; }
+.x1 { stroke: var(--net-blue); stroke-width: 2.5; }
+.xm .x1s { fill: var(--net-blue); fill-opacity: 0.85; }
+.x3 { stroke: var(--aqua); stroke-width: 4; }
+.xbar { stroke: var(--aqua); stroke-width: 19; }
+.xm .xbar { stroke-linecap: butt; }
+.xpass { stroke: var(--aqua); stroke-width: 7; }
+.xn text, .xscale text, .xnorth text { font: 700 11.5px 'Mukta', system-ui; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper-2); stroke-width: 3.5px; stroke-linejoin: round; }
+.xscale text { text-anchor: start; font-weight: 500; }
+.xscale path { stroke: var(--ink); stroke-width: 1.5; }
+.xm .xnorth path { fill: var(--ink); }
+.xlead { stroke: var(--ink); stroke-width: 1.5; }
+.xdoor circle { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.xk { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; }
+.xk span { display: grid; place-items: center; min-width: 31px; height: 25px; padding: 0.12em 4px 0; border: 2px solid var(--navy); border-radius: 4px; background: var(--plate); color: var(--navy); font: 800 16px / 1 var(--font-display); font-stretch: 75%; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease; }
+.xk:active span { transform: scale(0.95); }
+.xk[aria-pressed='true'], .xk.is-on { z-index: 1; }
+.xk[aria-pressed='true'] span, .xk.is-on span { background: var(--signal); transform: scale(1.3); }
+[data-chosen] .xpass.is-on { stroke: var(--signal); }
+.on-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .on-mouse { display: inline; } .on-touch { display: none; } }
+
+/* The sign stands on the map: one object, one answer */
+.exj { display: grid; }
+.exj__sign { display: grid; align-content: center; gap: var(--s-1) var(--s-4); min-height: 12.5rem; padding: var(--s-4); background: var(--navy); color: #cfc8ba; line-height: 1.45; scroll-margin-top: 0.5rem; }
+.exj__sign.is-set { grid-template-columns: auto 1fr; align-content: start; align-items: center; row-gap: var(--s-3); }
+.exj__sign.is-set > div, .exj__sign.is-two > * { grid-column: 1 / -1; }
+.exj__sign div p + p { margin-top: 0.15rem; }
+.exj__to { font: 800 var(--step-2) / 1.08 var(--font-display); font-stretch: 75%; color: #ece5d8; text-wrap: balance; }
+.exj__code { display: flex; align-items: center; gap: var(--s-2); }
+.exj__code .plate { min-width: 4.75rem; height: 4rem; font-size: 2.9rem; }
+.exj__code i { font-style: normal; color: #ece5d8; }
+.exj__sign a { display: inline-block; margin-right: var(--s-4); padding-block: 0.65rem; color: #ece5d8; }
+.exj__ask { margin-top: var(--s-5); }
+.exj__ask h2 { font-size: var(--step-1); }
+.exj__ask ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+.exj__ask li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; padding-block: var(--s-3); border-top: 1px solid var(--rule); }
+.exj__no { display: grid; place-items: center; min-height: 46px; padding: 0; border: 0; background: none; }
+.exj__no .plate { transition: background-color 0.15s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+.exj__no:active .plate { transform: scale(0.96); }
+.exj__no[aria-pressed='true'] .plate { background: var(--signal); }
+.exj__places { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.exj__places p { flex-basis: 100%; font-size: var(--step--1); line-height: 1.4; color: var(--ink-2); }
+.exj__places button { min-height: 46px; padding: 0.4rem var(--s-3); border: 1.5px solid var(--rule); border-radius: 4px; background: none; font-weight: 500; line-height: 1.25; text-align: left; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease; }
+.exj__places button:active { transform: scale(0.98); }
+.exj__places button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+@media (min-width: 56rem) {
+  .exp__list li { grid-template-columns: 26rem 1fr; align-items: center; }
+  .exj { grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; column-gap: var(--s-6); }
+  .exj__map { grid-column: 1; grid-row: 1 / 3; align-self: start; }
+  .exj__sign { grid-column: 2; min-height: 15rem; }
+  .exj__ask { grid-column: 2; }
+  .exj .xk span { min-width: 38px; height: 30px; font-size: 20px; }
+}
+@media (hover: hover) and (pointer: fine) { .exj__places button:hover { border-color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .ex button, .exj__no .plate, .xk span, .exp__btn { transition: none; } }

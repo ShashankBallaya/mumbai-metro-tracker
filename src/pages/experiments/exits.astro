@@ -1,0 +1,83 @@
+---
+/**
+ * /experiments/exits/: "Which exit do I take?" at Marol Naka and CSMT. A big station sign stands on a street map;
+ * a number on the map and a place from the list drive the same sign. The idea: Shivam Vahia on X, after Naver Maps.
+ * Facts: src/lib/exits.ts. Streets: scripts/build-exit-streets.py. Logic: src/scripts/exits.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Colophon from '../../components/Colophon.astro';
+import ExitMap from '../../components/exits/ExitMap.astro';
+import { stations, checked } from '../../lib/exits';
+import { correctionUrl } from '../../lib/data';
+import streets from '../../data/exit-streets.json';
+import '../../styles/inner.css';
+import '../../styles/experiments.css';
+
+const ll = (s: string, e: string) => (streets as Record<string, { ll: Record<string, number[]> }>)[s].ll[e];
+const data = stations.map((s) => ({ ...s, exits: s.exits.map((e) => ({ ...e, ll: ll(s.id, e.id) ?? null })) }));
+const tellUs = correctionUrl('/experiments/exits/');
+---
+<Base title="Which exit do I take? Marol Naka and CSMT metro exits (experiment)" description="An experiment: choose where you want to go from Marol Naka or CSMT metro station on Line 3, and see the exit to take on a street map." noindex>
+  <Masthead home={false} />
+  <main id="main" class="page inner ex">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">All lines</a></li><li><a href="/experiments/">Experiments</a></li><li aria-current="page">Exits</li></ol>
+    </nav>
+    <header class="inner__head">
+      <h1 class="inner__title">Which exit do I take?</h1>
+      <p class="inner__standfirst"><span class="on-touch">Tap</span><span class="on-mouse">Click</span> a number on the map, or choose a place.</p>
+    </header>
+    <p class="exp__flag"><b>Experiment</b><span>We have not walked these exits yet. In the station, follow the signs. <a href={tellUs}>Something wrong? Tell us</a></span></p>
+
+    <div class="ex__st" role="group" aria-label="Station">
+      {stations.map((s, i) => <button type="button" data-st={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
+    </div>
+
+    {stations.map((s, i) => (
+      <section data-station={s.id} hidden={i > 0} aria-label={s.name}>
+        <div class="exj">
+          <div class="exj__sign" data-join role="status"><p class="exj__to">Where do you want to go?</p><p>{s.rule}</p></div>
+          <div class="exj__map"><ExitMap s={s} /></div>
+          <div class="exj__ask">
+            <h2>I want to go to</h2>
+            <ul role="list">
+              {s.exits.map((e) => (
+                <li>
+                  <button type="button" class="exj__no" data-pick={e.id} aria-pressed="false" aria-label={`Exit ${e.id}`}><b class="plate">{e.id}</b></button>
+                  <div class="exj__places">
+                    {e.to.map((t) => <button type="button" data-place={t} aria-pressed="false">{t}</button>)}
+                    {!e.side && <p>Not on the map yet: we do not know the exact place.</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="ex__src">Exit letters and places: <a href={s.source} target="_blank" rel="noopener">MMRCL's page for {s.name}<span class="visually-hidden"> (opens in a new tab)</span></a>, {checked}.</p>
+      </section>
+    ))}
+
+    <section class="inner__block exp__help" aria-labelledby="exp-help">
+      <h2 id="exp-help">Do you use these stations?</h2>
+      <ul>
+        <li>CSMT: where do exits A1 and A4 come out?</li>
+        <li>Marol Naka: are B1 and B2 in the right spot on the map?</li>
+        <li>Which exits have a lift?</li>
+        <li>On a train to Cuffe Parade, are the A exits near the front?</li>
+      </ul>
+      <a class="exp__btn" href={tellUs}>Tell us what you know</a>
+    </section>
+
+    <section class="inner__block" aria-labelledby="exp-how">
+      <h2 id="exp-how">How we made this</h2>
+      <p class="ex__src">Most doors come from the open map. B1 and B2 at Marol Naka come from MMRCL's printed map, so they can be wrong by about 15 m. The thick bar and the passages are our drawing. We read front and back of the train from the map, and nobody has checked it on the platform.</p>
+      <p class="ex__src">Idea: <a href="https://x.com/ShivamVahia/status/2137497948665839729" target="_blank" rel="noopener">Shivam Vahia on X<span class="visually-hidden"> (opens in a new tab)</span></a>. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+    </section>
+    <script is:inline type="application/json" id="exits-data" set:html={JSON.stringify(data)} />
+  </main>
+  <Colophon />
+</Base>
+<script>
+  import '../../scripts/exits';
+</script>

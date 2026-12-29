@@ -1,0 +1,46 @@
+---
+/**
+ * /experiments/: ideas we test with readers before they reach the main pages. The list: src/lib/experiments.ts.
+ * noindex, and not in the sitemap: nothing here is fully checked yet.
+ */
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Colophon from '../../components/Colophon.astro';
+import ExitMap from '../../components/exits/ExitMap.astro';
+import { experiments, experimentPath } from '../../lib/experiments';
+import { stations } from '../../lib/exits';
+import { formatDate } from '../../lib/data';
+import '../../styles/inner.css';
+import '../../styles/experiments.css';
+
+const csmt = stations.find((s) => s.id === 'csmt')!;
+---
+<Base title="Experiments: new ideas for the Mumbai Metro Tracker" description="New ideas for the Mumbai Metro Tracker that you can try before they reach the main pages. Tell us what works and what is wrong." noindex>
+  <Masthead home={false} />
+  <main id="main" class="page inner ex">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">All lines</a></li><li aria-current="page">Experiments</li></ol>
+    </nav>
+    <header class="inner__head">
+      <h1 class="inner__title">Experiments</h1>
+      <p class="inner__standfirst">New ideas start here. Try them, and tell us what is wrong. When an idea works and we have checked its facts, it moves to the main pages.</p>
+    </header>
+
+    <ul class="exp__list" role="list">
+      {experiments.map((e) => (
+        <li>
+          {e.slug === 'exits' && <div class="exp__art" aria-hidden="true"><ExitMap s={csmt} pick={false} /></div>}
+          <div>
+            <h2>{e.title}</h2>
+            <p>{e.what}</p>
+            <p class="exp__meta">{e.covers}. {e.state === 'moved' ? 'Now on the main pages.' : `Started ${formatDate(e.since)}. ${e.toCheck}`}</p>
+            <a class="exp__btn" href={e.movedTo ?? experimentPath(e)}>{e.cta}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="inner__note">Have an idea for the next one? Write to <a href="https://x.com/SBallaya" target="_blank" rel="noopener">@SBallaya on X<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+  </main>
+  <Colophon />
+</Base>

@@ -1,0 +1,37 @@
+---
+/** The street map of one station: thick bar in the line's colour, passages, and a numbered button for each exit we can place. */
+import type { Station } from '../../lib/exits';
+import streets from '../../data/exit-streets.json';
+interface Props { s: Station; pick?: boolean }
+const { s, pick = true } = Astro.props;
+const m = streets[s.id as keyof typeof streets] as { h: number; mpp: number; line: string; bar: string; names: string; svg: string; pts: Record<string, number[][]> };
+/** Where the number stands, away from the door, so that numbers do not cover each other. */
+const OFF: Record<string, number[]> = { 'marol-naka A1': [26, 8], 'marol-naka A2': [-28, 14], 'marol-naka B1': [28, -8], 'marol-naka B2': [-26, -14], 'csmt A2': [44, -10], 'csmt A3': [36, 26], 'csmt B1': [10, -32], 'csmt B2': [-34, 12] };
+const bar = m.bar.slice(1).split('L').map((p) => p.split(' ').map(Number));
+const near = ([x, y]: number[]) => {
+  let best = bar[0], d = 1e9;
+  for (let i = 1; i < bar.length; i++) {
+    const [a, b] = bar[i - 1], [c, e] = bar[i], L = (c - a) ** 2 + (e - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (e - b)) / L));
+    const q = [a + t * (c - a), b + t * (e - b)], r = Math.hypot(q[0] - x, q[1] - y);
+    if (r < d) { d = r; best = q; }
+  }
+  return best;
+};
+const doors = s.exits.filter((e) => m.pts[e.id]).map((e) => { const p = m.pts[e.id], o = OFF[`${s.id} ${e.id}`]; return { e, p, l: [p[0][0] + o[0], p[0][1] + o[1]] }; });
+const scale = 100 / m.mpp;
+---
+<div class="xm" style={`aspect-ratio:360/${m.h}`}>
+  <svg viewBox={`0 0 360 ${m.h}`} role="img" aria-label={`Street map of ${s.name} station with its exits`}>
+    <Fragment set:html={m.svg} />
+    <path class="x3" d={m.line} />
+    {doors.map(({ e, p }) => p.map((q) => { const n = near(q); return <path class="xpass" data-x={e.id} d={`M${n[0]} ${n[1]}L${q[0]} ${q[1]}`} />; }))}
+    <path class="xbar" d={m.bar} />
+    <g class="xn" set:html={m.names} />
+    {doors.map(({ e, p, l }) => <g data-x={e.id} class="xdoor">{p.map((q) => <><path class="xlead" d={`M${q[0]} ${q[1]}L${l[0]} ${l[1]}`} /><circle cx={q[0]} cy={q[1]} r="4" /></>)}</g>)}
+    <g class="xscale" transform={`translate(12 ${m.h - 14})`}><path d={`M0 -4V0H${scale}V-4`} /><text x={scale + 6} y="1">100 m</text></g>
+    <g class="xnorth" transform="translate(338 26)"><path d="M0 -14L6 4L0 0L-6 4Z" /><text y="18">N</text></g>
+  </svg>
+  {doors.map(({ e, l }) => { const at = `left:${l[0] / 3.6}%;top:${(l[1] / m.h) * 100}%`; return pick
+    ? <button type="button" class="xk" data-pick={e.id} style={at} aria-pressed="false" aria-label={`Exit ${e.id}, ${e.to[0]}`}><span>{e.id}</span></button>
+    : <span class="xk" data-x={e.id} style={at}><span>{e.id}</span></span>; })}
+</div>
