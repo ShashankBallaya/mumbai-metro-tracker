@@ -24,7 +24,8 @@ const scale = 100 / m.mpp;
   <svg viewBox={`0 0 360 ${m.h}`} role="img" aria-label={`Street map of ${s.name} station with its exits`}>
     <Fragment set:html={m.svg} />
     <path class="x3" d={m.line} />
-    {doors.map(({ e, p }) => p.map((q) => { const n = near(q); return <path class="xpass" data-x={e.id} d={`M${n[0]} ${n[1]}L${q[0]} ${q[1]}`} />; }))}
+    {doors.map(({ e, p }) => p.map((q) => { const n = near(q); return <path class="xpass" d={`M${n[0]} ${n[1]}L${q[0]} ${q[1]}`} />; }))}
+    {doors.map(({ e, p }) => p.map((q) => { const n = near(q); return <path class="xway" data-x={e.id} pathLength="1" d={`M${n[0]} ${n[1]}L${q[0]} ${q[1]}`} />; }))}
     <path class="xbar" d={m.bar} />
     <g class="xn" set:html={m.names} />
     {doors.map(({ e, p, l }) => <g data-x={e.id} class="xdoor">{p.map((q) => <><path class="xlead" d={`M${q[0]} ${q[1]}L${l[0]} ${l[1]}`} /><circle cx={q[0]} cy={q[1]} r="4" /></>)}</g>)}

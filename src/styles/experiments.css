@@ -7,8 +7,8 @@
 .exp__list p { max-width: 56ch; margin-top: var(--s-3); line-height: 1.5; }
 .exp__list .exp__meta { font-size: var(--step--1); color: var(--ink-2); }
 .exp__art { max-width: 26rem; }
-.exp__btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--s-4); padding: 0.55rem var(--s-5) 0.4rem; border-radius: 4px; background: var(--signal); color: var(--on-signal); font: 800 var(--step-1) / 1.1 var(--font-display); font-stretch: 75%; text-transform: uppercase; text-decoration: none; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
-.exp__btn:active { transform: scale(0.98); }
+.exp__btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--s-4); padding: 0.55rem var(--s-5) 0.4rem; border-radius: 4px; background: var(--signal); color: var(--on-signal); font: 800 var(--step-1) / 1.1 var(--font-display); font-stretch: 75%; text-transform: uppercase; text-decoration: none; transition: transform 0.16s var(--ease-out); }
+.exp__btn:active { transform: scale(0.97); }
 
 /* On each experiment: what it is, before the reader trusts it */
 .exp__flag { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; max-width: 60rem; padding: var(--s-3); background: var(--paper-3); line-height: 1.45; }
@@ -19,10 +19,12 @@
 .ex { --aqua: var(--net-aqua); --plate: #f2c11d; --navy: #0c1422; }
 .ex [hidden] { display: none; }
 .ex__intro { margin-top: var(--s-3); max-width: 46ch; font-size: var(--step-1); line-height: 1.4; color: var(--ink-2); }
+.ex button, .exp__btn { -webkit-tap-highlight-color: transparent; user-select: none; }
 .ex button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 .ex__st { display: grid; grid-template-columns: 1fr 1fr; max-width: 26rem; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
 .ex__st { margin-block: var(--s-5) var(--s-4); }
 .ex__st button { min-height: 48px; padding: 0 var(--s-3); border: 0; background: none; font-weight: 700; transition: background-color 0.15s ease; }
+.ex__st button:active { background: var(--paper-3); }
 .ex__st button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .ex__st button:focus-visible { outline-offset: -5px; }
 .plate { display: grid; place-items: center; min-width: 2.75rem; height: 2.25rem; padding: 0.1em 0.4rem 0; border-radius: 3px; background: var(--plate); color: var(--navy); font: 800 1.35rem / 1 var(--font-display); font-stretch: 75%; }
@@ -51,15 +53,25 @@
 .xlead { stroke: var(--ink); stroke-width: 1.5; }
 .xdoor circle { fill: #fff; stroke: var(--navy); stroke-width: 2; }
 .xk { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; }
-.xk span { display: grid; place-items: center; min-width: 31px; height: 25px; padding: 0.12em 4px 0; border: 2px solid var(--navy); border-radius: 4px; background: var(--plate); color: var(--navy); font: 800 16px / 1 var(--font-display); font-stretch: 75%; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease; }
-.xk:active span { transform: scale(0.95); }
+.xk span { display: grid; place-items: center; min-width: 31px; height: 25px; padding: 0.12em 4px 0; border: 2px solid var(--navy); border-radius: 4px; background: var(--plate); color: var(--navy); font: 800 16px / 1 var(--font-display); font-stretch: 75%; transition: transform 0.18s var(--ease-out), background-color 0.15s ease; }
 .xk[aria-pressed='true'], .xk.is-on { z-index: 1; }
 .xk[aria-pressed='true'] span, .xk.is-on span { background: var(--signal); transform: scale(1.3); }
-[data-chosen] .xpass.is-on { stroke: var(--signal); }
+.xk:active span { transform: scale(0.94); }
+.xk[aria-pressed='true']:active span { transform: scale(1.22); }
+/* The way from the platform to the door: drawn in that direction, because that is how you walk. It leaves faster than it comes. */
+.xway { stroke: var(--signal); stroke-width: 7; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity 0.12s ease, stroke-dashoffset 0s 0.12s; }
+.xway.is-on { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.28s var(--ease-out), opacity 0.05s linear; }
 .on-mouse { display: none; }
 @media (hover: hover) and (pointer: fine) { .on-mouse { display: inline; } .on-touch { display: none; } }
 
 /* The sign stands on the map: one object, one answer */
+.exj__code .plate, .exj__sign .exj__to, .exj__sign > div { transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+@starting-style {
+  .is-set .exj__code .plate { opacity: 0; transform: scale(0.95); }
+  .is-set .exj__to, .is-set > div { opacity: 0; transform: translateY(5px); }
+  .is-same .exj__code .plate, [data-still] .plate, [data-still] .exj__to, [data-still] .exj__sign > div { opacity: 1; transform: none; }
+}
+[data-still] :is(.xk span, .xway, .plate) { transition: none; }
 .exj { display: grid; }
 .exj__sign { display: grid; align-content: center; gap: var(--s-1) var(--s-4); min-height: 12.5rem; padding: var(--s-4); background: var(--navy); color: #cfc8ba; line-height: 1.45; scroll-margin-top: 0.5rem; }
 .exj__sign.is-set { grid-template-columns: auto 1fr; align-content: start; align-items: center; row-gap: var(--s-3); }
@@ -75,13 +87,13 @@
 .exj__ask ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; }
 .exj__ask li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; padding-block: var(--s-3); border-top: 1px solid var(--rule); }
 .exj__no { display: grid; place-items: center; min-height: 46px; padding: 0; border: 0; background: none; }
-.exj__no .plate { transition: background-color 0.15s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+.exj__no .plate { transition: background-color 0.15s ease, transform 0.16s var(--ease-out); }
 .exj__no:active .plate { transform: scale(0.96); }
 .exj__no[aria-pressed='true'] .plate { background: var(--signal); }
 .exj__places { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .exj__places p { flex-basis: 100%; font-size: var(--step--1); line-height: 1.4; color: var(--ink-2); }
-.exj__places button { min-height: 46px; padding: 0.4rem var(--s-3); border: 1.5px solid var(--rule); border-radius: 4px; background: none; font-weight: 500; line-height: 1.25; text-align: left; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease; }
-.exj__places button:active { transform: scale(0.98); }
+.exj__places button { min-height: 46px; padding: 0.4rem var(--s-3); border: 1.5px solid var(--rule); border-radius: 4px; background: none; font-weight: 500; line-height: 1.25; text-align: left; transition: transform 0.16s var(--ease-out), background-color 0.15s ease; }
+.exj__places button:active { transform: scale(0.97); }
 .exj__places button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 @media (min-width: 56rem) {
@@ -92,5 +104,12 @@
   .exj__ask { grid-column: 2; }
   .exj .xk span { min-width: 38px; height: 30px; font-size: 20px; }
 }
-@media (hover: hover) and (pointer: fine) { .exj__places button:hover { border-color: var(--ink); } }
+@media (hover: hover) and (pointer: fine) {
+  .exj__places button:hover { border-color: var(--ink); }
+  .xk:not([aria-pressed='true']):is(:hover, .is-near):not(:active) span { transform: scale(1.14); }
+  .exj__no[aria-pressed='false']:hover .plate { transform: scale(1.05); }
+  .ex__st button[aria-pressed='false']:hover { background: var(--paper-2); }
+  .exp__btn { transition: transform 0.16s var(--ease-out), background-color 0.15s ease, color 0.15s ease; }
+  .exp__btn:hover { background: var(--ink); color: var(--paper); }
+}
 @media (prefers-reduced-motion: reduce) { .ex button, .exj__no .plate, .xk span, .exp__btn { transition: none; } }
