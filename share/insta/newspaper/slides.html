@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Carousel: featured in Mumbai Tarun Bharat</title>
-<!-- Instagram carousel, 4 slides of 1080 x 1350. Rendered by render.mjs.
+<!-- Instagram carousel, 2 slides of 1080 x 1350. Rendered by render.mjs.
      The newspaper photos are only cropped, scaled and tilted: no filter, no overlay except the drawn circle. -->
 <style>
   @font-face { font-family: 'Anek Latin Variable'; src: url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
@@ -11,14 +11,14 @@
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
   :root { --navy: #0c1422; --ink: #ece5d8; --ink-2: #bfb7a9; --orange: #f26b1d; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 4320px; background: var(--navy); }
-  .strip { position: relative; display: flex; width: 4320px; height: 1350px; }
+  body { width: 2160px; background: var(--navy); }
+  .strip { position: relative; display: flex; width: 2160px; height: 1350px; }
   .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); color: var(--ink); }
   /* Paper texture: the site's grain, under everything else. */
   .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .055; mix-blend-mode: screen; }
   .slide > * { position: absolute; }
-  /* One 4320px drawing of the line; each slide shows its own 1080px of it. */
-  .line { z-index: 1; top: 0; width: 4320px; height: 1350px; left: calc(var(--n) * -1080px); }
+  /* One 2160px drawing of the line; each slide shows its own 1080px of it. */
+  .line { z-index: 1; top: 0; width: 2160px; height: 1350px; left: calc(var(--n) * -1080px); }
   h1 { left: 90px; font: 800 170px/.88 'Anek Latin Variable'; font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
   h1 span { display: block; width: max-content; }
   .o { color: var(--orange); }
@@ -41,45 +41,29 @@
   <svg class="line"><use href="#route"/></svg>
   <h1 style="top:100px"><span>Spotted on</span><span class="o" data-fit="900">the front page</span></h1>
   <div class="clip" data-photo="masthead" data-crop="0,0,1880,365" style="left:90px;top:478px;width:900px"></div>
-  <div class="clip" data-photo="masthead" data-crop="1536,146,340,204" style="left:100px;top:752px;width:690px;transform:rotate(-2deg)"></div>
+  <div class="clip" data-photo="masthead" data-crop="1536,146,340,204" style="left:100px;top:736px;width:690px;transform:rotate(-2deg)"></div>
   <!-- Pen marks: the circle round the photo, and its arrow to the enlarged crop. -->
   <svg style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#f26b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M974 549 C944 529 906 541 895 574 C884 612 898 657 938 663 C974 667 990 630 986 594 C982 556 950 532 917 543 C908 546 901 551 896 558"/>
-    <path d="M944 682 C952 764 918 838 826 876"/>
-    <path d="M858 838 L824 877 L874 888"/>
+    <path d="M944 682 C952 760 918 824 826 862"/>
+    <path d="M858 824 L824 863 L874 874"/>
   </svg>
-</section>
-
-<section class="slide" style="--n:2">
-  <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:100px"><span data-fit="900">Page 4 | Written by</span><span class="o" data-fit="900">Vijay Kulkarni</span></h1>
-  <div class="clip" style="left:90px;top:576px;width:900px;height:355.5px">
-    <!-- Cropped along the paper's own right edge, so the dark table behind it does not show. -->
-    <div data-photo="article" data-crop="0,0,2000,790" style="width:900px;clip-path:polygon(0 0,98.65% 0,98.8% 2.5%,98.95% 7.6%,99.1% 12.6%,99.3% 25.3%,99.45% 38%,99.65% 50.6%,99.85% 63.3%,100% 76%,100% 100%,0 100%)"></div>
-  </div>
-</section>
-
-<section class="slide" style="--n:3">
-  <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:100px"><span>Thank you</span><span>for riding</span><span class="o">along.</span></h1>
-  <p class="sub" style="top:600px;font-weight:700;font-size:58px">mumbaimetrotracker.com</p>
-  <p class="sub" style="top:684px">Follow @mumbaimetrotracker</p>
-  <p class="sub" style="top:1222px;font-size:36px;color:var(--ink-2)">Independent, unofficial project</p>
+  <p class="sub" style="top:1212px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
 </section>
 
 </div>
 
-<!-- The route: from a terminus on slide 1 to the tracker's own M on slide 4. -->
+<!-- The route: from a terminus on slide 1 to one on slide 2, which carries the site's address as its name. -->
 <svg width="0" height="0" style="position:absolute">
   <g id="route">
     <path fill="none" stroke="#f26b1d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
-      d="M104 1272 H2390 Q2414 1272 2431 1255 L2519 1167 Q2536 1150 2560 1150 H3790 Q3820 1150 3820 1120 V862 Q3820 802 3862 844 L3993 975 Q4010 992 4027 975 L4158 844 Q4200 802 4200 862 V1150"/>
+      d="M104 1272 H1236 Q1246 1272 1253 1265 L1275 1243 Q1282 1236 1292 1236 H1452"/>
     <g fill="#ece5d8" stroke="#f26b1d" stroke-width="7" id="stops"></g>
   </g>
 </svg>
 <script>
-  // Station dots [x, y, r] on the 4320px drawing; the bigger ones are the two termini.
-  for (const [x, y, r] of [[104,1272,17],[540,1272,12],[976,1272,12],[1350,1272,12],[1700,1272,12],[2050,1272,12],[2300,1272,12],[2475,1211,12],[2700,1150,12],[2930,1150,12],[3150,1150,12],[3420,1150,12],[3620,1150,12],[4010,980,12],[4200,1150,17]])
+  // Station dots [x, y, r] on the 2160px drawing; the bigger ones are the two termini.
+  for (const [x, y, r] of [[104,1272,17],[540,1272,12],[976,1272,12],[1190,1272,12],[1452,1236,17]])
     document.getElementById('stops').insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${r}"/>`);
   // Crops in photo pixels: x, y, w, h.
   const SIZE = { article: 2000, masthead: 1880 };
