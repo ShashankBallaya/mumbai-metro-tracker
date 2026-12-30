@@ -121,6 +121,44 @@
       "notes": "Bids closed 16 Oct 2026. TenderKart shows the technical bids opened, with no result yet (record of 9 Dec 2026); an addendum file there carries the number CA-316. Swarup Bodke on X: 5 bidders, not yet disclosed (19 Oct 2026). The key plan he posted runs from Kalyan (ch. -980.5 m) to Katai Naka (ch. 9,960 m) and to the Nilje depot; see SOURCES.md, Line 12 lead 1.",
       "last_verified": "2026-12-30",
       "also_see": ["https://x.com/bodkeitis/status/2112166374789284190"]
+    },
+    {
+      "id": "ca-319",
+      "package": "CA-319",
+      "scope": "Architectural finishing, steel roofs, outer facade, water supply and drainage, 5 stations: Kalyan, APMC Kalyan, Ganesh Nagar, Pisavli Gaon, Golavali",
+      "floated": "2026-09-08",
+      "estimated_value_crore": 134.11,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/1d4b3a57-08b6-4d21-9b4e-31e93604caef",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 23 Oct 2026. TenderKart shows nine bids and the technical bids opened, with no result yet (record of 8 Dec 2026). The package number comes from the file names there. TenderKart does not name the line; Swarup Bodke's post of the same day gives Line 12 and the five stations.",
+      "also_see": [
+        "https://x.com/bodkeitis/status/2097308554667679826"
+      ]
+    },
+    {
+      "id": "ca-320",
+      "package": "CA-320",
+      "scope": "Architectural finishing, steel roofs, outer facade, water supply and drainage, 6 stations: Dombivli MIDC, Sagaon, Sonarpada, Manpada, Kolegaon, Katai Naka",
+      "floated": "2026-09-08",
+      "estimated_value_crore": 166.91,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/c759d01c-f3d8-4321-8a87-879caa3129e0",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 23 Oct 2026. TenderKart shows eight bids and the technical bids opened, with no result yet (record of 8 Dec 2026). The package number comes from the file names there. TenderKart does not name the line; Swarup Bodke's post of the same day gives Line 12 and the six stations.",
+      "also_see": [
+        "https://x.com/bodkeitis/status/2097319559766179852"
+      ]
     }
   ]
 }

@@ -430,10 +430,44 @@
       "status": "reported",
       "source_url": "https://tenderkart.in/tender/3115c7d2-77ac-4f12-9cdf-a9e777e5a02b",
       "last_verified": "2026-12-30",
-      "notes": "Tender 2025_MMRDA_1220864_1, ref MMRDA/4/MMRP/CA-290. Five bids were admitted on 28 Oct 2025. MMRDA cancelled the tender on 20 Feb 2026 for administrative reasons (the portal's record, on TenderKart). A tender of 27 Apr 2026 covers five of the six stations, Naval Housing to Sonapur, with no result yet: https://tenderkart.in/tender/ee2a2b2a-e9d7-4903-8463-ef98a48cb06b",
+      "notes": "Tender 2025_MMRDA_1220864_1, ref MMRDA/4/MMRP/CA-290. Five bids were admitted on 28 Oct 2025. MMRDA cancelled the tender on 20 Feb 2026 for administrative reasons (the portal's record, on TenderKart). MMRDA tendered five of the six stations again on 27 Apr 2026, as CA-310.",
       "also_see": [
         "https://metrorailnews.in/?p=75690"
       ]
+    },
+    {
+      "id": "ca-302",
+      "package": "CA-302",
+      "scope": "Architectural finishing at 5 stations and steel roofs at 3 stations of Line 4",
+      "floated": "2026-04-27",
+      "estimated_value_crore": 191.84,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/b0932949-9bcb-4793-8c38-bc3240745027",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 23 Jun 2026. TenderKart shows the technical bids opened, with no result yet (record of 8 Dec 2026). It does not name the stations. The package number comes from the file names there.",
+      "tender_id": "2026_MMRDA_1297164_1"
+    },
+    {
+      "id": "ca-310",
+      "package": "CA-310",
+      "scope": "Architectural finishing, 5 stations: Naval Housing, Bhandup Mahapalika, Bhandup Metro, Shangrila, Sonapur",
+      "floated": "2026-04-27",
+      "estimated_value_crore": 115.9,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/ee2a2b2a-e9d7-4903-8463-ef98a48cb06b",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 19 Jun 2026. TenderKart shows the technical bids opened, with no result yet (record of 8 Dec 2026). The package number comes from the file names there. It covers five of the six stations of the cancelled CA-290; Gandhi Nagar is not in it.",
+      "tender_id": "2026_MMRDA_1298434_1"
     },
     {
       "id": "mmi-l4",
