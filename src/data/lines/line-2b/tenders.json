@@ -131,6 +131,38 @@
       "source_url": "https://themetrorailguy.com/2024/07/31/colossus-awarded-mumbai-metro-line-2bs-em-contract-ca-249/",
       "last_verified": "2026-10-30",
       "notes": "Completion period 1,008 days. Escalators (CA-250, Rs 25.85 crore) and lifts (CA-251, Rs 9.45 crore) went to Johnson Lifts, the same source reports."
+    },
+    {
+      "id": "ca-273",
+      "package": "CA-273",
+      "scope": "Ballastless track: design, supply, laying, testing and commissioning, from Andheri West to Income Tax Office",
+      "floated": "2025-03",
+      "estimated_value_crore": 121.83,
+      "awarded_value_crore": null,
+      "awarded_to": "paras-railtech",
+      "award_date": "2025-08-11",
+      "duration_months": 20,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://www.nbmcw.com/news/paras-railtech-wins-rs121-83-crore-track-contract-ca-273-for-mumbai-metro-line-2b.html",
+      "last_verified": "2026-12-30",
+      "notes": "Letter of acceptance 11 Aug 2025; 600 days. Rs 121.83 crore is the value MMRDA invited bids at, though headlines give it as the award. Construction World (18 Aug 2025) reports the winning bid at Rs 999 million (Rs 99.9 crore), so no award value is printed. https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/paras-railtech-wins-rs-1.22-billion-mumbai-metro-contract/77699"
+    },
+    {
+      "id": "ca-286",
+      "package": "CA-286",
+      "scope": "Ballastless track: design, supply, laying, testing and commissioning, on Line 2B from Income Tax Office to Chembur (elevated) and on Line 7A from Airport Colony to CSMIA (underground)",
+      "floated": null,
+      "estimated_value_crore": 98.5,
+      "awarded_value_crore": 96.47,
+      "awarded_to": "apurvakriti",
+      "award_date": "2026-12",
+      "duration_months": 15,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
+      "last_verified": "2026-12-30",
+      "notes": "Tender 2026_MMRDA_1294324_1. TenderKart's post of 30 Dec 2026 gives the result from the Maharashtra e-procurement portal, marked as awarded; it does not give the day of the award. Four bids: Rs 96.47, 100.67, 108.03 and 146.75 crore. The lowest is 2.07% below the estimate. One contract for both lines; the split between them is not given. Shared with Line 7A."
     }
   ]
 }

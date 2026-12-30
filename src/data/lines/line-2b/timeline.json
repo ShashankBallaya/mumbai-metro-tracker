@@ -170,6 +170,17 @@
       "last_verified": "2026-10-30"
     },
     {
+      "id": "ca273-award",
+      "title": "Track contract, Andheri West to Income Tax Office",
+      "summary": "MMRDA gives Paras Railtech the letter of acceptance for CA-273, to lay the track from Andheri West to Income Tax Office in 600 days.",
+      "date": "2025-08-11",
+      "date_precision": "day",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://www.nbmcw.com/news/paras-railtech-wins-rs121-83-crore-track-contract-ca-273-for-mumbai-metro-line-2b.html",
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "cmrs-inspection",
       "date": "2025-09",
       "date_precision": "month",
@@ -300,6 +311,17 @@
       "status": "reported",
       "source_url": "https://x.com/Maha7Arindam/status/2137839093153505736",
       "last_verified": "2026-12-29"
+    },
+    {
+      "id": "ca286-award",
+      "title": "Track contract, Income Tax Office to Chembur",
+      "summary": "Apurvakriti Infrastructure wins CA-286 at Rs 96.47 crore, the lowest of four bids. It covers the track from Income Tax Office to Chembur and in the underground part of Line 7A, in 15 months. Result shared on X by TenderKart.",
+      "date": "2026-12",
+      "date_precision": "month",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "saraswat-nagar-target",

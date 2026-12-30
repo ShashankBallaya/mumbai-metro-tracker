@@ -67,6 +67,22 @@
       "source_url": "https://themetrorailguy.com/2024/07/24/leena-wins-mumbai-metro-line-7a-9s-electrification-contract-ca-176/",
       "last_verified": "2026-10-30",
       "notes": "Lowest bid Rs 122.09 crore (13.03% above the estimate), against Siemens at Rs 185.35 crore; award reported in a June 2025 update, value not given. Metro Rail Today reports about Rs 118.2 crore at the letter of acceptance. Shared with Line 9."
+    },
+    {
+      "id": "ca-286",
+      "package": "CA-286",
+      "scope": "Ballastless track: design, supply, laying, testing and commissioning, on Line 2B from Income Tax Office to Chembur (elevated) and on Line 7A from Airport Colony to CSMIA (underground)",
+      "floated": null,
+      "estimated_value_crore": 98.5,
+      "awarded_value_crore": 96.47,
+      "awarded_to": "apurvakriti",
+      "award_date": "2026-12",
+      "duration_months": 15,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
+      "last_verified": "2026-12-30",
+      "notes": "Tender 2026_MMRDA_1294324_1. TenderKart's post of 30 Dec 2026 gives the result from the Maharashtra e-procurement portal, marked as awarded; it does not give the day of the award. Four bids: Rs 96.47, 100.67, 108.03 and 146.75 crore. The lowest is 2.07% below the estimate. One contract for both lines; the split between them is not given. Shared with Line 2B."
     }
   ]
 }

@@ -34,6 +34,17 @@
       "status": "reported",
       "source_url": "https://www.freepressjournal.in/mumbai/mumbai-metro-7a-viaduct-at-risk-of-reconstruction-as-mmrda-consultant-missed-ohe-height-requirements",
       "last_verified": "2026-10-30"
+    },
+    {
+      "id": "apurvakriti",
+      "name": "Apurvakriti Infrastructure",
+      "role": "Track for Line 2B, Income Tax Office to Chembur, and for the underground part of Line 7A (CA-286)",
+      "tender_ids": [
+        "ca-286"
+      ],
+      "status": "reported",
+      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

@@ -81,6 +81,28 @@
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2020/11/24/j-kumar-ncc-win-mumbai-metro-line-2bs-pending-work/",
       "last_verified": "2026-10-30"
+    },
+    {
+      "id": "paras-railtech",
+      "name": "Paras Railtech",
+      "role": "Track, Andheri West to Income Tax Office, from 2025",
+      "tender_ids": [
+        "ca-273"
+      ],
+      "status": "reported",
+      "source_url": "https://www.nbmcw.com/news/paras-railtech-wins-rs121-83-crore-track-contract-ca-273-for-mumbai-metro-line-2b.html",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "apurvakriti",
+      "name": "Apurvakriti Infrastructure",
+      "role": "Track for Line 2B, Income Tax Office to Chembur, and for the underground part of Line 7A (CA-286)",
+      "tender_ids": [
+        "ca-286"
+      ],
+      "status": "reported",
+      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []
