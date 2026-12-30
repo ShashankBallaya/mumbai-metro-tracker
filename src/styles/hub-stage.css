@@ -496,6 +496,9 @@
   container-type: inline-size; /* the figures size to the slip, so three of them always fit a phone */
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  /* The slips past the edge of the screen wait until they are swiped near. */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 175px;
   padding: var(--s-3) var(--s-3) 0;
   background: var(--paper);
   border-top: 5px solid var(--c, var(--ink));

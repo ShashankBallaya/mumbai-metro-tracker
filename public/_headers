@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers.
+# Files under /_astro/ carry a hash of their content in their name, so a phone may keep them for good.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

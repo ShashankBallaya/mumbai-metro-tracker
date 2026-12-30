@@ -23,6 +23,8 @@ const drawing = networkDrawing(JSON.parse(geometryRaw));
 // ----- The front's stage: the map, its key, and one slip per line of the index -----
 const drawnIds = new Set(drawing.paths.map((p) => p.line));
 // The tracked lines' stations, for station names on hover and a card on a click (src/scripts/station-card.ts).
+// It stays in the page on purpose: while its 17 KB come in on a slow network, the browser paints the screen above it.
+// Fetched later instead, the first paint came about 100 ms to 200 ms later (measured 2026-12-30).
 const stageStations = JSON.stringify(stationCards());
 const stageData = JSON.stringify(network.filter((l) => drawnIds.has(l.id)).map((l) => ({ id: l.id, n: mark(l), colour: l.colour ?? null })));
 // The key names the strokes drawn (no counts: the register below counts lines by work stage).

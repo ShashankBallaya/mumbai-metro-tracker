@@ -123,8 +123,33 @@ addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue, { passive: true });
 afterPaint(read);
 
-// Reduced motion has no Lenis (motion.ts), so the browser jumps by itself, and sections it skipped only had
-// estimated heights. Aim again until the target holds still.
+// ---------- Landing on a section ----------
+// The browser jumps by itself, but the sections it skipped only had estimated heights. Aim again until the target
+// holds still, and stop at once when the reader takes over.
+const aimAt = (target: Element) => {
+  let still = 0;
+  let tries = 0;
+  let theirs = false;
+  const stop = () => (theirs = true);
+  for (const t of ['touchstart', 'wheel', 'keydown'] as const) addEventListener(t, stop, { passive: true, once: true });
+  const aim = () => {
+    if (theirs) return;
+    const y = scrollY;
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    still = Math.abs(scrollY - y) <= 1 ? still + 1 : 0;
+    if (still < 4 && ++tries < 60) requestAnimationFrame(aim);
+  };
+  requestAnimationFrame(aim);
+};
+
+// A page opened on a section (/#line-13). Going back or reloading keeps the reader's own place.
+const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+if (phone.matches && location.hash && visit?.type === 'navigate') {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) afterPaint(() => aimAt(target));
+}
+
+// Reduced motion has no Lenis (motion.ts), so in-page links need the same care.
 if (reduce.matches) {
   document.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('.sheet a[href^="#"], .tabs a[href^="#"]');
@@ -132,14 +157,6 @@ if (reduce.matches) {
     if (!target) return;
     event.preventDefault();
     history.replaceState(null, '', link.hash);
-    let still = 0;
-    let tries = 0;
-    const aim = () => {
-      const y = scrollY;
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      still = Math.abs(scrollY - y) <= 1 ? still + 1 : 0;
-      if (still < 4 && ++tries < 60) requestAnimationFrame(aim);
-    };
-    requestAnimationFrame(aim);
+    aimAt(target);
   });
 }

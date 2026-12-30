@@ -510,6 +510,9 @@
   padding-block: var(--s-5) var(--s-6);
   border-top: var(--rule-heavy) solid var(--rule-strong);
   scroll-margin-top: var(--s-4);
+  /* The register is the longest part of the hub (25 records): each one is laid out only as the reader nears it. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
 }
 .stage__title + .records .record {
   border-top-width: var(--rule-w);
