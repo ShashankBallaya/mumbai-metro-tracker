@@ -119,6 +119,17 @@ Nothing below is on the site yet.
 
 ---
 
+## TenderKart search for missed tenders (2026-12-30, all lines with a tender table)
+
+TenderKart copies the Maharashtra e-procurement portal, so its rows are graded reported. It gives the winner but not the award value or date.
+
+- **Added:** footbridges, station finishing, signs, lifts, fare collection, multi-modal integration works and consultants on Lines 2B, 4, 5, 6, 7A, 9, 12 and the Thane Ring.
+- **Left out, line not named:** 6,900 t of head-hardened rails (11 Dec 2024, awarded to Mitsui), and technical experts for system works on all lines (9 Dec 2024).
+- **Left out, record not clear:** footbridge Packages 2A and 2B for Lines 4, 4A and 9 (13 Oct 2023). TenderKart says awarded, but shows no bids, no winner and no papers.
+- **Left out, minor:** forest clearance consultants, a median contract on Line 9, a road contract at Cheetah Camp, and staff, cleaning, spares and retail tenders.
+- **Winner not shown:** Mandale depot E&M (TenderKart names no company) and Line 9 finishing, Dahisar (E) to Kashigaon (no winner given).
+- **Not searched to the end:** the smaller works of 2024, and the last pages of the 2026, consultant, footbridge and Thane lists. The monthly search limit was reached.
+
 # Line 5 (Thane-Bhiwandi-Kalyan)
 
 Research started 2026-10-09. Data in `src/data/lines/line-5/`. Figures follow MMRDA's press release of 28 May 2026 (primary source 4); phase names follow the post on X by @bodkeitis (31 Aug 2026). Both by the owner's decision of 2026-10-09. Not shown on the site yet (see MULTI-LINE-PLAN.md, step 7). The status values above apply.
@@ -344,7 +355,7 @@ Decided by the owner on 2026-10-19 (all as proposed):
 ## Leads to verify
 
 1. **Foundation stone, 24 Dec 2016**, by the Prime Minister with Line 2B (several news sites; none read).
-2. **Tender search, 31 Oct 2026** (method as for Lines 5 and 6). MMRDA's tender archive has no Line 4 notice (searched: Line 4, Wadala, Kasarvadavali, Gaimukh, Mogharpada, Ghatkopar, Mulund, Thane, Kapurbawdi, Bhakti, CA-234, CA-298 and others), and MMRDA's 19 active notices on mahatenders have none, so all 27 packages in tenders.json come from trade press and are graded reported. Update 2026-12-30, from TenderKart: CA-194, CA-222, CA-243 and CA-257 awarded, CA-290 cancelled; CA-236 is not there. Open: (a) the award values of CA-243 and CA-257, and the award dates of CA-222, CA-243 and CA-257; (b) the result of CA-302 and CA-310, two 2026 finishing tenders (added 2026-12-30 from TenderKart), and two 2026 maintenance tenders, seen only in aggregator excerpts (contractors.json excluded_claims); (c) whether CA-236 was cancelled before CA-298 (both "Package 2"); (d) the portal's Results of Tenders list, which needs the owner to type a CAPTCHA, may answer (a) and (b) (keywords: Wadala, Kasarvadavali, Gaimukh, Mulund, Bhandup).
+2. **Tender search, 31 Oct 2026** (method as for Lines 5 and 6). MMRDA's tender archive has no Line 4 notice (searched: Line 4, Wadala, Kasarvadavali, Gaimukh, Mogharpada, Ghatkopar, Mulund, Thane, Kapurbawdi, Bhakti, CA-234, CA-298 and others), and MMRDA's 19 active notices on mahatenders have none, so all 27 packages in tenders.json come from trade press and are graded reported. Update 2026-12-30, from TenderKart: CA-194, CA-222, CA-243 and CA-257 awarded, CA-290 cancelled; CA-236 is not there. The multi-modal integration works are four packages of 8 stations, not one of 16: Metro Rail News's contract (estimate Rs 140.2 Cr) matches Package 3. Open: (a) the award values of CA-243 and CA-257, and the award dates of CA-222, CA-243 and CA-257; (b) the result of CA-302 and CA-310, two 2026 finishing tenders (added 2026-12-30 from TenderKart), and two 2026 maintenance tenders, seen only in aggregator excerpts (contractors.json excluded_claims); (c) whether CA-236 was cancelled before CA-298 (both "Package 2"); (d) the portal's Results of Tenders list, which needs the owner to type a CAPTCHA, may answer (a) and (b) (keywords: Wadala, Kasarvadavali, Gaimukh, Mulund, Bhandup).
 3. **KfW notices.** KfW pays for the systems (CA-234 design and build, CA-237, multimodal integration). Its notices (CA-237 is KfW511103, seen in a German trade agency listing) could give verified dates and values.
 4. **Which station meets which line.** Checked 2026-10-19. Found: the Monorail at Bhakti Park (2016 project report: opposite Bhakti Park Monorail station; 155 m apart in MMRDA's files, verified); Line 6 at Gandhi Nagar (MMRDA's Line 6 page; Line 6's side is Kanjur Marg (W); 161 m apart, verified); Line 2B at Siddharth Colony (Construction World, reported; 635 m from Line 2B's EEH station in MMRDA's files); Line 11 at Anik Nagar Bus Depot (The Metro Rail Guy, proposed); the Thane Integral Ring Metro's Dongripada, 186 m from Dongari Pada on the ring line's official map file (reported; neither project calls it an interchange); Line 10 at Gaimukh (approved). Still open: the Central Railway, which MMRDA names without a station, and MMRDA's Line 11 and Line 10 pages (both URLs return 404).
 5. **Mogharpada depot progress.** CA-160: SEW-VSE's bid was Rs 905.77 Cr and the letter of award came on 26 Sep 2023 (The Metro Rail Guy); a negotiated value was not found.
@@ -518,7 +529,7 @@ Research of 2026-10-30 for `src/data/lines/line-6/`, including the tender search
 ## Not found
 
 - MMRDA's project report for Line 6 and its design values.
-- The BC-03 contract value; the track packages (CT-38, MT-08, MT-09R, MT-13) and AFC (CA-238) were seen only in a list, not read.
+- The BC-03 contract value; the track packages (CT-38, MT-08, MT-09R, MT-13) and AFC (CA-238) were seen only in a list, not read. TenderKart (2026-12-30) has three fare collection calls: 2023 and 2024 cancelled, 2026 is CA-307; none shows the number CA-238.
 - Any report that the first Line 6 train has been built or delivered.
 - An MMRDA date for the opening.
 
@@ -569,7 +580,7 @@ Research of 2026-10-30 for `src/data/lines/line-7a/`, with the tender search. 7A
 ## Not found
 
 - An MMRDA length, cost or rider figure for 7A alone.
-- The telecom (Efkon), radio and fare collection (LTTS) contracts for Lines 9 and 7A, read in full; any signalling award.
+- The telecom (Efkon) and radio contracts for Lines 9 and 7A, read in full; any signalling award. Fare collection: awarded to L&T Technology Services (TenderKart, added 2026-12-30), value and date not found.
 - The Airports Authority's decision on the height limit.
 
 # Line 9 (Dahisar (E) to Mira-Bhayandar)
@@ -619,7 +630,7 @@ Research of 2026-11-10 for `src/data/lines/line-9/` (a viewer noted the site had
 
 ## Not found
 
-- Signalling, telecom and fare collection contracts for Line 9.
+- Signalling and telecom contracts for Line 9. Fare collection: added 2026-12-30 from TenderKart, value and date not found.
 - When the depot extension (Murdha, Rai Gaon) will be built.
 
 # Thane Integral Ring Metro (Raila Devi round west Thane to New Thane, and back)

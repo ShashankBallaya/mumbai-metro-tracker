@@ -26,8 +26,8 @@
     {
       "id": "j-kumar",
       "name": "J Kumar Infraprojects",
-      "role": "Civil contractor, Line 4A, Kasarvadavali to Gaimukh",
-      "tender_ids": ["ca-54"],
+      "role": "Civil contractor, Line 4A, Kasarvadavali to Gaimukh, and footbridges at four stations",
+      "tender_ids": ["ca-54", "fob-l4-2"],
       "status": "reported",
       "source_url": "https://themetrorailguy.com/mumbai-metro-green-line-information-route-map-fares-timings-tenders-status-updates/",
       "last_verified": "2026-10-19"
@@ -80,8 +80,8 @@
     {
       "id": "na-construction",
       "name": "NA Construction",
-      "role": "Multi-modal integration at 16 stations, and station finishing from Kapurbawdi to Gaimukh (CA-243, CA-257)",
-      "tender_ids": ["mmi-l4", "ca-243", "ca-257"],
+      "role": "Multi-modal integration, three packages of 8 stations, and station finishing from Kapurbawdi to Gaimukh (CA-243, CA-257)",
+      "tender_ids": ["mmi-l4", "mmi-l4-1", "mmi-l4-4", "ca-243", "ca-257"],
       "status": "reported",
       "source_url": "https://metrorailnews.in/?p=75071",
       "last_verified": "2026-10-31"
@@ -140,6 +140,74 @@
       "tender_ids": ["car-transport"],
       "status": "reported",
       "source_url": "https://tenderkart.in/tender/443a9ff3-b36e-4228-8cb4-6a6d32acf37b",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "dev-engineers",
+      "name": "Dev Engineers",
+      "role": "Multi-modal integration at 8 stations (Package 2)",
+      "tender_ids": [
+        "mmi-l4-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/a3035eb8-0a40-45b6-bb28-f073721c549a",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "kba-infrastructure",
+      "name": "KBA Infrastructure",
+      "role": "Footbridges at Cadbury Junction, Majiwada and Teen Hath Naka",
+      "tender_ids": [
+        "fob-l4-1",
+        "fob-l4-4"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/fe546e96-7926-442e-b022-bdc78f330bae",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "rk-madhani",
+      "name": "R K Madhani & Co",
+      "role": "Footbridges at Kasarvadavali and Gowniwada",
+      "tender_ids": [
+        "fob-l4-2c"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/3e154c7d-8b9c-47e6-b495-ca92d1653801",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "mettle",
+      "name": "Mettle Infrastructure",
+      "role": "Station signs at ten stations",
+      "tender_ids": [
+        "signage-l4-4a",
+        "signage-l4-six"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/63aaa61b-d207-4afa-a0c8-2829ba16a170",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "dohwa",
+      "name": "Dohwa India",
+      "role": "Consultant for the multi-modal integration works (Package 1)",
+      "tender_ids": [
+        "mmi-pmc-l4-1"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/312410bd-9223-4f71-8268-7ed2f4a9826f",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "amiand",
+      "name": "Amiand Consulting",
+      "role": "Consultant for the multi-modal integration works (Package 2)",
+      "tender_ids": [
+        "mmi-pmc-l4-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/1f7e3a1f-100f-476a-bccc-3208f36c039e",
       "last_verified": "2026-12-30"
     }
   ],

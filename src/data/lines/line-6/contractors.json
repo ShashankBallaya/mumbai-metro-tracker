@@ -85,9 +85,10 @@
     {
       "id": "na-construction",
       "name": "N A Construction",
-      "role": "Station finishing, Mahakali Caves to Powai Lake",
+      "role": "Station finishing, Mahakali Caves to Powai Lake (CA-265), and the footbridge from SEEPZ Village to Aarey JVLR",
       "tender_ids": [
-        "ca-265"
+        "ca-265",
+        "fob-l6-seepz"
       ],
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2025/02/04/mumbai-metro-line-6s-station-finishing-contracts-awarded-for-13-stations/",
@@ -103,6 +104,83 @@
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2025/02/04/mumbai-metro-line-6s-station-finishing-contracts-awarded-for-13-stations/",
       "last_verified": "2026-10-30"
+    },
+    {
+      "id": "milestone",
+      "name": "Milestone Corporation",
+      "role": "Station signs for Line 6 and for Airport Colony, Line 7A (CA-309)",
+      "tender_ids": [
+        "ca-309"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e0c5dbf3-cf83-425c-acef-409640f393a2",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "pb-construction",
+      "name": "P B Construction Company",
+      "role": "Multi-modal integration, Swami Samarth Nagar to JVLR",
+      "tender_ids": [
+        "mmi-l6-1"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/5949cb10-a3f2-4f0e-a887-5c86b63b5f7e",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "rakshit",
+      "name": "Rakshit Infrastructure Project",
+      "role": "Multi-modal integration, Shyam Nagar to Rambaug",
+      "tender_ids": [
+        "mmi-l6-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/6c6d1fa9-daa9-4c24-b254-5738a7a2ea54",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "mansi-construction",
+      "name": "Mansi Construction",
+      "role": "Multi-modal integration, Powai Lake to Vikhroli (EEH)",
+      "tender_ids": [
+        "mmi-l6-3"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/fec54db7-7dc2-4570-90e8-96628834ae96",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "aakar-abhinav",
+      "name": "Aakar Abhinav Consultants",
+      "role": "Consultant for the multi-modal integration works",
+      "tender_ids": [
+        "mmi-pmc-l6"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/30f7e95b-7b7f-446e-a34e-8a1e6c778ea8",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "amiand",
+      "name": "Amiand Consulting",
+      "role": "Design and project management consultant for the footbridges",
+      "tender_ids": [
+        "fob-consultant-l6"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/d7ad8b00-968b-46be-9266-e99a0b47bd5b",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "ceg",
+      "name": "Consulting Engineers Group",
+      "role": "General consultant for the Kanjurmarg depot",
+      "tender_ids": [
+        "gc-depot-l6"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e216a0d7-1644-4d89-9ae6-81f5cdb19eae",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

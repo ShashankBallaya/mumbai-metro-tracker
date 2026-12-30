@@ -39,6 +39,22 @@
       "last_verified": "2026-09-28"
     },
     {
+      "id": "eia-consultant",
+      "package": "Environment consultant",
+      "scope": "Consultant for the environmental impact assessment, the management plan and the forest clearance, Kalyan to Taloja",
+      "floated": "2023-08-04",
+      "estimated_value_crore": null,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "unknown",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/9ce63894-a79c-45ea-ac87-b32a2dfdf345",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 2 Sep 2023. TenderKart shows the technical bids opened and nothing later. We have not found a result."
+    },
+    {
       "id": "ca-185",
       "package": "CA-185",
       "scope": "Elevated viaduct and 9 stations, Kalyan to Kolegaon (ch. -13.383 m to +10,043.275 m)",

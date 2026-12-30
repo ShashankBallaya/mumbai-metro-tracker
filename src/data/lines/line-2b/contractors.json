@@ -7,9 +7,10 @@
     {
       "id": "j-kumar",
       "name": "J Kumar Infraprojects",
-      "role": "Civil contractor, ESIC Nagar to ILFS (10 stations), from 2021",
+      "role": "Civil contractor, ESIC Nagar to ILFS (10 stations), from 2021; station finishing, Diamond Garden to Mandale",
       "tender_ids": [
-        "l2b-c101"
+        "l2b-c101",
+        "finishing-l2b-mandale"
       ],
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2021/05/28/j-kumar-awarded-mumbai-metro-line-2bs-contract-for-pending-work/",
@@ -41,9 +42,10 @@
     {
       "id": "colossus",
       "name": "Colossus Infra Projects",
-      "role": "Electrical and mechanical works, Phase I stations",
+      "role": "Electrical and mechanical works for Line 2B (CA-42), and at the five stations from Diamond Garden to Mandale (CA-249)",
       "tender_ids": [
-        "ca-249"
+        "ca-249",
+        "ca-42"
       ],
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2024/07/31/colossus-awarded-mumbai-metro-line-2bs-em-contract-ca-249/",
@@ -106,6 +108,152 @@
       "also_see": [
         "https://x.com/tenderkart/status/2138174994144489824"
       ]
+    },
+    {
+      "id": "johnson-lifts",
+      "name": "Johnson Lifts",
+      "role": "Lifts and escalators, Diamond Garden to Mandale (CA-250, CA-251)",
+      "tender_ids": [
+        "ca-250",
+        "ca-251"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/fd0e57cd-bfa4-47f7-adb1-291c4f023a37",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "swastik-overseas",
+      "name": "Swastik Overseas",
+      "role": "Machinery and plant for the Mandale depot (CA-244)",
+      "tender_ids": [
+        "ca-244"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/0878ccd4-5de5-4026-b054-90223609fb71",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "beml",
+      "name": "BEML",
+      "role": "Two catenary maintenance vehicles",
+      "tender_ids": [
+        "cmv-l2b"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/2e0fc55c-5d42-4a68-b5e9-21cdb0cdd28e",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "landmark-corporation",
+      "name": "Landmark Corporation",
+      "role": "Station finishing, ESIC Nagar to Bandra",
+      "tender_ids": [
+        "finishing-l2b-west"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/ee38de63-a107-4ede-8487-0fa267732237",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "dev-engineers",
+      "name": "Dev Engineers",
+      "role": "Station finishing at seven stations (CA-279) and the footbridges at Kurla (E)",
+      "tender_ids": [
+        "ca-279",
+        "fob-l2b-kurla"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/ff8d1d25-7fbe-4995-9727-e12dad3bc6ff",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "poshdecor",
+      "name": "Poshdecor",
+      "role": "Station signs, Diamond Garden to Mandale",
+      "tender_ids": [
+        "signage-l2b-mandale"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/41521048-02c3-44ef-9780-555b020aa7c9",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "cbm-industrie",
+      "name": "CBM Industrie",
+      "role": "Station signs at 13 stations (CA-306)",
+      "tender_ids": [
+        "ca-306"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/54155e52-eed8-4124-a6de-01b6782b5fab",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "re-infra",
+      "name": "RE Infra",
+      "role": "Footbridges at Chembur and Mankhurd",
+      "tender_ids": [
+        "fob-l2b-chembur-mankhurd"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/aa32f8e4-cf00-4454-86c4-bea023853cc7",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "rk-madhani",
+      "name": "R K Madhani & Co",
+      "role": "Footbridge at Bandra, and multi-modal integration from MTNL Metro to Chembur",
+      "tender_ids": [
+        "fob-l2b-bandra",
+        "mmi-l2b-3"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/f64af3ef-b37a-4cb4-809e-d224374167b9",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "rps-infraprojects",
+      "name": "RPS Infraprojects",
+      "role": "Multi-modal integration, ESIC Nagar to Khira Nagar",
+      "tender_ids": [
+        "mmi-l2b-1"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/29d556e5-1131-4d75-8621-ec7c07a00f37",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "na-construction",
+      "name": "N A Construction",
+      "role": "Multi-modal integration, Saraswat Nagar to ILFS",
+      "tender_ids": [
+        "mmi-l2b-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/7d22ea0b-460d-4d7b-8af1-10a626524f05",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "relcon",
+      "name": "Relcon Infraprojects",
+      "role": "Multi-modal integration, Diamond Garden to Mandale",
+      "tender_ids": [
+        "mmi-l2b-4"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e10bf8e4-460e-4d6a-b233-affbdcda3e8f",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "aakar-abhinav",
+      "name": "Aakar Abhinav Consultants",
+      "role": "Consultant for the multi-modal integration works",
+      "tender_ids": [
+        "mmi-pmc-l2b"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/3d19e596-88cf-4919-80f7-dd4e0f196af7",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

@@ -142,6 +142,22 @@
       "notes": "See DDC-04 for the bidders, as reported."
     },
     {
+      "id": "ohe-design",
+      "package": "Overhead wire design",
+      "scope": "Route inspection, feasibility review, and layout and load design for the overhead wire",
+      "floated": "2026-10-26",
+      "estimated_value_crore": null,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/588f7f60-7131-4c28-a7c6-466d716dde3e",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 17 Nov 2026. TenderKart shows two bidders and the price bids opened, with no winner yet."
+    },
+    {
       "id": "general-consultant",
       "package": "T1-019/Consul-05/2025",
       "scope": "General consultants for the project",

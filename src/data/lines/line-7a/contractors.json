@@ -48,6 +48,50 @@
       "also_see": [
         "https://x.com/tenderkart/status/2138174994144489824"
       ]
+    },
+    {
+      "id": "universal-mep",
+      "name": "Universal MEP Projects and Engineering Services",
+      "role": "Tunnel ventilation and environmental control (CA-262)",
+      "tender_ids": [
+        "ca-262"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/bf799d83-22de-4ac6-907f-5dae3f266552",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "ltts",
+      "name": "L&T Technology Services",
+      "role": "Automatic fare collection for Lines 9 and 7A",
+      "tender_ids": [
+        "afc-9-7a"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/5499c880-6d07-4b45-8f96-888817adb564",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "amiand",
+      "name": "Amiand Consulting",
+      "role": "Consultant for the multi-modal integration works of Lines 9 and 7A",
+      "tender_ids": [
+        "mmi-pmc-9-7a"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/90102b65-e7c4-41c7-b0fe-48e3eca57e53",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "milestone",
+      "name": "Milestone Corporation",
+      "role": "Station signs for Line 6 and for Airport Colony, Line 7A (CA-309)",
+      "tender_ids": [
+        "ca-309"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e0c5dbf3-cf83-425c-acef-409640f393a2",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

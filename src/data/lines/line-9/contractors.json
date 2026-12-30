@@ -50,6 +50,62 @@
       "status": "reported",
       "source_url": "https://themetrorailguy.com/2024/07/12/rithwik-wins-mumbai-metro-dongri-depots-contract-ca-207/",
       "last_verified": "2026-11-10"
+    },
+    {
+      "id": "ltts",
+      "name": "L&T Technology Services",
+      "role": "Automatic fare collection for Lines 9 and 7A",
+      "tender_ids": [
+        "afc-9-7a"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/5499c880-6d07-4b45-8f96-888817adb564",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "amiand",
+      "name": "Amiand Consulting",
+      "role": "Consultant for the multi-modal integration works of Lines 9 and 7A",
+      "tender_ids": [
+        "mmi-pmc-9-7a"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/90102b65-e7c4-41c7-b0fe-48e3eca57e53",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "speco",
+      "name": "Speco Infrastructure",
+      "role": "Footbridges at Line 9 stations, two packages",
+      "tender_ids": [
+        "fob-l9-1",
+        "fob-l9-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/173ab697-992c-4d35-a11f-ac0890ae4a46",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "gajanan",
+      "name": "Gajanan Construction",
+      "role": "Multi-modal integration, Dahisar (E) to Kashigaon",
+      "tender_ids": [
+        "mmi-l9-1"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/d792ebf6-ed77-4777-93d9-b39ca3c83d1d",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "na-construction",
+      "name": "N A Construction",
+      "role": "Multi-modal integration, Sai Baba Nagar to Netaji Subhash Chandra Bose Stadium",
+      "tender_ids": [
+        "mmi-l9-2"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/5edd3b8c-fb50-47cb-82bd-de6584160ad6",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

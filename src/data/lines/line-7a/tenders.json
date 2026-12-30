@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "description": "Tenders and contract packages for Line 7A. Values in crore INR. 'tender_status' is floated, bids_opened, awarded, cancelled or unknown. Only packages whose source was read are listed; the telecom (Efkon), radio and fare collection (LTTS) contracts for Lines 9 and 7A, and the signalling, wait for a source read in full.",
-    "last_reviewed": "2026-10-30"
+    "description": "Tenders and contract packages for Line 7A. Values in crore INR. 'tender_status' is floated, bids_opened, awarded, cancelled or unknown. Only packages whose source was read are listed; the telecom (Efkon) and radio contracts for Lines 9 and 7A, and the signalling, wait for a source read in full.",
+    "last_reviewed": "2026-12-30"
   },
   "tenders": [
     {
@@ -86,6 +86,86 @@
       "also_see": [
         "https://x.com/tenderkart/status/2138174994144489824"
       ]
+    },
+    {
+      "id": "ca-262",
+      "package": "CA-262",
+      "scope": "Tunnel ventilation and environmental control for the underground section at the airport",
+      "floated": "2025-07-09",
+      "estimated_value_crore": 68.66,
+      "awarded_value_crore": null,
+      "awarded_to": "universal-mep",
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/bf799d83-22de-4ac6-907f-5dae3f266552",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart shows the contract awarded after 4 bids. We have not found the award value or date."
+    },
+    {
+      "id": "afc-9-7a",
+      "package": "Fare collection, Lines 9 and 7A",
+      "scope": "Automatic fare collection for Lines 9 and 7A, with two years of defect liability",
+      "floated": "2024-03-20",
+      "estimated_value_crore": 64.11,
+      "awarded_value_crore": null,
+      "awarded_to": "ltts",
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/5499c880-6d07-4b45-8f96-888817adb564",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart shows the contract awarded after 3 bids. We have not found the award value or date. One contract for both lines."
+    },
+    {
+      "id": "ca-309",
+      "package": "CA-309",
+      "scope": "Signs, graphics and station elements at the 13 stations of Line 6 and at Airport Colony (Line 7A)",
+      "floated": "2026-04-08",
+      "estimated_value_crore": 31.3,
+      "awarded_value_crore": null,
+      "awarded_to": "milestone",
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e0c5dbf3-cf83-425c-acef-409640f393a2",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart shows the contract awarded after 3 bids. We have not found the award value or date. One contract for both lines."
+    },
+    {
+      "id": "mmi-l7a",
+      "package": "MMI works, Airport Colony",
+      "scope": "Multi-modal integration facilities at Airport Colony station",
+      "floated": "2026-12-10",
+      "estimated_value_crore": 12.69,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/dbdac2e6-27e3-4345-93df-7f183fd86fd9",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 24 Dec 2026. TenderKart shows the technical bids opened, with no winner yet."
+    },
+    {
+      "id": "mmi-pmc-9-7a",
+      "package": "MMI consultant, Lines 9 and 7A",
+      "scope": "Project management consultant for the multi-modal integration works at 10 stations of Lines 9 and 7A",
+      "floated": "2024-09-20",
+      "estimated_value_crore": null,
+      "awarded_value_crore": null,
+      "awarded_to": "amiand",
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "awarded",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/90102b65-e7c4-41c7-b0fe-48e3eca57e53",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart shows the contract awarded after one bid. We have not found the award value or date. Earlier calls in March and July 2024 were cancelled. One contract for both lines."
     }
   ]
 }
