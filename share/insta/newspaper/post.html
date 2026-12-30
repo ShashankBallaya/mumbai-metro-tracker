@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Post: featured in Mumbai Tarun Bharat</title>
 <!-- Instagram post, 1080 x 1350. Rendered by render.mjs.
-     The newspaper photos are only cropped and scaled: no filter, no overlay. -->
+     The newspaper photos are only cropped, scaled and tilted: no filter, no overlay. -->
 <style>
   @font-face { font-family: 'Anek Latin Variable'; src: url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
@@ -13,16 +13,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { width: 1080px; background: var(--navy); }
   .strip { position: relative; display: flex; width: 1080px; height: 1350px; }
-  .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); color: var(--ink); }
+  .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: var(--orange); color: var(--navy); }
   /* Paper texture: the site's grain, under everything else. */
-  .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .055; mix-blend-mode: screen; }
+  .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .05; mix-blend-mode: multiply; }
   .slide > * { position: absolute; }
   .line { z-index: 1; top: 0; width: 1080px; height: 1350px; left: 0; }
   h1 { left: 90px; font: 800 170px/.88 'Anek Latin Variable'; font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
   h1 span { display: block; width: max-content; }
-  .o { color: var(--orange); }
+  .o { color: #fff8ec; }
   .sub { left: 90px; font: 500 46px/1 'Mukta'; white-space: nowrap; }
-  .clip { background-repeat: no-repeat; box-shadow: 0 2px 5px rgb(0 0 0 / .3), 0 14px 28px rgb(0 0 0 / .3), 0 44px 90px rgb(0 0 0 / .45); }
+  .clip { background-repeat: no-repeat; box-shadow: 0 2px 5px rgb(60 20 0 / .35), 0 10px 24px rgb(60 20 0 / .28), 0 30px 60px rgb(60 20 0 / .28); }
   svg { overflow: visible; }
 </style>
 </head>
@@ -31,13 +31,14 @@
 
 <section class="slide">
   <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:62px;font-size:214px"><span>We’re</span><span>in the</span><span class="o" data-fit="900">newspaper!</span></h1>
-  <p class="sub" data-sub style="top:654px">Mumbai Tarun Bharat | 30 Dec 2026</p>
-  <div class="clip" style="left:0;top:738px;width:1080px;height:426.6px">
+  <h1 style="top:70px"><span data-fit="900" style="line-height:.76">We’re in</span><span class="o" data-fit="900" style="line-height:.9">the newspaper!</span></h1>
+  <p class="sub" data-sub style="top:482px;font-weight:700">Mumbai Tarun Bharat | 30 Dec 2026</p>
+  <div class="clip" data-photo="masthead" data-crop="0,0,1880,365" style="left:60px;top:547px;width:960px;transform:rotate(-1.1deg)"></div>
+  <div class="clip" style="left:0;top:752px;width:1080px;height:426.6px">
     <!-- The full article, edge to edge so its text survives Instagram's downscaling and can be read on zoom. Cropped along the paper's own right edge so the dark table behind it does not show. -->
     <div data-photo="article" data-crop="0,0,2000,790" style="width:1080px;clip-path:polygon(0 0,98.65% 0,98.8% 2.5%,98.95% 7.6%,99.1% 12.6%,99.3% 25.3%,99.45% 38%,99.65% 50.6%,99.85% 63.3%,100% 76%,100% 100%,0 100%)"></div>
   </div>
-  <p class="sub" style="top:1212px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
+  <p class="sub" style="top:1216px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
 </section>
 
 </div>
@@ -45,17 +46,17 @@
 <!-- The route: the last station carries the site's address as its name. -->
 <svg width="0" height="0" style="position:absolute">
   <g id="route">
-    <path fill="none" stroke="#f26b1d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
-      d="M107 1236 H372"/>
-    <g fill="#ece5d8" stroke="#f26b1d" stroke-width="7" id="stops"></g>
+    <path fill="none" stroke="#0c1422" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
+      d="M-20 1240 H372"/>
+    <g fill="#ece5d8" stroke="#0c1422" stroke-width="7" id="stops"></g>
   </g>
 </svg>
 <script>
   // Station dots [x, y, r]; the bigger ones are the two termini.
-  for (const [x, y, r] of [[107,1236,17],[240,1236,12],[372,1236,17]])
+  for (const [x, y, r] of [[107,1240,12],[240,1240,12],[372,1240,17]])
     document.getElementById('stops').insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${r}"/>`);
   // Crops in photo pixels: x, y, w, h.
-  const SIZE = { article: 2000 };
+  const SIZE = { article: 2000, masthead: 1880 };
   for (const el of document.querySelectorAll('[data-photo]')) {
     const [x, y, w, h] = el.dataset.crop.split(',').map(Number), k = parseFloat(el.style.width) / w;
     el.style.height = h * k + 'px';
