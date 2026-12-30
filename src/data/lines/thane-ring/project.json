@@ -166,7 +166,7 @@
           {
             "name": "Tenders and design",
             "state": "now",
-            "note": "Viaduct awarded, {event:c-01}; station designs and contracts still out to tender; depot tender floated, {event:depot-tender}"
+            "note": "Viaduct awarded, {event:c-01}; design of the first six stations awarded, {event:ddc-01-award}; station contracts not awarded yet; depot tender floated, {event:depot-tender}"
           },
           {
             "name": "Civil construction",

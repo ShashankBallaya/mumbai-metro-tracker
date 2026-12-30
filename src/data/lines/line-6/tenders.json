@@ -180,11 +180,14 @@
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "floated",
-      "status": "verified",
-      "source_url": "https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page",
-      "last_verified": "2026-10-30",
-      "notes": "Tender ID 2026_MMRDA_1345405_1, MMRDA's Transport and Communication division, on mahatenders.gov.in (MMRDA's active list, read 30 Oct 2026). Bids close 12 Nov 2026, 6 pm; opening 13 Nov 2026."
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/2dbaa6b2-edc7-4171-a154-a7b958553031",
+      "last_verified": "2026-12-30",
+      "notes": "Tender ID 2026_MMRDA_1345405_1, MMRDA's Transport and Communication division. Bids closed 12 Nov 2026. TenderKart shows the price bids opened, with no winner yet (record of 17 Dec 2026).",
+      "also_see": [
+        "https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page"
+      ]
     }
   ]
 }

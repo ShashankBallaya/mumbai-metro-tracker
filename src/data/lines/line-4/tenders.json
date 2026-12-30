@@ -344,17 +344,20 @@
       "id": "ca-194",
       "package": "CA-194",
       "scope": "Architectural finishing and steel roofs, 7 stations: Mulund Fire Station, Mulund Naka, Teen Haath Naka, RTO Thane, Mahapalika Marg, Cadbury Junction, Majiwada",
-      "floated": "2023-10",
+      "floated": "2023-10-13",
       "estimated_value_crore": 198.19,
-      "awarded_value_crore": null,
-      "awarded_to": null,
-      "award_date": null,
+      "awarded_value_crore": 214,
+      "awarded_to": "eagle-infra",
+      "award_date": "2025-07",
       "duration_months": 20,
-      "tender_status": "unknown",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/2024/02/08/eagle-infra-wins-mumbai-metro-line-4-stations-finishing-contract-ca-194/",
-      "last_verified": "2026-10-31",
-      "notes": "Eagle Infra India was the lowest bidder (8 Feb 2024) at Rs 245.64 crore, 24% over the estimate; Landmark bid Rs 250.74 crore, Godrej & Boyce Rs 259.24 crore. No award was found."
+      "source_url": "https://tenderkart.in/tender/3a53e8ef-5f91-4dbd-92b1-cfc96fb81812",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to Eagle Infra India, from five bids, and gives no value. Metro Rail News (18 Jul 2025) reports the letter of acceptance at Rs 214 crore, for 608 days, and does not give its day: https://metrorailnews.in/peb-contract-of-mumbai-metro-line-4/amp. Eagle Infra's bid of February 2024 was Rs 245.64 crore, 24% over the estimate; Landmark bid Rs 250.74 crore, Godrej & Boyce Rs 259.24 crore.",
+      "also_see": [
+        "https://themetrorailguy.com/2024/02/08/eagle-infra-wins-mumbai-metro-line-4-stations-finishing-contract-ca-194/"
+      ]
     },
     {
       "id": "ca-222",
@@ -362,47 +365,56 @@
       "scope": "Architectural finishing and steel roofs, 7 stations: Garodia Nagar, Pant Nagar, Laxmi Nagar, Shreyas Cinema, Godrej Company, Vikhroli Metro, Surya Nagar",
       "floated": "2023-10",
       "estimated_value_crore": 200.83,
-      "awarded_value_crore": null,
-      "awarded_to": null,
+      "awarded_value_crore": 217.4,
+      "awarded_to": "godrej-boyce",
       "award_date": null,
       "duration_months": 20,
-      "tender_status": "unknown",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/2024/02/29/godrej-wins-mumbai-metro-line-4-stations-finishing-peb-contract-ca-222/",
-      "last_verified": "2026-10-31",
-      "notes": "Godrej & Boyce was the lowest bidder (February 2024) at Rs 251.02 crore, 25% over the estimate; Eagle Infra bid Rs 257.62 crore, Landmark Rs 261.80 crore. No award was found."
+      "source_url": "https://tenderkart.in/tender/e97d137a-6524-4f60-bfff-df9741433b3e",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to Godrej & Boyce at Rs 217.40 crore, from three bids, and does not give the date. Matched by scope (7 Line 4 stations, finishing and steel roofs) and by the estimate, Rs 200.83 crore. Godrej & Boyce's bid of February 2024 was Rs 251.02 crore, 25% over the estimate; Eagle Infra bid Rs 257.62 crore, Landmark Rs 261.80 crore.",
+      "also_see": [
+        "https://themetrorailguy.com/2024/02/29/godrej-wins-mumbai-metro-line-4-stations-finishing-peb-contract-ca-222/"
+      ]
     },
     {
       "id": "ca-243",
       "package": "CA-243",
       "scope": "Architectural finishing and steel roofs, 4 stations, Kapurbawdi to Dongripada",
-      "floated": null,
-      "estimated_value_crore": null,
+      "floated": "2024-07-31",
+      "estimated_value_crore": 152.91,
       "awarded_value_crore": null,
-      "awarded_to": null,
+      "awarded_to": "na-construction",
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/mumbai-metro-green-line-information-route-map-fares-timings-tenders-status-updates/",
-      "last_verified": "2026-10-31",
-      "notes": "\"Bidding underway\" on The Metro Rail Guy's Green Line page (updated 14 Sep 2025). No report of its bids was found."
+      "source_url": "https://tenderkart.in/tender/68606acb-4c54-4ce9-babb-6b28b61f5f6e",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to N A Construction, from three bids; bids closed 21 Aug 2024. Stations named: Kapurbawdi, Manpada, Tikujiniwadi and Dongripada. It gives the same figure, Rs 152.91 crore, as the tender value and as the award, so we show it as the estimate only. The award date is not given.",
+      "also_see": [
+        "https://themetrorailguy.com/mumbai-metro-green-line-information-route-map-fares-timings-tenders-status-updates/"
+      ]
     },
     {
       "id": "ca-257",
       "package": "CA-257",
       "scope": "Architectural finishing and steel roofs, 4 stations, Vijay Garden to Gaimukh",
-      "floated": null,
-      "estimated_value_crore": null,
+      "floated": "2024-07-31",
+      "estimated_value_crore": 151.88,
       "awarded_value_crore": null,
-      "awarded_to": null,
+      "awarded_to": "na-construction",
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/mumbai-metro-green-line-information-route-map-fares-timings-tenders-status-updates/",
-      "last_verified": "2026-10-31",
-      "notes": "\"Bidding underway\" on The Metro Rail Guy's Green Line page (updated 14 Sep 2025). No report of its bids was found."
+      "source_url": "https://tenderkart.in/tender/d3ccef9c-28e5-4f6e-a6a6-7f439ec80d2c",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to N A Construction, from three bids; bids closed 21 Aug 2024. Stations named: Vijay Garden, Kasarvadavali, Gowniwada and Gaimukh. It gives the same figure, Rs 151.88 crore, as the tender value and as the award, so we show it as the estimate only. The award date is not given.",
+      "also_see": [
+        "https://themetrorailguy.com/mumbai-metro-green-line-information-route-map-fares-timings-tenders-status-updates/"
+      ]
     },
     {
       "id": "ca-290",
@@ -414,11 +426,14 @@
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
+      "tender_status": "cancelled",
       "status": "reported",
-      "source_url": "https://metrorailnews.in/?p=75690",
-      "last_verified": "2026-10-31",
-      "notes": "Tender 2025_MMRDA_1220864_1, ref MMRDA/4/MMRP/CA-290; bids closed 13 Oct 2025. No result was found."
+      "source_url": "https://tenderkart.in/tender/3115c7d2-77ac-4f12-9cdf-a9e777e5a02b",
+      "last_verified": "2026-12-30",
+      "notes": "Tender 2025_MMRDA_1220864_1, ref MMRDA/4/MMRP/CA-290. Five bids were admitted on 28 Oct 2025. MMRDA cancelled the tender on 20 Feb 2026 for administrative reasons (the portal's record, on TenderKart). A tender of 27 Apr 2026 covers five of the six stations, Naval Housing to Sonapur, with no result yet: https://tenderkart.in/tender/ee2a2b2a-e9d7-4903-8463-ef98a48cb06b",
+      "also_see": [
+        "https://metrorailnews.in/?p=75690"
+      ]
     },
     {
       "id": "mmi-l4",
@@ -440,17 +455,20 @@
       "id": "car-transport",
       "package": "Car transport",
       "scope": "Road transport of metro cars and their machinery to the line, for trial runs",
-      "floated": "2025-07",
+      "floated": "2025-07-01",
       "estimated_value_crore": 8.28,
       "awarded_value_crore": null,
-      "awarded_to": null,
+      "awarded_to": "jm-baxi-heavy",
       "award_date": null,
       "duration_months": 24,
-      "tender_status": "unknown",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://www.freepressjournal.in/mumbai/mmrda-floats-tender-to-transport-metro-cars-for-lines-4-4a-paving-way-for-trial-runs",
-      "last_verified": "2026-10-31",
-      "notes": "EMD Rs 16.56 lakh; bids due 30 Jul 2025; 24 months, extendable by 12. No package number or result was found."
+      "source_url": "https://tenderkart.in/tender/443a9ff3-b36e-4228-8cb4-6a6d32acf37b",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to J M Baxi Heavy, from four bids, with no award value or date: cars and machines from the Mandale depot to the Line 4 and 4A viaduct between Gaimukh and Cadbury Junction, and back. Bids closed 7 Aug 2025. EMD Rs 16.56 lakh; 24 months, extendable by 12. TenderKart's tender value, Rs 9.77 crore, equals the reported Rs 8.28 crore with 18% GST (our working).",
+      "also_see": [
+        "https://www.freepressjournal.in/mumbai/mmrda-floats-tender-to-transport-metro-cars-for-lines-4-4a-paving-way-for-trial-runs"
+      ]
     },
     {
       "id": "mmmocl-car-transport-2026",

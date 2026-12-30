@@ -93,6 +93,17 @@
       "last_verified": "2026-10-09"
     },
     {
+      "id": "ca239-award",
+      "title": "IRCON gets the power and E&M contract",
+      "summary": "MMRDA awards CA-239 to IRCON International: power supply, overhead wires, electrical and mechanical works, lifts and escalators for Phase 1. Sources give different values.",
+      "date": "2025-06",
+      "date_precision": "month",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://themetrorailguy.com/2025/02/21/ircon-wins-mumbai-metro-line-5s-electrification-em-contract-ca-239/",
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "ca241-award",
       "date": "2025-10-31",
       "date_precision": "day",
@@ -235,7 +246,7 @@
       "date_precision": "day",
       "kind": "tender",
       "title": "Consultant tender for Phase 3 and the spur, again",
-      "summary": "MMRDA invites bids again for a general consultant for Durgadi to Kalyan and the Ulhasnagar spur, 7 stations, for 96 months. Bids close mid-December 2026.",
+      "summary": "MMRDA invites bids again for a general consultant for Durgadi to Kalyan and the Ulhasnagar spur, 7 stations, for 96 months. Bids now close on 14 January 2027.",
       "status": "verified",
       "source_url": "https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page",
       "last_verified": "2026-11-20"

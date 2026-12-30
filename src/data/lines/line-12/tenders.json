@@ -94,32 +94,33 @@
       "id": "systems-2026",
       "package": "CA-315 (unconfirmed)",
       "scope": "Rolling stock, CBTC signalling, telecom, traction and power supply, depot equipment, lifts, escalators and other systems, with a 2-year defect liability period and 5 years of maintenance",
-      "floated": "2026-06",
+      "floated": "2026-05-29",
       "estimated_value_crore": 4882,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
-      "tender_status": "floated",
+      "tender_status": "bids_opened",
       "status": "reported",
-      "source_url": "https://metrorailnews.in/mmrda-invites-bids-for-rolling-stock-and-signalling-systems-for-mumbai-metro-line-12/",
-      "also_see": ["https://urbanacres.in/mumbai-metro-line-12-tender-advances-network/"],
-      "notes": "The package number CA-315 and an EMD of Rs 24.40 crore appeared only in a search snippet from a paywalled page; treat both as unverified. Bidders not known yet.",
-      "last_verified": "2026-09-28"
+      "source_url": "https://tenderkart.in/tender/c1192ef5-773f-4bc2-9e8d-42042c9908ca",
+      "also_see": ["https://metrorailnews.in/mmrda-invites-bids-for-rolling-stock-and-signalling-systems-for-mumbai-metro-line-12/", "https://urbanacres.in/mumbai-metro-line-12-tender-advances-network/"],
+      "notes": "Bids closed 25 Jun 2026. TenderKart shows the price bids opened, with no bidder or winner named (record of 9 Dec 2026). It does not print a package number: CA-315 appeared only in a search snippet from a paywalled page, so treat it as unverified.",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "ca-316",
       "package": "CA-316",
       "scope": "Design, supply, installation, testing and commissioning of standard gauge ballastless track from Kalyan to Katai Naka, and ballasted, ballastless and special track at the Nilje depot",
-      "floated": "2026-09",
+      "floated": "2026-09-16",
       "estimated_value_crore": null,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "tender_status": "bids_opened",
       "status": "reported",
-      "source_url": "https://x.com/bodkeitis/status/2112166374789284190",
-      "notes": "Swarup Bodke on X: bids invited (post of 16 Sep 2026, with the tender's key plan, which names package CA-316), and 5 bidders, not yet disclosed (19 Oct 2026). The key plan runs from Kalyan (ch. -980.5 m) to Katai Naka (ch. 9,960 m) and to the Nilje depot; see SOURCES.md, Line 12 lead 1. Not yet found on mahatenders.gov.in or MMRDA's site.",
-      "last_verified": "2026-10-19"
+      "source_url": "https://tenderkart.in/tender/45f6a786-e52f-4390-8aea-6e5257e8d567",
+      "notes": "Bids closed 16 Oct 2026. TenderKart shows the technical bids opened, with no result yet (record of 9 Dec 2026); an addendum file there carries the number CA-316. Swarup Bodke on X: 5 bidders, not yet disclosed (19 Oct 2026). The key plan he posted runs from Kalyan (ch. -980.5 m) to Katai Naka (ch. 9,960 m) and to the Nilje depot; see SOURCES.md, Line 12 lead 1.",
+      "last_verified": "2026-12-30",
+      "also_see": ["https://x.com/bodkeitis/status/2112166374789284190"]
     }
   ]
 }

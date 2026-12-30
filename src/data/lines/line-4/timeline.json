@@ -170,6 +170,17 @@
       "last_verified": "2026-10-19"
     },
     {
+      "id": "ca194-award",
+      "title": "Eagle Infra gets seven stations to finish",
+      "summary": "Eagle Infra India receives the letter of acceptance for CA-194, reported at Rs 214 crore: finishing and steel roofs at seven stations, Mulund Fire Station to Majiwada, in 608 days.",
+      "date": "2025-07",
+      "date_precision": "month",
+      "kind": "award",
+      "status": "reported",
+      "source_url": "https://metrorailnews.in/peb-contract-of-mumbai-metro-line-4/amp",
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "first-trial-run",
       "date": "2025-09-22",
       "date_precision": "day",

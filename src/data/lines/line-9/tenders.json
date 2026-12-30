@@ -24,17 +24,20 @@
       "id": "ca-167",
       "package": "CA-167",
       "scope": "Ballastless track from Dahisar (E) to Bhayandar, with a third track, a siding and a dead end at Dahisar",
-      "floated": "2023-04",
+      "floated": "2023-04-05",
       "estimated_value_crore": 88.28,
-      "awarded_value_crore": null,
+      "awarded_value_crore": 77.85,
       "awarded_to": "rahee",
-      "award_date": null,
+      "award_date": "2024-03",
       "duration_months": 18,
-      "tender_status": "bids_opened",
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/2023/09/22/mumbai-metro-line-9-rahee-wins-track-work-contract-ca-167/",
-      "last_verified": "2026-11-10",
-      "notes": "Estimate before tax. Bids with tax: Rahee Rs 91.86 crore (lowest), Paras Railtech Rs 92.65 crore, Texmaco Rs 99.56 crore, ITD Cementation Rs 114.38 crore. The award was not yet made when The Metro Rail Guy reported it (22 Sep 2023)."
+      "source_url": "https://tenderkart.in/tender/6eb701fa-1f2b-4ebb-8c81-ece1f544992d",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to Rahee Infratech, from five bids, with no value. The Metro Rail Guy (12 Apr 2024) reports the award in March 2024 at Rs 77.85 crore without GST: https://themetrorailguy.com/2024/04/12/rahee-awarded-mumbai-metro-line-9s-track-work-contract-ca-167/. Bids with tax: Rahee Rs 91.86 crore, Paras Railtech Rs 92.65 crore, Texmaco Rs 99.56 crore, ITD Cementation Rs 114.38 crore.",
+      "also_see": [
+        "https://themetrorailguy.com/2023/09/22/mumbai-metro-line-9-rahee-wins-track-work-contract-ca-167/"
+      ]
     },
     {
       "id": "ca-176",

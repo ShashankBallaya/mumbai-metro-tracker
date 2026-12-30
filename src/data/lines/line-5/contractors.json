@@ -66,6 +66,15 @@
       "status": "verified",
       "source_url": "https://mahatenders.gov.in/nicgep/app?page=ResultOfTenders&service=page",
       "last_verified": "2026-10-30"
+    },
+    {
+      "id": "ircon",
+      "name": "IRCON International",
+      "role": "Power supply, traction, E&M, lifts and escalators, Phase 1 (CA-239)",
+      "tender_ids": ["ca-239"],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/c23a8fc0-67ef-4576-9964-a52808d3c275",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": []

@@ -107,20 +107,19 @@
       "id": "ca-239",
       "package": "CA-239",
       "scope": "Overhead electrification, power supply, traction, electrical and mechanical works, lifts and escalators",
-      "floated": "2024-02",
+      "floated": "2024-02-28",
       "estimated_value_crore": null,
       "awarded_value_crore": null,
-      "awarded_to": null,
-      "award_date": null,
-      "duration_months": null,
-      "tender_status": "bids_opened",
+      "awarded_to": "ircon",
+      "award_date": "2025-06",
+      "duration_months": 25,
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://themetrorailguy.com/2025/02/21/ircon-wins-mumbai-metro-line-5s-electrification-em-contract-ca-239/",
-      "notes": "4 technical bids in November 2024; IRCON International lowest bidder in February 2025, reported as 15.42% above MMRDA's estimate. Reports give Rs 428 crore (estimate) and Rs 494 to 497 crore (IRCON's bid); which figure is which is not clear, so none is shown. No award notice found.",
-      "also_see": [
-        "https://metrorailtoday.com/news/ircon-international-wins-494-crore-systems-contract-of-mumbai-metro-line-5"
-      ],
-      "last_verified": "2026-10-30"
+      "source_url": "https://tenderkart.in/tender/c23a8fc0-67ef-4576-9964-a52808d3c275",
+      "notes": "The portal's record, on TenderKart, shows the contract with IRCON International, 756 days. Bids: IRCON Rs 497.48 crore, L&T Rs 649 crore, Ashoka Buildcon Rs 699.01 crore, RVNL Rs 765 crore. The award value is not shown because figures differ: the same record gives both Rs 471.30 crore and Rs 553.26 crore, and The Metro Rail Guy (25 Jun 2025) gives Rs 497.46 crore. The month is that report's; the portal's contract date is 14 Oct 2025. The estimate also differs: Rs 428 crore in reports, Rs 543 crore on TenderKart.",
+      "also_see": ["https://themetrorailguy.com/2025/02/21/ircon-wins-mumbai-metro-line-5s-electrification-em-contract-ca-239/", "https://metrorailtoday.com/news/ircon-international-wins-494-crore-systems-contract-of-mumbai-metro-line-5"],
+      "last_verified": "2026-12-30",
+      "tender_id": "2024_MMRDA_1018857_1"
     },
     {
       "id": "ca-241",
@@ -151,17 +150,18 @@
       "package": "CA-242",
       "scope": "Automatic fare collection for Phases 1 and 2, with 15 years of maintenance after a 2-year defect period",
       "floated": "2024-03-20",
-      "estimated_value_crore": null,
+      "estimated_value_crore": 174.35,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "duration_months": 46,
-      "tender_status": "unknown",
-      "status": "verified",
-      "source_url": "https://www.aiib.org/en/opportunities/business/project-procurement/_download/India/SPN-for-Package-3-20240318.pdf",
+      "tender_status": "cancelled",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/8ec1a2ae-f233-42d7-a53a-82a761f60f0c",
       "reference": "MMRDA/5/AFC/CA-242",
-      "notes": "MMRDA's specific procurement notice, published by AIIB (international open tender, single stage, two envelopes). Documents from 20 Mar 2024 to 6 Jun 2024; bids due 26 Jun 2024 3:00 PM; tender security Rs 1.744 crore; 46 months to design and build, then 17 years of maintenance including the 2-year defect period. No bidders or award found.",
-      "last_verified": "2026-10-30"
+      "notes": "MMRDA's specific procurement notice, published by AIIB (international open tender, single stage, two envelopes). Documents from 20 Mar 2024 to 6 Jun 2024; bids due 26 Jun 2024 3:00 PM; tender security Rs 1.744 crore; 46 months to design and build, then 17 years of maintenance including the 2-year defect period. No bidders or award found. TenderKart lists the tender as cancelled, with no bidders; its last closing date was 7 Jan 2025 and the cancellation date is not given. Matched by scope (both phases, 15 years of maintenance after 2) and by the value, of which the security is 1%.",
+      "last_verified": "2026-12-30",
+      "also_see": ["https://www.aiib.org/en/opportunities/business/project-procurement/_download/India/SPN-for-Package-3-20240318.pdf"]
     },
     {
       "id": "ca-246",
@@ -237,38 +237,39 @@
       "id": "signage-2026",
       "package": "CA-311",
       "scope": "Signage graphics and station furniture (design, supply, installation, testing and commissioning) at the six elevated Phase 1 stations",
-      "floated": "2026-04",
-      "estimated_value_crore": null,
+      "floated": "2026-04-15",
+      "estimated_value_crore": 11.56,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "floated",
+      "tender_status": "bids_opened",
       "status": "reported",
-      "source_url": "https://x.com/MH04Thane/status/2044433883182317833",
-      "notes": "Better Thane (@MH04Thane) on X, 15 Apr 2026, with drawings from the tender: area maps, the network and fare-zone maps, exit signs, and station signs such as Balkum Naka's, numbered 501. Package number CA-311 (ref MMRDA/MPIU/ML5/CA-311, tender ID 2026_MMRDA_1295210_1) and a value of about Rs 11.56 crore come from tender aggregator listings (infralens, publicservicesmap), with a corrigendum of 1 May 2026; not checked on the portal, so the value is not shown. Bidders not found.",
-      "last_verified": "2026-10-30"
+      "source_url": "https://tenderkart.in/tender/6102e0d8-e160-4148-9109-80e71cd62b70",
+      "notes": "The portal's record, on TenderKart (read there 8 Dec 2026): five bids admitted on 30 Jun 2026, and two price bids opened on 19 Aug 2026. No winner yet. Better Thane (@MH04Thane) posted drawings from the tender on X, 15 Apr 2026: area maps, the network and fare-zone maps, exit signs, and station signs such as Balkum Naka's, numbered 501.",
+      "last_verified": "2026-12-30",
+      "also_see": ["https://x.com/MH04Thane/status/2044433883182317833"],
+      "tender_id": "2026_MMRDA_1295210_1",
+      "reference": "MMRDA/MPIU/ML5/CA-311"
     },
     {
       "id": "ca-303",
       "package": "CA-303",
       "scope": "Standard-gauge track work (ballasted and ballastless) at the Kasheli depot",
-      "floated": "2026-06",
+      "floated": "2026-06-02",
       "estimated_value_crore": 84.35,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "duration_months": 20,
-      "tender_status": "unknown",
+      "tender_status": "bids_opened",
       "status": "reported",
-      "source_url": "https://www.freepressjournal.in/mumbai/mmrda-floats-8434-crore-tender-for-track-works-at-kasheli-depot-of-thane-bhiwandi-kalyan-metro-line-5",
+      "source_url": "https://tenderkart.in/tender/e26a834f-70c4-4620-b123-25de0915e140",
       "reference": "MMRDA/MPIU/ML5/CA-303",
       "tender_id": "2026_MMRDA_1306298_1",
-      "notes": "Free Press Journal (June 2026): about Rs 84.34 to 84.35 crore, 20 months including the monsoon; pre-bid meeting 10 Jun 2026; bids due 30 Jun 2026. Reports give the bid security as Rs 42.17 lakh or Rs 4.22 lakh. The tender ID is from aggregator listings. No bidders or award found.",
-      "also_see": [
-        "https://metrorailnews.in/bids-invited-for-track-work-mumbai-metro-line-5/"
-      ],
-      "last_verified": "2026-10-30"
+      "notes": "The portal's record, on TenderKart (read there 29 Dec 2026): five bids admitted on 2 Jul 2026, and their price bids opened on 24 Aug 2026. The bidders are not named and there is no winner yet. Free Press Journal (June 2026): 20 months including the monsoon.",
+      "also_see": ["https://www.freepressjournal.in/mumbai/mmrda-floats-8434-crore-tender-for-track-works-at-kasheli-depot-of-thane-bhiwandi-kalyan-metro-line-5", "https://metrorailnews.in/bids-invited-for-track-work-mumbai-metro-line-5/"],
+      "last_verified": "2026-12-30"
     },
     {
       "id": "ca-293",
@@ -309,7 +310,7 @@
       "reference": "MMRDA/MMRP/ML05(II)/CA-317",
       "chainage_m": { "from": 12200, "to": 17860, "zero": "main line, as in the Phase 1 environmental report (Sep 2023)" },
       "stations_matched": ["bhiwandi", "temghar"],
-      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 29 Oct 2026 6:50 PM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 8.96 crore (Rs 0.90 crore online, Rs 8.06 crore by bank guarantee). Bid documents read 5 Nov 2026: Bhiwandi underground station at ch. 14,220 (box 225 m by 24 m); Temghar at ch. 17,371.93; tunnels 5.8 m inside diameter, two TBMs launched at the Temghar end; mid-tunnel ventilation shaft at ch. 15,020 and three cross passages. MMRDA's schedules: Rs 18.31 crore miscellaneous works (Schedule B), Rs 116.08 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,434.18, 896.36 and 717.09 crore for one, two or three past projects; turnover Rs 537.82 crore) are 80, 50, 40 and 30% of about Rs 1,793 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build.",
+      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 29 Oct 2026 6:50 PM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 8.96 crore (Rs 0.90 crore online, Rs 8.06 crore by bank guarantee). Bid documents read 5 Nov 2026: Bhiwandi underground station at ch. 14,220 (box 225 m by 24 m); Temghar at ch. 17,371.93; tunnels 5.8 m inside diameter, two TBMs launched at the Temghar end; mid-tunnel ventilation shaft at ch. 15,020 and three cross passages. MMRDA's schedules: Rs 18.31 crore miscellaneous works (Schedule B), Rs 116.08 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,434.18, 896.36 and 717.09 crore for one, two or three past projects; turnover Rs 537.82 crore) are 80, 50, 40 and 30% of about Rs 1,793 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build. Update 30 Dec 2026: TenderKart lists the tender as still open, with bids now closing 12 Jan 2027, 12:00 noon.",
       "also_see": [
         "https://www.freepressjournal.in/mumbai/mumbai-metro-line-5-extension-to-ulhasnagar-to-be-completed-in-48-months-mmrda-invites-bids-for-next-phases"
       ],
@@ -332,7 +333,7 @@
       "reference": "MMRDA/MMRP/ML5(II III)/CA-318",
       "chainage_m": { "from": 17860, "to": 26140, "zero": "main line, as in the Phase 1 environmental report (Sep 2023)" },
       "stations_matched": ["rajnouli", "gove-gaon", "kon-gaon", "kongaon-west", "durgadi-fort", "khadakpada", "bhoirwadi"],
-      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 30 Oct 2026 10:00 AM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 7.20 crore (Rs 0.72 crore online, Rs 6.48 crore by bank guarantee). Bid documents read 5 Nov 2026: station centres Rajnouli 18,308, Gove Gaon 19,540, Kon Gaon West 20,805, Kon Gaon East 21,921, Durgadi 23,099, Khadakpada 24,604 (24,605 in the requirements), Bhoirwadi 25,875; each box 145 m. The plan sheets print coordinates for six of them. Pier positions at Durgadi Chowk must clear the memorial statue there. MMRDA's schedules: Rs 39.36 crore miscellaneous works (Schedule B), Rs 91.59 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,151.54, 719.71 and 575.77 crore; turnover Rs 431.83 crore) are 80, 50, 40 and 30% of about Rs 1,439 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build.",
+      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 30 Oct 2026 10:00 AM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 7.20 crore (Rs 0.72 crore online, Rs 6.48 crore by bank guarantee). Bid documents read 5 Nov 2026: station centres Rajnouli 18,308, Gove Gaon 19,540, Kon Gaon West 20,805, Kon Gaon East 21,921, Durgadi 23,099, Khadakpada 24,604 (24,605 in the requirements), Bhoirwadi 25,875; each box 145 m. The plan sheets print coordinates for six of them. Pier positions at Durgadi Chowk must clear the memorial statue there. MMRDA's schedules: Rs 39.36 crore miscellaneous works (Schedule B), Rs 91.59 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,151.54, 719.71 and 575.77 crore; turnover Rs 431.83 crore) are 80, 50, 40 and 30% of about Rs 1,439 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build. Update 30 Dec 2026: TenderKart lists the tender as still open, with bids now closing 12 Jan 2027, 12:00 noon.",
       "last_verified": "2026-11-05"
     },
     {
@@ -355,7 +356,7 @@
         { "part": "B", "from": 383, "to": 5272, "zero": "Line 5A spur, from Bhoirwadi, as in the March 2026 key plan" }
       ],
       "stations_matched": ["shivaji-path", "shanti-nagar", "shivaji-chowk", "ulhasnagar"],
-      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 30 Oct 2026 10:00 AM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 6.66 crore (Rs 0.67 crore online, Rs 5.99 crore by bank guarantee). Bid documents read 5 Nov 2026: the tender names all four stations; centres at line ch. 27,820 (Shivaji Maharaj Path), 28,226, 29,606 and 30,856 (spur stations, on the spur's own line chainage). Steel spans over the Valdhuni flyover, the Smart City flyover, the railway (55 m) and the Valdhuni river (62 + 73.5 + 62 m); the road flyover joins the Valdhuni flyover. Kalyan station is not in this package. MMRDA's schedules: Rs 39.24 crore miscellaneous works (Schedule B), Rs 84.58 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,065.74, 666.09 and 532.87 crore; turnover Rs 399.65 crore) are 80, 50, 40 and 30% of about Rs 1,332 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build.",
+      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 30 Oct 2026 10:00 AM. Lump-sum, 2 covers. Tender fee Rs 11,800 plus Rs 500 processing. Bid security Rs 6.66 crore (Rs 0.67 crore online, Rs 5.99 crore by bank guarantee). Bid documents read 5 Nov 2026: the tender names all four stations; centres at line ch. 27,820 (Shivaji Maharaj Path), 28,226, 29,606 and 30,856 (spur stations, on the spur's own line chainage). Steel spans over the Valdhuni flyover, the Smart City flyover, the railway (55 m) and the Valdhuni river (62 + 73.5 + 62 m); the road flyover joins the Valdhuni flyover. Kalyan station is not in this package. MMRDA's schedules: Rs 39.24 crore miscellaneous works (Schedule B), Rs 84.58 crore provisional sum for utilities (Schedule C). The tender does not print the estimate; its qualification limits (Rs 1,065.74, 666.09 and 532.87 crore; turnover Rs 399.65 crore) are 80, 50, 40 and 30% of about Rs 1,332 crore (derived, our working). Corrigendum 2 (4 Nov 2026) moved the dates for all three Line 5 civil tenders: pre-bid meeting 20 Nov 2026 3:00 PM at MMRDA, BKC; bids close 8 Dec 2026 3:00 PM; bids open 10 Dec 2026 12:00 noon. 48 months to build from the letter of acceptance: 12 for land, utilities and permissions, then 36 to design and build. Update 30 Dec 2026: TenderKart lists the tender as still open, with bids now closing 12 Jan 2027, 12:00 noon.",
       "last_verified": "2026-11-05"
     },
     {
@@ -397,7 +398,7 @@
         "ulhasnagar"
       ],
       "replaces": "ca-293",
-      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 20 Nov 2026 9:00 AM (portal ref MMRDA/MMRP/L-5/Phase III). Tender document (November 2026) read 20 Nov 2026. Re-tender of the cancelled CA-293. Least cost quality based selection; bids need 80 of 100 technical marks; joint ventures of at most two firms. Bid security Rs 1.30 crore (Rs 13 lakh online, Rs 1.17 crore by bank guarantee). Term 96 months: 42 for pre-construction and civil works, 42 for system works, 12 for track works. Dates in the document: pre-bid meeting 30 Nov 2026 12:00 noon; bids close 15 Dec 2026 5:00 PM (the portal list shows 14 Dec 2026 5:00 PM); technical bids open 16 Dec 2026 12:00 noon; financial bids 24 Dec 2026 12:00 noon if possible. Station centres on the Phase 3 chainage: Durgadi 550, Khadakpada 2,060, Bhoirwadi 3,330, Shivaji Path 5,290; Kalyan, a Line 12 station, at 6,484.49 in the table, but 72.7 m past the corridor end (about 6,629.89) by the text and the inter-station distance; Kon Gaon East is 696.09 m before the zero. On the spur: Shanti Nagar 2,050, Shivaji Chowk 3,430, Ulhasnagar 4,680. All seven are side-platform stations. Route notes: the spur leaves on its own viaduct at ch. 3,630, north of the main line; near Bhawani Chowk the metro runs on the southern edge of Murbad road at level 3, above the two levels of MMRDA's elevated road from Palms Water Resort to Vitthalwadi (being built); at the flyover now being built on the Kalyan-Murbad road it runs at level 2 on portal frames; some properties are affected at the sharp turn at Shivaji Chowk. The spur passes between the Ganesh Ghat bus depot and St Thomas Cathedral, crosses the Central Railway line to Nashik at spur ch. 800, follows the Valdhuni river bank, then the Kalyan-Badlapur road median to Ulhasnagar station near Galaxy mall, about 1 km from Ulhasnagar railway station. The tender does not print the estimate; its qualification limits (Rs 170, 107 and 85 crore for one, two or three past projects) are 80, 50 and 40% of about Rs 213 crore (derived, our working). The scoring table in the same document says Rs 172 crore for one project.",
+      "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 20 Nov 2026 9:00 AM (portal ref MMRDA/MMRP/L-5/Phase III). Tender document (November 2026) read 20 Nov 2026. Re-tender of the cancelled CA-293. Least cost quality based selection; bids need 80 of 100 technical marks; joint ventures of at most two firms. Bid security Rs 1.30 crore (Rs 13 lakh online, Rs 1.17 crore by bank guarantee). Term 96 months: 42 for pre-construction and civil works, 42 for system works, 12 for track works. Dates in the document: pre-bid meeting 30 Nov 2026 12:00 noon; bids close 15 Dec 2026 5:00 PM (the portal list shows 14 Dec 2026 5:00 PM); technical bids open 16 Dec 2026 12:00 noon; financial bids 24 Dec 2026 12:00 noon if possible. Station centres on the Phase 3 chainage: Durgadi 550, Khadakpada 2,060, Bhoirwadi 3,330, Shivaji Path 5,290; Kalyan, a Line 12 station, at 6,484.49 in the table, but 72.7 m past the corridor end (about 6,629.89) by the text and the inter-station distance; Kon Gaon East is 696.09 m before the zero. On the spur: Shanti Nagar 2,050, Shivaji Chowk 3,430, Ulhasnagar 4,680. All seven are side-platform stations. Route notes: the spur leaves on its own viaduct at ch. 3,630, north of the main line; near Bhawani Chowk the metro runs on the southern edge of Murbad road at level 3, above the two levels of MMRDA's elevated road from Palms Water Resort to Vitthalwadi (being built); at the flyover now being built on the Kalyan-Murbad road it runs at level 2 on portal frames; some properties are affected at the sharp turn at Shivaji Chowk. The spur passes between the Ganesh Ghat bus depot and St Thomas Cathedral, crosses the Central Railway line to Nashik at spur ch. 800, follows the Valdhuni river bank, then the Kalyan-Badlapur road median to Ulhasnagar station near Galaxy mall, about 1 km from Ulhasnagar railway station. The tender does not print the estimate; its qualification limits (Rs 170, 107 and 85 crore for one, two or three past projects) are 80, 50 and 40% of about Rs 213 crore (derived, our working). The scoring table in the same document says Rs 172 crore for one project. Update 30 Dec 2026: TenderKart lists the tender as still open, with bids now closing 14 Jan 2027, 3:00 PM.",
       "last_verified": "2026-11-20"
     },
     {

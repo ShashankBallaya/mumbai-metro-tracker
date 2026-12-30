@@ -753,7 +753,7 @@ function line9(line: Line): Answer[] {
     {
       id: 'builder',
       q: 'Who is building Line 9?',
-      a: `MMRDA. J Kumar Infraprojects builds the viaduct, stations and flyover (package CA-48, ${formatDate(tender('ca-48').award_date)}, shared with 7A). Rahee Infratech bid lowest for the track (CA-167), Leena Powertech and Umesh Brothers for the power (CA-176, with 7A), and Rithwik-Soma JV won the Dongri depot (CA-207), which MMRDA has since dropped, all as reported.`,
+      a: `MMRDA. J Kumar Infraprojects builds the viaduct, stations and flyover (package CA-48, ${formatDate(tender('ca-48').award_date)}, shared with 7A). Rahee Infratech has the track contract (CA-167, ${formatDate(tender('ca-167').award_date)}), Leena Powertech and Umesh Brothers bid lowest for the power (CA-176, with 7A), and Rithwik-Soma JV won the Dongri depot (CA-207), which MMRDA has since dropped, all as reported.`,
       grades: [
         { status: p.implementing_agency.status, source: p.implementing_agency.source_url },
         { status: tender('ca-48').status, source: tender('ca-48').source_url },

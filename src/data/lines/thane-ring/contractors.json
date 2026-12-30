@@ -36,6 +36,17 @@
       "status": "verified",
       "source_url": "https://thanemetrorail.com/Tenders",
       "last_verified": "2026-11-03"
+    },
+    {
+      "id": "stup",
+      "name": "STUP Consultants",
+      "role": "Detailed design of six elevated stations, Dr. Kashinath Ghanekar Natyagruha to Waterfront (DDC-01)",
+      "tender_ids": [
+        "ddc-01"
+      ],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/4a4e7c88-c3ff-4d08-8015-aba3da8fa0e7",
+      "last_verified": "2026-12-30"
     }
   ]
 }

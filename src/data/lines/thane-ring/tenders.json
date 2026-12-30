@@ -56,17 +56,20 @@
       "id": "ddc-01",
       "package": "DDC-01",
       "scope": "Detailed design of six elevated stations: Dr. Kashinath Ghanekar Natyagruha, Manpada, Dongripada, Vijay Nagari, Waghbil and Waterfront",
-      "floated": null,
-      "estimated_value_crore": null,
-      "awarded_value_crore": null,
-      "awarded_to": null,
-      "award_date": null,
-      "duration_months": null,
-      "tender_status": "unknown",
+      "floated": "2024-08-05",
+      "estimated_value_crore": 3.82,
+      "awarded_value_crore": 1.35,
+      "awarded_to": "stup",
+      "award_date": "2024-10",
+      "duration_months": 36,
+      "tender_status": "awarded",
       "status": "reported",
-      "source_url": "https://www.freepressjournal.in/mumbai/thane-ring-metro-project-mahametro-finalises-tender-for-designing-6-stations-progresses-with-key-surveys",
-      "last_verified": "2026-11-03",
-      "notes": "Reported as finalised; the consultant is not named in the sources read."
+      "source_url": "https://tenderkart.in/tender/4a4e7c88-c3ff-4d08-8015-aba3da8fa0e7",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists it as awarded to STUP Consultants at Rs 1.35 crore, from five bids. The Metro Rail Guy reported the letter of acceptance on 28 Oct 2024 and does not give its day: https://themetrorailguy.com/2024/09/06/stup-wins-thane-metros-design-consultant-contract-ddc-01/",
+      "also_see": [
+        "https://www.freepressjournal.in/mumbai/thane-ring-metro-project-mahametro-finalises-tender-for-designing-6-stations-progresses-with-key-surveys"
+      ]
     },
     {
       "id": "ddc-03",
@@ -78,27 +81,33 @@
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
-      "status": "verified",
-      "source_url": "https://thanemetrorail.com/Tenders",
-      "last_verified": "2026-11-03",
-      "notes": "Bids were due 15 Apr 2026. MahaMetro invited bids again for the same work in Aug 2026 (T1-038/DDC-06/2026); no award or cancellation notice was read."
+      "tender_status": "cancelled",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e1c03f4f-d275-4df9-afcc-72c6fe73b2f2",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists the tender for these two stations as cancelled; the date is not given. MahaMetro invited bids again for the same work in Aug 2026 (T1-038/DDC-06/2026).",
+      "also_see": [
+        "https://thanemetrorail.com/Tenders"
+      ]
     },
     {
       "id": "ddc-06",
       "package": "T1-038/DDC-06/2026",
       "scope": "Detailed design and proof checking of the two underground stations, Thane Junction and New Thane, and the tunnel (about 3.0 km with ramps)",
       "floated": "2026-08-05",
-      "estimated_value_crore": null,
+      "estimated_value_crore": 4.93,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "floated",
-      "status": "verified",
-      "source_url": "https://thanemetrorail.com/Tenders",
-      "last_verified": "2026-11-03",
-      "notes": "Bids due 19 Aug 2026."
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/2cad374b-a316-4d15-9289-2bdfea2403e7",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 19 Aug 2026. TenderKart shows the price bids opened, with no winner yet (record of 17 Dec 2026). Swarup Bodke reported on X (18 Dec 2026) that the work went to Systra MVA; we wait for a record of the award.",
+      "also_see": [
+        "https://thanemetrorail.com/Tenders"
+      ]
     },
     {
       "id": "ddc-04",
@@ -174,27 +183,33 @@
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
-      "status": "verified",
-      "source_url": "https://thanemetrorail.com/Tenders",
-      "last_verified": "2026-11-03",
-      "notes": "Invited again on 12 Feb 2026 (design review and interface validation)."
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/d93be404-8abb-46a2-8413-6c2d65c178ad",
+      "last_verified": "2026-12-30",
+      "notes": "TenderKart lists the first call (RS-01, Sep 2025) as cancelled. For the second (RS-02, 12 Feb 2026, design review and interface validation) bids closed 20 May 2026 and the price bids are opened, with no winner yet (record of 15 Dec 2026).",
+      "also_see": [
+        "https://thanemetrorail.com/Tenders"
+      ]
     },
     {
       "id": "ehv-lines",
       "package": "T1-016/ELE-01/2025, T1-022/ELE-02/2025, T1-035/Ele-03/2026",
       "scope": "Shifting and raising high-voltage power lines that cross the route: near Patlipada flyover (ch. 11,350 m), near Waghbil and the Kasarvadavali depot (ch. 14,050 m), between Balkum Naka and Balkum Pada (ch. 20,950 m), and others",
       "floated": "2025",
-      "estimated_value_crore": null,
+      "estimated_value_crore": 91.94,
       "awarded_value_crore": null,
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "unknown",
-      "status": "verified",
-      "source_url": "https://thanemetrorail.com/Tenders",
-      "last_verified": "2026-11-03",
-      "notes": "Three notices: 2025, 3 Nov 2025 and 23 Jul 2026. The chainages are MahaMetro's own and count from a different start than this site's distances."
+      "tender_status": "bids_opened",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/a8119854-4b78-4464-8ebe-b7820eaf59c0",
+      "last_verified": "2026-12-30",
+      "notes": "Three notices: 2025, 3 Nov 2025 and 23 Jul 2026. TenderKart lists the first two as cancelled. For the third, bids closed 9 Sep 2026 and the price bids are opened, with no winner yet (record of 26 Dec 2026); the estimate is for this one. The chainages are MahaMetro's own and count from a different start than this site's distances.",
+      "also_see": [
+        "https://thanemetrorail.com/Tenders"
+      ]
     },
     {
       "id": "pr-agency",
@@ -206,11 +221,14 @@
       "awarded_to": null,
       "award_date": null,
       "duration_months": null,
-      "tender_status": "floated",
-      "status": "verified",
-      "source_url": "https://thanemetrorail.com/Tenders",
-      "last_verified": "2026-11-03",
-      "notes": null
+      "tender_status": "cancelled",
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/a5926cc7-801b-448f-9951-f52c78263130",
+      "last_verified": "2026-12-30",
+      "notes": "Bids closed 24 Jul 2026. TenderKart lists the tender as cancelled; the date is not given.",
+      "also_see": [
+        "https://thanemetrorail.com/Tenders"
+      ]
     }
   ]
 }

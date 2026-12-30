@@ -43,8 +43,11 @@
         "ca-286"
       ],
       "status": "reported",
-      "source_url": "https://x.com/tenderkart/status/2138174994144489824",
-      "last_verified": "2026-12-30"
+      "source_url": "https://tenderkart.in/tender/2d72b4d3-c3a0-4f6e-b5bb-b2921a352553",
+      "last_verified": "2026-12-30",
+      "also_see": [
+        "https://x.com/tenderkart/status/2138174994144489824"
+      ]
     }
   ],
   "excluded_claims": []

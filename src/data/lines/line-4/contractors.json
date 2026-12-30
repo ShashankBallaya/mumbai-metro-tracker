@@ -80,8 +80,8 @@
     {
       "id": "na-construction",
       "name": "NA Construction",
-      "role": "Multi-modal integration at 16 stations",
-      "tender_ids": ["mmi-l4"],
+      "role": "Multi-modal integration at 16 stations, and station finishing from Kapurbawdi to Gaimukh (CA-243, CA-257)",
+      "tender_ids": ["mmi-l4", "ca-243", "ca-257"],
       "status": "reported",
       "source_url": "https://metrorailnews.in/?p=75071",
       "last_verified": "2026-10-31"
@@ -114,20 +114,43 @@
       "source_url": "https://themetrorailguy.com/2017/08/09/db-hill-louis-berger-jv-wins-mumbai-metro-line-4s-gc-contract/",
       "last_verified": "2026-10-19",
       "also_see": ["https://www.freepressjournal.in/mumbai/mumbai-news-mmrda-blames-contractor-negligence-for-fatal-metro-line-4-slab-collapse-incident"]
+    },
+    {
+      "id": "eagle-infra",
+      "name": "Eagle Infra India",
+      "role": "Station finishing and steel roofs, Mulund Fire Station to Majiwada (CA-194)",
+      "tender_ids": ["ca-194"],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/3a53e8ef-5f91-4dbd-92b1-cfc96fb81812",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "godrej-boyce",
+      "name": "Godrej & Boyce",
+      "role": "Station finishing and steel roofs, Garodia Nagar to Surya Nagar (CA-222)",
+      "tender_ids": ["ca-222"],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/e97d137a-6524-4f60-bfff-df9741433b3e",
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "jm-baxi-heavy",
+      "name": "J M Baxi Heavy",
+      "role": "Moving metro cars from the Mandale depot to the line, for trial runs",
+      "tender_ids": ["car-transport"],
+      "status": "reported",
+      "source_url": "https://tenderkart.in/tender/443a9ff3-b36e-4228-8cb4-6a6d32acf37b",
+      "last_verified": "2026-12-30"
     }
   ],
   "excluded_claims": [
     {
       "claim": "Station finishing CA-302 (tender 2026_MMRDA_1297164_1, 27 Apr 2026: finishing at 5 stations and steel roofs at 3) and CA-310 (tender 2026_MMRDA_1298434_1, about Rs 115.9 crore, with Sonapur, bids due 2 Jun 2026)",
-      "reason": "Seen only in search excerpts of tender aggregator pages (tenders.infralens.in, publicservicesmap.in) that could not be opened; the station names and results are not known."
+      "reason": "Seen only in search excerpts of tender aggregator pages (tenders.infralens.in, publicservicesmap.in) that could not be opened. TenderKart lists two tenders of the same date that fit them, both at the technical bid stage with no result (30 Dec 2026)."
     },
     {
       "claim": "Train housekeeping for 62 trains of Lines 4 and 4A and other lines (2026_MMRDA_1295762_1) and skilled staff for station maintenance on Lines 4 and 4A (2026_MMRDA_1298749_1), both 2026",
       "reason": "Seen only in aggregator listings that could not be opened."
-    },
-    {
-      "claim": "Finishing at 7 stations went to Eagle Infra (CA-194) and Godrej & Boyce (CA-222)",
-      "reason": "Both were lowest bidders in February 2024 at about 25% over MMRDA's estimate; no award, cancellation or new tender for them was found. CA-290 and the 2026 tenders may cover some of the same stations."
     }
   ]
 }
