@@ -30,6 +30,7 @@ const schema = [
   {
     '@type': 'NewsArticle',
     headline: story.headline,
+    ...(story.headline_lang && { inLanguage: story.headline_lang }),
     datePublished: story.date,
     url: story.href,
     author: { '@type': 'Person', name: story.writer },
@@ -83,7 +84,8 @@ const start = [
         <span class="press__outlet">{story.outlet}</span>
         <time datetime={story.date}>{formatDate(story.date)}</time>
       </p>
-      <h2 id="press-headline" class="press__headline">{story.headline}</h2>
+      <h2 id="press-headline" class:list={['press__headline', { mr: story.headline_lang === 'mr' }]} lang={story.headline_lang}>{story.headline}</h2>
+      {story.headline_en && <p class="press__translation">In English: “{story.headline_en}”</p>}
       <p class="press__byline">
         By {story.writer}{story.photographer && <>. Photo: {story.photographer}</>}
       </p>
@@ -183,6 +185,13 @@ const start = [
     font-size: var(--step-2);
     line-height: 1.1;
     text-wrap: balance;
+  }
+  /* Devanagari carries marks above and below the line, so it needs more room than the Latin headline. */
+  .press__headline.mr {
+    line-height: 1.35;
+  }
+  .press__translation {
+    color: var(--ink-2);
   }
   .press__byline {
     font-size: var(--step--1);

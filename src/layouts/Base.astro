@@ -67,6 +67,7 @@ const graph = {
       subjectOf: PRESS.map((p) => ({
         '@type': 'NewsArticle',
         headline: p.headline,
+        ...(p.headline_lang && { inLanguage: p.headline_lang }),
         url: p.href,
         datePublished: p.date,
         author: { '@type': 'Person', name: p.writer },

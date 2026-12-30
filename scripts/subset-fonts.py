@@ -2,7 +2,7 @@
 #   1. The masthead's Marathi mark: Anek Devanagari at weight 700, only the mark's glyphs
 #      (710 KB -> about 2.6 KB).
 #   2. Marathi text on the pages: every Marathi station name of every line (src/data/lines/*/stations.json) plus
-#      the fixed phrases below. Run this again when a name_mr changes, at weight 700 like the mark (a variable cut would be about 450 KB).
+#      the fixed phrases below and the Marathi in src/lib/press.ts. Run this again when a name_mr or a press story changes, at weight 700 like the mark (a variable cut would be about 450 KB).
 #   3. The rupee sign: U+20B9 sits in the Latin Extended range, so one ₹ would otherwise
 #      pull in each family's whole latin-ext file (Anek 81 KB, Mukta 15 KB per weight).
 #      These cuts hold only ₹; tokens.css declares them after the full faces, so the
@@ -11,6 +11,7 @@
 # Run from the repo root: python scripts/subset-fonts.py
 import glob
 import json
+import re
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -22,6 +23,9 @@ with open('src/data/lines.json', encoding='utf-8') as f:
 RUPEE = '₹'
 # Fixed Marathi phrases used in the pages (keep in step with the .astro files that print them).
 PHRASES = 'मेट्रो स्थानक कल्याण-तळोजा मेट्रो १२ सर्व स्थानके'
+# The press pages: "Thank you", each outlet's Marathi name and any Marathi headline.
+with open('src/lib/press.ts', encoding='utf-8') as f:
+    PHRASES += ' धन्यवाद, ' + ' '.join(re.findall(r'[\u0900-\u097F\u200C\u200D]+', f.read()))
 NAMES = ''
 for path in sorted(glob.glob('src/data/lines/*/stations.json')):
     with open(path, encoding='utf-8') as f:

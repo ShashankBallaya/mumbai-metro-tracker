@@ -149,7 +149,7 @@ const schema = [
       <section aria-labelledby="about-press">
         <h2 id="about-press">In the press</h2>
         {PRESS.map((p) => (
-          <p class="cut"><a href={p.href} rel="noopener" target="_blank">{p.headline}<span class="visually-hidden"> (opens in a new tab)</span></a><span>{p.outlet}, by {p.writer}, <time datetime={p.date}>{formatDate(p.date)}</time>. <a href={`/press/${p.slug}/`}>Our thanks<span class="visually-hidden"> to {p.outlet}</span></a></span></p>
+          <p class="cut"><a href={p.href} rel="noopener" target="_blank"><span class:list={['cut__title', { mr: p.headline_lang === 'mr' }]} lang={p.headline_lang}>{p.headline}</span><span class="visually-hidden"> (opens in a new tab)</span></a><span>{p.headline_en && <>“{p.headline_en}”. </>}{p.outlet}, by {p.writer}, <time datetime={p.date}>{formatDate(p.date)}</time>. <a href={`/press/${p.slug}/`}>Our thanks<span class="visually-hidden"> to {p.outlet}</span></a></span></p>
         ))}
       </section>
       <section aria-labelledby="about-reach">
@@ -234,6 +234,7 @@ const schema = [
   .cut { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); }
   .cut > a { font-family: var(--font-display); font-weight: 700; font-stretch: 87.5%; font-size: var(--step-1); line-height: 1.15; color: var(--ink); }
   .cut span { font-size: var(--step--1); color: var(--ink-2); }
+  .cut .cut__title { font-size: inherit; color: inherit; }
 
   /* The front: the lead photo with its orange caption band, the story beside it. */
   .lead { display: grid; gap: var(--s-5) var(--s-6); }
