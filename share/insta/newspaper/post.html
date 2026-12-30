@@ -13,16 +13,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { width: 1080px; background: var(--navy); }
   .strip { position: relative; display: flex; width: 1080px; height: 1350px; }
-  .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: var(--orange); color: var(--navy); }
+  .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: #fbf4e6; color: var(--navy); }
   /* Paper texture: the site's grain, under everything else. */
-  .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .05; mix-blend-mode: multiply; }
+  .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .04; mix-blend-mode: multiply; }
   .slide > * { position: absolute; }
   .line { z-index: 1; top: 0; width: 1080px; height: 1350px; left: 0; }
   h1 { left: 90px; font: 800 170px/.88 'Anek Latin Variable'; font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
   h1 span { display: block; width: max-content; }
-  .o { color: #fff8ec; }
+  .o { color: var(--orange); }
   .sub { left: 90px; font: 500 46px/1 'Mukta'; white-space: nowrap; }
-  .clip { background-repeat: no-repeat; box-shadow: 0 2px 5px rgb(60 20 0 / .35), 0 10px 24px rgb(60 20 0 / .28), 0 30px 60px rgb(60 20 0 / .28); }
+  .clip { background-repeat: no-repeat; box-shadow: 0 2px 5px rgb(17 26 40 / .3), 0 10px 24px rgb(17 26 40 / .2), 0 30px 60px rgb(17 26 40 / .2); }
   svg { overflow: visible; }
 </style>
 </head>
@@ -46,9 +46,9 @@
 <!-- The route: the last station carries the site's address as its name. -->
 <svg width="0" height="0" style="position:absolute">
   <g id="route">
-    <path fill="none" stroke="#0c1422" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
+    <path fill="none" stroke="#f26b1d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
       d="M-20 1240 H372"/>
-    <g fill="#ece5d8" stroke="#0c1422" stroke-width="7" id="stops"></g>
+    <g fill="#ffffff" stroke="#f26b1d" stroke-width="7" id="stops"></g>
   </g>
 </svg>
 <script>
