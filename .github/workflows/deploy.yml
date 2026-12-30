@@ -4,6 +4,9 @@
 # Needs two repository secrets (Settings > Secrets and variables > Actions):
 #   CLOUDFLARE_API_TOKEN   a token with "Cloudflare Pages: Edit" permission
 #   CLOUDFLARE_ACCOUNT_ID  your Cloudflare account ID
+# Two more clear Cloudflare's cache after each deploy (needed while the Cache Rule for the pages is on):
+#   CLOUDFLARE_CACHE_TOKEN a token with only "Zone > Cache Purge > Purge" on mumbaimetrotracker.com
+#   CLOUDFLARE_ZONE_ID     the zone ID of mumbaimetrotracker.com
 # Optional repository variables: PUBLIC_MAPILLARY_TOKEN, PUBLIC_STREET_LEVEL_PROVIDER, PUBLIC_GOOGLE_MAPS_KEY
 # PUBLIC_TURNSTILE_SITE_KEY (the reader form at /send/ stays closed without it)
 # Pages bindings and secrets for functions/ are in wrangler.toml.
@@ -56,6 +59,29 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=line12-tracker --branch=main
+      # Cloudflare keeps the pages in its cache (a Cache Rule in the dashboard), so a deploy must clear it, or readers get
+      # old facts. Twice: for about a minute after a deploy some places still send the old copy, and it could be kept.
+      # Without the two secrets nothing is cleared, so turn the Cache Rule off before you remove them.
+      - name: Clear the Cloudflare cache
+        env:
+          CACHE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_TOKEN }}
+          ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$CACHE_TOKEN" ] || [ -z "$ZONE_ID" ]; then
+            echo "::notice::Cache not cleared: CLOUDFLARE_CACHE_TOKEN or CLOUDFLARE_ZONE_ID is not set."
+            exit 0
+          fi
+          clear_cache() {
+            curl -sS --fail-with-body --retry 4 --retry-all-errors --max-time 30 -X POST \
+              "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+              -H "Authorization: Bearer $CACHE_TOKEN" -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}' -o /tmp/purge.json || { cat /tmp/purge.json; return 1; }
+            grep -Eq '"success": *true' /tmp/purge.json || { cat /tmp/purge.json; return 1; }
+            echo "Cache cleared."
+          }
+          clear_cache
+          sleep 75
+          clear_cache
       # Tell Bing and the other IndexNow engines which pages are new or changed (scripts/indexnow.mjs).
       - name: IndexNow
         continue-on-error: true
