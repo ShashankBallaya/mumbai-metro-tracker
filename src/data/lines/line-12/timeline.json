@@ -54,7 +54,7 @@
       "date_precision": "day",
       "kind": "approval",
       "title": "State Government approval",
-      "summary": "The Maharashtra Government approved the project by a Government Resolution dated 6 Sep 2019. Wikipedia gives 23 Jul 2019, which may be the Cabinet decision.",
+      "summary": "The Maharashtra Government approved the project by a Government Resolution dated 6 Sep 2019.",
       "status": "verified",
       "source_url": "https://mmrda.maharashtra.gov.in/sites/default/files/2026-03/tender_document.pdf",
       "last_verified": "2026-09-29"

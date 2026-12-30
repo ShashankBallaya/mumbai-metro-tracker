@@ -51,7 +51,7 @@
   "excluded_claims": [
     {
       "claim": "IRCON awarded CA-239 (power supply, traction, E&M, lifts, escalators) for Rs 497.46 crore",
-      "reason": "Listed on Wikipedia under the Orange Line without a clear link to Line 12. The June 2026 Line 12 systems tender includes these same items, so CA-239 probably covers Line 5. Not shown.",
+      "reason": "We found no clear link to Line 12. The June 2026 Line 12 systems tender includes the same items, so CA-239 probably covers Line 5.",
       "source_url": "https://en.wikipedia.org/wiki/Orange_Line_(Mumbai_Metro)"
     },
     {

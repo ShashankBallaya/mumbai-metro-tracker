@@ -565,7 +565,7 @@ function line2b(line: Line): Answer[] {
     {
       id: 'rest',
       q: 'When will the rest of Line 2B open?',
-      a: `MMRDA has announced no date. A report of April 2026 gives ${x.target_completion.value} as the scheduled completion of the next stretch, ${x.target_completion.scope}; no month. The site counts down to the end of ${x.target_completion.value}. Earlier targets have passed: the end of 2019 when the plan was approved, October 2022 for the whole line, and summer 2026 for D N Nagar to Saraswat Nagar.`,
+      a: `MMRDA has announced no date. A report of April 2026 gives ${formatDate(x.target_completion.value)} as the scheduled completion of the next stretch, ${x.target_completion.scope}. The site counts down to that date. Earlier targets have passed: the end of 2019 when the plan was approved, October 2022 for the whole line, and summer 2026 for D N Nagar to Saraswat Nagar.`,
       grades: [
         { status: x.target_completion.status, source: x.target_completion.source_url },
         { status: event('mmrda-draft-plan').status, source: event('mmrda-draft-plan').source_url },
