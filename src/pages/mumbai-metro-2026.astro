@@ -396,10 +396,15 @@ const schema = [
   /* The years stay in view while the reader goes down the rows. */
   .slip__axis {
     position: sticky;
-    top: 0;
+    top: 0; /* moved below the place strip on a phone */
     z-index: 2;
     background: var(--paper);
     border-bottom: var(--rule-heavy) solid var(--rule-strong);
+  }
+  @media (max-width: 47.99rem) {
+    .slip__axis {
+      top: 50px;
+    }
   }
   .slip__body .slip__ruler::before {
     content: '';

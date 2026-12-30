@@ -514,6 +514,11 @@ const dot = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 </Base>
 
 <style>
+  /* The sections under the first screen lay out as they come near. */
+  .stp > section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
   .stp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); padding-block: var(--s-5) var(--s-8); }
   .stp h1, .stp :global(section > h2) { font-family: var(--font-display); text-transform: uppercase; margin: 0; }
   .stp :global(section > h2) { font-size: var(--step-3); line-height: 0.95; padding-top: var(--s-4); border-top: var(--rule-heavy) solid var(--rule-strong); margin-bottom: var(--s-5); text-wrap: balance; }

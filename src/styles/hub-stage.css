@@ -15,6 +15,12 @@
   background: var(--paper-2);
   border-top: var(--rule-heavy) solid var(--rule-strong);
 }
+/* On a phone the map fits between the place strip and the bottom bar (PhoneNav.astro), so its station card is never under either. */
+@media (max-width: 47.99rem) {
+  .stage__frame {
+    height: min(100svh - 8rem, 44rem);
+  }
+}
 
 /* The key: printed on the map's top edge; it wraps on a phone. */
 .stage__key {

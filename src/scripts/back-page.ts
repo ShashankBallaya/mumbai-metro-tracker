@@ -11,9 +11,12 @@ const frame = document.querySelector<HTMLElement>('[data-scene-frame]');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (frame && !reduce.matches && 'IntersectionObserver' in window) {
-  // A reader who loads the page already at its foot sees the finished drawing, not a replay.
-  const startsInView = frame.getBoundingClientRect().top < window.innerHeight;
-  if (!startsInView) {
+  // A reader who loads the page already at its foot sees the finished drawing, not a replay. The footer around the
+  // drawing is laid out late (content-visibility), so its first report says where it starts, not a measurement here.
+  const foot = frame.closest('.colophon') ?? frame;
+  const start = new IntersectionObserver(([entry]) => {
+    start.disconnect();
+    if (entry.isIntersecting) return;
     frame.dataset.motion = 'ready';
     const arrive = new IntersectionObserver(
       (entries) => {
@@ -24,7 +27,8 @@ if (frame && !reduce.matches && 'IntersectionObserver' in window) {
       { threshold: 0.35 },
     );
     arrive.observe(frame);
-  }
+  });
+  start.observe(foot);
 
   // The streaming light runs only while the drawing is on screen.
   const flow = new IntersectionObserver((entries) => {

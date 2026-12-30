@@ -40,6 +40,8 @@ const stripes = bundleColours.map((c, i) => `var(--${c}) ${(i * share).toFixed(2
 <div class="board-edge" style={`--stripes:${stripes}`} aria-hidden="true"></div>
 
 <script>
+  import { afterPaint } from '../scripts/after-paint';
+
   // The moving text can be stopped: a press on it pauses it, the next press starts it again.
   const ticker = document.querySelector<HTMLButtonElement>('[data-ticker]');
   if (ticker) {
@@ -54,9 +56,9 @@ const stripes = bundleColours.map((c, i) => `var(--${c}) ${(i * share).toFixed(2
       const size = parseFloat(getComputedStyle(run).fontSize);
       run.style.animationDuration = `${(run.offsetWidth / 2 / (size * 2.4)).toFixed(1)}s`;
     };
-    pace();
     addEventListener('resize', pace);
-    document.fonts?.ready.then(pace);
+    // Once the page is on screen and its fonts are in: measuring sooner makes the first paint wait.
+    afterPaint(() => document.fonts.ready.then(pace));
     // Off screen, the board rests.
     new IntersectionObserver(([entry]) => ticker.classList.toggle('is-away', !entry.isIntersecting)).observe(ticker);
   }

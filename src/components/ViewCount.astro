@@ -24,7 +24,11 @@
         });
       })
       .catch(hide);
-  if (spots.length) run();
+  // A page fetched ahead and drawn out of sight counts only when the reader opens it.
+  if (spots.length) {
+    if ((document as { prerendering?: boolean }).prerendering) document.addEventListener('prerenderingchange', run, { once: true });
+    else run();
+  }
 </script>
 
 <style>

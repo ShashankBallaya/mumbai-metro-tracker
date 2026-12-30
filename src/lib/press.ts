@@ -1,4 +1,4 @@
-/** Press coverage of the site. The footer links the latest; each story has a thank-you page under /press/. */
+/** Press coverage of the site. The hub banner and the footer list every outlet; each story has a thank-you page under /press/. */
 export interface PressStory {
   /** The page slug under /press/. */
   slug: string;
@@ -24,7 +24,21 @@ export interface PressStory {
   writer_note?: string;
 }
 
+/** Newest first: the hub banner, the footer and the About page list them in this order. */
 export const PRESS: PressStory[] = [
+  {
+    slug: 'mumbai-tarun-bharat',
+    outlet: 'Mumbai Tarun Bharat',
+    outlet_mr: 'मुंबई तरुण भारत',
+    headline: '‘मुंबई मेट्रो’चा वाटाड्या...',
+    headline_lang: 'mr',
+    headline_en: 'The guide to Mumbai Metro',
+    writer: 'Vijay Kulkarni',
+    date: '2026-12-30',
+    href: 'https://www.mahamtb.com/Encyc/2026/12/30/mumbai-metro-trackermumbai-metro-tracker-shashank-ballaya-metro-website-mumbai.php',
+    posts: [],
+    thanks: 'Our thanks to Vijay Kulkarni sir and the whole Mumbai Tarun Bharat team for telling the story of a small, independent project in Marathi.',
+  },
   {
     slug: 'mid-day',
     outlet: 'mid-day',
@@ -56,19 +70,6 @@ export const PRESS: PressStory[] = [
     href: 'https://curlytales.com/india/trending/a-year-old-from-kalyan-builds-a-website-to-track-mumbais-entire-metro-network/',
     posts: [],
     thanks: 'Our thanks to Tanvi Shrivastava and the whole Curly Tales team for sharing a small, independent project with their readers.',
-  },
-  {
-    slug: 'mumbai-tarun-bharat',
-    outlet: 'Mumbai Tarun Bharat',
-    outlet_mr: 'मुंबई तरुण भारत',
-    headline: '‘मुंबई मेट्रो’चा वाटाड्या...',
-    headline_lang: 'mr',
-    headline_en: 'The guide to Mumbai Metro',
-    writer: 'Vijay Kulkarni',
-    date: '2026-12-30',
-    href: 'https://www.mahamtb.com/Encyc/2026/12/30/mumbai-metro-trackermumbai-metro-tracker-shashank-ballaya-metro-website-mumbai.php',
-    posts: [],
-    thanks: 'Our thanks to Vijay Kulkarni sir and the whole Mumbai Tarun Bharat team for telling the story of a small, independent project in Marathi.',
   },
 ];
 

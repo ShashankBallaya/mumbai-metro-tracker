@@ -138,6 +138,9 @@ const graph = {
     <meta name="twitter:creator" content="@SBallaya" />
     <meta name="author" content="Shashank Ballaya" />
     <meta name="google-site-verification" content="xNfPqkQYtCv9oIrSBO6GExNvIcLZ1IEr-tKf0H0zeUg" />
+    <!-- A page the reader is about to open is fetched ahead, and a station page is drawn as the finger goes down.
+         Browsers skip this on Save-Data. -->
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/api/*', '/admin/*'] } }] }, eagerness: 'moderate' }], prerender: [{ where: { href_matches: '/*/stations/*/' }, eagerness: 'conservative' }] })} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline>
       // Apply a saved theme before first paint. Storage can be blocked; the system theme is the fallback.
@@ -164,11 +167,18 @@ const graph = {
     <a class="skip-link" href="#main">Skip to the paper</a>
     <slot />
     <script>
-      import '../scripts/motion';
+      import { afterPaint } from '../scripts/after-paint';
       import '../scripts/theme';
       import '../scripts/countdown';
-      import '../scripts/scenes';
-      import '../scripts/pointer';
+      // The scroll motion and the scenes are the heavy part (GSAP, Lenis). A phone gets them once the page is on
+      // screen; until then links and scrolling are the browser's own. Wider screens get them at once.
+      const extras = () => {
+        import('../scripts/motion');
+        import('../scripts/scenes');
+        import('../scripts/pointer');
+      };
+      if (matchMedia('(max-width: 47.99rem)').matches) afterPaint(extras);
+      else extras();
     </script>
   </body>
 </html>

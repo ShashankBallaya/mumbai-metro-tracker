@@ -1,0 +1,473 @@
+---
+/**
+ * The phone's way around the site (under 48rem; wider screens keep the masthead's "Inside" list).
+ *   Place strip: the line and the section being read, over a bar that fills as the page goes by.
+ *   Bottom bar:  Map, Lines, Updates and Menu, in reach of a thumb.
+ *   Two sheets:  every line in its colour, and the menu (this page's sections, then the other pages).
+ * Rendered by Masthead.astro. Behaviour: src/scripts/phone-nav.ts.
+ */
+import LineMark from './LineMark.astro';
+import { correctionUrl, lineBase, lines, SITE_NAME, type Line } from '../lib/data';
+import { nextTargets } from '../lib/targets';
+
+interface Props {
+  line?: Line;
+  /** On a line's front page or the hub, whose sections are on this page. */
+  home?: boolean;
+  /** The masthead's index: [href, label]. */
+  sections: [string, string][];
+}
+const { line, home = false, sections } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const hub = path === '/';
+const here = home ? sections.filter(([href]) => href.startsWith('#')) : [];
+// Off a line's front page (its stations, its status page) the menu still lists the line's sections.
+const ofLine = line && !home ? sections : [];
+const target = line && home ? nextTargets.find((t) => t.id === line.id) : undefined;
+const resting = target ? `Next target ${target.when}` : '';
+
+const pages: [string, string][] = [
+  ['/', 'All lines'],
+  ['/ride/', 'Ride the map'],
+  ['/maps/', 'Route maps'],
+  ['/water-metro/', 'Water Metro'],
+  ['/mumbai-metro-2026/', 'Mumbai Metro in 2026'],
+  ['/send/', 'Send a photo or update'],
+  [correctionUrl(Astro.url.pathname), 'Send a correction'],
+  ['/about/', 'About this site'],
+];
+const stripes = [...new Set(lines.map((l) => l.colour))];
+const fill = line
+  ? 'var(--signal)'
+  : `linear-gradient(90deg, ${stripes.map((c, i) => `var(--${c}) ${((i / stripes.length) * 100).toFixed(2)}% ${(((i + 1) / stripes.length) * 100).toFixed(2)}%`).join(', ')})`;
+---
+
+{/* Off a line's pages the masthead already prints the site's name, so there the strip waits until this mark has gone by. */}
+<i class="place-mark" data-place-mark aria-hidden="true"></i>
+<div class:list={['place', !line && 'place--late']} data-place>
+  <p class="place__row">
+    <a href={home ? '#main' : line ? lineBase(line.id) : '/'}>{line && <LineMark lineId={line.id} />}{line ? line.info.label : hub ? SITE_NAME : 'Metro Tracker'}</a>
+    <span class="place__now" data-place-now data-resting={resting || undefined}>{resting}</span>
+  </p>
+  <div class="place__bar" aria-hidden="true"><i data-place-fill style={`background:${fill}`}></i></div>
+</div>
+
+<nav class="tabs" aria-label="Main" data-tabs>
+  <a href={hub ? '#map' : '/#map'} data-tab="#map">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" /></svg>
+    Map
+  </a>
+  <button type="button" aria-haspopup="dialog" data-sheet-open="sheet-lines" class:list={[line && 'is-on']}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h7l5 12h6M3 18h4l1.5-3.5M12.6 9.5 14 6h7" /></svg>
+    Lines
+  </button>
+  <a href={hub ? '#updates' : '/#updates'} data-tab="#updates">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h4" /></svg>
+    Updates
+  </a>
+  <button type="button" aria-haspopup="dialog" data-sheet-open="sheet-menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    Menu
+  </button>
+</nav>
+
+<dialog class="sheet" id="sheet-lines" aria-labelledby="sheet-lines-head" data-lenis-prevent>
+  <div class="sheet__top" data-sheet-grip>
+    <h2 id="sheet-lines-head">The lines</h2>
+    <button type="button" data-sheet-close>Close</button>
+  </div>
+  <ul class="tiles" role="list">
+    {lines.map((l) => (
+      <li>
+        <a href={lineBase(l.id)} style={`--c:var(--${l.colour});--on-c:var(--on-${l.colour})`} aria-current={path === lineBase(l.id) ? 'page' : l.id === line?.id ? 'true' : undefined}>
+          <b aria-hidden="true">{l.number}</b><span class="visually-hidden">{l.label}: </span><span>{l.route_short}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="sheet__more"><a href={hub ? '#lines' : '/#lines'}>Every line in the region, planned ones too</a></p>
+</dialog>
+
+<dialog class="sheet" id="sheet-menu" aria-labelledby="sheet-menu-head" data-lenis-prevent>
+  <div class="sheet__top" data-sheet-grip>
+    <h2 id="sheet-menu-head">Menu</h2>
+    <button type="button" data-sheet-close>Close</button>
+  </div>
+  {(here.length > 0 || ofLine.length > 0) && (
+    <>
+      <h3>{here.length ? 'On this page' : line!.info.label}</h3>
+      <ul class="links" role="list">
+        {(here.length ? here : ofLine).map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </>
+  )}
+  <h3>The site</h3>
+  <ul class="links" role="list">
+    {pages.map(([href, label]) => <li><a href={href} aria-current={href.split('?')[0] === path ? 'page' : undefined}>{label}</a></li>)}
+  </ul>
+</dialog>
+
+<style>
+  .place,
+  .place-mark,
+  .tabs {
+    display: none;
+  }
+  /* Without scripts the sheets cannot open, so the masthead keeps its own list (Masthead.astro). */
+  @media (max-width: 47.99rem) and (scripting: none) {
+    .place,
+    .tabs {
+      display: none !important;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .place-mark {
+      display: block;
+    }
+    .place {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--paper);
+    }
+    .tabs {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 80;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--paper);
+      border-top: var(--rule-heavy) solid var(--rule-strong);
+    }
+    /* A full-screen ride has its own controls. */
+    :global(html.is-riding) .place,
+    :global(html.is-riding) .tabs {
+      display: none;
+    }
+  }
+
+  /* ---------- Place strip ---------- */
+  .place--late {
+    position: fixed;
+    inset: 0 0 auto;
+    transform: translateY(-100%);
+    visibility: hidden;
+    /* Out is quicker than in: the reader is on the way back to the masthead. */
+    transition: transform 0.16s var(--ease-out), visibility 0.16s;
+  }
+  .place--late.is-in {
+    transform: none;
+    visibility: visible;
+    transition-duration: 0.24s;
+  }
+  .place__row {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin: 0;
+    padding-inline: var(--gutter);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 1.2rem;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .place__row a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .place__row :global(.line-mark) {
+    min-width: 2.1em;
+    margin-right: 0.55em;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .place__now {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-top: 0.05em;
+    color: var(--ink-2);
+  }
+  .place__now:not(:empty)::before {
+    content: '';
+    display: inline-block;
+    width: var(--bar);
+    height: var(--bar);
+    margin: 0 0.65rem 0.1em;
+    background: var(--signal-graphic);
+  }
+  .place__bar {
+    height: 6px;
+    background: var(--paper-3);
+  }
+  .place__bar i {
+    display: block;
+    height: 100%;
+    clip-path: inset(0 100% 0 0);
+  }
+  /* The fill follows the scroll off the main thread where the browser can (phone-nav.ts does it elsewhere). */
+  @supports (animation-timeline: scroll()) {
+    .place__bar i {
+      animation: place-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @keyframes place-fill {
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* ---------- Bottom bar ---------- */
+  .tabs > * {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 0.82rem/1.1 var(--font-body);
+    color: var(--ink-2);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .tabs svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    transition: scale 0.16s var(--ease-out);
+  }
+  .tabs > :active svg {
+    scale: 0.88;
+  }
+  .tabs > .is-on {
+    color: var(--ink);
+  }
+  .tabs > .is-on::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--rule-heavy)) 0 auto;
+    height: var(--rule-heavy);
+    background: var(--signal-graphic);
+  }
+  .tabs > :focus-visible,
+  .sheet :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  /* ---------- Sheets ---------- */
+  .sheet {
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: auto 0 0;
+    padding: 0 var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-top: var(--rule-heavy) solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateY(100%);
+    transition: transform 0.2s var(--ease-out), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+  }
+  .sheet[open] {
+    transform: none;
+    /* The curve of a drawer: quick off the edge, a long settle. */
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+  }
+  .sheet::backdrop {
+    background: rgb(12 20 34 / 0);
+    transition: background-color 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+  }
+  .sheet[open]::backdrop {
+    background: rgb(12 20 34 / 0.6);
+  }
+  @starting-style {
+    .sheet[open] {
+      transform: translateY(100%);
+    }
+    .sheet[open]::backdrop {
+      background: rgb(12 20 34 / 0);
+    }
+  }
+  /* On its way out it is already gone for the finger. */
+  .sheet:not([open]) {
+    pointer-events: none;
+  }
+  /* Under the finger, or opened from a keyboard: no easing in the way. */
+  .sheet.is-held,
+  .sheet.is-instant,
+  .sheet.is-instant::backdrop {
+    transition: none;
+  }
+  .sheet__top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    background: var(--paper);
+    border-bottom: var(--rule-w) solid var(--rule);
+    touch-action: none;
+  }
+  .sheet h2,
+  .sheet h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .sheet h2 {
+    font-size: 1.5rem;
+  }
+  .sheet h3 {
+    margin: var(--s-5) 0 var(--s-2);
+    font-size: 1.2rem;
+  }
+  .sheet__top button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 700 1rem/1 var(--font-body);
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--signal-graphic);
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tiles a {
+    display: grid;
+    align-content: space-between;
+    gap: 0.45rem;
+    height: 100%;
+    min-height: 84px;
+    padding: 0.6rem 0.55rem 0.45rem;
+    background: var(--c);
+    color: var(--on-c);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    transition: scale 0.16s var(--ease-out);
+  }
+  .tiles a:active {
+    scale: 0.97;
+  }
+  .tiles b {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 1.9rem;
+    line-height: 0.85;
+  }
+  .tiles a[aria-current] {
+    outline: 3px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .sheet__more {
+    margin: var(--s-3) 0 0;
+  }
+  .sheet__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .links {
+    columns: 2;
+    column-gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links li {
+    break-inside: avoid;
+    border-top: var(--rule-w) solid var(--rule);
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: inherit;
+    text-decoration: none;
+  }
+  .links a:active {
+    color: var(--ink-2);
+  }
+  .links a[aria-current]::before {
+    content: '';
+    flex: none;
+    width: var(--bar);
+    height: var(--bar);
+    margin-right: var(--s-2);
+    background: var(--signal-graphic);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .place--late,
+    .place--late.is-in,
+    .sheet,
+    .sheet[open] {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 47.99rem) {
+    /* Links to a section land clear of the place strip (motion.ts and Lenis read this too). */
+    html {
+      scroll-padding-top: 50px;
+    }
+    /* The page behind an open sheet stays put. */
+    html:has(.sheet[open]) {
+      overflow: hidden;
+    }
+    /* Room for the bottom bar after the last line of the page. */
+    .colophon::after {
+      content: '';
+      display: block;
+      height: calc(60px + env(safe-area-inset-bottom));
+    }
+  }
+  @media (max-width: 47.99rem) and (scripting: none) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/phone-nav';
+</script>

@@ -67,6 +67,15 @@
   unicode-range: U+0900-097F;
 }
 
+/* Holds the place of Anek until it arrives: the phone's own bold, set to Anek's condensed width (measured on three
+   headlines), so a headline takes the same lines before and after and the page does not jump. */
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'), local('Roboto');
+  font-weight: 100 900;
+  size-adjust: 75%;
+}
+
 :root {
   /* Morning edition (light) */
   --paper: #efe9de;
@@ -129,7 +138,7 @@
   color-scheme: light;
 
   /* Type */
-  --font-display: 'Anek Latin Variable', system-ui, sans-serif;
+  --font-display: 'Anek Latin Variable', 'Anek stand-in', system-ui, sans-serif;
   --font-body: 'Mukta', system-ui, sans-serif;
   --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
   --step-0: clamp(1.02rem, 0.97rem + 0.22vw, 1.14rem);

@@ -160,5 +160,7 @@ const DISCLAIMER =
 </Base>
 
 <script>
+  // The ride drives the live map, so here the map loads first, not after the paint.
+  import '../scripts/network-stage';
   import '../scripts/ride';
 </script>

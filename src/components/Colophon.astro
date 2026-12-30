@@ -28,8 +28,6 @@ const builtAt = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata
 // The line's own disclaimer (lines.json copy), since a line may show a maker's image; this one off a line page.
 const DISCLAIMER = 'Mumbai Metro Tracker is an independent public-interest site. It is not affiliated with, endorsed by or connected to MMRDA or the Government of Maharashtra. Drawings are original illustrations, not official designs. Check official sources before making decisions.';
 const disclaimer = pageDisclaimer ?? line?.info.copy.footer_disclaimer ?? DISCLAIMER;
-// The latest press story. The footer links our thank-you page, which links the story.
-const press = PRESS[0];
 ---
 
 <footer class="colophon" data-back-page>
@@ -58,8 +56,7 @@ const press = PRESS[0];
         </p>
         <p class="colophon__press">
           <span class="colophon__press-label">Featured in</span>
-          <a href={`/press/${press.slug}/`}>{press.outlet}</a>
-          <span class="colophon__press-date">{formatDate(press.date)}</span>
+          {PRESS.map((p) => <a href={`/press/${p.slug}/`}>{p.outlet}</a>)}
         </p>
       </div>
       <nav class="back__col" aria-labelledby="back-lines">
@@ -109,6 +106,9 @@ const press = PRESS[0];
     margin-top: var(--s-8);
     background: var(--paper-2);
     border-top: var(--bar) solid var(--signal);
+    /* Laid out only as the reader nears it: the first screen never waits for the back page. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1500px;
   }
   .colophon__inner {
     display: grid;
@@ -275,7 +275,7 @@ const press = PRESS[0];
     font-size: var(--step-1);
     line-height: 1.45;
   }
-  /* Press line: a small caps label, the outlet in display type, then the date. */
+  /* Press line: a small caps label, then every outlet in display type, each linked to our thank-you page. */
   .colophon__press {
     display: flex;
     flex-wrap: wrap;
@@ -298,10 +298,6 @@ const press = PRESS[0];
     font-stretch: 87.5%;
     font-size: var(--step-1);
     color: var(--ink);
-  }
-  .colophon__press-date {
-    font-size: var(--step--1);
-    color: var(--ink-2);
   }
   .colophon__credit {
     font-family: var(--font-display);

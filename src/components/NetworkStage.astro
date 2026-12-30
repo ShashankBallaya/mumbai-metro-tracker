@@ -159,5 +159,7 @@ const slipTarget = (l: NetworkLine) => {
 </section>
 
 <script>
-  import '../scripts/network-stage';
+  // The drawn map is on the page already. The live one brings a megabyte of map engine, so it waits for the first paint.
+  import { afterPaint } from '../scripts/after-paint';
+  afterPaint(() => import('../scripts/network-stage'));
 </script>

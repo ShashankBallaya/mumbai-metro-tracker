@@ -1,26 +1,28 @@
 ---
 /**
- * A slim strip under the hub's masthead: the latest press story, the first line of its writer's words,
- * and a link to our thank-you page. The whole strip is one link.
+ * A slim strip under the hub's masthead: every outlet that wrote about the site, newest first, each linked
+ * to our thank-you page, then the first line of the latest words a writer sent us.
  */
 import { PRESS } from '../lib/press';
 
-const story = PRESS[0];
-// The writer's first sentence, or none if the story has no words yet.
-const lead = story?.words?.text.match(/^.+?[.!?](?=\s|$)/)?.[0];
+const quoted = PRESS.find((p) => p.words);
+// The writer's first sentence, or none if no story has words yet.
+const lead = quoted?.words?.text.match(/^.+?[.!?](?=\s|$)/)?.[0];
 ---
 
-{story && (
-  <aside class="pressbar" aria-label="In the press">
-    <a class="page pressbar__inner" href={`/press/${story.slug}/`}>
-      <span class="pressbar__label">Featured in <span class="pressbar__outlet">{story.outlet}</span></span>
+{PRESS.length > 0 && (
+  <aside class="pressbar" aria-labelledby="pressbar-label">
+    <div class="page pressbar__inner">
+      <p class="pressbar__label" id="pressbar-label">Featured in</p>
+      <ul class="pressbar__outlets">
+        {PRESS.map((p) => <li><a href={`/press/${p.slug}/`}>{p.outlet}</a></li>)}
+      </ul>
       {lead && (
-        <span class="pressbar__quote">
-          “{lead}” <span class="pressbar__by">{story.words!.by}</span>
-        </span>
+        <p class="pressbar__quote">
+          “{lead}” <span class="pressbar__by">{quoted!.words!.by}, {quoted!.outlet}</span>
+        </p>
       )}
-      <span class="pressbar__go">Read our thank-you <span aria-hidden="true">→</span></span>
-    </a>
+    </div>
   </aside>
 )}
 
@@ -31,13 +33,11 @@ const lead = story?.words?.text.match(/^.+?[.!?](?=\s|$)/)?.[0];
   .pressbar__inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--s-1) var(--s-4);
-    min-height: 44px;
-    padding-block: var(--s-2);
+    align-items: center;
+    gap: 0 var(--s-4);
+    padding-block: var(--s-1);
     font-size: var(--step--1);
     color: var(--ink-2);
-    text-decoration: none;
   }
   .pressbar__label {
     display: inline-flex;
@@ -55,13 +55,22 @@ const lead = story?.words?.text.match(/^.+?[.!?](?=\s|$)/)?.[0];
     height: var(--bar);
     background: var(--signal-graphic);
   }
-  .pressbar__outlet {
+  .pressbar__outlets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pressbar__outlets a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--font-display);
     font-weight: 800;
     font-stretch: 87.5%;
     font-size: var(--step-0);
-    letter-spacing: 0;
-    text-transform: none;
     color: var(--ink);
   }
   .pressbar__quote {
@@ -71,22 +80,18 @@ const lead = story?.words?.text.match(/^.+?[.!?](?=\s|$)/)?.[0];
     color: var(--ink-2);
     white-space: nowrap;
   }
-  .pressbar__go {
-    margin-left: auto;
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    white-space: nowrap;
-  }
-  .pressbar__inner:hover .pressbar__go,
-  .pressbar__inner:focus-visible .pressbar__go {
-    text-decoration-thickness: 2px;
-  }
-  /* On a phone the quote is too long for a strip: the label and the link are enough. */
+  /* On a phone the quote is too long for a strip: the label and the outlets are enough. */
   @media (max-width: 40rem) {
     .pressbar__quote {
       display: none;
+    }
+    /* One row that slides if it must, so the page below never moves when the font arrives. */
+    .pressbar__outlets {
+      flex-wrap: nowrap;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
     }
   }
 </style>

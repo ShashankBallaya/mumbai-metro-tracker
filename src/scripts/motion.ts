@@ -25,7 +25,8 @@ if (!reduceMotion) {
   gsap.ticker.lagSmoothing(0);
 
   // ---------- Headline reveal ----------
-  document.fonts.ready.then(() => {
+  // Not on phones: this script arrives there after the first paint, and a headline the reader already sees never hides.
+  if (!window.matchMedia('(max-width: 47.99rem)').matches) document.fonts.ready.then(() => {
     document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
       SplitText.create(el, {
         type: 'lines',
@@ -138,6 +139,8 @@ if (!reduceMotion) {
     event.preventDefault();
     // A link pressed from the keyboard (detail 0) jumps at once: no motion on keyboard actions.
     const instant = event.detail === 0;
+    // Lenis adds the page's scroll-padding (the phone's place strip) to the offset, so the check must too.
+    const rest = 8 + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
 
     const stationIndex = target.dataset.rideStation;
     if (rideTrigger && stationIndex !== undefined) {
@@ -146,7 +149,7 @@ if (!reduceMotion) {
     } else if (instant) {
       lenis.scrollTo(target, { offset: -8, immediate: true });
       requestAnimationFrame(() => {
-        if (Math.abs(target.getBoundingClientRect().top - 8) > 2) lenis.scrollTo(target, { offset: -8, immediate: true });
+        if (Math.abs(target.getBoundingClientRect().top - rest) > 2) lenis.scrollTo(target, { offset: -8, immediate: true });
       });
     } else {
       // Sections passed on the way lay out as they come near (content-visibility) and
@@ -157,7 +160,7 @@ if (!reduceMotion) {
           offset: -8,
           duration: tries === 2 ? undefined : 0.4,
           onComplete: () => {
-            if (tries > 0 && Math.abs(target.getBoundingClientRect().top - 8) > 2) land(tries - 1);
+            if (tries > 0 && Math.abs(target.getBoundingClientRect().top - rest) > 2) land(tries - 1);
           },
         });
       land(2);

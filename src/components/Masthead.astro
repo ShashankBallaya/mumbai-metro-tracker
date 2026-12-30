@@ -2,6 +2,8 @@
 import { agencyOf, formatDate, lineBase, hasService, lastReviewed as siteReviewed, type Line } from '../lib/data';
 import HubBoard from './HubBoard.astro';
 import ViewCount from './ViewCount.astro';
+import PhoneNav from './PhoneNav.astro';
+import NextToOpen from './NextToOpen.astro';
 
 interface Props {
   /** The line this page is about. Off a line page (the hub), dates are site-wide and the band is the site's own. */
@@ -84,10 +86,10 @@ if (!line && sections) inside.push(...sections);
           All lines
         </a>
       )}
-      <span class="masthead__item">{line && <span class="sep" aria-hidden="true"></span>}Edition of <time datetime={edition}>{formatDate(edition)}</time></span>
+      <span class="masthead__item masthead__item--wide">{line && <span class="sep" aria-hidden="true"></span>}Edition of <time datetime={edition}>{formatDate(edition)}</time></span>
       <span class="masthead__item"><span class="sep" aria-hidden="true"></span>Facts checked <time datetime={lastReviewed}>{formatDate(lastReviewed)}</time></span>
       <span class="masthead__item"><span class="sep" aria-hidden="true"></span>Not affiliated with {line ? agencyOf(line) : 'MMRDA'}</span>
-      {!line && board && <span class="masthead__item"><span class="sep" aria-hidden="true"></span><ViewCount /></span>}
+      {!line && board && <span class="masthead__item masthead__item--wide"><span class="sep" aria-hidden="true"></span><ViewCount /></span>}
     </p>
     <button class="theme-toggle" type="button" data-theme-toggle data-magnetic aria-pressed="false">
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor" /></svg>
@@ -111,6 +113,8 @@ if (!line && sections) inside.push(...sections);
   </nav>}
 
 </header>
+{!line && board && <NextToOpen />}
+<PhoneNav line={line} home={home && inside.length > 0} sections={inside.map(([id, label]) => [to(id), label])} />
 
 <style>
   .masthead__band {
@@ -251,6 +255,41 @@ if (!line && sections) inside.push(...sections);
     width: 1.1rem;
     height: 1.1rem;
   }
+  /* On a phone PhoneNav.astro leads around the site, so the edition line keeps to two short lines: when the facts
+     were checked and who we are not, with the edition switch as an icon beside them. */
+  @media (max-width: 47.99rem) {
+    .masthead__edition {
+      flex-wrap: nowrap;
+      padding-block: 0.4rem;
+    }
+    .masthead__edition p {
+      display: grid;
+      gap: 0;
+    }
+    .masthead__item--wide,
+    .masthead__item .sep,
+    .masthead__hub {
+      display: none;
+    }
+    .theme-toggle {
+      flex: none;
+      justify-content: center;
+      width: 44px;
+      padding: 0;
+    }
+    .theme-toggle span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (max-width: 47.99rem) and (scripting: none) {
+    .masthead__inside.masthead__inside {
+      display: flex;
+    }
+  }
   .masthead__inside {
     display: flex;
     align-items: center;
@@ -325,20 +364,10 @@ if (!line && sections) inside.push(...sections);
       background: var(--paper-3);
     }
   }
-  /* The hub lists only four sections: on a phone they wrap instead of scrolling out of sight. */
-  @media (max-width: 30rem) {
-    .masthead__inside--hub {
-      overflow-x: visible;
-      align-items: flex-start;
-    }
-    .masthead__inside--hub .masthead__inside-label {
-      line-height: 44px; /* level with the first row of links (44px targets) */
-    }
-    .masthead__inside--hub ul {
-      flex: 1;
-      min-width: 0;
-      flex-wrap: wrap;
-      overflow-x: visible;
+  /* Hidden under PhoneNav's bar, which has these links in its menu. Without scripts it stays. */
+  @media (max-width: 47.99rem) {
+    .masthead__inside {
+      display: none;
     }
   }
   .masthead__inside-label {

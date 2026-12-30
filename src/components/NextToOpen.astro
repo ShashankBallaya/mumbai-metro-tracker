@@ -1,0 +1,112 @@
+---
+/** The hub's board on a phone: the three soonest target dates, each graded, each linked to its line. */
+import LineMark from './LineMark.astro';
+import { gradeLabel, lineBase } from '../lib/data';
+import { nextTargets } from '../lib/targets';
+
+const rows = nextTargets.slice(0, 3);
+---
+
+{rows.length > 0 && (
+  <section class="opens" aria-labelledby="opens-head">
+    <div class="opens__head">
+      <h2 id="opens-head">Next to open</h2>
+      <a href="#lines">All targets</a>
+    </div>
+    <ul role="list">
+      {rows.map((r) => (
+        <li>
+          <a href={lineBase(r.id)}>
+            <LineMark lineId={r.id} />
+            <span class="visually-hidden">{r.id.replace('line-', 'Line ')}: </span>
+            <span class="opens__stretch">{r.stretch}</span>
+            <span class="opens__when"><small>{gradeLabel[r.status]} target</small> <b>{r.when}</b></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .opens {
+    display: none;
+  }
+  @media (max-width: 47.99rem) {
+    .opens {
+      display: block;
+      padding: var(--s-3) var(--gutter) var(--s-1);
+      border-bottom: var(--rule-w) solid var(--rule);
+    }
+  }
+  .opens__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .opens h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: var(--step-1);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .opens__head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .opens ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .opens li {
+    border-top: var(--rule-w) solid var(--rule);
+  }
+  .opens li a {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 48px;
+    padding-block: var(--s-1);
+    color: inherit;
+    text-decoration: none;
+    transition: scale 0.16s var(--ease-out);
+  }
+  .opens li a:active {
+    scale: 0.985;
+  }
+  .opens li a :global(.line-mark) {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .opens__stretch {
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+  .opens__when {
+    text-align: right;
+  }
+  .opens__when small {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+  .opens__when b {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 1.2rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
