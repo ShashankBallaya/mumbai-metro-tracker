@@ -329,6 +329,17 @@
       "status": "verified",
       "source_url": "https://x.com/MMRDAOfficial/status/2137847529706574301",
       "last_verified": "2026-12-29"
+    },
+    {
+      "id": "depot-car-transport-tender",
+      "title": "Tender to move metro cars between Kasheli and Mandale",
+      "summary": "Metro operator MMMOCL invites bids to move metro cars between the Kasheli and Mandale depots, in either direction. Line 4's new trains are reported to be kept at these two depots, but the notice names no line. Bids close 30 January 2027. Notice shared on X by Swarup Bodke.",
+      "date": "2026-12-30",
+      "date_precision": "day",
+      "kind": "tender",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2138160642196688944",
+      "last_verified": "2026-12-30"
     }
   ]
 }

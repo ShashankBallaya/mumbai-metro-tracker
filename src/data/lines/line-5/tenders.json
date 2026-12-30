@@ -399,6 +399,22 @@
       "replaces": "ca-293",
       "notes": "MMRDA's notice on the Maharashtra e-procurement portal, published 20 Nov 2026 9:00 AM (portal ref MMRDA/MMRP/L-5/Phase III). Tender document (November 2026) read 20 Nov 2026. Re-tender of the cancelled CA-293. Least cost quality based selection; bids need 80 of 100 technical marks; joint ventures of at most two firms. Bid security Rs 1.30 crore (Rs 13 lakh online, Rs 1.17 crore by bank guarantee). Term 96 months: 42 for pre-construction and civil works, 42 for system works, 12 for track works. Dates in the document: pre-bid meeting 30 Nov 2026 12:00 noon; bids close 15 Dec 2026 5:00 PM (the portal list shows 14 Dec 2026 5:00 PM); technical bids open 16 Dec 2026 12:00 noon; financial bids 24 Dec 2026 12:00 noon if possible. Station centres on the Phase 3 chainage: Durgadi 550, Khadakpada 2,060, Bhoirwadi 3,330, Shivaji Path 5,290; Kalyan, a Line 12 station, at 6,484.49 in the table, but 72.7 m past the corridor end (about 6,629.89) by the text and the inter-station distance; Kon Gaon East is 696.09 m before the zero. On the spur: Shanti Nagar 2,050, Shivaji Chowk 3,430, Ulhasnagar 4,680. All seven are side-platform stations. Route notes: the spur leaves on its own viaduct at ch. 3,630, north of the main line; near Bhawani Chowk the metro runs on the southern edge of Murbad road at level 3, above the two levels of MMRDA's elevated road from Palms Water Resort to Vitthalwadi (being built); at the flyover now being built on the Kalyan-Murbad road it runs at level 2 on portal frames; some properties are affected at the sharp turn at Shivaji Chowk. The spur passes between the Ganesh Ghat bus depot and St Thomas Cathedral, crosses the Central Railway line to Nashik at spur ch. 800, follows the Valdhuni river bank, then the Kalyan-Badlapur road median to Ulhasnagar station near Galaxy mall, about 1 km from Ulhasnagar railway station. The tender does not print the estimate; its qualification limits (Rs 170, 107 and 85 crore for one, two or three past projects) are 80, 50 and 40% of about Rs 213 crore (derived, our working). The scoring table in the same document says Rs 172 crore for one project.",
       "last_verified": "2026-11-20"
+    },
+    {
+      "id": "mmmocl-car-transport-2026",
+      "package": "Car transport, Kasheli and Mandale",
+      "scope": "Moving metro cars, commissioned or not, between the Kasheli depot and the Mandale depot, in either direction, with loading, unloading and insurance",
+      "floated": "2026-12-30",
+      "estimated_value_crore": null,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "floated",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2138160642196688944",
+      "last_verified": "2026-12-30",
+      "notes": "Newspaper notice by Maha Mumbai Metro Operation Corporation (MMMOCL), dated 30 Dec 2026, shared on X by Swarup Bodke. Bids go through the GeM portal and close 30 Jan 2027, 6:00 PM. The notice gives no value, no package number and no line. Listed here because Kasheli is Line 5's depot."
     }
   ]
 }

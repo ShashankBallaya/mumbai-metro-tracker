@@ -451,6 +451,22 @@
       "source_url": "https://www.freepressjournal.in/mumbai/mmrda-floats-tender-to-transport-metro-cars-for-lines-4-4a-paving-way-for-trial-runs",
       "last_verified": "2026-10-31",
       "notes": "EMD Rs 16.56 lakh; bids due 30 Jul 2025; 24 months, extendable by 12. No package number or result was found."
+    },
+    {
+      "id": "mmmocl-car-transport-2026",
+      "package": "Car transport, Kasheli and Mandale",
+      "scope": "Moving metro cars, commissioned or not, between the Kasheli depot and the Mandale depot, in either direction, with loading, unloading and insurance",
+      "floated": "2026-12-30",
+      "estimated_value_crore": null,
+      "awarded_value_crore": null,
+      "awarded_to": null,
+      "award_date": null,
+      "duration_months": null,
+      "tender_status": "floated",
+      "status": "reported",
+      "source_url": "https://x.com/bodkeitis/status/2138160642196688944",
+      "last_verified": "2026-12-30",
+      "notes": "Newspaper notice by Maha Mumbai Metro Operation Corporation (MMMOCL), dated 30 Dec 2026, shared on X by Swarup Bodke. Bids go through the GeM portal and close 30 Jan 2027, 6:00 PM. The notice gives no value, no package number and no line. Listed here because Line 4's trains are reported to be kept at both depots."
     }
   ]
 }
