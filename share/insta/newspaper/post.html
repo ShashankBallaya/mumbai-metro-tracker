@@ -2,23 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Carousel: featured in Mumbai Tarun Bharat</title>
-<!-- Instagram carousel, 2 slides of 1080 x 1350. Rendered by render.mjs.
-     The newspaper photos are only cropped, scaled and tilted: no filter, no overlay except the drawn circle. -->
+<title>Post: featured in Mumbai Tarun Bharat</title>
+<!-- Instagram post, 1080 x 1350. Rendered by render.mjs.
+     The newspaper photos are only cropped, scaled and tilted: no filter, no overlay. -->
 <style>
   @font-face { font-family: 'Anek Latin Variable'; src: url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
   :root { --navy: #0c1422; --ink: #ece5d8; --ink-2: #bfb7a9; --orange: #f26b1d; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 2160px; background: var(--navy); }
-  .strip { position: relative; display: flex; width: 2160px; height: 1350px; }
+  body { width: 1080px; background: var(--navy); }
+  .strip { position: relative; display: flex; width: 1080px; height: 1350px; }
   .slide { position: relative; flex: none; width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); color: var(--ink); }
   /* Paper texture: the site's grain, under everything else. */
   .slide::before { content: ''; position: absolute; inset: 0; background: url('../../../public/grain.png') 0 0 / 96px; opacity: .055; mix-blend-mode: screen; }
   .slide > * { position: absolute; }
-  /* One 2160px drawing of the line; each slide shows its own 1080px of it. */
-  .line { z-index: 1; top: 0; width: 2160px; height: 1350px; left: calc(var(--n) * -1080px); }
+  .line { z-index: 1; top: 0; width: 1080px; height: 1350px; left: 0; }
   h1 { left: 90px; font: 800 170px/.88 'Anek Latin Variable'; font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
   h1 span { display: block; width: max-content; }
   .o { color: var(--orange); }
@@ -30,43 +29,30 @@
 <body>
 <div class="strip">
 
-<section class="slide" style="--n:0">
+<section class="slide">
   <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:100px"><span data-fit>We’re in</span><span class="o" data-fit="900">the newspaper!</span></h1>
-  <p class="sub" data-sub style="top:436px">Mumbai Tarun Bharat | 30 Dec 2026</p>
-  <div class="clip" data-photo="article" data-crop="337,12,966,764" style="left:99px;top:524px;width:882px;transform:rotate(-2.6deg)"></div>
-</section>
-
-<section class="slide" style="--n:1">
-  <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:100px"><span>Thank you for</span><span class="o" data-fit="900">riding along.</span></h1>
-  <div class="clip" data-photo="masthead" data-crop="0,0,1880,365" style="left:90px;top:478px;width:900px"></div>
-  <div class="clip" data-photo="masthead" data-crop="1536,146,340,204" style="left:100px;top:736px;width:690px;transform:rotate(-2deg)"></div>
-  <!-- Pen marks: the circle round the photo, and its arrow to the enlarged crop. -->
-  <svg style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#f26b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M974 549 C944 529 906 541 895 574 C884 612 898 657 938 663 C974 667 990 630 986 594 C982 556 950 532 917 543 C908 546 901 551 896 558"/>
-    <path d="M944 682 C952 760 918 824 826 862"/>
-    <path d="M858 824 L824 863 L874 874"/>
-  </svg>
+  <h1 style="top:72px"><span data-fit>We’re in</span><span class="o" data-fit="900">the newspaper!</span></h1>
+  <p class="sub" data-sub style="top:398px">Mumbai Tarun Bharat | 30 Dec 2026</p>
+  <div class="clip" data-photo="article" data-crop="337,12,966,764" style="left:110px;top:482px;width:860px;transform:rotate(-2.6deg)"></div>
   <p class="sub" style="top:1212px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
 </section>
 
 </div>
 
-<!-- The route: from a terminus on slide 1 to one on slide 2, which carries the site's address as its name. -->
+<!-- The route: the last station carries the site's address as its name. -->
 <svg width="0" height="0" style="position:absolute">
   <g id="route">
     <path fill="none" stroke="#f26b1d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
-      d="M104 1272 H1236 Q1246 1272 1253 1265 L1275 1243 Q1282 1236 1292 1236 H1452"/>
+      d="M107 1236 H372"/>
     <g fill="#ece5d8" stroke="#f26b1d" stroke-width="7" id="stops"></g>
   </g>
 </svg>
 <script>
-  // Station dots [x, y, r] on the 2160px drawing; the bigger ones are the two termini.
-  for (const [x, y, r] of [[104,1272,17],[540,1272,12],[976,1272,12],[1190,1272,12],[1452,1236,17]])
+  // Station dots [x, y, r]; the bigger ones are the two termini.
+  for (const [x, y, r] of [[107,1236,17],[240,1236,12],[372,1236,17]])
     document.getElementById('stops').insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${r}"/>`);
   // Crops in photo pixels: x, y, w, h.
-  const SIZE = { article: 2000, masthead: 1880 };
+  const SIZE = { article: 2000 };
   for (const el of document.querySelectorAll('[data-photo]')) {
     const [x, y, w, h] = el.dataset.crop.split(',').map(Number), k = parseFloat(el.style.width) / w;
     el.style.height = h * k + 'px';
