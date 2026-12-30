@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Post: featured in Mumbai Tarun Bharat</title>
 <!-- Instagram post, 1080 x 1350. Rendered by render.mjs.
-     The newspaper photos are only cropped, scaled and tilted: no filter, no overlay. -->
+     The newspaper photos are only cropped and scaled: no filter, no overlay. -->
 <style>
   @font-face { font-family: 'Anek Latin Variable'; src: url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
@@ -31,9 +31,12 @@
 
 <section class="slide">
   <svg class="line"><use href="#route"/></svg>
-  <h1 style="top:72px"><span data-fit>We’re in</span><span class="o" data-fit="900">the newspaper!</span></h1>
-  <p class="sub" data-sub style="top:398px">Mumbai Tarun Bharat | 30 Dec 2026</p>
-  <div class="clip" data-photo="article" data-crop="337,12,966,764" style="left:110px;top:482px;width:860px;transform:rotate(-2.6deg)"></div>
+  <h1 style="top:62px;font-size:214px"><span>We’re</span><span>in the</span><span class="o" data-fit="900">newspaper!</span></h1>
+  <p class="sub" data-sub style="top:696px">Mumbai Tarun Bharat | 30 Dec 2026</p>
+  <div class="clip" style="left:90px;top:792px;width:900px;height:355.5px">
+    <!-- The full article, cropped along the paper's own right edge so the dark table behind it does not show. -->
+    <div data-photo="article" data-crop="0,0,2000,790" style="width:900px;clip-path:polygon(0 0,98.65% 0,98.8% 2.5%,98.95% 7.6%,99.1% 12.6%,99.3% 25.3%,99.45% 38%,99.65% 50.6%,99.85% 63.3%,100% 76%,100% 100%,0 100%)"></div>
+  </div>
   <p class="sub" style="top:1212px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
 </section>
 
@@ -63,7 +66,7 @@
   // Set a line of type to an exact width.
   document.fonts.load('800 100px "Anek Latin Variable"').then(() => {
     for (const el of document.querySelectorAll('[data-fit]')) {
-      const to = +el.dataset.fit; if (to) el.style.fontSize = 170 * to / el.getBoundingClientRect().width + 'px';
+      const to = +el.dataset.fit; if (to) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * to / el.getBoundingClientRect().width + 'px';
     }
     document.body.dataset.ready = '1';
   });
