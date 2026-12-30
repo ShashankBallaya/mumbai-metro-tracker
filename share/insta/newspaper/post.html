@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Post: featured in Mumbai Tarun Bharat</title>
 <!-- Instagram post, 1080 x 1350. Rendered by render.mjs.
-     The newspaper photos are only cropped, scaled and tilted: no filter, no overlay. -->
+     The e-paper pages are only cropped, scaled and tilted: no filter, no overlay. -->
 <style>
   @font-face { font-family: 'Anek Latin Variable'; src: url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
   @font-face { font-family: 'Mukta'; src: url('../../../node_modules/@fontsource/mukta/files/mukta-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
@@ -33,11 +33,10 @@
   <svg class="line"><use href="#route"/></svg>
   <h1 style="top:70px"><span data-fit="900" style="line-height:.76">We’re in</span><span class="o" data-fit="900" style="line-height:.9">the newspaper!</span></h1>
   <p class="sub" data-sub style="top:482px;font-weight:700">Mumbai Tarun Bharat | 30 Dec 2026</p>
-  <div class="clip" data-photo="masthead" data-crop="0,0,1880,365" style="left:60px;top:547px;width:960px;transform:rotate(-1.1deg)"></div>
-  <div class="clip" style="left:0;top:752px;width:1080px;height:426.6px">
-    <!-- The full article, edge to edge so its text survives Instagram's downscaling and can be read on zoom. Cropped along the paper's own right edge so the dark table behind it does not show. -->
-    <div data-photo="article" data-crop="0,0,2000,790" style="width:1080px;clip-path:polygon(0 0,98.65% 0,98.8% 2.5%,98.95% 7.6%,99.1% 12.6%,99.3% 25.3%,99.45% 38%,99.65% 50.6%,99.85% 63.3%,100% 76%,100% 100%,0 100%)"></div>
-  </div>
+  <!-- Crops of the e-paper pages: without its header, footer and the neighbouring articles. -->
+  <div class="clip" data-photo="masthead" data-crop="36,346,2504,446" style="left:60px;top:553px;width:960px;transform:rotate(-1.1deg)"></div>
+  <!-- The full article, edge to edge so its text survives Instagram's downscaling and can be read on zoom. -->
+  <div class="clip" data-photo="article" data-crop="0,393,2570,1014" style="left:0;top:752px;width:1080px"></div>
   <p class="sub" style="top:1216px;left:auto;right:90px;font-weight:700;font-size:50px">mumbaimetrotracker.com</p>
 </section>
 
@@ -56,7 +55,7 @@
   for (const [x, y, r] of [[107,1240,12],[240,1240,12],[372,1240,17]])
     document.getElementById('stops').insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${r}"/>`);
   // Crops in photo pixels: x, y, w, h.
-  const SIZE = { article: 2000, masthead: 1880 };
+  const SIZE = { article: 2576, masthead: 2576 };
   for (const el of document.querySelectorAll('[data-photo]')) {
     const [x, y, w, h] = el.dataset.crop.split(',').map(Number), k = parseFloat(el.style.width) / w;
     el.style.height = h * k + 'px';
