@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story: Mumbai Metro in 2026</title>
+<style>
+@font-face{font-family:'Anek Latin Variable';src:url('../../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2') format('woff2');font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:Mukta;font-weight:400;src:url('../../../node_modules/@fontsource/mukta/files/mukta-latin-400-normal.woff2')}
+:root{--navy:#0c1a33;--cream:#ece5d8;--gold:#e2b033;--rail:96px;--text:156px}
+*,*::before{box-sizing:border-box;margin:0;padding:0}
+/* Instagram covers about 250px at the top and bottom: all type stays between y 250 and y 1670. */
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--navy);color:var(--cream)}
+h1{position:absolute;left:var(--text);top:252px;font:800 167px/.86 'Anek Latin Variable';font-stretch:75%;letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap}
+h1 span{color:var(--gold);display:block}
+/* One gold line, from the headline to the last stop. The four facts are its stations. */
+.line{position:absolute;left:calc(var(--rail) - 6px);top:276px;width:12px;background:var(--gold)}
+ul{position:absolute;left:var(--text);right:60px;top:1286px;list-style:none}
+li{position:relative;height:80px;font:500 48px/80px 'Anek Latin Variable';font-stretch:80%;white-space:nowrap}
+li b{font-weight:800;color:var(--gold)}
+li::before{content:'';position:absolute;left:calc(var(--rail) - var(--text) - 22px);top:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);border:9px solid var(--gold)}
+.foot{position:absolute;left:var(--text);top:1628px;font:400 34px/1.3 Mukta;color:#c9c6c1;white-space:nowrap}
+/* story.html#guide shows where the reel sticker goes. Never in the export. */
+.reel{display:none;position:absolute;left:50%;top:572px;width:382px;height:680px;margin-left:-191px;border-radius:28px;background:#24375c;font:400 34px/1.3 Mukta;place-items:center;text-align:center}
+:root:has(#guide:target) .reel{display:grid}
+</style>
+</head>
+<body>
+<div class="s" id="guide">
+<h1>Mumbai Metro <span>in 2026</span></h1>
+<div class="line"></div>
+<div class="reel">Reel goes<br>here</div>
+<ul>
+<li><b>10 new stations:</b> 4 on Line 9, 6 on Line 2B</li>
+<li><b>30 crore journeys</b> on MMRDA's metro lines by 3 August</li>
+<li><b>3 new lines</b> with state approval: 8, 13 and 12A</li>
+<li>Line 4's <b>first driverless train</b> is at Mandale depot</li>
+</ul>
+<p class="foot">Full reel on our page · @MumbaiMetroTracker</p>
+</div>
+<script>
+// The line ends at the centre of the last stop.
+const l = document.querySelector('.line'), e = document.querySelector('li:last-child');
+l.style.height = e.parentElement.offsetTop + e.offsetTop + 40 - l.offsetTop + 'px';
+</script>
+</body>
+</html>
