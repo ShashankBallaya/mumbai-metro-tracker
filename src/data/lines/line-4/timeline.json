@@ -353,17 +353,6 @@
       "last_verified": "2026-12-30"
     },
     {
-      "id": "cadbury-junction-inside",
-      "title": "Inside Cadbury Junction: gates and screens on, work still left",
-      "summary": "Ticket gates, display screens and signs are in place in the concourse, a ticket machine is on show and announcements are playing. Building material is still stored inside, and the platform is closed to visitors. Photos and notes by Derk_Aster2k on X.",
-      "date": "2026-12-31",
-      "date_precision": "day",
-      "kind": "construction",
-      "status": "reported",
-      "source_url": "https://x.com/DAster2k/status/2138643882913247249",
-      "last_verified": "2026-12-31"
-    },
-    {
       "id": "cadbury-junction-visitor-account",
       "title": "A visitor hears of a later opening for Phase 1",
       "summary": "Derk_Aster2k writes on X that a senior officer at Cadbury Junction said the inspection last week was a pre-CMRS one, that the CMRS inspection is aimed for January 2027 once the civil and finishing work is done, and that the line could open in March 2027 at best, with June 2027 as the aim. A site supervisor spoke of 26 January. MMRDA has not said any of this, and it differs from the December news reports.",
@@ -378,6 +367,17 @@
         "https://x.com/DAster2k/status/2138645257566990702",
         "https://x.com/DAster2k/status/2138646004882915552"
       ]
+    },
+    {
+      "id": "cadbury-junction-inside",
+      "title": "Inside Cadbury Junction: gates and screens on, work still left",
+      "summary": "Ticket gates, display screens and signs are in place in the concourse, a ticket machine is on show and announcements are playing. Building material is still stored inside, and the platform is closed to visitors. Photos and notes by Derk_Aster2k on X.",
+      "date": "2026-12-31",
+      "date_precision": "day",
+      "kind": "construction",
+      "status": "reported",
+      "source_url": "https://x.com/DAster2k/status/2138643882913247249",
+      "last_verified": "2026-12-31"
     }
   ]
 }
