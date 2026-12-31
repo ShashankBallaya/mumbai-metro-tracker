@@ -1,19 +1,37 @@
 {
   "_meta": {
     "description": "Written by scripts/fetch-feed.mjs. Do not edit by hand: add an item's URL to exclude_urls in feed-sources.json to hide it. Items are found automatically and are not checked by a person.",
-    "updated_at": "2026-12-29T20:12:36.011Z",
+    "updated_at": "2026-12-31T06:56:51.130Z",
     "updated_at_by_line": {
       "line-12": "2026-12-15T14:12:51.560Z",
       "line-12a": "2026-10-29T06:02:07.530Z",
       "line-5": "2026-12-29T20:12:36.011Z",
       "line-2b": "2026-12-17T06:12:20.190Z",
       "line-6": "2026-10-29T06:02:07.530Z",
-      "line-9": "2026-12-25T18:53:44.776Z",
+      "line-9": "2026-12-31T06:56:51.130Z",
       "line-7a": "2026-10-30T22:30:48.988Z",
-      "thane-ring": "2026-12-28T22:47:23.250Z"
+      "thane-ring": "2026-12-31T06:56:51.130Z"
     }
   },
   "news": [
+    {
+      "title": "Mumbai Metro Line 9 Phase 2 Set To Open In January 2027",
+      "outlet": "Re-Mumbai",
+      "date": "2026-12-31",
+      "url": "https://remumbai.in/2026/12/31/mumbai-metro-line-9-phase-2-set-to-open-in-january-2027/",
+      "lines": [
+        "line-9"
+      ]
+    },
+    {
+      "title": "Thane Ring Metro: Rs 299-Crore Depot Planned For 41 Trains, Tender Issued",
+      "outlet": "Re-Mumbai",
+      "date": "2026-12-30",
+      "url": "https://remumbai.in/2026/12/30/thane-ring-metro-rs-299-crore-depot-planned-for-41-trains-tender-issued/",
+      "lines": [
+        "thane-ring"
+      ]
+    },
     {
       "title": "MMRDA Plans Rs 661-Crore Integrated Flyover & Metro Corridor In Kalyan-Ambernath",
       "outlet": "Re-Mumbai",
