@@ -324,6 +324,28 @@
       "last_verified": "2026-12-29"
     },
     {
+      "id": "mtnl-metro-lifts-escalators",
+      "date": "2027-01-01",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "MTNL Metro: lift area ready, escalators in",
+      "summary": "The lift area is ready, the escalators are installed and the roof pillars are done at MTNL Metro station. Photos and notes by Vidyasagar Jagadeesan on X.",
+      "status": "reported",
+      "source_url": "https://x.com/jvidyasagar/status/2139026118837452982",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "ilfs-concourse",
+      "date": "2027-01-01",
+      "date_precision": "day",
+      "kind": "construction",
+      "title": "ILFS: concourse level being added",
+      "summary": "The concourse level is being added at ILFS station in BKC. In August 2026 the same observer saw hardly any movement there in two months. Photos and notes by Vidyasagar Jagadeesan on X.",
+      "status": "reported",
+      "source_url": "https://x.com/jvidyasagar/status/2139038788492181724",
+      "last_verified": "2027-01-01"
+    },
+    {
       "id": "saraswat-nagar-target",
       "date": "2027",
       "date_precision": "year",
