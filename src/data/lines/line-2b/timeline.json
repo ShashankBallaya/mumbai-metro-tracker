@@ -280,6 +280,20 @@
       "last_verified": "2026-11-19"
     },
     {
+      "id": "nehru-nagar-girders",
+      "date": "2026-12",
+      "date_precision": "month",
+      "kind": "construction",
+      "title": "Girders launched near Nehru Nagar, Kurla (E)",
+      "summary": "Girders are launched near the Nehru Nagar bus stop, between EEH and Kurla (E) stations, where the line curves. Work on the curve picked up in October 2026 after a building was demolished (Rajendra B. Aklekar on X). Photos and notes by Arindam Mahapatra on X.",
+      "status": "reported",
+      "source_url": "https://x.com/Maha7Arindam/status/2139278858709008526",
+      "last_verified": "2027-01-02",
+      "also_see": [
+        "https://x.com/rajtoday/status/2109535163105554931"
+      ]
+    },
+    {
       "id": "juhu-circle-building-gone",
       "date": "2026-12-11",
       "date_precision": "day",
